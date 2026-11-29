@@ -19,7 +19,10 @@
       { "topic": "Sepsis" },
       { "topic": "Cirrhosis and complications" },
       { "topic": "Upper GI bleeding" },
-      { "topic": "Stroke" },
+      { "topic": "Stroke: localization, ischemic stroke/TIA และ ICH", "packId": "neuro-stroke" },
+      { "topic": "Headache & craniofacial pain: approach, migraine, TTH, trigeminal neuralgia", "packId": "neuro-headache-facial-pain" },
+      { "topic": "CNS infection: CSF, bacterial/TB/crypto/eosinophilic meningitis, viral encephalitis", "packId": "neuro-cns-infection" },
+      { "topic": "Seizures & epilepsy (adult): first seizure, ASM, status epilepticus", "packId": "neuro-seizure-epilepsy" },
       { "topic": "Arthritis: approach, septic/crystal, RA, SLE, SpA และ low back pain", "packId": "rheum-arthritis" },
       { "topic": "Skin infections: fungal, bacterial, viral, scabies และ genital ulcer", "packId": "derm-skin-infections" },
       { "topic": "Eczema, papulosquamous, urticaria และ drug eruption", "packId": "derm-eczema-psoriasis-drug-eruption" }

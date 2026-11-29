@@ -1,0 +1,821 @@
+{
+  "meta": {
+    "id": "neuro-stroke",
+    "title": "Stroke Board: Localization, Ischemic stroke/TIA และ ICH",
+    "subject": "neuro",
+    "rotation": "med",
+    "tags": ["stroke", "anatomy", "emergency", "pharmacology", "classification", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-11-29",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "aha-ais-2026", "title": "Prabhakaran S et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (AHA/ASA). Stroke 2026", "url": "https://pubmed.ncbi.nlm.nih.gov/41582814/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "aha-ais-2019", "title": "Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update (AHA/ASA). Stroke 2019;50(12):e344-e418", "url": "https://pubmed.ncbi.nlm.nih.gov/31662037/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "aha-sp-2021", "title": "Kleindorfer DO et al. 2021 Guideline for the Prevention of Stroke in Patients With Stroke and TIA (AHA/ASA). Stroke 2021;52(7):e364-e467", "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "aha-ich-2022", "title": "Greenberg SM et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage (AHA/ASA). Stroke 2022;53(7):e282-e361", "url": "https://pubmed.ncbi.nlm.nih.gov/35579034/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "toast-1993", "title": "Adams HP Jr et al. Classification of subtype of acute ischemic stroke (TOAST). Stroke 1993;24(1):35-41", "url": "https://pubmed.ncbi.nlm.nih.gov/7678184/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "abcd2-2007", "title": "Johnston SC et al. Validation and refinement of scores to predict very early stroke risk after TIA (ABCD2). Lancet 2007;369(9558):283-92", "url": "https://pubmed.ncbi.nlm.nih.gov/17258668/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "ich-score-2001", "title": "Hemphill JC 3rd et al. The ICH score: a simple, reliable grading scale for intracerebral hemorrhage. Stroke 2001;32(4):891-7", "url": "https://pubmed.ncbi.nlm.nih.gov/11283388/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "chance-2013", "title": "Wang Y et al. Clopidogrel with aspirin in acute minor stroke or TIA (CHANCE). N Engl J Med 2013;369(1):11-9", "url": "https://pubmed.ncbi.nlm.nih.gov/23803136/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "inspires-2023", "title": "Gao Y et al. Dual antiplatelet treatment up to 72 hours after ischemic stroke (INSPIRES). N Engl J Med 2023;389(26):2413-2424", "url": "https://pubmed.ncbi.nlm.nih.gov/38157499/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "ehra-noac-2021", "title": "Steffel J et al. 2021 EHRA Practical Guide on the use of NOACs in patients with AF (1-3-6-12 day rule). Europace 2021;23(10):1612-1676", "url": "https://pubmed.ncbi.nlm.nih.gov/33895845/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "elan-2023", "title": "Fischer U et al. Early versus later anticoagulation for stroke with atrial fibrillation (ELAN). N Engl J Med 2023;388(26):2411-2421", "url": "https://pubmed.ncbi.nlm.nih.gov/37222476/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "patch-2016", "title": "Baharoglu MI et al. Platelet transfusion versus standard care after acute stroke due to spontaneous cerebral haemorrhage associated with antiplatelet therapy (PATCH). Lancet 2016;387(10038):2605-13", "url": "https://pubmed.ncbi.nlm.nih.gov/27178479/", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "nascet-1991", "title": "NASCET Collaborators. Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis. N Engl J Med 1991;325(7):445-53", "url": "https://pubmed.ncbi.nlm.nih.gov/1852179/", "type": "article", "accessedAt": "2026-11-29" }
+    ]
+  },
+  "rulebook": {
+    "board": "ผู้ป่วย deficit ทันที — สองกระดานเล่นพร้อมกัน: (1) Localization: UMN/LMN → cortical vs subcortical vs brainstem → territory · (2) Clock: DTX → CT NC (เลือด?) → last known well ≤ 4.5 hr + disabling → IVT · LVO → EVT ≤ 24 hr · ไม่เข้าเกณฑ์ → antiplatelet/DAPT · มีเลือด → ICH bundle (BP 140, reverse, cerebellar → ผ่า) · แล้วปิดเกมด้วย TOAST → secondary prevention",
+    "pieces": [
+      { "id": "lkw", "name": "Last known well", "role": "นาฬิกาที่ตัดสิน IVT (≤ 4.5 hr) และ EVT (≤ 24 hr) — ไม่ใช่เวลาที่พบอาการ" },
+      { "id": "ct-nc", "name": "CT brain non-contrast", "role": "ตัด hemorrhage เท่านั้น — ช่วงแรก infarct มักยังไม่เห็น" },
+      { "id": "crossed", "name": "Crossed sign", "role": "CN ข้างเดียวกับ lesion + long tract ฝั่งตรงข้าม = brainstem" },
+      { "id": "toast", "name": "TOAST", "role": "กลไก (LAA, CE, SVD, other, undetermined) → เลือก antiplatelet vs OAC vs CEA" },
+      { "id": "bp-dial", "name": "BP dial", "role": "ตัวเลขเป้าเปลี่ยนตามเส้นทาง: permissive 220/120 · IVT 185/110 → 180/105 · ICH SBP 140" }
+    ],
+    "coreRules": [
+      {
+        "id": "localize-ladder",
+        "rule": "บันไดหา lesion: UMN pattern (spastic, DTR ↑, Babinski) → มี cortical sign (aphasia, neglect, gaze preference, field cut) = cortex · face = arm = leg ไม่มี cortical sign = internal capsule/pons (lacunar) · crossed sign (CN ข้างเดียวกัน + hemiparesis ตรงข้าม) = brainstem",
+        "generates": [
+          "Right hemiparesis face = arm = leg ไม่มี aphasia/field cut → left posterior limb internal capsule (lacunar)",
+          "CN III ขวา + hemiparesis ซ้าย → right midbrain (Weber)",
+          "Aphasia + right hemiparesis → left cortex (MCA)",
+          "Stroke: ตามองไปข้าง lesion (มองหนีแขนขาที่อ่อนแรง)"
+        ],
+        "sourceIds": ["aha-ais-2019"]
+      },
+      {
+        "id": "territory-map",
+        "rule": "แผนที่เส้นเลือด: MCA = face/arm > leg + aphasia (dominant) หรือ neglect (non-dominant) + hemianopia · ACA = leg > arm + incontinence + abulia · PCA = homonymous hemianopia with macular sparing (+ alexia without agraphia) · vertebrobasilar = vertigo, diplopia, dysarthria, ataxia, crossed signs, ซึม",
+        "generates": [
+          "ขาซ้ายอ่อนแรงและชา แขนหน้าปกติ → right ACA",
+          "Left homonymous hemianopia with macular sparing → right occipital (PCA)",
+          "Fluent แต่ไม่เข้าใจ + right hemiparesis → left MCA inferior division (Wernicke)",
+          "Neglect ซีกซ้าย + anosognosia → right parietal (MCA)"
+        ],
+        "ruleOfThumb": true,
+        "sourceIds": ["aha-ais-2019"]
+      },
+      {
+        "id": "dtx-ct-gate",
+        "rule": "ประตู fast track: สงสัย stroke → DTX ก่อนทุกอย่าง (ตัด hypoglycemia) → CT brain NC (ตัด hemorrhage) — lab เดียวที่ต้องรอก่อน IVT คือ glucose (coag รอเฉพาะเมื่อใช้ anticoagulant/สงสัย coagulopathy) · อาการแยก ischemic กับ ICH ไม่ได้ ต้อง CT ทุกราย",
+        "generates": [
+          "DTX 40 mg/dL + hemiparesis → ให้ glucose แล้วประเมินซ้ำก่อนเรียก stroke",
+          "ไม่ได้กิน anticoagulant → ไม่ต้องรอ PT/INR ก่อน IVT",
+          "ปวดศีรษะ อาเจียน ซึม ชวนคิด ICH แต่ต้องยืนยันด้วย CT"
+        ],
+        "sourceIds": ["aha-ais-2026", "aha-ais-2019"]
+      },
+      {
+        "id": "reperfusion-window",
+        "rule": "Reperfusion: IVT (alteplase 0.9 mg/kg หรือ tenecteplase 0.25 mg/kg) เมื่อ disabling deficit ภายใน 4.5 hr จาก last known well โดยไม่ต้องรอ advanced imaging · LVO (ICA/M1) → EVT ถึง 24 hr (เกิน 6 hr เลือกด้วย imaging) · รพ.ที่ไม่มี EVT: ให้ IVT แล้วส่งต่อทันที (drip and ship)",
+        "generates": [
+          "Last known well 2 hr, disabling, CT ไม่มีเลือด → IVT",
+          "ตื่นมาอ่อนแรง (wake-up) → LKW คือเวลาเข้านอน ไม่ใช่ตอนตื่น",
+          "Gaze preference + aphasia + hemiparesis → สงสัย LVO → CTA ทันที",
+          "อาการ 3 วัน → ไม่มี IVT/EVT"
+        ],
+        "sourceIds": ["aha-ais-2026"]
+      },
+      {
+        "id": "bp-dial",
+        "rule": "BP ขึ้นกับเส้นทาง: ischemic ไม่ได้ reperfusion → permissive ไม่ลดถ้า ≤ 220/120 (ถ้าเกินลดราว 15% ใน 24 hr) · ก่อน IVT ต้อง < 185/110 และหลัง IVT 24 hr < 180/105 · ICH ที่ SBP 150–220 → ลดสู่ 140 (130–150) อย่างนุ่มนวล ไม่ต่ำกว่า 130 · ระยะยาว < 130/80",
+        "generates": [
+          "Ischemic stroke 3 วัน BP 200/110 → ไม่ลด",
+          "เข้าเกณฑ์ IVT แต่ BP 196/104 → labetalol/nicardipine ให้ < 185/110 ก่อนให้ยา",
+          "ICH BP 210/120 → nicardipine ให้ SBP ~140",
+          "ห้าม nifedipine อมใต้ลิ้น"
+        ],
+        "sourceIds": ["aha-ais-2026", "aha-ich-2022", "aha-sp-2021"]
+      },
+      {
+        "id": "toast-prevention",
+        "rule": "TOAST เลือกยาป้องกัน: LAA/SVD/undetermined → antiplatelet ตลอดชีวิต (minor stroke NIHSS ≤ 3 หรือ high-risk TIA ABCD² ≥ 4 ที่ไม่ใช่ cardioembolic → DAPT 21 วันแล้ว single) · cardioembolism (AF) → OAC ไม่ใช่ antiplatelet · symptomatic carotid stenosis 70–99% → CEA ภายใน 2 สัปดาห์ · ทุกราย high-intensity statin (LDL < 70)",
+        "generates": [
+          "Minor stroke NIHSS 2 ไม่มี AF → aspirin + clopidogrel 21 วัน",
+          "Stroke + AF → DOAC ระยะยาว",
+          "Carotid ข้างเดียวกับอาการตีบ 80% → CEA ภายใน 2 สัปดาห์",
+          "Pure motor lacunar ใน DM/HT → TOAST III → antiplatelet"
+        ],
+        "sourceIds": ["aha-sp-2021", "toast-1993", "chance-2013", "nascet-1991"]
+      },
+      {
+        "id": "ich-bundle",
+        "rule": "ICH bundle: reverse anticoagulant ทันที (warfarin → 4F-PCC + vitamin K IV · dabigatran → idarucizumab · anti-Xa → andexanet หรือ 4F-PCC) · คุม SBP 140 · head of bed 30° + osmotherapy เมื่อ ICP สูง · cerebellar hemorrhage ทรุด/กด brainstem/hydrocephalus → suboccipital evacuation · ไม่ให้ steroid และไม่ให้ platelet transfusion ในคนกิน antiplatelet",
+        "generates": [
+          "ICH + warfarin INR 4 → 4F-PCC + vitamin K 10 mg IV",
+          "Cerebellar ICH 4 cm ซึมลง → ผ่าตัด evacuate",
+          "ICH ขณะกิน aspirin → ไม่ให้ platelet transfusion",
+          "Dexamethasone ลด edema ใน ICH = ห้าม"
+        ],
+        "sourceIds": ["aha-ich-2022", "patch-2016"]
+      }
+    ],
+    "winConditions": [
+      "บอกตำแหน่ง lesion และเส้นเลือดจาก bedside ก่อนดู CT",
+      "ทำ DTX → CT แล้วตัดสิน IVT/EVT จาก last known well และ disabling deficit ได้ถูก",
+      "ตั้ง BP ตามเส้นทาง (220/120 · 185/110 → 180/105 · SBP 140)",
+      "เลือก antiplatelet vs DAPT vs OAC vs CEA ตาม TOAST",
+      "ICH: reverse ถูกยา และส่งผ่าตัด cerebellar hemorrhage ทันเวลา"
+    ],
+    "loseConditions": [
+      "ลด BP ทุกคนที่ BP สูง หรือใช้ nifedipine SL",
+      "รอ lab ครบก่อน IVT ทั้งที่ไม่ได้กิน anticoagulant",
+      "ให้ aspirin ภายใน 24 hr หลัง IVT",
+      "ให้ aspirin ระยะยาวใน stroke + AF แทน OAC",
+      "บอกว่า CT ปกติจึงไม่ใช่ stroke",
+      "ให้ steroid/platelet transfusion ใน ICH"
+    ],
+    "errata": [
+      { "id": "e-forehead-spared", "text": "UMN facial palsy ไว้หน้าผาก (forehead ได้ corticobulbar สองข้าง) — LMN (Bell's, pons) เสียทั้งซีกรวมหน้าผาก; LMN facial palsy ข้างหนึ่ง + hemiparesis อีกข้าง = crossed sign ที่ pons", "breaksRule": "localize-ladder", "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-wallenberg-no-weakness", "text": "Wallenberg (lateral medulla, PICA/vertebral) เป็น brainstem stroke ที่ไม่มีอ่อนแรง: ชาหน้าข้างเดียวกัน + ชาตัวฝั่งตรงข้าม + Horner + dysphagia/hoarseness + ataxia + vertigo — corticospinal อยู่ medial นอกเขต PICA", "breaksRule": "localize-ladder", "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-gaze-seizure", "text": "Gaze preference กลับด้าน: stroke ที่ cortex ตามองไปข้าง lesion แต่ seizure focus ผลักตาหนีข้าง focus และ pontine lesion มองหนีข้าง lesion", "breaksRule": "localize-ladder", "ruleOfThumb": true, "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-macular-sparing", "text": "Homonymous hemianopia with macular sparing = occipital cortex (PCA; macula ได้เลือดจาก MCA ด้วย) — optic tract ให้ hemianopia ที่ไม่ spare macula", "breaksRule": "territory-map", "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-ct-normal", "text": "CT ปกติไม่ตัด ischemic stroke — infarct ช่วงแรกและ posterior fossa มักไม่เห็น → MRI DWI (vertigo + เดินไม่ได้ + brainstem sign = posterior circulation stroke จนกว่าจะพิสูจน์ว่าไม่ใช่)", "breaksRule": "dtx-ct-gate", "sourceIds": ["aha-ais-2026"] },
+      { "id": "e-tia-tissue", "text": "TIA นิยามแบบ tissue-based: อาการหายสมบูรณ์แต่ MRI DWI พบ infarct = stroke ไม่ใช่ TIA (เกณฑ์ < 24 hr เป็นนิยามเก่า)", "breaksRule": "dtx-ct-gate", "sourceIds": ["aha-sp-2021"] },
+      { "id": "e-non-disabling", "text": "Deficit ที่ไม่ disabling (เช่น ชาอย่างเดียว) แม้อยู่ใน 4.5 hr → ไม่ให้ IVT ให้ DAPT แทน (AHA/ASA 2026 ไม่ยึด NIHSS cutoff แต่ดู disabling)", "breaksRule": "reperfusion-window", "sourceIds": ["aha-ais-2026"], "variants": [
+        { "region": "intl", "text": "AHA/ASA 2026: ตัดสินที่ disabling deficit ไม่ใช่ NIHSS", "sourceId": "aha-ais-2026", "examLikely": true },
+        { "region": "TH", "text": "Lecture เดิม (อิง 2019) ใช้ NIHSS ≥ 6 เป็นเกณฑ์ IVT/EVT และ alteplase อย่างเดียว", "sourceId": "aha-ais-2019" }
+      ] },
+      { "id": "e-glucose-seizure-ok", "text": "Glucose < 50 mg/dL ที่แก้แล้วอาการยังอยู่ และชักตอนเริ่มที่เชื่อว่า deficit มาจาก stroke ไม่ได้ห้าม IVT เด็ดขาด", "breaksRule": "reperfusion-window", "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-permissive-exceptions", "text": "Permissive HT มีข้อยกเว้น: MI, aortic dissection, acute heart failure/pulmonary edema, AKI, hypertensive encephalopathy → ลด BP ได้แม้ไม่ถึง 220/120", "breaksRule": "bp-dial", "sourceIds": ["aha-ais-2019"] },
+      { "id": "e-no-aspirin-24h-post-ivt", "text": "หลัง IVT ห้าม antiplatelet/anticoagulant 24 hr — CT ซ้ำที่ 24 hr ไม่มีเลือดจึงเริ่ม aspirin", "breaksRule": "toast-prevention", "sourceIds": ["aha-ais-2026"] },
+      { "id": "e-dapt-not-ce", "text": "DAPT ใช้กับ minor stroke/high-risk TIA ที่ไม่ใช่ cardioembolic และไม่เกิน 21 วัน — AF ต้อง OAC ไม่ใช่ DAPT", "breaksRule": "toast-prevention", "sourceIds": ["aha-sp-2021"] },
+      { "id": "e-oac-timing", "text": "OAC ใน AF ไม่เริ่มทันทีในวันแรกของ stroke ใหญ่: กฎ 1-3-6-12 วันตามความรุนแรง (TIA วัน 1, minor วัน 3, moderate วัน 6, severe วัน 12) ระหว่างรอให้ aspirin ได้ และห้าม heparin bridging", "breaksRule": "toast-prevention", "ruleOfThumb": true, "sourceIds": ["ehra-noac-2021"], "variants": [
+        { "region": "TH", "text": "ตอบข้อสอบตามกฎ 1-3-6-12 วัน", "sourceId": "ehra-noac-2021", "examLikely": true },
+        { "region": "intl", "text": "ELAN 2023: เริ่ม DOAC เร็ว (minor/moderate ภายใน 48 hr) ปลอดภัยเท่าเริ่มช้า", "sourceId": "elan-2023" }
+      ] },
+      { "id": "e-cerebellar-not-evd-alone", "text": "Cerebellar hemorrhage ที่ทรุด/กด brainstem/hydrocephalus ต้อง suboccipital evacuation — EVD อย่างเดียวไม่พอและอาจทำ upward herniation", "breaksRule": "ich-bundle", "sourceIds": ["aha-ich-2022"] },
+      { "id": "e-ich-not-below-130", "text": "ICH ลด SBP ต่ำกว่า 130 หรือลดฮวบ > 70 mmHg ใน 1 hr ไม่ช่วยและอาจทำ ischemia/AKI", "breaksRule": "bp-dial", "sourceIds": ["aha-ich-2022"] }
+    ],
+    "classification": [
+      {
+        "id": "col-where", "name": "Where — localization", "hint": "อ่าน lesion จาก bedside",
+        "groups": [
+          { "id": "g-cortical", "name": "Cortical (มี cortical sign)", "hint": "aphasia · neglect · field cut · gaze", "cardIds": ["mca", "aca", "pca"] },
+          { "id": "g-subcortical", "name": "Subcortical (face = arm = leg)", "hint": "ไม่มี cortical sign", "cardIds": ["lacunar"] },
+          { "id": "g-brainstem", "name": "Brainstem (crossed signs)", "hint": "CN ipsi + long tract contra", "cardIds": ["weber", "wallenberg", "basilar"] }
+        ]
+      },
+      {
+        "id": "col-what", "name": "What — กลไก (TOAST / bleed)", "hint": "เลือกยาป้องกันหรือ bundle",
+        "groups": [
+          { "id": "g-ischemic", "name": "Ischemic / TIA", "hint": "antiplatelet · DAPT · OAC · CEA", "cardIds": ["cardioembolic", "laa-carotid", "tia-high-risk"] },
+          { "id": "g-hemorrhagic", "name": "Hemorrhagic (ICH)", "hint": "SBP 140 · reverse · ผ่า cerebellar", "cardIds": ["hypertensive-ich", "caa", "cerebellar-ich"] }
+        ]
+      },
+      {
+        "id": "col-mimic", "name": "Stroke mimic", "hint": "ตัดก่อนให้ IVT",
+        "groups": [
+          { "id": "g-mimic", "name": "Mimic ที่ต้องตัด", "hint": "DTX · ประวัติชัก", "cardIds": ["hypoglycemia-mimic", "todd-mimic"] }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "mca",
+      "name": "MCA syndrome",
+      "who": "Cardioembolism หรือ LAA · พบบ่อยที่สุดของ territory stroke",
+      "trigger": { "ruleId": "territory-map", "text": "MCA เลี้ยงผิวด้านข้าง frontal-parietal-temporal + internal capsule (lenticulostriate)" },
+      "signature": "Contralateral hemiparesis + hemisensory face/arm > leg · homonymous hemianopia · gaze ไปข้าง lesion · dominant: aphasia/Gerstmann · non-dominant: neglect/anosognosia",
+      "lookAlikes": ["aca", "lacunar"],
+      "tells": [
+        { "vs": "aca", "feature": "MCA แขน/หน้า > ขา · ACA ขา > แขน + incontinence" },
+        { "vs": "lacunar", "feature": "MCA มี cortical sign (aphasia, neglect, field cut, gaze preference) · lacunar ไม่มีเลย" }
+      ],
+      "counter": "DTX + CT NC → IVT ถ้า ≤ 4.5 hr + disabling · CTA หา M1 occlusion → EVT · malignant MCA edema → craniectomy ภายใน 48 hr",
+      "danger": "Malignant MCA edema peak วัน 2–5 → ซึม pupil ไม่เท่า · hemorrhagic transformation",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2026"]
+    },
+    {
+      "id": "aca",
+      "name": "ACA syndrome",
+      "who": "พบน้อยกว่า MCA",
+      "trigger": { "ruleId": "territory-map", "text": "ACA เลี้ยง medial frontal–parietal (paracentral lobule = ขา)" },
+      "signature": "อ่อนแรง + ชาขา > แขน ฝั่งตรงข้าม · urinary incontinence · abulia (ตอบช้า ขาด initiative)",
+      "lookAlikes": ["mca"],
+      "tells": [
+        { "vs": "mca", "feature": "ขาเด่น + incontinence + abulia → ACA (ขาอยู่ medial ของ homunculus)" }
+      ],
+      "counter": "Pathway เดียวกับ ischemic stroke ทั่วไป",
+      "danger": "มองข้ามเพราะ \"แค่ขาอ่อนแรง\" คิดว่าเป็นโรคกระดูกสันหลัง",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    },
+    {
+      "id": "pca",
+      "name": "PCA syndrome",
+      "who": "Embolus จาก vertebrobasilar หรือหัวใจ",
+      "trigger": { "ruleId": "territory-map", "text": "PCA เลี้ยง occipital, medial temporal, thalamus" },
+      "signature": "Contralateral homonymous hemianopia with macular sparing · alexia without agraphia (dominant) · prosopagnosia · bilateral → cortical blindness (Anton)",
+      "lookAlikes": ["mca"],
+      "tells": [
+        { "vs": "mca", "feature": "PCA มี field cut โดยกำลังแขนขาปกติ และ spare macula · MCA field cut มาพร้อม hemiparesis/aphasia" }
+      ],
+      "counter": "Pathway ischemic stroke · หา embolic source",
+      "danger": "บ่นแค่ตามัว → ส่งจักษุแทน stroke fast track",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    },
+    {
+      "id": "lacunar",
+      "name": "Lacunar infarct (pure motor hemiparesis)",
+      "who": "HT, DM · TOAST III (small vessel disease)",
+      "trigger": { "ruleId": "localize-ladder", "text": "Lipohyalinosis ของ perforator → lacune ≤ 1.5 cm ที่ internal capsule, basal ganglia, thalamus, pons" },
+      "signature": "Face = arm = leg อ่อนแรงเท่ากัน ไม่มีชา ไม่มี cortical sign (5 แบบ: pure motor, pure sensory, ataxic hemiparesis, dysarthria–clumsy hand, sensorimotor)",
+      "lookAlikes": ["mca", "hypertensive-ich"],
+      "tells": [
+        { "vs": "mca", "feature": "ไม่มี aphasia/neglect/field cut/gaze/ซึม — มีข้อใดให้คิด cortical infarct" },
+        { "vs": "hypertensive-ich", "feature": "ทั้งคู่เกิดที่ deep structure ใน HT — แยกด้วย CT เท่านั้น" }
+      ],
+      "counter": "IVT ได้ถ้าเข้าเกณฑ์ · antiplatelet ตลอดชีวิต (minor → DAPT 21 วัน) · คุม BP < 130/80, statin",
+      "danger": "คิดว่า lacunar ไม่ต้องรีบ ทั้งที่ IVT ช่วยได้",
+      "memorize": [
+        { "id": "lacune-size", "prompt": "Lacune ตาม TOAST มีขนาดเท่าไร และ TOAST จัดเป็นกลุ่มใด?", "fact": "≤ 1.5 cm (subcortical/brainstem) · TOAST III small vessel occlusion", "sourceId": "toast-1993" }
+      ],
+      "sourceIds": ["toast-1993"]
+    },
+    {
+      "id": "weber",
+      "name": "Weber syndrome (ventral midbrain)",
+      "who": "PCA/basilar perforators",
+      "trigger": { "ruleId": "localize-ladder", "text": "Cerebral peduncle (corticospinal) + fascicle ของ CN III" },
+      "signature": "CN III palsy ข้างเดียวกัน (ptosis, ตา down and out, pupil โต) + hemiparesis ฝั่งตรงข้าม",
+      "lookAlikes": ["wallenberg"],
+      "tells": [
+        { "vs": "wallenberg", "feature": "Weber มี hemiparesis + CN III · Wallenberg ไม่อ่อนแรง มี crossed sensory + Horner" }
+      ],
+      "counter": "Pathway ischemic stroke · MRI DWI",
+      "danger": "CN III + pupil โตอาจเป็น PCOM aneurysm/uncal herniation ถ้าไม่มี long tract",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    },
+    {
+      "id": "wallenberg",
+      "name": "Wallenberg (lateral medullary) syndrome",
+      "who": "PICA หรือ vertebral artery (dissection ในคนอายุน้อย)",
+      "trigger": { "ruleId": "localize-ladder", "text": "Lateral medulla: spinal trigeminal, spinothalamic, nucleus ambiguus, sympathetic, vestibular, inferior cerebellar peduncle" },
+      "signature": "ชา pain-temp หน้าข้างเดียวกัน + ตัวฝั่งตรงข้าม · Horner ข้างเดียวกัน · dysphagia, hoarseness · vertigo, nystagmus · limb ataxia ข้างเดียวกัน · ไม่มีอ่อนแรง",
+      "lookAlikes": ["weber", "basilar"],
+      "tells": [
+        { "vs": "weber", "feature": "ไม่มี hemiparesis — corticospinal อยู่ที่ pyramid ด้าน medial" },
+        { "vs": "basilar", "feature": "Wallenberg ตื่นดี อาการข้างเดียว · basilar ซึมลงเร็ว quadriparesis pupil ผิดปกติ" }
+      ],
+      "counter": "MRI DWI (CT มักปกติ) + CTA/MRA ดู vertebral artery · NPO + swallow screen",
+      "danger": "Aspiration จาก dysphagia · ส่งกลับเป็น peripheral vertigo เพราะ CT ปกติ",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    },
+    {
+      "id": "basilar",
+      "name": "Basilar artery occlusion",
+      "who": "Vertebrobasilar atherosclerosis หรือ embolism",
+      "trigger": { "ruleId": "reperfusion-window", "text": "Posterior circulation LVO — EVT ได้ถึง 24 hr" },
+      "signature": "ซึมลงเร็วถึงโคม่า, quadriparesis, crossed signs, pupil/gaze ผิดปกติ, vertigo, dysarthria",
+      "lookAlikes": ["wallenberg", "cerebellar-ich"],
+      "tells": [
+        { "vs": "wallenberg", "feature": "Basilar ซึมและอ่อนแรงสองข้าง" },
+        { "vs": "cerebellar-ich", "feature": "แยกด้วย CT: ICH เห็นเลือดใน cerebellum · basilar CT อาจปกติหรือเห็น hyperdense basilar" }
+      ],
+      "counter": "CTA ทันที → EVT (± IVT ถ้าเข้าเกณฑ์) · airway",
+      "danger": "Mortality สูงมากถ้าไม่เปิดเส้นเลือด",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2026"]
+    },
+    {
+      "id": "cardioembolic",
+      "name": "Cardioembolic stroke (AF)",
+      "who": "AF, mechanical valve, rheumatic MS, LV thrombus หลัง MI, IE · TOAST II",
+      "trigger": { "ruleId": "toast-prevention", "text": "Thrombus จากหัวใจหลุดมาอุด — ป้องกันด้วย anticoagulant" },
+      "signature": "Deficit เต็มที่ทันที, cortical infarct รูปลิ่ม หลาย territory · ชีพจร irregularly irregular",
+      "lookAlikes": ["laa-carotid", "lacunar"],
+      "tells": [
+        { "vs": "laa-carotid", "feature": "CE: หลาย territory + AF · LAA: territory เดียวซ้ำ ๆ + stenosis ≥ 50% ในเส้นที่ตรงอาการ" },
+        { "vs": "lacunar", "feature": "CE ให้ cortical infarct ไม่ใช่ lacunar syndrome" }
+      ],
+      "counter": "Acute: aspirin (ถ้าไม่ได้ IVT) → OAC ระยะยาว (DOAC ใน non-valvular AF; warfarin ใน mechanical valve/rheumatic MS) เริ่มตามกฎ 1-3-6-12 · ไม่ heparin bridging",
+      "danger": "Hemorrhagic transformation ถ้าเริ่ม anticoagulant เร็วใน infarct ใหญ่ · ให้ aspirin ระยะยาวแทน OAC",
+      "memorize": [
+        { "id": "oac-1-3-6-12", "prompt": "กฎ 1-3-6-12 วัน: เริ่ม OAC หลัง stroke ใน AF เมื่อไหร่ตามความรุนแรง?", "fact": "TIA วันที่ 1 · minor (NIHSS < 8) วันที่ 3 · moderate (NIHSS 8–15) วันที่ 6 · severe (NIHSS ≥ 16) วันที่ 12 (moderate/severe ทำ imaging ซ้ำก่อน)", "sourceId": "ehra-noac-2021", "variants": [
+          { "region": "TH", "text": "ข้อสอบไทยตอบตามกฎ 1-3-6-12", "sourceId": "ehra-noac-2021", "examLikely": true },
+          { "region": "intl", "text": "ELAN: minor/moderate เริ่ม DOAC ภายใน 48 hr ได้", "sourceId": "elan-2023" }
+        ] },
+        { "id": "valve-no-doac", "prompt": "Stroke ใน mechanical valve หรือ rheumatic mitral stenosis ใช้ anticoagulant อะไร?", "fact": "Warfarin (DOAC ห้าม) — mechanical aortic INR 2–3, mitral INR 2.5–3.5", "sourceId": "aha-sp-2021" }
+      ],
+      "sourceIds": ["aha-sp-2021", "ehra-noac-2021"]
+    },
+    {
+      "id": "laa-carotid",
+      "name": "Large artery atherosclerosis (symptomatic carotid stenosis)",
+      "who": "HT, DM, dyslipidemia, สูบบุหรี่ · TOAST I",
+      "trigger": { "ruleId": "toast-prevention", "text": "Plaque → thrombosis หรือ artery-to-artery embolism" },
+      "signature": "TIA ซ้ำในเขตเดียวกัน, amaurosis fugax, cortical/subcortical infarct > 1.5 cm + stenosis ≥ 50% ในเส้นที่ตรงอาการ",
+      "lookAlikes": ["cardioembolic"],
+      "tells": [
+        { "vs": "cardioembolic", "feature": "ไม่มี AF/แหล่งในหัวใจ + carotid duplex/CTA พบ stenosis ข้างเดียวกับอาการ" }
+      ],
+      "counter": "Antiplatelet + high-intensity statin + BP < 130/80 · symptomatic 70–99% → CEA ภายใน 2 สัปดาห์ · 50–69% พิจารณารายคน · < 50% ไม่ผ่า",
+      "danger": "รอนานก่อนผ่า → stroke ซ้ำสูงสุดในสัปดาห์แรก",
+      "memorize": [
+        { "id": "cea-threshold", "prompt": "Symptomatic carotid stenosis เท่าไรควรทำ CEA และภายในกี่วัน?", "fact": "70–99% → CEA (ประโยชน์ชัด, NASCET) ทำภายใน 2 สัปดาห์ · 50–69% พิจารณาตามราย · < 50% ไม่ผ่า", "sourceId": "aha-sp-2021" },
+        { "id": "statin-target", "prompt": "เป้า LDL หลัง atherosclerotic stroke (AHA/ASA 2021)?", "fact": "LDL < 70 mg/dL ด้วย high-intensity statin (± ezetimibe)", "sourceId": "aha-sp-2021" }
+      ],
+      "sourceIds": ["aha-sp-2021", "nascet-1991"]
+    },
+    {
+      "id": "tia-high-risk",
+      "name": "High-risk TIA",
+      "who": "อาการหายเอง + ABCD² ≥ 4",
+      "trigger": { "ruleId": "toast-prevention", "text": "Stroke ซ้ำเสี่ยงสูงสุดใน 2–7 วันแรก" },
+      "signature": "Deficit ชั่วคราวหายสมบูรณ์ imaging ไม่พบ infarct · ABCD² ≥ 4",
+      "lookAlikes": ["laa-carotid", "hypoglycemia-mimic"],
+      "tells": [
+        { "vs": "laa-carotid", "feature": "TIA เป็นอาการนำ — ยัง work up กลไกตาม TOAST เหมือน stroke (carotid, ECG, echo)" },
+        { "vs": "hypoglycemia-mimic", "feature": "เช็ค DTX: hypoglycemia หายเมื่อให้ glucose" }
+      ],
+      "counter": "Work up เหมือน stroke · DAPT (aspirin + clopidogrel) 21 วันถ้าไม่ใช่ cardioembolic · admit ถ้า score สูง",
+      "danger": "ส่งกลับบ้านโดยไม่ work up → stroke ใน 48 hr",
+      "memorize": [
+        { "id": "abcd2-items", "prompt": "ABCD² score: ให้คะแนนอะไรบ้าง?", "fact": "Age ≥ 60 = 1 · BP ≥ 140/90 = 1 · Clinical: unilateral weakness = 2, speech disturbance ไม่มี weakness = 1 · Duration ≥ 60 min = 2, 10–59 min = 1 · Diabetes = 1 (รวม 0–7)", "sourceId": "abcd2-2007" },
+        { "id": "abcd2-risk", "prompt": "ABCD² แต่ละกลุ่ม: 2-day stroke risk?", "fact": "Low 0–3 ≈ 1.0% · moderate 4–5 ≈ 4.1% · high 6–7 ≈ 8.1%", "sourceId": "abcd2-2007" },
+        { "id": "dapt-duration", "prompt": "DAPT หลัง minor stroke/high-risk TIA: ใคร และนานเท่าไร?", "fact": "NIHSS ≤ 3 หรือ ABCD² ≥ 4 ที่ไม่ใช่ cardioembolic · aspirin + clopidogrel (loading 300 mg) เริ่มเร็ว ให้ 21 วันแล้วเหลือ single antiplatelet", "sourceId": "aha-sp-2021" }
+      ],
+      "sourceIds": ["abcd2-2007", "aha-sp-2021", "chance-2013"]
+    },
+    {
+      "id": "hypertensive-ich",
+      "name": "Hypertensive ICH",
+      "who": "HT เรื้อรัง/ขาดยา · ราว 3 ใน 4 ของ ICH",
+      "trigger": { "ruleId": "ich-bundle", "text": "Lipohyalinosis + Charcot–Bouchard microaneurysm ของ perforator แตก · hematoma ขยายมากใน 6 hr แรก" },
+      "signature": "Deficit ทันที + ปวดศีรษะ อาเจียน ซึม ที่แย่ลงในชั่วโมงแรก · deep location: putamen (บ่อยสุด) > thalamus, pons, cerebellum",
+      "lookAlikes": ["lacunar", "caa"],
+      "tells": [
+        { "vs": "lacunar", "feature": "แยกด้วย CT เท่านั้น" },
+        { "vs": "caa", "feature": "Hypertensive = deep · CAA = lobar ซ้ำ ๆ ในผู้สูงอายุ + cortical microbleeds" }
+      ],
+      "counter": "SBP ~140 (nicardipine/labetalol) · hold antithrombotic · head of bed 30° · ICH score · CT ซ้ำเมื่อทรุด",
+      "danger": "Hematoma expansion → herniation (GCS ลด, pupil ไม่เท่า, Cushing)",
+      "memorize": [
+        { "id": "ich-volume", "prompt": "สูตรประมาณปริมาตร hematoma?", "fact": "A × B × C ÷ 2 (วัดเป็น cm ได้ mL)", "sourceId": "ich-score-2001" },
+        { "id": "ich-score-items", "prompt": "ICH score มีองค์ประกอบอะไร?", "fact": "GCS 3–4 = 2, 5–12 = 1, 13–15 = 0 · volume ≥ 30 mL = 1 · IVH = 1 · infratentorial = 1 · age ≥ 80 = 1 (รวม 0–6)", "sourceId": "ich-score-2001" },
+        { "id": "ich-score-mortality", "prompt": "ICH score กับ 30-day mortality (Hemphill 2001)?", "fact": "0 = 0% · 1 = 13% · 2 = 26% · 3 = 72% · 4 = 97% · 5 = 100%", "sourceId": "ich-score-2001" },
+        { "id": "ich-sbp-target", "prompt": "ICH ที่ SBP 150–220: เป้า SBP ตาม AHA/ASA 2022?", "fact": "ลดสู่ 140 mmHg (ช่วง 130–150) อย่างนุ่มนวล — ลดต่ำกว่า 130 อาจเป็นอันตราย", "sourceId": "aha-ich-2022" }
+      ],
+      "sourceIds": ["aha-ich-2022", "ich-score-2001"]
+    },
+    {
+      "id": "caa",
+      "name": "Cerebral amyloid angiopathy",
+      "who": "ผู้สูงอายุ ไม่มี HT ก็ได้",
+      "trigger": { "ruleId": "ich-bundle", "text": "Amyloid สะสมใน cortical vessels → lobar hemorrhage ซ้ำ" },
+      "signature": "Lobar hemorrhage ซ้ำ ๆ ในผู้สูงอายุ + cortical microbleeds/superficial siderosis บน MRI",
+      "lookAlikes": ["hypertensive-ich"],
+      "tells": [
+        { "vs": "hypertensive-ich", "feature": "Lobar + อายุมาก + microbleed ที่ cortex = CAA · deep + HT = hypertensive" }
+      ],
+      "counter": "MRI (SWI/GRE) · หลีกเลี่ยง anticoagulant · คุม BP",
+      "danger": "Restart anticoagulant → ICH ซ้ำ",
+      "memorize": [],
+      "sourceIds": ["aha-ich-2022"]
+    },
+    {
+      "id": "cerebellar-ich",
+      "name": "Cerebellar hemorrhage",
+      "who": "HT · ราว 1 ใน 10 ของ hypertensive ICH",
+      "trigger": { "ruleId": "ich-bundle", "text": "Posterior fossa แคบ → กด brainstem/4th ventricle เร็ว" },
+      "signature": "Vertigo อาเจียนมาก เดินไม่ได้ ataxia ไม่มี hemiparesis → ซึมลงเร็ว",
+      "lookAlikes": ["basilar", "hypertensive-ich"],
+      "tells": [
+        { "vs": "basilar", "feature": "CT เห็นเลือดใน cerebellum" },
+        { "vs": "hypertensive-ich", "feature": "Cerebellar ไม่มี hemiparesis แต่ทรุดเร็วและต้องผ่าตัด" }
+      ],
+      "counter": "ทรุดลง/กด brainstem/hydrocephalus/ใหญ่ → suboccipital craniectomy + evacuation ทันที",
+      "danger": "Brainstem compression · ใส่แค่ EVD → upward herniation",
+      "memorize": [],
+      "sourceIds": ["aha-ich-2022"]
+    },
+    {
+      "id": "hypoglycemia-mimic",
+      "name": "Hypoglycemia (stroke mimic)",
+      "who": "DM ใช้ insulin/sulfonylurea, alcohol, ตับวาย",
+      "trigger": { "ruleId": "dtx-ct-gate", "text": "Mimic อันดับหนึ่ง — เจาะ DTX ทุกราย" },
+      "signature": "Focal deficit/ซึม + DTX ต่ำ อาการหายเมื่อให้ glucose",
+      "lookAlikes": ["tia-high-risk", "todd-mimic"],
+      "tells": [
+        { "vs": "tia-high-risk", "feature": "DTX ต่ำ + หายหลังให้ glucose" },
+        { "vs": "todd-mimic", "feature": "Todd มีประวัติชักนำ DTX ปกติ" }
+      ],
+      "counter": "50% glucose IV (alcoholic/malnourished ให้ thiamine ด้วย) แล้วประเมินซ้ำ",
+      "danger": "ให้ IVT กับ hypoglycemia",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    },
+    {
+      "id": "todd-mimic",
+      "name": "Todd's paralysis (postictal)",
+      "who": "มีชักนำมา โดยเฉพาะ focal seizure",
+      "trigger": { "ruleId": "dtx-ct-gate", "text": "Postictal weakness หายเองใน 24–48 hr" },
+      "signature": "อ่อนแรงซีกเดียวหลังชักที่มีคนเห็น ค่อย ๆ ดีขึ้น",
+      "lookAlikes": ["hypoglycemia-mimic"],
+      "tells": [
+        { "vs": "hypoglycemia-mimic", "feature": "DTX ปกติ + ประวัติชัก" }
+      ],
+      "counter": "ถ้าไม่แน่ใจ ให้ทำ stroke fast track ต่อ — ชักตอนเริ่มไม่ใช่ข้อห้าม IVT เด็ดขาดถ้าเชื่อว่า deficit มาจาก stroke",
+      "danger": "เรียก stroke จริงว่า Todd แล้วพลาด window",
+      "memorize": [],
+      "sourceIds": ["aha-ais-2019"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-gaze-aphasia", "ifSee": "Gaze preference + aphasia/neglect + hemiparesis", "think": "LVO (ICA/M1) → CTA ทันที → EVT", "strength": "rule" },
+    { "id": "x-crossed-sensory", "ifSee": "ชาหน้าข้างหนึ่ง ชาตัวอีกข้าง + Horner + กลืนลำบาก ไม่อ่อนแรง", "think": "Wallenberg (PICA/vertebral) → MRI DWI + ดู dissection", "strength": "rule" },
+    { "id": "x-face-arm-leg", "ifSee": "Face = arm = leg ไม่มีชา ไม่มี cortical sign ใน DM/HT", "think": "Lacunar pure motor → internal capsule → TOAST III", "strength": "rule" },
+    { "id": "x-irregular-pulse", "ifSee": "Stroke + ชีพจร irregularly irregular / หลาย territory", "think": "Cardioembolism → OAC ระยะยาว (ไม่ใช่ DAPT)", "strength": "rule" },
+    { "id": "x-vertigo-cant-walk", "ifSee": "Vertigo + เดินไม่ได้เลย/brainstem sign แต่ CT ปกติ", "think": "Posterior circulation stroke → MRI DWI", "strength": "rule" },
+    { "id": "x-lobar-elderly", "ifSee": "Lobar ICH ซ้ำในผู้สูงอายุ + microbleeds", "think": "CAA → หลีกเลี่ยง anticoagulant", "strength": "heuristic", "exception": "อายุน้อยไม่มี HT + lobar → คิด AVM/tumor → CTA" },
+    { "id": "x-ich-warfarin", "ifSee": "ICH + INR สูงจาก warfarin", "think": "4F-PCC + vitamin K IV ทันที (FFP เฉพาะเมื่อไม่มี PCC)", "strength": "rule" },
+    { "id": "x-macular-sparing", "ifSee": "Homonymous hemianopia with macular sparing กำลังปกติ", "think": "Occipital cortex (PCA) ฝั่งตรงข้ามกับ field ที่เสีย", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-lower-all-bp", "pattern": "\"ลด BP ให้ < 140/90 ทันที\" ใน ischemic stroke ที่ไม่ได้ IVT", "kill": "Permissive จนถึง 220/120 เพื่อรักษา penumbra" },
+    { "id": "d-nifedipine-sl", "pattern": "Nifedipine sublingual ลด BP", "kill": "ห้าม — BP ตกคาดเดาไม่ได้ ใช้ labetalol/nicardipine IV" },
+    { "id": "d-wait-coag", "pattern": "\"รอผล PT/INR ก่อนให้ alteplase\" ในคนไม่ได้กิน anticoagulant", "kill": "รอแค่ DTX (+ CT) — coag รอเฉพาะเมื่อสงสัย coagulopathy" },
+    { "id": "d-heparin-ce", "pattern": "Heparin infusion ใน acute cardioembolic stroke", "kill": "เพิ่ม bleeding ไม่ลด recurrence — aspirin ระยะ acute แล้ว OAC ตามกฎวัน" },
+    { "id": "d-dapt-90", "pattern": "DAPT 90 วันหรือตลอดชีวิตหลัง minor stroke", "kill": "21 วันแล้ว single — เกินนี้ bleeding มากกว่าประโยชน์" },
+    { "id": "d-steroid-ich", "pattern": "Dexamethasone ลด edema ใน ICH หรือ ischemic stroke", "kill": "ไม่ลด edema และเพิ่ม infection/hyperglycemia" },
+    { "id": "d-platelet-aspirin-ich", "pattern": "Platelet transfusion ในคนกิน aspirin แล้วเกิด ICH", "kill": "PATCH: แย่ลง — ให้เฉพาะเมื่อต้องผ่าตัด" },
+    { "id": "d-alteplase-tnk-dose", "pattern": "สลับขนาด alteplase (0.9 mg/kg max 90) กับ tenecteplase (0.25 mg/kg max 25)", "kill": "Alteplase 0.9 = 10% bolus + 60 min infusion · TNK 0.25 single bolus" }
+  ],
+  "trapPairs": [
+    { "id": "tp-lacunar-mca", "a": "lacunar", "b": "mca", "decider": "มี cortical sign ข้อใด (aphasia, neglect, field cut, gaze, ซึม) = cortical/MCA · face = arm = leg ไม่มีเลย = lacunar" },
+    { "id": "tp-weber-wallenberg", "a": "weber", "b": "wallenberg", "decider": "มี hemiparesis + CN III = Weber (midbrain) · ไม่มีอ่อนแรง + crossed sensory + Horner = Wallenberg (medulla)" },
+    { "id": "tp-ce-laa", "a": "cardioembolic", "b": "laa-carotid", "decider": "AF/หลาย territory → OAC · stenosis ≥ 50% ข้างที่ตรงอาการ → antiplatelet ± CEA" },
+    { "id": "tp-hich-caa", "a": "hypertensive-ich", "b": "caa", "decider": "Deep (putamen/thalamus/pons/cerebellum) + HT = hypertensive · lobar ซ้ำในผู้สูงอายุ + microbleeds = CAA" },
+    { "id": "tp-basilar-cerebellar", "a": "basilar", "b": "cerebellar-ich", "decider": "CT: เลือดใน cerebellum → ผ่า evacuate · ไม่มีเลือด + ซึม quadriparesis → CTA → EVT" },
+    { "id": "tp-tia-hypoglycemia", "a": "tia-high-risk", "b": "hypoglycemia-mimic", "decider": "DTX: ต่ำและหายเมื่อให้ glucose = mimic · ปกติ = TIA → ABCD² + work up" }
+  ],
+  "games": {
+    "legality": [
+      {
+        "id": "lg-lacunar",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["localize-ladder"] },
+        "case": "ชาย 64 ปี DM + HT อ่อนแรงซีกขวาทันที face = arm = leg (grade III) ไม่มีชา ไม่มี aphasia ลานสายตาปกติ ตามองตรง",
+        "question": "ตำแหน่ง lesion และ TOAST?",
+        "options": [
+          { "id": "a", "label": "Left MCA cortex — cardioembolism" },
+          { "id": "b", "label": "Left posterior limb internal capsule — small vessel disease" },
+          { "id": "c", "label": "Left thalamus — small vessel disease" },
+          { "id": "d", "label": "Right pons — LAA" }
+        ],
+        "answer": "b",
+        "ruleIds": ["localize-ladder", "toast-prevention"],
+        "why": "Face = arm = leg ไม่มี cortical sign และไม่มีชา = pure motor lacunar → posterior limb internal capsule (ฝั่งตรงข้าม) · TOAST III · thalamus ให้ pure sensory"
+      },
+      {
+        "id": "lg-aca",
+        "targetSeconds": 35,
+        "difficulty": 1,
+        "basedOn": { "rules": ["territory-map"] },
+        "case": "หญิง 70 ปี ขาซ้ายอ่อนแรงและชา แขนและหน้าปกติ ปัสสาวะราด ตอบสนองช้า",
+        "question": "เส้นเลือดที่อุดตัน?",
+        "options": [
+          { "id": "a", "label": "Right ACA" },
+          { "id": "b", "label": "Right MCA" },
+          { "id": "c", "label": "Right PCA" },
+          { "id": "d", "label": "Left ACA" }
+        ],
+        "answer": "a",
+        "ruleIds": ["territory-map"],
+        "why": "ขาเด่น + incontinence + abulia = ACA · ข้างซ้ายเสีย → ACA ขวา"
+      },
+      {
+        "id": "lg-ivt-bp",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["reperfusion-window", "bp-dial", "dtx-ct-gate"] },
+        "case": "ชาย 65 ปี อ่อนแรงซีกซ้ายทันที พูดไม่ชัด last known well 2 ชั่วโมงก่อน DTX 132 mg/dL CT ไม่มีเลือด BP 196/104 ไม่ได้กิน anticoagulant",
+        "question": "ขั้นต่อไป?",
+        "options": [
+          { "id": "a", "label": "ให้ alteplase ทันที" },
+          { "id": "b", "label": "ลด BP ให้ < 185/110 แล้วให้ IVT" },
+          { "id": "c", "label": "รอผล PT/INR ก่อน" },
+          { "id": "d", "label": "Aspirin 300 mg แล้ว admit" }
+        ],
+        "answer": "b",
+        "ruleIds": ["bp-dial", "reperfusion-window"],
+        "why": "เข้าเกณฑ์ IVT แต่ BP เกิน 185/110 → labetalol/nicardipine ให้ลงก่อน · ไม่ต้องรอ coag เพราะไม่ได้กิน anticoagulant"
+      },
+      {
+        "id": "lg-abcd2",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["toast-prevention"] },
+        "case": "ชาย 66 ปี แขนขวาอ่อนแรง 40 นาทีแล้วหายสนิท BP 150/90 ไม่มี DM ECG sinus rhythm MRI DWI ไม่พบ infarct",
+        "question": "ABCD² และการรักษา?",
+        "options": [
+          { "id": "a", "label": "3 — aspirin อย่างเดียว" },
+          { "id": "b", "label": "5 — aspirin + clopidogrel 21 วัน" },
+          { "id": "c", "label": "6 — DAPT 90 วัน" },
+          { "id": "d", "label": "5 — warfarin" }
+        ],
+        "answer": "b",
+        "ruleIds": ["toast-prevention"],
+        "why": "Age 1 + BP 1 + weakness 2 + 10–59 min 1 + no DM 0 = 5 → high-risk TIA (≥ 4) ไม่ใช่ cardioembolic → DAPT 21 วัน"
+      },
+      {
+        "id": "lg-wallenberg",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["localize-ladder"], "errata": ["e-wallenberg-no-weakness", "e-ct-normal"] },
+        "case": "ชาย 58 ปี เวียนศีรษะบ้านหมุน เดินเซ เสียงแหบ กลืนลำบาก 1 วัน ตรวจ: ptosis + miosis ตาขวา, corneal reflex ขวาหาย, ชาหน้าขวาและตัวซีกซ้าย, ataxia ขวา, motor grade V ทุกส่วน CT brain ปกติ",
+        "question": "ตำแหน่ง + เส้นเลือด + ขั้นต่อไป?",
+        "options": [
+          { "id": "a", "label": "Right lateral medulla (PICA/vertebral) — MRI DWI + CTA/MRA" },
+          { "id": "b", "label": "Right midbrain (Weber) — EVT" },
+          { "id": "c", "label": "Peripheral vertigo เพราะ CT ปกติ — betahistine กลับบ้าน" },
+          { "id": "d", "label": "Left pons — lacunar" }
+        ],
+        "answer": "a",
+        "ruleIds": ["localize-ladder"],
+        "why": "Crossed sensory + Horner + bulbar + ataxia ข้างเดียวกัน ไม่อ่อนแรง = Wallenberg ขวา · CT ไม่ไวใน posterior fossa → MRI DWI + ดู vertebral dissection"
+      },
+      {
+        "id": "lg-dapt-vs-oac",
+        "targetSeconds": 45,
+        "difficulty": 3,
+        "basedOn": { "rules": ["toast-prevention"], "errata": ["e-dapt-not-ce"], "trapPairs": ["tp-ce-laa"] },
+        "case": "หญิง 72 ปี non-valvular AF ไม่เคยกินยา มา minor stroke NIHSS 3 CT ไม่มีเลือด เกิน 4.5 hr แล้ว",
+        "question": "ยาป้องกันระยะยาวที่เหมาะที่สุด?",
+        "options": [
+          { "id": "a", "label": "Aspirin + clopidogrel 21 วัน แล้ว aspirin" },
+          { "id": "b", "label": "DOAC (เช่น apixaban) เริ่มราววันที่ 3" },
+          { "id": "c", "label": "Heparin infusion ทันที" },
+          { "id": "d", "label": "Cilostazol" }
+        ],
+        "answer": "b",
+        "ruleIds": ["toast-prevention"],
+        "why": "Cardioembolism จาก AF → OAC (DOAC ดีกว่า warfarin ใน non-valvular AF) · minor stroke เริ่มราววันที่ 3 (1-3-6-12) · DAPT ใช้เฉพาะ non-cardioembolic · heparin เพิ่ม bleeding"
+      }
+    ],
+    "campaign": [
+      {
+        "id": "cp-ais-er",
+        "targetSeconds": 240,
+        "difficulty": 1,
+        "basedOn": { "rules": ["dtx-ct-gate", "reperfusion-window", "bp-dial"] },
+        "title": "ER: อ่อนแรงซีกขวา 1 ชั่วโมง",
+        "guidelineSourceId": "aha-ais-2026",
+        "intro": "ชาย 66 ปี HT ญาติพบว่าพูดไม่ได้และแขนขาขวาอ่อนแรงตอน 09:00 ปกติดีตอน 08:30 มาถึง ER 09:30 BP 178/96 HR 110 irregular",
+        "startTurn": "s1",
+        "turns": [
+          {
+            "id": "s1",
+            "state": "ตรวจ: aphasia (non-fluent), gaze preference ไปซ้าย, right hemiparesis แขน II ขา III",
+            "choices": [
+              { "id": "s1-dtx-ct", "label": "DTX ทันที แล้วส่ง CT brain NC ด่วน (เปิด stroke fast track)", "next": "s2", "quality": "best", "feedback": "DTX ตัด hypoglycemia และ CT ตัด hemorrhage คือสองประตูแรก" },
+              { "id": "s1-lab-first", "label": "ส่ง CBC, PT/INR, Cr รอผลก่อนส่ง CT", "next": "s1", "quality": "harmful", "feedback": "ทุกนาทีคือ neuron — รอแค่ DTX แล้ว CT ทันที ลองใหม่" },
+              { "id": "s1-lower-bp", "label": "Nifedipine SL ลด BP ก่อน", "next": "s1", "quality": "harmful", "feedback": "ห้าม nifedipine SL และ BP 178/96 ยังต่ำกว่า 185/110 ลองใหม่" }
+            ]
+          },
+          {
+            "id": "s2",
+            "state": "DTX 124 · CT: ไม่มีเลือด, hyperdense left MCA sign, early change < 1/3 MCA territory · เวลา 09:50 (LKW 08:30)",
+            "choices": [
+              { "id": "s2-ivt-cta", "label": "ให้ IVT (alteplase 0.9 mg/kg หรือ tenecteplase 0.25 mg/kg) และส่ง CTA หา LVO ติดต่อ EVT", "next": "s3", "quality": "best", "feedback": "อยู่ใน 4.5 hr + disabling + ไม่มีเลือด → IVT · hyperdense MCA + cortical signs = สงสัย LVO → CTA → EVT" },
+              { "id": "s2-ivt-only", "label": "ให้ IVT แล้วรอดูผล 24 hr ค่อยคิดเรื่อง EVT", "next": "s3", "quality": "ok", "feedback": "IVT ถูก แต่อย่ารอดูผลก่อนส่ง EVT ใน LVO" },
+              { "id": "s2-aspirin", "label": "Aspirin 300 mg แล้ว admit", "next": "s2", "quality": "harmful", "feedback": "เข้าเกณฑ์ reperfusion — aspirin ไม่ใช่การรักษาหลัก ลองใหม่" }
+            ]
+          },
+          {
+            "id": "s3",
+            "state": "ระหว่างให้ยา 30 นาที ผู้ป่วยปวดศีรษะรุนแรง อาเจียน GCS ลดจาก 14 เป็น 10",
+            "choices": [
+              { "id": "s3-stop-ct", "label": "หยุดยาทันที → CT ด่วน → CBC, coag, fibrinogen → cryoprecipitate / tranexamic acid ถ้ามีเลือด", "next": "s4", "quality": "best", "feedback": "สงสัย symptomatic ICH จาก thrombolytic" },
+              { "id": "s3-mannitol", "label": "ให้ mannitol แล้วให้ยาต่อจนครบ", "next": "s3", "quality": "harmful", "feedback": "ต้องหยุด thrombolytic ก่อนเสมอ ลองใหม่" }
+            ]
+          },
+          {
+            "id": "s4",
+            "state": "CT ไม่มีเลือด อาการดีขึ้นหลังพัก (ไมเกรนเดิม) ทีม EVT เปิดเส้นเลือดสำเร็จ · วันที่ 2 ครบ 24 hr หลัง IVT",
+            "choices": [
+              { "id": "s4-ct-aspirin", "label": "CT ซ้ำที่ 24 hr ไม่มีเลือด → เริ่ม aspirin · วางแผน OAC (AF) ตามความรุนแรง", "next": null, "quality": "best", "feedback": "ห้าม antithrombotic 24 hr หลัง IVT · AF → OAC ระยะยาว เริ่มตามกฎ 1-3-6-12" },
+              { "id": "s4-heparin", "label": "Heparin infusion เพราะเป็น AF", "next": "s4", "quality": "harmful", "feedback": "Heparin ใน acute CE stroke เพิ่ม bleeding ไม่ลด recurrence ลองใหม่" }
+            ]
+          }
+        ],
+        "guidelineSequence": [
+          "BE-FAST → DTX → CT NC ทันที (lab อื่นไม่ต้องรอ ถ้าไม่ได้กิน anticoagulant)",
+          "ไม่มีเลือด + ≤ 4.5 hr + disabling → IVT (BP < 185/110 ก่อน)",
+          "สงสัย LVO → CTA → EVT (ไม่รอดูผล IVT)",
+          "ทรุดระหว่าง IVT → หยุดยา + CT ด่วน",
+          "24 hr หลัง IVT: CT ซ้ำ → antithrombotic ตาม TOAST"
+        ]
+      },
+      {
+        "id": "cp-ich-warfarin",
+        "targetSeconds": 240,
+        "difficulty": 3,
+        "basedOn": { "rules": ["ich-bundle", "bp-dial"], "errata": ["e-cerebellar-not-evd-alone", "e-ich-not-below-130"], "trapPairs": ["tp-basilar-cerebellar"] },
+        "title": "ER: เวียนศีรษะ อาเจียน ในคนกิน warfarin",
+        "guidelineSourceId": "aha-ich-2022",
+        "intro": "หญิง 70 ปี AF กิน warfarin มาด้วยเวียนศีรษะบ้านหมุน อาเจียนมาก เดินไม่ได้ 2 ชั่วโมง BP 210/110 GCS 14 ไม่มี hemiparesis",
+        "startTurn": "h1",
+        "turns": [
+          {
+            "id": "h1",
+            "state": "DTX 150 · ยังไม่ได้ imaging",
+            "choices": [
+              { "id": "h1-ct", "label": "CT brain NC ด่วน + PT/INR", "next": "h2", "quality": "best", "feedback": "Vertigo + เดินไม่ได้ + กิน warfarin = ต้องตัด cerebellar hemorrhage" },
+              { "id": "h1-vertigo", "label": "Dimenhydrinate IV แล้วสังเกตอาการ เป็น peripheral vertigo", "next": "h1", "quality": "harmful", "feedback": "เดินไม่ได้เลย = central จนกว่าจะพิสูจน์ ลองใหม่" }
+            ]
+          },
+          {
+            "id": "h2",
+            "state": "CT: right cerebellar hematoma 3.5 cm ไม่มี hydrocephalus · INR 3.8",
+            "choices": [
+              { "id": "h2-reverse", "label": "4F-PCC + vitamin K 10 mg IV · nicardipine ให้ SBP ~140 · consult neurosurgery", "next": "h3", "quality": "best", "feedback": "Reverse เร็วด้วย PCC (vitamin K คงผลระยะยาว) + SBP 140 (130–150)" },
+              { "id": "h2-ffp-wait", "label": "FFP อย่างเดียวแล้วรอ INR ลง", "next": "h3", "quality": "ok", "feedback": "ใช้ได้เมื่อไม่มี PCC แต่ช้าและ volume มาก" },
+              { "id": "h2-bp-110", "label": "ลด SBP ให้ < 110 เร็วที่สุด", "next": "h2", "quality": "harmful", "feedback": "ต่ำกว่า 130 หรือลดฮวบอาจทำ ischemia/AKI ลองใหม่" }
+            ]
+          },
+          {
+            "id": "h3",
+            "state": "4 ชั่วโมงต่อมา GCS ลดเหลือ 10 อาเจียนซ้ำ CT: 4th ventricle ถูกกด เริ่มมี hydrocephalus",
+            "choices": [
+              { "id": "h3-evacuate", "label": "Suboccipital craniectomy + evacuation ด่วน", "next": null, "quality": "best", "feedback": "Cerebellar ICH ที่ทรุด/กด brainstem/hydrocephalus → evacuate ทันที" },
+              { "id": "h3-evd", "label": "EVD อย่างเดียว", "next": "h3", "quality": "harmful", "feedback": "ไม่แก้การกด brainstem และเสี่ยง upward herniation ลองใหม่" },
+              { "id": "h3-dexa", "label": "Dexamethasone ลด edema แล้วเฝ้าดู", "next": "h3", "quality": "harmful", "feedback": "Steroid ห้ามใน ICH ลองใหม่" }
+            ]
+          }
+        ],
+        "guidelineSequence": [
+          "CT NC + coag ทันที",
+          "Reverse anticoagulant: warfarin → 4F-PCC + vitamin K IV",
+          "SBP 150–220 → 140 (130–150) อย่างนุ่มนวล",
+          "Cerebellar ICH ทรุด/กด brainstem/hydrocephalus → evacuation",
+          "ไม่ให้ steroid / platelet transfusion"
+        ]
+      }
+    ],
+    "matchups": [
+      {
+        "id": "mu-antithrombotic",
+        "targetSeconds": 150,
+        "difficulty": 2,
+        "basedOn": { "rules": ["toast-prevention", "ich-bundle"], "errata": ["e-no-aspirin-24h-post-ivt", "e-dapt-not-ce"] },
+        "title": "Antithrombotic × สถานการณ์ stroke",
+        "conditions": [
+          { "id": "minor-laa", "label": "Minor stroke NIHSS 2 ไม่มี AF (วันแรก)" },
+          { "id": "af-longterm", "label": "Non-valvular AF หลัง stroke (ระยะยาว)" },
+          { "id": "post-ivt-12h", "label": "12 ชม. หลังให้ alteplase" },
+          { "id": "mech-valve", "label": "Mechanical mitral valve + stroke (ระยะยาว)" }
+        ],
+        "rows": [
+          {
+            "id": "aspirin",
+            "drug": "Aspirin",
+            "cells": [
+              { "condition": "minor-laa", "verdict": "combo", "why": "ร่วมกับ clopidogrel เป็น DAPT 21 วัน", "sourceId": "aha-sp-2021" },
+              { "condition": "af-longterm", "verdict": "illegal", "why": "AF ต้อง OAC — aspirin ด้อยกว่า", "sourceId": "aha-sp-2021" },
+              { "condition": "post-ivt-12h", "verdict": "illegal", "why": "ห้าม antithrombotic ใน 24 hr หลัง IVT", "sourceId": "aha-ais-2026" },
+              { "condition": "mech-valve", "verdict": "combo", "why": "อาจเสริมกับ warfarin ตามแพทย์หัวใจ ไม่ใช่ใช้เดี่ยว" }
+            ]
+          },
+          {
+            "id": "dapt",
+            "drug": "Aspirin + clopidogrel (DAPT)",
+            "cells": [
+              { "condition": "minor-laa", "verdict": "legal", "why": "NIHSS ≤ 3 non-cardioembolic → DAPT 21 วัน", "sourceId": "chance-2013" },
+              { "condition": "af-longterm", "verdict": "illegal", "why": "DAPT ไม่ใช่ทดแทน OAC ใน AF" },
+              { "condition": "post-ivt-12h", "verdict": "illegal", "why": "ห้ามใน 24 hr หลัง IVT" },
+              { "condition": "mech-valve", "verdict": "illegal", "why": "ต้อง warfarin" }
+            ]
+          },
+          {
+            "id": "apixaban",
+            "drug": "Apixaban (DOAC)",
+            "cells": [
+              { "condition": "minor-laa", "verdict": "illegal", "why": "ไม่มี indication ถ้าไม่ใช่ cardioembolic" },
+              { "condition": "af-longterm", "verdict": "legal", "why": "DOAC ดีกว่า warfarin ใน non-valvular AF", "sourceId": "aha-sp-2021" },
+              { "condition": "post-ivt-12h", "verdict": "illegal", "why": "ห้ามใน 24 hr หลัง IVT" },
+              { "condition": "mech-valve", "verdict": "illegal", "why": "DOAC ห้ามใน mechanical valve", "sourceId": "aha-sp-2021" }
+            ]
+          },
+          {
+            "id": "warfarin",
+            "drug": "Warfarin",
+            "cells": [
+              { "condition": "minor-laa", "verdict": "illegal", "why": "ไม่มี indication" },
+              { "condition": "af-longterm", "verdict": "combo", "why": "ใช้ได้ (INR 2–3) แต่ DOAC เป็นตัวเลือกแรก" },
+              { "condition": "post-ivt-12h", "verdict": "illegal", "why": "ห้ามใน 24 hr หลัง IVT" },
+              { "condition": "mech-valve", "verdict": "legal", "why": "Mitral mechanical INR 2.5–3.5", "sourceId": "aha-sp-2021" }
+            ]
+          },
+          {
+            "id": "ufh",
+            "drug": "Unfractionated heparin infusion (full dose)",
+            "cells": [
+              { "condition": "minor-laa", "verdict": "illegal", "why": "ไม่ลด recurrence เพิ่ม bleeding" },
+              { "condition": "af-longterm", "verdict": "illegal", "why": "ไม่ใช้ bridging ระยะ acute และไม่ใช่ยาระยะยาว" },
+              { "condition": "post-ivt-12h", "verdict": "illegal", "why": "ห้ามใน 24 hr หลัง IVT" },
+              { "condition": "mech-valve", "verdict": "illegal", "why": "Acute stroke ไม่ bridge ด้วย heparin เป็น routine — เริ่ม warfarin เมื่อปลอดภัย" }
+            ]
+          }
+        ]
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-macular-sparing",
+        "targetSeconds": 60,
+        "difficulty": 1,
+        "basedOn": { "rules": ["territory-map"] },
+        "stem": "A 50-year-old woman with hypertension and diabetes has blurred vision for 3 days. Examination shows left homonymous hemianopia with macular sparing; the rest of the neurological examination is normal. Where is the lesion?",
+        "options": [
+          { "key": "A", "text": "Right optic nerve", "why": "ให้ monocular visual loss" },
+          { "key": "B", "text": "Optic chiasm", "why": "ให้ bitemporal hemianopia" },
+          { "key": "C", "text": "Right optic tract", "why": "Hemianopia ไม่ spare macula" },
+          { "key": "D", "text": "Right occipital lobe" },
+          { "key": "E", "text": "Left occipital lobe", "why": "Field ซ้ายเสีย → lesion ขวา" }
+        ],
+        "answer": "D",
+        "tell": "Macular sparing = occipital cortex (PCA, dual supply from MCA).",
+        "explanation": "Homonymous = หลัง chiasm ฝั่งตรงข้ามกับ field ที่เสีย · macular sparing ชี้ occipital cortex → right PCA"
+      },
+      {
+        "id": "mcq-tnk-dose",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["reperfusion-window"] },
+        "stem": "What is the recommended dose of tenecteplase for acute ischemic stroke?",
+        "options": [
+          { "key": "A", "text": "0.9 mg/kg IV (max 90 mg), 10% bolus then infusion over 60 minutes", "why": "นี่คือขนาด alteplase" },
+          { "key": "B", "text": "0.25 mg/kg IV single bolus (max 25 mg)" },
+          { "key": "C", "text": "0.4 mg/kg IV bolus (max 40 mg)", "why": "ไม่ให้ประโยชน์เพิ่มและอาจเพิ่ม bleeding" },
+          { "key": "D", "text": "0.5 mg/kg IV bolus (max 50 mg)", "why": "ขนาดของ STEMI ตามน้ำหนัก ไม่ใช่ stroke" },
+          { "key": "E", "text": "0.6 mg/kg IV over 1 hour", "why": "ไม่มีขนาดนี้" }
+        ],
+        "answer": "B",
+        "tell": "TNK stroke = 0.25 mg/kg single bolus.",
+        "explanation": "AHA/ASA 2026 รับรอง tenecteplase 0.25 mg/kg (max 25 mg) single bolus เทียบเท่า alteplase 0.9 mg/kg (max 90 mg; 10% bolus + 60 min)"
+      },
+      {
+        "id": "mcq-permissive",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["bp-dial"] },
+        "stem": "A 70-year-old man has an ischemic stroke with onset 2 days ago and is not a candidate for reperfusion. BP is 200/110 mmHg. He has no chest pain, heart failure, aortic dissection or kidney injury. What is the most appropriate BP management?",
+        "options": [
+          { "key": "A", "text": "Sublingual nifedipine 10 mg", "why": "ห้าม — BP ตกคาดเดาไม่ได้" },
+          { "key": "B", "text": "IV labetalol to target < 140/90 mmHg", "why": "ลดเร็วเกินทำ penumbra ตาย" },
+          { "key": "C", "text": "Do not lower BP now (permissive hypertension)" },
+          { "key": "D", "text": "Nicardipine infusion to target < 160/90 mmHg", "why": "ไม่จำเป็นเมื่อ ≤ 220/120" },
+          { "key": "E", "text": "Oral captopril to target < 130/80 mmHg within 24 hours", "why": "เป้าระยะยาว ไม่ใช่ระยะ acute" }
+        ],
+        "answer": "C",
+        "tell": "No reperfusion + BP ≤ 220/120 + no compelling indication = permissive.",
+        "explanation": "รักษา perfusion ของ penumbra · ลดเมื่อ > 220/120 (ราว 15% ใน 24 hr) หรือมี MI/dissection/HF/AKI/hypertensive encephalopathy · ระยะยาวเป้า < 130/80"
+      },
+      {
+        "id": "mcq-ich-warfarin",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["ich-bundle"] },
+        "stem": "A 68-year-old man on warfarin presents with a left putaminal hemorrhage. INR is 4.2. What is the best reversal strategy?",
+        "options": [
+          { "key": "A", "text": "Oral vitamin K", "why": "ช้าเกินไป" },
+          { "key": "B", "text": "Fresh frozen plasma alone", "why": "ช้าและ volume มาก ใช้เมื่อไม่มี PCC" },
+          { "key": "C", "text": "Four-factor prothrombin complex concentrate plus IV vitamin K" },
+          { "key": "D", "text": "Protamine sulfate", "why": "Reverse heparin" },
+          { "key": "E", "text": "Platelet transfusion", "why": "ไม่ใช่ antiplatelet และ PATCH แสดงว่าแย่ลง" }
+        ],
+        "answer": "C",
+        "tell": "Warfarin ICH = 4F-PCC (fast) + IV vitamin K (sustained).",
+        "explanation": "PCC แก้ INR ในไม่กี่นาทีแต่หมดฤทธิ์ใน 6–8 hr — vitamin K IV คงผลต่อ"
+      },
+      {
+        "id": "mcq-ich-score",
+        "targetSeconds": 90,
+        "difficulty": 3,
+        "basedOn": { "rules": ["ich-bundle"], "trapPairs": ["tp-hich-caa"] },
+        "stem": "A 70-year-old man has a putaminal hemorrhage measuring 5 × 4 × 4 cm with intraventricular extension. GCS is 11. What is his ICH score and approximate 30-day mortality?",
+        "options": [
+          { "key": "A", "text": "1 — about 13%", "why": "ลืมนับ volume และ IVH" },
+          { "key": "B", "text": "2 — about 26%", "why": "ลืมนับข้อใดข้อหนึ่ง" },
+          { "key": "C", "text": "3 — about 72%" },
+          { "key": "D", "text": "4 — about 97%", "why": "Supratentorial และอายุ < 80 ไม่ได้คะแนน" },
+          { "key": "E", "text": "5 — about 100%", "why": "เกินจริง" }
+        ],
+        "answer": "C",
+        "tell": "GCS 5–12 = 1, volume 40 mL ≥ 30 = 1, IVH = 1.",
+        "explanation": "Volume = 5×4×4÷2 = 40 mL (1) + GCS 11 (1) + IVH (1) + supratentorial (0) + อายุ 70 (0) = 3 → ราว 72% (Hemphill 2001)"
+      }
+    ]
+  }
+}
