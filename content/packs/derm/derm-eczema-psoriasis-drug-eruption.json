@@ -5,11 +5,15 @@
     "subject": "derm",
     "rotation": "med",
     "tags": ["eczema", "psoriasis", "urticaria", "drug-eruption", "nle"],
-    "status": "draft",
+    "status": "verified",
     "schemaVersion": 3,
     "createdAt": "2026-11-29",
-    "verifiedAt": null,
+    "verifiedAt": "2026-11-29",
     "sources": [
+      { "id": "msd-sjs", "title": "MSD Manual Professional — Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN): SJS < 10% BSA, overlap 10–30%, TEN > 30%; prodrome 1–3 weeks after starting the drug; no routine prophylactic antibiotics", "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/hypersensitivity-and-inflammatory-disorders/stevens-johnson-syndrome-sjs-and-toxic-epidermal-necrolysis-ten", "type": "review", "accessedAt": "2026-11-29" },
+      { "id": "msd-drug-eruptions", "title": "MSD Manual Professional — Drug eruptions and reactions (morbilliform 3–7 days; DRESS 2–6 weeks after first dose; fixed drug eruption recurs at same sites)", "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/hypersensitivity-and-inflammatory-disorders/drug-eruptions-and-reactions", "type": "review", "accessedAt": "2026-11-29" },
+      { "id": "dermnet-agep", "title": "DermNet — Acute generalised exanthematous pustulosis (onset usually within 2 days of the drug; resolves in about 10 days)", "url": "https://dermnetnz.org/topics/acute-generalised-exanthematous-pustulosis", "type": "other", "accessedAt": "2026-11-29" },
+      { "id": "pcds-urticaria", "title": "Primary Care Dermatology Society (UK) — Chronic spontaneous urticaria (wheals resolve within 24 h; chronic > 6 weeks)", "url": "https://www.pcds.org.uk/clinical-guidance/urticaria-spontaneous-syn-chronic-ordinary-urticaria", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "sp-sjs-ten", "title": "Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis. StatPearls (NCBI Bookshelf NBK459323)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/", "type": "statpearls", "accessedAt": "2026-11-29" },
       { "id": "sp-cadr", "title": "Cutaneous Adverse Drug Reactions. StatPearls (NCBI Bookshelf NBK533000) — DRESS 2–6 wk, AGEP within 24 h–4 days", "url": "https://www.ncbi.nlm.nih.gov/books/NBK533000/", "type": "statpearls", "accessedAt": "2026-11-29" },
       { "id": "msd-scorten", "title": "MSD Manual Professional — Severity-of-Illness Score for Toxic Epidermal Necrolysis (SCORTEN)", "url": "https://www.msdmanuals.com/professional/multimedia/table/severity-of-illness-score-for-toxic-epidermal-necrolysis-scorten", "type": "review", "accessedAt": "2026-11-29" },
@@ -81,18 +85,18 @@
           "Chronic spontaneous urticaria: lab น้อย (CBC, CRP/ESR)",
           "NSAID-exacerbated: เลี่ยง NSAID ทุกตัว"
         ],
-        "sourceIds": ["aad-urticaria-2022", "wao-anaphylaxis"]
+        "sourceIds": ["aad-urticaria-2022", "wao-anaphylaxis", "pcds-urticaria"]
       },
       {
         "id": "drug-timeline",
-        "rule": "ถ้าผื่นหลังได้ยา → นับวันจากยาตัวใหม่เพื่อเดา phenotype: AGEP เร็วภายในวัน; simple maculopapular 4–14 วัน; SJS/TEN 4–28 วัน; DRESS ช้า 2–6 สัปดาห์; FDE ขึ้นที่เดิมภายในชั่วโมงหลังได้ยาซ้ำ — แล้วหยุดยาต้นเหตุและออก drug allergy card",
+        "rule": "ถ้าผื่นหลังได้ยา → นับวันจากยาตัวใหม่เพื่อเดา phenotype: AGEP เร็ว มักภายใน 2 วัน; simple maculopapular ราว 3–7 วัน; SJS/TEN prodrome ราว 1–3 สัปดาห์; DRESS ช้า 2–6 สัปดาห์; FDE ขึ้นที่เดิมภายในชั่วโมงหลังได้ยาซ้ำ — แล้วหยุดยาต้นเหตุและออก drug allergy card",
         "generates": [
           "DRESS หลัง allopurinol/anticonvulsant หลายสัปดาห์",
           "AGEP: pustule เล็ก non-follicular บนพื้นแดง ข้อพับ หลัง β-lactam",
           "FDE: patch ม่วงที่ริมฝีปาก/อวัยวะเพศที่เดิมทุกครั้ง",
           "ห้าม rechallenge ใน SCAR"
         ],
-        "sourceIds": ["sp-cadr", "sp-sjs-ten"]
+        "sourceIds": ["msd-drug-eruptions", "msd-sjs", "dermnet-agep"]
       },
       {
         "id": "scar-red-flags",
@@ -103,7 +107,7 @@
           "ตา: consult ophthalmology ภายใน 24 ชม.",
           "Drug rash ที่มีไข้ → CBC + eosinophil, LFT, Cr, UA"
         ],
-        "sourceIds": ["sp-sjs-ten", "msd-scorten", "thai-hla-policy-2022"]
+        "sourceIds": ["msd-sjs", "msd-scorten", "thai-hla-policy-2022"]
       }
     ],
     "winConditions": [
@@ -345,7 +349,7 @@
       "signature": "Morbilliform rash ลำตัว คัน ไข้ต่ำได้ ไม่มี mucosa/blister/organ involvement; หายใน 1–2 สัปดาห์หลังหยุดยา",
       "lookAlikes": ["dress", "sjs-ten", "urticaria"],
       "tells": [
-        { "vs": "dress", "feature": "ไม่มีหน้าบวม LN eosinophilia ตับอักเสบ และ onset เร็วกว่า (ราว 1–2 สัปดาห์)" },
+        { "vs": "dress", "feature": "ไม่มีหน้าบวม LN eosinophilia ตับอักเสบ และ onset เร็วกว่า (ราว 3–7 วัน)" },
         { "vs": "sjs-ten", "feature": "ไม่มี mucosal erosion, dusky target, blister/Nikolsky, ผิวเจ็บ" },
         { "vs": "urticaria", "feature": "ผื่นคงที่หลายวัน ไม่ใช่ wheal ที่หายใน < 24 ชม." }
       ],
@@ -366,10 +370,12 @@
       "counter": "หยุดยาต้นเหตุ + admit + prednisolone 0.5–1 mg/kg/day แล้ว taper ช้า 6–8 สัปดาห์; ติดตาม TSH ภายหลัง; ห้าม rechallenge; allergy card",
       "danger": "Relapse เมื่อ taper เร็ว, fulminant hepatitis, autoimmune thyroid ตามมา",
       "memorize": [
-        { "id": "dress-onset", "prompt": "DRESS เกิดหลังเริ่มยานานเท่าไร (เทียบ AGEP)?", "fact": "ช้า ราว 2–6 สัปดาห์ (บางตำราถึง 8) · AGEP เร็ว ภายใน 24 ชม.–4 วัน", "sourceId": "sp-cadr" },
+        { "id": "dress-onset", "retired": true, "prompt": "DRESS เกิดหลังเริ่มยานานเท่าไร (เทียบ AGEP)?", "fact": "ช้า ราว 2–6 สัปดาห์ (บางตำราถึง 8) · AGEP เร็ว ภายใน 24 ชม.–4 วัน", "sourceId": "sp-cadr" },
+        { "id": "dress-onset-weeks", "prompt": "DRESS เกิดหลังเริ่มยาตัวแรกนานเท่าไร?", "fact": "2–6 สัปดาห์หลัง dose แรก (ไข้ หน้าบวม ผื่น ± eosinophilia ตับอักเสบ)", "sourceId": "msd-drug-eruptions" },
+        { "id": "agep-onset", "prompt": "AGEP มักเกิดหลังได้ยาเร็วแค่ไหน?", "fact": "มักภายใน 2 วันหลังได้ยา (β-lactam บ่อยสุด) — pustule เล็ก sterile บนพื้นแดง หายเองราว 10 วัน", "sourceId": "dermnet-agep" },
         { "id": "hla-allopurinol", "prompt": "HLA ที่สัมพันธ์กับ SCAR จาก allopurinol ในคนไทย?", "fact": "HLA-B*58:01 — ตรวจก่อนเริ่ม allopurinol", "sourceId": "acr-gout-2020-press" }
       ],
-      "sourceIds": ["sp-cadr", "acr-gout-2020-press"]
+      "sourceIds": ["msd-drug-eruptions", "dermnet-agep", "acr-gout-2020-press"]
     },
     {
       "id": "fixed-drug-eruption",
@@ -399,11 +405,11 @@
       "counter": "หยุดยาต้นเหตุทันที → admit (TEN/SCORTEN ≥ 3 → ICU/burn unit): warm room, fluid ตาม urine output, wound care ไม่ debride, ตา (ophtho ใน 24 ชม.), ปาก/อวัยวะเพศ, nutrition, culture ไม่ให้ prophylactic antibiotic ± cyclosporine; ห้าม rechallenge",
       "danger": "Sepsis เป็นสาเหตุตายอันดับหนึ่ง; ตาบอด/symblepharon; TEN mortality สูง",
       "memorize": [
-        { "id": "bsa-cutoffs", "prompt": "SJS vs overlap vs TEN แบ่งด้วย % BSA ที่ลอกเท่าไร?", "fact": "SJS < 10% · SJS/TEN overlap 10–30% · TEN > 30%", "sourceId": "sp-sjs-ten" },
+        { "id": "bsa-cutoffs", "prompt": "SJS vs overlap vs TEN แบ่งด้วย % BSA ที่ลอกเท่าไร?", "fact": "SJS < 10% · SJS/TEN overlap 10–30% · TEN > 30%", "sourceId": "msd-sjs" },
         { "id": "scorten-items", "prompt": "SCORTEN มี 7 ข้ออะไรบ้าง และ ≥ 5 คะแนน mortality เท่าไร?", "fact": "อายุ ≥ 40, malignancy, HR ≥ 120, BSA detached ≥ 10%, BUN > 28 mg/dL, HCO₃⁻ < 20, glucose > 250 mg/dL — ข้อละ 1; 0–1 ≈ 3%, 2 ≈ 12%, 3 ≈ 35%, 4 ≈ 58%, ≥ 5 > 90%", "sourceId": "msd-scorten" },
-        { "id": "hla-carbamazepine", "prompt": "HLA ที่ต้องตรวจก่อนเริ่ม carbamazepine ในคนไทย?", "fact": "HLA-B*15:02 (สิทธิ์ สปสช. ครอบคลุมตั้งแต่ 2018)", "sourceId": "thai-hla-policy-2022" }
+        { "id": "hla-carbamazepine", "prompt": "HLA ที่ต้องตรวจก่อนเริ่ม carbamazepine ในคนไทย?", "fact": "HLA-B*15:02 (นโยบายตรวจทั่วประเทศโดย สปสช. ปี 2018 หลังนำร่องในกรุงเทพฯ ปี 2013)", "sourceId": "thai-hla-policy-2022" }
       ],
-      "sourceIds": ["sp-sjs-ten", "msd-scorten", "thai-hla-policy-2022"]
+      "sourceIds": ["msd-sjs", "msd-scorten", "thai-hla-policy-2022"]
     }
   ],
   "exploits": [

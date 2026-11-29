@@ -5,14 +5,15 @@
     "subject": "rheum",
     "rotation": "med",
     "tags": ["arthritis", "gout", "spondyloarthritis", "sle", "low-back-pain", "classification", "nle"],
-    "status": "draft",
+    "status": "verified",
     "schemaVersion": 3,
     "createdAt": "2026-11-29",
-    "verifiedAt": null,
+    "verifiedAt": "2026-11-29",
     "sources": [
+      { "id": "aafp-septic-2011", "title": "Horowitz DL, Katzap E. Approach to Septic Arthritis. Am Fam Physician 2011;84(6):653–660 (SF WBC usually > 50,000/mm³, PMN > 90%; S. aureus most common)", "url": "https://www.aafp.org/pubs/afp/issues/2011/0915/p653.pdf", "type": "review", "accessedAt": "2026-11-29" },
       { "id": "sp-septic-arthritis", "title": "Septic Arthritis. StatPearls (point-of-care 17857) — SF WBC > 50,000 + PMN ≥ 90% suggests bacterial; S. aureus most common in adults", "url": "https://www.statpearls.com/point-of-care/17857", "type": "statpearls", "accessedAt": "2026-11-29" },
       { "id": "cdc-sti-2021-gc", "title": "CDC STI Treatment Guidelines 2021 — Gonococcal infections among adolescents and adults (DGI: ceftriaxone 1 g IM/IV q24h; doxycycline if chlamydia not excluded)", "url": "https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm", "type": "guideline", "accessedAt": "2026-11-29" },
-      { "id": "acr-gout-2020", "title": "FitzGerald JD et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Rheumatol 2020;72(6):879–895", "url": "https://pubmed.ncbi.nlm.nih.gov/32391934/", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "acr-gout-2020", "title": "FitzGerald JD et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res (Hoboken) 2020;72(6):744–760 (also published in Arthritis Rheumatol 2020;72(6):879–895)", "url": "https://pubmed.ncbi.nlm.nih.gov/32391934/", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "acr-gout-2020-press", "title": "ACR press release: gout guideline — treat-to-target SU < 6 mg/dL; HLA-B*5801 testing before allopurinol in Southeast Asian (e.g., Thai) and African American patients", "url": "https://rheumatology.org/press-releases/acr-releases-gout-management-guideline-with-emphasis-on-treat-to-target-strategy-for-urate-lowering-therapy", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "acr-eular-ra-2010", "title": "Aletaha D et al. 2010 Rheumatoid arthritis classification criteria: an ACR/EULAR collaborative initiative (score ≥ 6/10)", "url": "https://pubmed.ncbi.nlm.nih.gov/20699241/", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "msd-sle-2019", "title": "MSD Manual Professional — EULAR/ACR 2019 criteria for the classification of SLE (ANA ≥ 1:80 entry; ≥ 10 points + ≥ 1 clinical criterion)", "url": "https://www.msdmanuals.com/professional/multimedia/table/eularacr-criteria-for-the-classification-of-systemic-lupus-erythematosusa", "type": "review", "accessedAt": "2026-11-29" },
@@ -36,12 +37,12 @@
         "rule": "ถ้าข้อเดียวร้อนแดงเฉียบพลัน (± ไข้) → ถือว่าเป็น septic arthritis จนกว่าจะพิสูจน์ได้ → เจาะข้อ (cell count, Gram, culture, crystal) + hemoculture ก่อนให้ antibiotic แล้วให้ empirical IV antibiotic ทันทีโดยไม่รอ culture",
         "generates": [
           "เจาะข้อก่อนให้ antibiotic เพื่อไม่ให้ culture ลบ",
-          "SF WBC > 50,000 + PMN ≥ 90% = septic range",
+          "SF WBC > 50,000 + PMN > 90% = septic range",
           "ห้ามฉีด steroid เข้าข้อจนกว่าจะตัด infection",
           "ไม่มีไข้ไม่ตัด septic; X-ray ปกติช่วงแรกไม่ตัด septic",
           "Septic arthritis ต้อง drainage คู่กับ antibiotic"
         ],
-        "sourceIds": ["sp-septic-arthritis"]
+        "sourceIds": ["aafp-septic-2011"]
       },
       {
         "id": "inflammatory-vs-mechanical",
@@ -129,13 +130,13 @@
         "id": "crystal-not-exclude-septic",
         "text": "เจอ MSU หรือ CPP crystal ไม่ตัด septic arthritis — crystal กับ bacteria อยู่ร่วมกันได้; ถ้าไข้หรือ SF WBC > 50,000 ให้ empirical antibiotic จนกว่า culture ลบ และยังไม่ฉีด steroid เข้าข้อ",
         "breaksRule": "crystal-proves",
-        "sourceIds": ["sp-septic-arthritis"]
+        "sourceIds": ["aafp-septic-2011"]
       },
       {
         "id": "dgi-low-sf-yield",
         "text": "DGI เป็น infection แต่ SF WBC มักต่ำกว่า 50,000 และ SF Gram/culture บวกน้อย — ต้องส่ง NAAT ที่ mucosa (urogenital, rectum, pharynx) + hemoculture แทนการพึ่ง SF",
         "breaksRule": "hot-joint-tap-first",
-        "sourceIds": ["cdc-sti-2021-gc", "sp-septic-arthritis"]
+        "sourceIds": ["cdc-sti-2021-gc"]
       },
       {
         "id": "axial-csdmard-fails",
@@ -185,7 +186,7 @@
       "name": "Septic arthritis (non-gonococcal)",
       "who": "ผู้สูงอายุ, RA, ข้อเทียม, DM, IVDU, เคยฉีดยาเข้าข้อ",
       "trigger": { "ruleId": "hot-joint-tap-first", "text": "ข้อใหญ่ (เข่า) ข้อเดียวร้อนแดงเฉียบพลัน + passive ROM เจ็บมาก" },
-      "signature": "Acute monoarthritis ข้อใหญ่ร้อนแดง effusion ± ไข้; SF ขุ่น WBC > 50,000, PMN ≥ 90%; S. aureus เด่น",
+      "signature": "Acute monoarthritis ข้อใหญ่ร้อนแดง effusion ± ไข้; SF ขุ่น WBC > 50,000, PMN > 90%; S. aureus เด่น",
       "lookAlikes": ["gout", "cppd", "dgi", "bursitis"],
       "tells": [
         { "vs": "gout", "feature": "Gram/culture บวก ไม่ใช่ crystal — และ crystal ที่เจอก็ไม่ตัด septic" },
@@ -196,10 +197,10 @@
       "counter": "เจาะข้อ + H/C ก่อน → empirical IV antibiotic ตาม Gram (GPC clusters → cloxacillin/cefazolin, MRSA risk → vancomycin; GNB → ceftriaxone) + needle drainage ทุกวัน; hip/shoulder/ข้อเทียม → ortho",
       "danger": "Cartilage พังใน 24–48 ชม.; ข้อเทียม/hip เจาะเองไม่ได้; polyarticular septic → หา endocarditis",
       "memorize": [
-        { "id": "sf-septic-cutoff", "prompt": "SF cell count แบบไหนชี้ septic arthritis?", "fact": "WBC > 50,000/mm³ และ PMN ≥ 90% (ต่ำกว่านี้ไม่ตัดถ้าคลินิกเข้า เช่น immunocompromised, early, DGI)", "sourceId": "sp-septic-arthritis" },
-        { "id": "septic-organism", "prompt": "เชื้อที่พบบ่อยที่สุดของ septic arthritis ในผู้ใหญ่ (non-gonococcal)?", "fact": "Staphylococcus aureus", "sourceId": "sp-septic-arthritis" }
+        { "id": "sf-septic-cutoff", "prompt": "SF cell count แบบไหนชี้ septic arthritis?", "fact": "WBC > 50,000/mm³ และ PMN > 90% (ต่ำกว่านี้ไม่ตัดถ้าคลินิกเข้า เช่น immunocompromised, early, DGI)", "sourceId": "aafp-septic-2011" },
+        { "id": "septic-organism", "prompt": "เชื้อที่พบบ่อยที่สุดของ septic arthritis ในผู้ใหญ่ (non-gonococcal)?", "fact": "Staphylococcus aureus", "sourceId": "aafp-septic-2011" }
       ],
-      "sourceIds": ["sp-septic-arthritis"]
+      "sourceIds": ["aafp-septic-2011"]
     },
     {
       "id": "dgi",
@@ -267,10 +268,10 @@
         { "vs": "psa", "feature": "OA DIP เป็นกระดูกแข็ง ไม่มี nail pitting/dactylitis; PsA DIP อักเสบ + เล็บ" },
         { "vs": "cppd", "feature": "OA ข้อตามแบบแผน; MCP 2–3, wrist, shoulder = ข้อแปลก → คิด CPPD/hemochromatosis (secondary OA)" }
       ],
-      "counter": "Core ทุกราย: exercise + ลดน้ำหนัก + education → topical NSAID (knee/hand) → oral NSAID ขนาดต่ำสั้น, IA steroid ช่วงกำเริบ → TKA/THA เมื่อ end-stage",
+      "counter": "Core ทุกราย: exercise + ลดน้ำหนัก + education → topical NSAID (knee เป็นหลัก) → oral NSAID ขนาดต่ำสั้น, IA steroid ช่วงกำเริบ → TKA/THA เมื่อ end-stage",
       "danger": "ปวดกลางคืนตลอด/น้ำหนักลด/ข้อร้อนแดงเฉียบพลัน = ไม่ใช่ OA ธรรมดา (septic, crystal, tumor, AVN)",
       "memorize": [
-        { "id": "oa-acr-strong", "prompt": "ยาที่ ACR/AF 2019 ให้ strong recommendation สำหรับ knee OA และสิ่งที่ strongly against?", "fact": "Strong for: topical NSAID (knee, hand), oral NSAID, IA steroid · Strong against: glucosamine, glucosamine-chondroitin, bisphosphonate", "sourceId": "aafp-acr-oa-2019" }
+        { "id": "oa-acr-strong", "prompt": "ยาที่ ACR/AF 2019 ให้ strong recommendation สำหรับ knee OA และสิ่งที่ strongly against?", "fact": "แนะนำ: topical NSAID (knee), oral NSAID (hand/knee/hip), IA steroid (knee/hip) · แนะนำไม่ใช้: glucosamine ± chondroitin, bisphosphonate", "sourceId": "aafp-acr-oa-2019" }
       ],
       "sourceIds": ["aafp-acr-oa-2019"]
     },

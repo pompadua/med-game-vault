@@ -5,11 +5,16 @@
     "subject": "derm",
     "rotation": "med",
     "tags": ["skin-infection", "fungal-infection", "sti", "nle"],
-    "status": "draft",
+    "status": "verified",
     "schemaVersion": 3,
     "createdAt": "2026-11-29",
-    "verifiedAt": null,
+    "verifiedAt": "2026-11-29",
     "sources": [
+      { "id": "msd-zoster", "title": "MSD Manual Professional — Herpes zoster (antiviral less effective > 72 h after skin lesions; Hutchinson sign = nasociliary branch; ophthalmology consult in V1; IV acyclovir if severely immunocompromised)", "url": "https://www.msdmanuals.com/professional/infectious-diseases/herpesviruses/herpes-zoster", "type": "review", "accessedAt": "2026-11-29" },
+      { "id": "dailymed-valtrex", "title": "VALTREX (valacyclovir) prescribing information, DailyMed — herpes zoster 1 gram 3 times daily for 7 days", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b4450539-78ec-4e8a-8cfc-56dcde7984a0", "type": "other", "accessedAt": "2026-11-29" },
+      { "id": "dailymed-acyclovir", "title": "Acyclovir tablets prescribing information, DailyMed — zoster 800 mg every 4 h 5 times daily × 7–10 days; chickenpox adults/children > 40 kg 800 mg 4 times daily × 5 days", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0910335b-6796-459f-b97e-d7ef5439a060", "type": "other", "accessedAt": "2026-11-29" },
+      { "id": "dailymed-acyclovir-iv", "title": "Acyclovir sodium injection prescribing information, DailyMed — zoster in immunocompromised adults/adolescents ≥ 12 y: 10 mg/kg IV every 8 h × 7 days", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb64dfab-52ee-4312-bc9c-c3d04efe9109", "type": "other", "accessedAt": "2026-11-29" },
+      { "id": "cdc-varicella-guidance", "title": "CDC — Chickenpox clinical guidance (oral acyclovir/valacyclovir considered for healthy people > 12 years, within 24 h of rash; IV acyclovir for immunocompromised)", "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/index.html", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "idsa-ssti-2014", "title": "Stevens DL et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by IDSA. Clin Infect Dis 2014;59(2):e10–e52", "url": "https://academic.oup.com/cid/article/59/2/e10/2895845", "type": "guideline", "accessedAt": "2026-11-29" },
       { "id": "msd-tinea-versicolor", "title": "MSD Manual Professional — Tinea versicolor (KOH: hyphae + budding cells, 'spaghetti and meatballs'; oral fluconazole for extensive/recurrent)", "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/fungal-skin-infections/tinea-versicolor", "type": "review", "accessedAt": "2026-11-29" },
       { "id": "dermnet-tv-terbinafine", "title": "DermNet case: round scaly patches on the chest — pityriasis versicolor does not respond to oral terbinafine (active against dermatophytes, not Malassezia)", "url": "https://pro.dermnetnz.org/articles/case-round-scaly-patches-on-the-chest", "type": "other", "accessedAt": "2026-11-29" },
@@ -84,7 +89,7 @@
           "Eczema herpeticum, HSV encephalitis → IV acyclovir",
           "Genital ulcer จาก HSV → ตรวจ syphilis + HIV เสมอ"
         ],
-        "sourceIds": ["sp-hzo", "idmp-vzv"]
+        "sourceIds": ["msd-zoster", "dailymed-valtrex", "cdc-varicella-guidance"]
       },
       {
         "id": "treat-household",
@@ -150,7 +155,7 @@
         "id": "hutchinson-eye",
         "text": "Zoster ที่มีตุ่มปลายจมูก (Hutchinson sign, nasociliary branch ของ V1) เสี่ยงตา — นอกจาก antiviral ต้อง consult ophthalmology ภายใน 24 ชม. แม้ตายังดูปกติ",
         "breaksRule": "herpesvirus-early",
-        "sourceIds": ["sp-hzo"]
+        "sourceIds": ["msd-zoster"]
       },
       {
         "id": "kerion-no-incision",
@@ -350,12 +355,12 @@
         { "vs": "herpes-zoster", "feature": "Varicella กระจายทั้งตัวหลายระยะ + ไข้; zoster จำกัด dermatome (disseminated zoster มี dermatome หลักนำ)" },
         { "vs": "hsv", "feature": "Generalized centripetal หลายระยะ ไม่ใช่กลุ่มเดียวซ้ำที่เดิม" }
       ],
-      "counter": "เด็กแข็งแรง → supportive (paracetamol ห้าม aspirin); ≥ 13 ปี ผู้ใหญ่ ตั้งครรภ์ → oral acyclovir (ดีสุดภายใน 24 ชม.); immunocompromised/pneumonia → IV acyclovir; airborne + contact isolation จนตุ่มเป็น crust ทั้งหมด",
+      "counter": "เด็กแข็งแรง → supportive (paracetamol ห้าม aspirin); คนแข็งแรงอายุ > 12 ปี ผู้ใหญ่ ตั้งครรภ์ → oral acyclovir/valacyclovir (เริ่มภายใน 24 ชม. หลังผื่น); immunocompromised/pneumonia → IV acyclovir; airborne + contact isolation จนตุ่มเป็น crust ทั้งหมด",
       "danger": "Varicella pneumonia ในผู้ใหญ่, encephalitis/ataxia, secondary GAS → NF, fetal varicella syndrome",
       "memorize": [
-        { "id": "varicella-adult-dose", "prompt": "Oral acyclovir สูตรผู้ใหญ่สำหรับ varicella และ IV ให้เท่าไร?", "fact": "Oral 800 mg 5 ครั้ง/วัน; IV 10 mg/kg q8h ใน immunocompromised/severe (ให้น้ำพอและปรับตามไต)", "sourceId": "idmp-vzv" }
+        { "id": "varicella-adult-dose", "prompt": "Oral acyclovir สูตรผู้ใหญ่สำหรับ varicella และ IV ให้เท่าไร?", "fact": "Oral 800 mg 4 ครั้ง/วัน × 5 วัน (ผู้ใหญ่และเด็ก > 40 kg; ต่างจาก zoster ที่ 5 ครั้ง/วัน); IV 10 mg/kg q8h ใน immunocompromised/severe (ให้น้ำพอและปรับตามไต)", "sourceId": "dailymed-acyclovir" }
       ],
-      "sourceIds": ["idmp-vzv"]
+      "sourceIds": ["dailymed-acyclovir", "dailymed-acyclovir-iv", "cdc-varicella-guidance"]
     },
     {
       "id": "herpes-zoster",
@@ -371,10 +376,10 @@
       "counter": "Valacyclovir 1 g tid หรือ acyclovir 800 mg 5×/วัน ≥ 7 วัน เริ่มภายใน 72 ชม.; disseminated/immunocompromised → IV acyclovir; คุมปวด (gabapentin/pregabalin); ป้องกันด้วย recombinant zoster vaccine",
       "danger": "HZO + Hutchinson sign → ตา; Ramsay Hunt (facial palsy + vesicle ในหู); disseminated → หา HIV; PHN",
       "memorize": [
-        { "id": "zoster-72h", "prompt": "Antiviral ใน herpes zoster ควรเริ่มเมื่อไร และ regimen ผู้ใหญ่?", "fact": "ภายใน 72 ชม. หลังผื่นขึ้น — valacyclovir 1 g q8h หรือ acyclovir 800 mg 5 ครั้ง/วัน อย่างน้อย 7 วัน", "sourceId": "sp-hzo" },
-        { "id": "hutchinson", "prompt": "Hutchinson sign คืออะไร บ่งอะไร?", "fact": "ตุ่มที่ปลาย/ข้างจมูก = nasociliary branch ของ V1 → เสี่ยง ocular involvement สูง", "sourceId": "sp-hzo" }
+        { "id": "zoster-72h", "prompt": "Antiviral ใน herpes zoster ควรเริ่มเมื่อไร และ regimen ผู้ใหญ่?", "fact": "ภายใน 72 ชม. หลังผื่นขึ้น — valacyclovir 1 g วันละ 3 ครั้ง × 7 วัน หรือ acyclovir 800 mg 5 ครั้ง/วัน × 7–10 วัน", "sourceId": "dailymed-valtrex" },
+        { "id": "hutchinson", "prompt": "Hutchinson sign คืออะไร บ่งอะไร?", "fact": "ตุ่มที่ปลายจมูก = nasociliary branch ของ V1 → เสี่ยง ocular involvement รุนแรง → consult ophthalmology", "sourceId": "msd-zoster" }
       ],
-      "sourceIds": ["sp-hzo"]
+      "sourceIds": ["msd-zoster", "dailymed-valtrex", "dailymed-acyclovir", "dailymed-acyclovir-iv"]
     },
     {
       "id": "molluscum",
@@ -401,7 +406,7 @@
       "counter": "Permethrin 5% ทาคอถึงปลายเท้า ทิ้ง 8–14 ชม. แล้วล้าง ซ้ำราว 1 สัปดาห์ + รักษาทุกคนในบ้านพร้อมกัน + ซักผ้าน้ำร้อน; ทางเลือก ivermectin (ไม่ใช้ < 15 kg/ตั้งครรภ์), sulfur ointment (ตั้งครรภ์/ทารก); crusted → ivermectin หลายโดส + topical + isolation",
       "danger": "Crusted (Norwegian) scabies ติดต่อสูงมากในสถานดูแล; secondary impetigo → PSGN",
       "memorize": [
-        { "id": "permethrin-use", "prompt": "วิธีใช้ permethrin 5% ใน classic scabies ตาม CDC?", "fact": "ทาทั่วตัวตั้งแต่คอลงมา ล้างออกหลัง 8–14 ชม.; มักต้องทาซ้ำห่างราว 1 สัปดาห์ และรักษาผู้สัมผัสใกล้ชิดพร้อมกัน", "sourceId": "cdc-scabies" },
+        { "id": "permethrin-use", "prompt": "วิธีใช้ permethrin 5% ใน classic scabies ตาม CDC?", "fact": "ทาทั่วตัวตั้งแต่คอลงมา ล้างออกหลัง 8–14 ชม.; อาจต้องทา 2 ครั้งขึ้นไปห่างกันราว 1 สัปดาห์ และรักษาผู้สัมผัสใกล้ชิดพร้อมกัน", "sourceId": "cdc-scabies" },
         { "id": "crusted-ivermectin", "prompt": "Crusted scabies: ivermectin ให้ขนาดและวันไหน (CDC 2021)?", "fact": "200 µg/kg วันที่ 1, 2, 8, 9, 15 (รุนแรงเพิ่มวันที่ 22, 29) ร่วมกับ topical (permethrin) ทั่วตัว", "sourceId": "cdc-sti-ecto" }
       ],
       "sourceIds": ["cdc-scabies", "cdc-sti-ecto"]
@@ -419,7 +424,7 @@
       "counter": "Benzathine penicillin G 2.4 million units IM ครั้งเดียว (primary/secondary/early latent); ตรวจ HIV, HBV และรักษาคู่นอน; ติดตาม VDRL titer ลด 4 เท่า",
       "danger": "Jarisch-Herxheimer reaction ใน 24 ชม. แรก; neurosyphilis/ocular → IV penicillin G; ตั้งครรภ์ต้องใช้ penicillin",
       "memorize": [
-        { "id": "syphilis-bpg", "prompt": "Regimen ของ primary syphilis ตาม CDC 2021?", "fact": "Benzathine penicillin G 2.4 million units IM ครั้งเดียว (late latent/ไม่ทราบระยะ = สัปดาห์ละครั้ง × 3)", "sourceId": "cdc-syphilis-2021" }
+        { "id": "syphilis-bpg", "prompt": "Regimen ของ primary syphilis ตาม CDC 2021?", "fact": "Benzathine penicillin G 2.4 million units IM ครั้งเดียว", "sourceId": "cdc-syphilis-2021" }
       ],
       "sourceIds": ["cdc-syphilis-2021"]
     }
