@@ -19,7 +19,10 @@
       { "topic": "Sepsis" },
       { "topic": "Cirrhosis and complications" },
       { "topic": "Upper GI bleeding" },
-      { "topic": "Stroke" }
+      { "topic": "Stroke" },
+      { "topic": "Arthritis: approach, septic/crystal, RA, SLE, SpA และ low back pain", "packId": "rheum-arthritis" },
+      { "topic": "Skin infections: fungal, bacterial, viral, scabies และ genital ulcer", "packId": "derm-skin-infections" },
+      { "topic": "Eczema, papulosquamous, urticaria และ drug eruption", "packId": "derm-eczema-psoriasis-drug-eruption" }
     ],
     "peds": [
       { "topic": "Respiratory infection: URTI, stridor, LRTI", "packId": "peds-respiratory-infection" },

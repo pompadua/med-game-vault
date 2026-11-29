@@ -1,0 +1,655 @@
+{
+  "meta": {
+    "id": "derm-eczema-psoriasis-drug-eruption",
+    "title": "Eczema, papulosquamous, urticaria และ drug eruption (IM)",
+    "subject": "derm",
+    "rotation": "med",
+    "tags": ["eczema", "psoriasis", "urticaria", "drug-eruption", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-11-29",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "sp-sjs-ten", "title": "Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis. StatPearls (NCBI Bookshelf NBK459323)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/", "type": "statpearls", "accessedAt": "2026-11-29" },
+      { "id": "sp-cadr", "title": "Cutaneous Adverse Drug Reactions. StatPearls (NCBI Bookshelf NBK533000) — DRESS 2–6 wk, AGEP within 24 h–4 days", "url": "https://www.ncbi.nlm.nih.gov/books/NBK533000/", "type": "statpearls", "accessedAt": "2026-11-29" },
+      { "id": "msd-scorten", "title": "MSD Manual Professional — Severity-of-Illness Score for Toxic Epidermal Necrolysis (SCORTEN)", "url": "https://www.msdmanuals.com/professional/multimedia/table/severity-of-illness-score-for-toxic-epidermal-necrolysis-scorten", "type": "review", "accessedAt": "2026-11-29" },
+      { "id": "thai-hla-policy-2022", "title": "Frontiers in Pharmacology 2022 — HLA-B*15:02 screening policy before carbamazepine in Thailand (NHSO, 2018)", "url": "https://www.frontiersin.org/articles/10.3389/fphar.2022.867490", "type": "article", "accessedAt": "2026-11-29" },
+      { "id": "acr-gout-2020-press", "title": "ACR press release: 2020 gout guideline — HLA-B*5801 testing before allopurinol in Southeast Asian (e.g., Thai) and African American patients", "url": "https://rheumatology.org/press-releases/acr-releases-gout-management-guideline-with-emphasis-on-treat-to-target-strategy-for-urate-lowering-therapy", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "aad-urticaria-2022", "title": "AAD key messages — International EAACI/GA²LEN/EuroGuiDerm/APAAACI urticaria guideline (2nd-gen H1 → up to 4× dose → omalizumab → ciclosporin)", "url": "https://www.aad.org/guidelines/collaborations-urticaria", "type": "guideline", "accessedAt": "2026-11-29" },
+      { "id": "wao-anaphylaxis", "title": "World Allergy Organization — Anaphylaxis guidance poster (epinephrine 1 mg/mL 0.01 mg/kg IM mid-anterolateral thigh, max 0.5 mg adult / 0.3 mg child; repeat every 5–15 min)", "url": "https://www.worldallergy.org/media/PDFs/Anaphylaxis_Guidelines_Poster.pdf", "type": "guideline", "accessedAt": "2026-11-29" }
+    ]
+  },
+  "rulebook": {
+    "board": "ผื่นที่ไม่ใช่ติดเชื้อในผู้ใหญ่ — บรรยาย lesion → color → distribution → shape แล้วให้ตำแหน่งชี้กลุ่มโรค (eczema / papulosquamous / wheal) ส่วนผื่นหลังเริ่มยาให้นับวันจากยาตัวใหม่และคัด severe cutaneous adverse reaction (SCAR) ก่อนเสมอ",
+    "pieces": [
+      { "id": "distribution", "name": "ตำแหน่งและรูปร่างผื่น", "role": "ตัวชี้ etiology ที่ถูกที่สุด (ตามสิ่งสัมผัส, flexural, seborrheic area, extensor, Christmas tree)" },
+      { "id": "tcs", "name": "Topical corticosteroid (potency × vehicle)", "role": "เลือก potency ตามตำแหน่ง/ความหนา และ vehicle ตามระยะผื่น" },
+      { "id": "koh", "name": "KOH", "role": "ด่านกั้นก่อนทา steroid บนผื่นวงกลม มือ เท้า" },
+      { "id": "drug-timeline", "name": "Timeline ยา", "role": "ระยะจากเริ่มยาถึงผื่น บอก phenotype ของ drug eruption" },
+      { "id": "scar-check", "name": "SCAR red flags", "role": "Mucosa, blister/Nikolsky, ผิวเจ็บ, หน้าบวม, ไข้, eosinophil, ตับไต" }
+    ],
+    "coreRules": [
+      {
+        "id": "eczema-phase-vehicle",
+        "rule": "ถ้าเป็น eczema → เลือกการรักษาตามระยะ: acute (แดง vesicle oozing) → wet compress แล้ว TCS cream; subacute (scale/crust) → TCS cream; chronic (lichenification, fissure) → TCS potent ointment ± occlusion — และเลือก potency ตามตำแหน่ง (หน้า ข้อพับ อวัยวะเพศ = low; ฝ่ามือฝ่าเท้า/ผิวหนา = high) ร่วมกับ emollient และเลี่ยงสิ่งกระตุ้น",
+        "generates": [
+          "Oozing → wet compress (NSS/Burow) ก่อน",
+          "ผิวแห้งหนา/lichenified → ointment ไม่ใช่ cream",
+          "หน้า/ข้อพับ → low potency หรือ TCI",
+          "Dyshidrotic ที่ฝ่ามือ → potent TCS ได้",
+          "AD: emollient ทุกวัน + TCS ตอน flare แล้ว proactive 2 ครั้ง/สัปดาห์"
+        ],
+        "ruleOfThumb": true
+      },
+      {
+        "id": "location-tells",
+        "rule": "ถ้าจะแยกผื่นอักเสบ → ใช้ตำแหน่งและรูปร่างก่อน: ตามรูปสิ่งสัมผัส = contact; flexural เรื้อรัง + atopy = atopic; greasy scale ที่ seborrheic area = seborrheic; plaque silvery ที่ extensor = psoriasis; herald patch + Christmas tree = pityriasis rosea; papule ม่วงที่ flexor wrist = lichen planus; หน้าแข้งล่างสองข้าง + hemosiderin = stasis",
+        "generates": [
+          "ติ่งหู ข้อมือ สะดือ → nickel ACD",
+          "Seborrheic dermatitis เป็นที่ nasolabial fold (SLE malar rash เว้น)",
+          "Psoriasis เลยไรผม; seborrheic ไม่เลย",
+          "Stasis dermatitis สองข้าง ไม่มีไข้"
+        ],
+        "ruleOfThumb": true
+      },
+      {
+        "id": "koh-before-steroid",
+        "rule": "ถ้าผื่นเป็นวงกลม/วงแหวน หรือมีตุ่มน้ำที่มือเท้า → ทำ KOH ก่อนทา steroid (tinea เลียนแบบ nummular, dyshidrotic, contact dermatitis ได้)",
+        "generates": [
+          "Nummular eczema: coin-shaped อักเสบทั้งแผ่น ไม่มี central clearing KOH ลบ",
+          "Dyshidrotic: ทำ KOH ทั้งมือและเท้า",
+          "Steroid บน tinea → tinea incognito"
+        ]
+      },
+      {
+        "id": "psoriasis-systemic-disease",
+        "rule": "ถ้าเป็น psoriasis → มองเป็นโรค systemic (IL-23/IL-17, TNF): วัด BSA เลือกระดับยา (จำกัด → TCS ± calcipotriol; กว้าง/PsA/เล็บรุนแรง → NBUVB → methotrexate, cyclosporine, acitretin, biologic), คัด PsA + metabolic, เลี่ยง systemic steroid และยา trigger (β-blocker, lithium, antimalarial)",
+        "generates": [
+          "หยุด systemic steroid แล้วอาจ flare เป็น pustular/erythrodermic",
+          "Guttate psoriasis หลัง Streptococcal pharyngitis",
+          "Methotrexate สั่ง weekly + folic acid; acitretin ห้ามตั้งครรภ์หลายปีหลังหยุด",
+          "Nail pitting/onycholysis สัมพันธ์ PsA"
+        ],
+        "ruleOfThumb": true
+      },
+      {
+        "id": "wheal-under-24h",
+        "rule": "ถ้า wheal แต่ละตัวหายใน < 24 ชม. ไม่ทิ้งรอย → urticaria: acute < 6 สัปดาห์ / chronic ≥ 6 สัปดาห์ → 2nd-gen H1 antihistamine → เพิ่มได้ถึง 4 เท่า → omalizumab → ciclosporin; ถ้ามีทางเดินหายใจ/ความดัน/GI รุนแรงร่วม = anaphylaxis → adrenaline IM ทันที",
+        "generates": [
+          "Anaphylaxis: adrenaline 0.01 mg/kg IM ต้นขา (max 0.5 mg) ซ้ำทุก 5–15 นาที",
+          "Antihistamine ไม่ได้รักษา airway/shock",
+          "Chronic spontaneous urticaria: lab น้อย (CBC, CRP/ESR)",
+          "NSAID-exacerbated: เลี่ยง NSAID ทุกตัว"
+        ],
+        "sourceIds": ["aad-urticaria-2022", "wao-anaphylaxis"]
+      },
+      {
+        "id": "drug-timeline",
+        "rule": "ถ้าผื่นหลังได้ยา → นับวันจากยาตัวใหม่เพื่อเดา phenotype: AGEP เร็วภายในวัน; simple maculopapular 4–14 วัน; SJS/TEN 4–28 วัน; DRESS ช้า 2–6 สัปดาห์; FDE ขึ้นที่เดิมภายในชั่วโมงหลังได้ยาซ้ำ — แล้วหยุดยาต้นเหตุและออก drug allergy card",
+        "generates": [
+          "DRESS หลัง allopurinol/anticonvulsant หลายสัปดาห์",
+          "AGEP: pustule เล็ก non-follicular บนพื้นแดง ข้อพับ หลัง β-lactam",
+          "FDE: patch ม่วงที่ริมฝีปาก/อวัยวะเพศที่เดิมทุกครั้ง",
+          "ห้าม rechallenge ใน SCAR"
+        ],
+        "sourceIds": ["sp-cadr", "sp-sjs-ten"]
+      },
+      {
+        "id": "scar-red-flags",
+        "rule": "ถ้า drug rash มี mucosal erosion, blister/Nikolsky, ผิวเจ็บ, หน้าบวม, ไข้สูง, eosinophilia หรือตับไตผิดปกติ → SCAR → admit; ป้องกันในคนไทยด้วยการตรวจ HLA-B*15:02 ก่อน carbamazepine และ HLA-B*58:01 ก่อน allopurinol",
+        "generates": [
+          "SJS < 10% BSA, overlap 10–30%, TEN > 30%",
+          "SCORTEN ≥ 3 หรือ TEN → ICU/burn unit",
+          "ตา: consult ophthalmology ภายใน 24 ชม.",
+          "Drug rash ที่มีไข้ → CBC + eosinophil, LFT, Cr, UA"
+        ],
+        "sourceIds": ["sp-sjs-ten", "msd-scorten", "thai-hla-policy-2022"]
+      }
+    ],
+    "winConditions": [
+      "เลือก potency และ vehicle ตามตำแหน่งและระยะผื่นได้",
+      "ทำ KOH ก่อน steroid ในผื่นวงกลม/มือเท้า",
+      "รักษา psoriasis โดยไม่ใช้ systemic steroid และคัด PsA",
+      "นับ timeline ยาและคัด SCAR ได้ก่อนปล่อยกลับบ้าน; ให้ adrenaline ก่อน antihistamine ใน anaphylaxis"
+    ],
+    "loseConditions": [
+      "ให้ prednisolone ใน psoriasis หรือ prednisolone 5 วันแล้วหยุดใน ACD กว้าง (rebound)",
+      "ทา potent steroid บนหน้า หรือ steroid บน tinea/eczema herpeticum",
+      "ให้ antihistamine อย่างเดียวในคนที่ wheeze + BP ต่ำ",
+      "Rechallenge ยาที่สงสัย SCAR หรือไม่ส่ง VDRL ใน PR ที่มีผื่นฝ่ามือ"
+    ],
+    "errata": [
+      {
+        "id": "eczema-herpeticum",
+        "text": "ผื่น atopic ที่กลายเป็นแผลถลอกกลม punched-out กระจาย + ไข้ = eczema herpeticum (HSV) — ต้องให้ acyclovir ด่วน ไม่ใช่เพิ่ม steroid",
+        "breaksRule": "eczema-phase-vehicle",
+        "ruleOfThumb": true
+      },
+      {
+        "id": "bradykinin-angioedema",
+        "text": "Angioedema ที่ไม่มี wheal (ACE inhibitor, C1-INH deficiency) เป็น bradykinin — ไม่คัน ตอบ antihistamine/steroid ได้น้อย; หยุด ACEI ตลอดไป ตรวจ C4 ถ้าเป็นซ้ำ และดูแล airway ก่อน (icatibant/C1-INH/FFP ถ้ามี)",
+        "breaksRule": "wheal-under-24h",
+        "ruleOfThumb": true
+      },
+      {
+        "id": "urticarial-vasculitis",
+        "text": "Wheal ที่อยู่ > 24 ชม. แสบมากกว่าคัน และทิ้งรอยช้ำ/สีคล้ำ ไม่ใช่ urticaria ธรรมดา → urticarial vasculitis → skin biopsy + C3/C4",
+        "breaksRule": "wheal-under-24h",
+        "ruleOfThumb": true
+      },
+      {
+        "id": "pr-palms-syphilis",
+        "text": "ผื่นคล้าย pityriasis rosea แต่มีที่ฝ่ามือฝ่าเท้า หรือผู้ป่วย sexually active → secondary syphilis จนกว่า VDRL จะลบ",
+        "breaksRule": "location-tells",
+        "ruleOfThumb": true
+      },
+      {
+        "id": "dress-slow-taper",
+        "text": "DRESS ไม่จบแค่หยุดยา — ต้อง admit และให้ systemic steroid แล้ว taper ช้าหลายสัปดาห์ (ลดเร็ว = relapse) ติดตามไทรอยด์ภายหลัง",
+        "breaksRule": "drug-timeline",
+        "ruleOfThumb": true
+      },
+      {
+        "id": "id-reaction",
+        "text": "ตุ่มน้ำที่มือ KOH ลบ แต่เท้ามี tinea pedis อักเสบ KOH บวก = id reaction — ต้องรักษา tinea ที่เท้า ไม่ใช่แค่ทา steroid ที่มือ",
+        "breaksRule": "koh-before-steroid",
+        "ruleOfThumb": true
+      }
+    ],
+    "classification": [
+      {
+        "id": "col-eczema",
+        "name": "Eczema / dermatitis",
+        "hint": "คัน + spongiosis: vesicle → scale → lichenification",
+        "groups": [
+          { "id": "eczema-exogenous", "name": "จากภายนอก/เฉพาะที่", "hint": "ตามสิ่งสัมผัสหรือ venous", "cardIds": ["contact-dermatitis", "stasis-dermatitis"] },
+          { "id": "eczema-endogenous", "name": "จากภายใน", "hint": "Atopy, sebum, ผิวแห้ง, เหงื่อ", "cardIds": ["atopic-dermatitis", "seborrheic-dermatitis", "nummular-eczema", "dyshidrotic-eczema"] }
+        ]
+      },
+      {
+        "id": "col-papulosquamous",
+        "name": "Papulosquamous",
+        "hint": "Scale เด่น ขอบชัด",
+        "groups": [
+          { "id": "ps-chronic", "name": "เรื้อรัง", "hint": "Silvery scale / 6P", "cardIds": ["psoriasis", "lichen-planus"] },
+          { "id": "ps-selflimited", "name": "หายเอง", "hint": "Herald patch", "cardIds": ["pityriasis-rosea"] }
+        ]
+      },
+      {
+        "id": "col-drug-urticaria",
+        "name": "Wheal และผื่นแพ้ยา",
+        "hint": "นับ timeline + คัด SCAR",
+        "groups": [
+          { "id": "dr-mild", "name": "ไม่รุนแรง", "hint": "ไม่มี mucosa/organ", "cardIds": ["urticaria", "simple-drug-eruption", "fixed-drug-eruption"] },
+          { "id": "dr-scar", "name": "SCAR", "hint": "Admit", "cardIds": ["dress", "sjs-ten"] }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "contact-dermatitis",
+      "name": "Contact dermatitis (irritant vs allergic)",
+      "who": "งานเปียก/สารเคมี (ICD); แพ้ nickel, chromate, rubber, fragrance, PPD, neomycin (ACD)",
+      "trigger": { "ruleId": "location-tells", "text": "ผื่นแดงคันมีตุ่มน้ำใต้หัวเข็มขัดและติ่งหูทั้งสองข้าง" },
+      "signature": "Eczema ตรงตำแหน่งและรูปร่างของสิ่งสัมผัส; ICD แสบ เป็นได้ทุกคน ขอบชัดเฉพาะที่สัมผัส; ACD คัน type IV หลังสัมผัส 48–72 ชม. ในคนที่ sensitized ลามเลยขอบได้ → patch test เมื่อหาย",
+      "lookAlikes": ["atopic-dermatitis", "dyshidrotic-eczema"],
+      "tells": [
+        { "vs": "atopic-dermatitis", "feature": "ผื่นอยู่ตรงตำแหน่ง/รูปร่างสิ่งสัมผัส ไม่ใช่ flexural เรื้อรังตามอายุ + atopy" },
+        { "vs": "dyshidrotic-eczema", "feature": "ACD มักที่หลังมือตามสิ่งสัมผัส; dyshidrotic เป็น vesicle ลึกข้างนิ้วฝ่ามือสมมาตร" }
+      ],
+      "counter": "หยุดสัมผัส (หัวใจ); acute oozing → wet compress แล้ว TCS cream ตามตำแหน่ง; กว้าง/หน้าบวม → prednisolone taper 2–3 สัปดาห์ (สั้นกว่านี้ rebound); emollient, ถุงมือ; ACD → patch test หลังผื่นสงบ",
+      "danger": "ทา neomycin ซึ่งเป็น allergen เอง; occupational ไม่ปรับงานจะเรื้อรัง; secondary infection",
+      "memorize": []
+    },
+    {
+      "id": "atopic-dermatitis",
+      "name": "Atopic dermatitis",
+      "who": "เด็ก/ผู้ใหญ่ที่มีประวัติ atopy ในตัวเองหรือครอบครัว, filaggrin mutation",
+      "trigger": { "ruleId": "location-tells", "text": "คันเรื้อรังเป็น ๆ หาย ๆ ผื่นแห้งที่ข้อพับ + ครอบครัวเป็นหอบหืด" },
+      "signature": "Pruritus + morphology/distribution ตามอายุ (ทารก แก้ม extensor; เด็กโต/ผู้ใหญ่ flexural มือ หน้า) + เรื้อรังเป็น ๆ หาย ๆ + atopy (Hanifin-Rajka major ≥ 3)",
+      "lookAlikes": ["contact-dermatitis", "seborrheic-dermatitis"],
+      "tells": [
+        { "vs": "contact-dermatitis", "feature": "Flexural เรื้อรังตามอายุ + atopy ไม่ได้จำกัดที่จุดสัมผัส" },
+        { "vs": "seborrheic-dermatitis", "feature": "AD คันมาก ผิวแห้ง flexural; seborrheic greasy scale ที่ scalp/nasolabial คันน้อย" }
+      ],
+      "counter": "Emollient ทั้งตัววันละ ≥ 2 ครั้ง + เลี่ยง trigger; flare → TCS ตามตำแหน่งแล้ว proactive 2 ครั้ง/สัปดาห์; หน้า/ข้อพับ → tacrolimus/pimecrolimus; รุนแรง → NBUVB, cyclosporine, dupilumab, JAK inhibitor; เลี่ยง systemic steroid",
+      "danger": "Eczema herpeticum (punched-out erosion + ไข้), impetiginization, erythroderma",
+      "memorize": []
+    },
+    {
+      "id": "seborrheic-dermatitis",
+      "name": "Seborrheic dermatitis",
+      "who": "ทารก (cradle cap), ผู้ใหญ่ sebum มาก, เครียด; HIV และ Parkinson รุนแรง",
+      "trigger": { "ruleId": "location-tells", "text": "ผื่นแดงขุยเหลืองมันที่หนังศีรษะ คิ้ว ร่องจมูกแก้ม หลังหู" },
+      "signature": "Erythematous patch + greasy yellow scale ที่ seborrheic area (scalp, eyebrow, glabella, nasolabial fold, retroauricular, presternal) คันเล็กน้อย; Malassezia + host response",
+      "lookAlikes": ["psoriasis", "atopic-dermatitis"],
+      "tells": [
+        { "vs": "psoriasis", "feature": "Greasy yellow scale บาง ไม่เลยไรผม; psoriasis plaque หนา silvery ขอบชัด เลยไรผม" },
+        { "vs": "atopic-dermatitis", "feature": "Seborrheic area + greasy scale คันน้อย ไม่ใช่ flexural แห้งคันมาก" }
+      ],
+      "counter": "Antifungal shampoo (ketoconazole, selenium, zinc pyrithione) + maintenance; หน้า: ketoconazole cream ± TCS อ่อนระยะสั้นหรือ TCI; ไม่ใช้ potent TCS บนหน้า",
+      "danger": "ผู้ใหญ่ผื่นรุนแรงกะทันหัน → HIV; ทารกผื่นกว้าง + petechiae + HSM → Langerhans cell histiocytosis",
+      "memorize": []
+    },
+    {
+      "id": "nummular-eczema",
+      "name": "Nummular (discoid) eczema",
+      "who": "ผู้ชายสูงอายุผิวแห้ง อาบน้ำร้อน สบู่แรง หน้าหนาว",
+      "trigger": { "ruleId": "koh-before-steroid", "text": "ผื่นรูปเหรียญขอบชัดมีตุ่มน้ำเล็กและสะเก็ดที่ขา คันมาก" },
+      "signature": "Coin-shaped plaque อักเสบเท่ากันทั้งแผ่น (ไม่มี central clearing) มี papulovesicle → crust; KOH ลบ",
+      "lookAlikes": ["psoriasis"],
+      "tells": [
+        { "vs": "psoriasis", "feature": "Papulovesicle oozing crust คันมาก ไม่ใช่ silvery scale หนาที่ extensor + nail" }
+      ],
+      "counter": "KOH ทุกรายที่เป็นวง → emollient + เลี่ยงสบู่แรง; potent TCS ointment ± occlusion; infected → oral cephalexin",
+      "danger": "แผ่นเดียวไม่หายด้วย TCS ในผู้สูงอายุ → biopsy (Bowen disease)",
+      "memorize": []
+    },
+    {
+      "id": "dyshidrotic-eczema",
+      "name": "Dyshidrotic eczema (pompholyx)",
+      "who": "Hyperhidrosis อากาศร้อน เครียด, AD, nickel/cobalt allergy, id reaction จาก tinea pedis",
+      "trigger": { "ruleId": "koh-before-steroid", "text": "ตุ่มน้ำใสเล็กลึกเหมือนสาคูที่ข้างนิ้วและฝ่ามือ คันมาก เป็นซ้ำ" },
+      "signature": "Deep-seated vesicle (tapioca) ข้างนิ้ว ฝ่ามือ ฝ่าเท้า สมมาตร คันนำ หายเป็นขุยลอกใน 2–3 สัปดาห์",
+      "lookAlikes": ["contact-dermatitis"],
+      "tells": [
+        { "vs": "contact-dermatitis", "feature": "Vesicle ลึกข้างนิ้ว/ฝ่ามือสมมาตร ไม่ตามรูปสิ่งสัมผัสที่หลังมือ" }
+      ],
+      "counter": "KOH มือและเท้าทุกราย → clobetasol (ฝ่ามือผิวหนาใช้ potent ได้) ± occlusion + wet compress ตอน acute ไม่เจาะตุ่ม; id reaction → รักษา tinea ที่เท้า",
+      "danger": "ข้างเดียว + เท้าลอก = vesicular tinea ก่อน; หนอง ปวด แดงลาม = secondary infection",
+      "memorize": []
+    },
+    {
+      "id": "stasis-dermatitis",
+      "name": "Stasis (venous) dermatitis",
+      "who": "Chronic venous insufficiency, varicose vein, DVT เดิม, อ้วน ยืนนาน อายุมาก",
+      "trigger": { "ruleId": "location-tells", "text": "หน้าแข้งล่างสองข้างสีน้ำตาล คัน มีขุย ขาบวม เส้นเลือดขอด ไม่มีไข้" },
+      "signature": "Bilateral medial malleolus hyperpigmentation (hemosiderin) + scale + edema + varicosity; late: lipodermatosclerosis, atrophie blanche, venous ulcer",
+      "lookAlikes": ["contact-dermatitis"],
+      "tells": [
+        { "vs": "contact-dermatitis", "feature": "Hemosiderin + venous signs สองข้างเรื้อรัง — แต่ ACD จากยาทาซ้อนบนขา stasis ได้บ่อย" }
+      ],
+      "counter": "วัด ABI ก่อน compression (ABI ต่ำ = arterial disease ห้าม compression แรง); ยกขา + compression + emollient + TCS medium ช่วง flare; เลี่ยง neomycin/ยาทาหลายชนิด; refer vascular",
+      "danger": "บวมข้างเดียวเฉียบพลัน → DVT; แผลเรื้อรังขอบนูน → biopsy (SCC); เรียกเป็น cellulitis แล้วให้ antibiotic",
+      "memorize": []
+    },
+    {
+      "id": "psoriasis",
+      "name": "Psoriasis",
+      "who": "พันธุกรรม (HLA-Cw6); trigger: บาดแผล (Koebner), Strep (guttate), β-blocker, lithium, antimalarial, การหยุด systemic steroid, สุรา บุหรี่ อ้วน",
+      "trigger": { "ruleId": "psoriasis-systemic-disease", "text": "Plaque แดงขอบชัดสะเก็ดขาวหนาที่ศอก เข่า หนังศีรษะ + เล็บเป็นหลุม" },
+      "signature": "Well-demarcated erythematous plaque + silvery scale ที่ extensor, scalp, sacrum; Auspitz sign, Koebner; nail pitting/oil spot/onycholysis; types: plaque, guttate, inverse, pustular, erythrodermic",
+      "lookAlikes": ["seborrheic-dermatitis", "pityriasis-rosea", "lichen-planus", "nummular-eczema"],
+      "tells": [
+        { "vs": "seborrheic-dermatitis", "feature": "Silvery scale หนาขอบชัด เลยไรผม + ศอกเข่า/เล็บ" },
+        { "vs": "pityriasis-rosea", "feature": "Guttate = หยดน้ำ silvery scale หลัง Strep ไม่มี herald patch/collarette" },
+        { "vs": "lichen-planus", "feature": "Silvery scale ที่ extensor ไม่ใช่ papule แบนสีม่วง + Wickham striae ที่ flexor wrist" },
+        { "vs": "nummular-eczema", "feature": "Plaque silvery scale แห้งหนา ไม่ใช่ papulovesicle oozing crust" }
+      ],
+      "counter": "BSA จำกัด → TCS (body potent; หน้า/ข้อพับ low) ± calcipotriol, tar; กว้าง/PsA/เล็บรุนแรง → NBUVB → methotrexate weekly, cyclosporine, acitretin, biologic (screen TB/HBV); erythrodermic/pustular → admit; ห้าม systemic steroid; หยุดยา trigger",
+      "danger": "Erythroderma แดงเกือบทั้งตัว (เสียน้ำ ความร้อน sepsis), generalized pustular psoriasis หลังหยุด steroid/ตั้งครรภ์; severe ทันที → HIV",
+      "memorize": []
+    },
+    {
+      "id": "pityriasis-rosea",
+      "name": "Pityriasis rosea",
+      "who": "วัยรุ่น–ผู้ใหญ่ตอนต้น; สัมพันธ์ HHV-6/7; PR-like drug eruption (ACEI, metronidazole, isotretinoin)",
+      "trigger": { "ruleId": "location-tells", "text": "วงรีใหญ่วงเดียวนำ แล้ว 1–2 สัปดาห์ต่อมามีผื่นรีเล็กเรียงตามแนวซี่โครงที่หลัง" },
+      "signature": "Herald patch → oval patches ตาม Langer line แบบ Christmas tree; collarette scale (ขุยอยู่ขอบด้านใน); เว้นหน้าและฝ่ามือ; หายเองใน 6–8 สัปดาห์",
+      "lookAlikes": ["psoriasis"],
+      "tells": [
+        { "vs": "psoriasis", "feature": "Herald patch + collarette + Christmas tree หายเอง ไม่ใช่ silvery scale เรื้อรัง" }
+      ],
+      "counter": "Reassurance (ไม่ติดต่อ หายเอง); คัน → emollient, antihistamine, TCS อ่อน; กว้าง/เร็ว → acyclovir หรือ NBUVB; ผื่นฝ่ามือหรือ sexually active → VDRL",
+      "danger": "Secondary syphilis เลียนแบบ (ฝ่ามือฝ่าเท้า, LN); ตั้งครรภ์ช่วงแรกเสี่ยง miscarriage; herald patch ถูกเรียกเป็น tinea",
+      "memorize": []
+    },
+    {
+      "id": "lichen-planus",
+      "name": "Lichen planus",
+      "who": "ผู้ใหญ่วัยกลางคน; HCV; lichenoid drug (thiazide, β-blocker, ACEI, antimalarial)",
+      "trigger": { "ruleId": "location-tells", "text": "ตุ่มแบนสีม่วงคันที่ข้อมือด้านใน + ลายขาวเป็นร่างแหในกระพุ้งแก้ม" },
+      "signature": "6P: purple, pruritic, polygonal, planar papules/plaques + Wickham striae; flexor wrist, shin, sacrum, genital; oral reticular white lace; nail pterygium; Koebner",
+      "lookAlikes": ["psoriasis"],
+      "tells": [
+        { "vs": "psoriasis", "feature": "Violaceous flat-topped papule + Wickham striae ที่ flexor + oral lace ไม่ใช่ silvery plaque ที่ extensor" }
+      ],
+      "counter": "Anti-HCV ทุกราย + ทบทวนยาย้อน 1 ปี; potent TCS/intralesional (hypertrophic); oral → TCS gel/tacrolimus; กว้าง → prednisolone สั้น, NBUVB, acitretin",
+      "danger": "Oral erosive LP เรื้อรัง → SCC; lichen planopilaris → scarring alopecia",
+      "memorize": []
+    },
+    {
+      "id": "urticaria",
+      "name": "Urticaria / angioedema / anaphylaxis",
+      "who": "Acute: infection (เด็ก), ยา (NSAID, β-lactam), อาหาร แมลง; chronic: spontaneous (autoimmune) หรือ inducible (dermographism, cold, pressure, cholinergic)",
+      "trigger": { "ruleId": "wheal-under-24h", "text": "ผื่นนูนแดงคันย้ายที่ แต่ละตัวหายในไม่กี่ชั่วโมงไม่ทิ้งรอย" },
+      "signature": "Wheal ซีดกลาง คัน แต่ละตัว < 24 ชม. ไม่ทิ้งรอย ± angioedema (ตึงมากกว่าคัน 24–72 ชม.); acute < 6 สัปดาห์ / chronic ≥ 6 สัปดาห์",
+      "lookAlikes": ["simple-drug-eruption"],
+      "tells": [
+        { "vs": "simple-drug-eruption", "feature": "Wheal แต่ละตัวหายใน < 24 ชม. ย้ายที่ ไม่ใช่ maculopapular คงที่หลายวัน" }
+      ],
+      "counter": "เลี่ยง trigger; 2nd-gen H1 standard → เพิ่มได้ถึง 4× → omalizumab → ciclosporin; flare รุนแรง → prednisolone สั้น; anaphylaxis → adrenaline IM ทันที + O2 + IV fluid + admit; ACEI angioedema → หยุด ACEI ตลอดไป",
+      "danger": "Anaphylaxis (stridor, wheeze, hypotension, อาเจียน); angioedema ลิ้น/กล่องเสียง; urticarial vasculitis (> 24 ชม. ทิ้งรอย)",
+      "memorize": [
+        { "id": "urticaria-ladder", "prompt": "ลำดับการรักษา chronic urticaria ตาม EAACI/GA²LEN guideline?", "fact": "2nd-gen H1 antihistamine ขนาดมาตรฐาน → เพิ่มได้ถึง 4 เท่า → omalizumab → ciclosporin", "sourceId": "aad-urticaria-2022" },
+        { "id": "adrenaline-dose", "prompt": "Adrenaline ใน anaphylaxis: ความเข้มข้น ขนาด ตำแหน่ง และขนาดสูงสุดผู้ใหญ่?", "fact": "1 mg/mL (1:1000) 0.01 mg/kg IM ที่ mid-anterolateral thigh, max 0.5 mg ผู้ใหญ่ (0.3 mg เด็ก) ซ้ำได้ทุก 5–15 นาที", "sourceId": "wao-anaphylaxis" }
+      ],
+      "sourceIds": ["aad-urticaria-2022", "wao-anaphylaxis"]
+    },
+    {
+      "id": "simple-drug-eruption",
+      "name": "Simple maculopapular (morbilliform) drug eruption",
+      "who": "β-lactam, sulfonamide, anticonvulsant; EBV + amoxicillin",
+      "trigger": { "ruleId": "drug-timeline", "text": "ผื่นแดง maculopapular คันเริ่มที่ลำตัวหลังเริ่ม antibiotic 7 วัน ไม่มีไข้สูง ไม่มีแผลในปาก" },
+      "signature": "Morbilliform rash ลำตัว คัน ไข้ต่ำได้ ไม่มี mucosa/blister/organ involvement; หายใน 1–2 สัปดาห์หลังหยุดยา",
+      "lookAlikes": ["dress", "sjs-ten", "urticaria"],
+      "tells": [
+        { "vs": "dress", "feature": "ไม่มีหน้าบวม LN eosinophilia ตับอักเสบ และ onset เร็วกว่า (ราว 1–2 สัปดาห์)" },
+        { "vs": "sjs-ten", "feature": "ไม่มี mucosal erosion, dusky target, blister/Nikolsky, ผิวเจ็บ" },
+        { "vs": "urticaria", "feature": "ผื่นคงที่หลายวัน ไม่ใช่ wheal ที่หายใน < 24 ชม." }
+      ],
+      "counter": "หยุดยาที่สงสัย (และยาใหม่ที่ไม่จำเป็น) + antihistamine + TCS; ไข้ → CBC eosinophil, LFT, Cr, UA เพื่อตัด SCAR; drug allergy card",
+      "danger": "Early SJS/TEN หรือ DRESS ที่ยังไม่เต็มภาพ — เฝ้าดู mucosa และ organ",
+      "memorize": []
+    },
+    {
+      "id": "dress",
+      "name": "DRESS (drug reaction with eosinophilia and systemic symptoms)",
+      "who": "Allopurinol (HLA-B*58:01), aromatic anticonvulsant (carbamazepine, phenytoin, lamotrigine), sulfonamide, dapsone, nevirapine",
+      "trigger": { "ruleId": "drug-timeline", "text": "ไข้ หน้าบวม ผื่นทั่วตัว ต่อมน้ำเหลืองโต หลังเริ่ม allopurinol 4 สัปดาห์" },
+      "signature": "Late onset หลายสัปดาห์ → MP rash กว้าง + facial edema + LN + ไข้; eosinophilia, atypical lymphocyte, ตับ/ไตอักเสบ; HHV-6 reactivation",
+      "lookAlikes": ["simple-drug-eruption"],
+      "tells": [
+        { "vs": "simple-drug-eruption", "feature": "หน้าบวม + eosinophilia + ALT/Cr สูง + onset ช้าหลายสัปดาห์" }
+      ],
+      "counter": "หยุดยาต้นเหตุ + admit + prednisolone 0.5–1 mg/kg/day แล้ว taper ช้า 6–8 สัปดาห์; ติดตาม TSH ภายหลัง; ห้าม rechallenge; allergy card",
+      "danger": "Relapse เมื่อ taper เร็ว, fulminant hepatitis, autoimmune thyroid ตามมา",
+      "memorize": [
+        { "id": "dress-onset", "prompt": "DRESS เกิดหลังเริ่มยานานเท่าไร (เทียบ AGEP)?", "fact": "ช้า ราว 2–6 สัปดาห์ (บางตำราถึง 8) · AGEP เร็ว ภายใน 24 ชม.–4 วัน", "sourceId": "sp-cadr" },
+        { "id": "hla-allopurinol", "prompt": "HLA ที่สัมพันธ์กับ SCAR จาก allopurinol ในคนไทย?", "fact": "HLA-B*58:01 — ตรวจก่อนเริ่ม allopurinol", "sourceId": "acr-gout-2020-press" }
+      ],
+      "sourceIds": ["sp-cadr", "acr-gout-2020-press"]
+    },
+    {
+      "id": "fixed-drug-eruption",
+      "name": "Fixed drug eruption",
+      "who": "Co-trimoxazole, NSAID (oxicam, pyrazolone), tetracycline, metronidazole, paracetamol, barbiturate — มักยาที่กินเป็นครั้งคราว",
+      "trigger": { "ruleId": "drug-timeline", "text": "Patch กลมสีม่วงคล้ำแสบที่ริมฝีปาก/glans ขึ้นที่เดิมทุกครั้งหลังกินยาแก้ปวด" },
+      "signature": "Round dusky violaceous patch ขอบชัด ± central bulla ที่เดิมทุกครั้ง (ริมฝีปาก, glans, มือ เท้า) ภายในชั่วโมง–2 วันหลังได้ยาซ้ำ; ทิ้ง hyperpigmentation; ได้ยาซ้ำมักเพิ่มวงใหม่",
+      "lookAlikes": ["sjs-ten"],
+      "tells": [
+        { "vs": "sjs-ten", "feature": "ไม่กี่วงที่เดิม mucosa น้อย ป่วยไม่มาก; generalized bullous FDE (ตุ่มน้ำหลายวงกระจาย) ต้อง admit รักษาแบบ SJS" }
+      ],
+      "counter": "หยุดยาต้นเหตุ; non-bullous → potent TCS; bullous → wound care; generalized bullous → admit; drug allergy card (ถามยาที่กินครั้งคราว เช่น NSAID)",
+      "danger": "Generalized bullous FDE ในผู้สูงอายุ mortality ใกล้ SJS; FDE ที่ glans ถูกเรียกเป็น genital herpes",
+      "memorize": []
+    },
+    {
+      "id": "sjs-ten",
+      "name": "Stevens-Johnson syndrome / toxic epidermal necrolysis",
+      "who": "Allopurinol, carbamazepine (HLA-B*15:02), phenytoin, lamotrigine, nevirapine, sulfonamide, oxicam NSAID; HIV; Mycoplasma ในเด็ก",
+      "trigger": { "ruleId": "scar-red-flags", "text": "ไข้ เจ็บคอ แสบตา แล้วมีผื่น dusky ลำตัวกลายเป็นตุ่มน้ำลอก + แผลในปาก ตา อวัยวะเพศ หลังเริ่มยา 2 สัปดาห์" },
+      "signature": "Prodrome → atypical flat target/dusky macule ลำตัว → flaccid bulla, Nikolsky บวก, ผิวเจ็บ + mucosal erosion ≥ 2 แห่ง; full-thickness epidermal necrosis",
+      "lookAlikes": ["fixed-drug-eruption", "simple-drug-eruption"],
+      "tells": [
+        { "vs": "fixed-drug-eruption", "feature": "Mucosa ≥ 2 แห่ง + ไข้ ป่วยหนัก + ผื่นกระจายลำตัว ไม่ใช่วงม่วงที่เดิมไม่กี่วง" },
+        { "vs": "simple-drug-eruption", "feature": "Mucosal erosion, dusky target, blister/Nikolsky, ผิวเจ็บ" }
+      ],
+      "counter": "หยุดยาต้นเหตุทันที → admit (TEN/SCORTEN ≥ 3 → ICU/burn unit): warm room, fluid ตาม urine output, wound care ไม่ debride, ตา (ophtho ใน 24 ชม.), ปาก/อวัยวะเพศ, nutrition, culture ไม่ให้ prophylactic antibiotic ± cyclosporine; ห้าม rechallenge",
+      "danger": "Sepsis เป็นสาเหตุตายอันดับหนึ่ง; ตาบอด/symblepharon; TEN mortality สูง",
+      "memorize": [
+        { "id": "bsa-cutoffs", "prompt": "SJS vs overlap vs TEN แบ่งด้วย % BSA ที่ลอกเท่าไร?", "fact": "SJS < 10% · SJS/TEN overlap 10–30% · TEN > 30%", "sourceId": "sp-sjs-ten" },
+        { "id": "scorten-items", "prompt": "SCORTEN มี 7 ข้ออะไรบ้าง และ ≥ 5 คะแนน mortality เท่าไร?", "fact": "อายุ ≥ 40, malignancy, HR ≥ 120, BSA detached ≥ 10%, BUN > 28 mg/dL, HCO₃⁻ < 20, glucose > 250 mg/dL — ข้อละ 1; 0–1 ≈ 3%, 2 ≈ 12%, 3 ≈ 35%, 4 ≈ 58%, ≥ 5 > 90%", "sourceId": "msd-scorten" },
+        { "id": "hla-carbamazepine", "prompt": "HLA ที่ต้องตรวจก่อนเริ่ม carbamazepine ในคนไทย?", "fact": "HLA-B*15:02 (สิทธิ์ สปสช. ครอบคลุมตั้งแต่ 2018)", "sourceId": "thai-hla-policy-2022" }
+      ],
+      "sourceIds": ["sp-sjs-ten", "msd-scorten", "thai-hla-policy-2022"]
+    }
+  ],
+  "exploits": [
+    { "id": "nickel-spots", "ifSee": "Eczema ที่ติ่งหู ใต้หัวเข็มขัด รอบสะดือ ใต้สายนาฬิกา", "think": "Allergic contact dermatitis ต่อ nickel → เลี่ยง + TCS; patch test เมื่อหาย", "strength": "rule" },
+    { "id": "nasolabial", "ifSee": "ผื่นแดงที่แก้มที่ลามถึง nasolabial fold + greasy scale ที่คิ้ว", "think": "Seborrheic dermatitis (SLE malar rash เว้น nasolabial fold)", "strength": "heuristic", "exception": "Rosacea มี papulopustule + telangiectasia + flushing" },
+    { "id": "christmas-tree", "ifSee": "Herald patch แล้วผื่นวงรีเรียงตามซี่โครง collarette scale", "think": "Pityriasis rosea → reassure; ตรวจฝ่ามือฝ่าเท้า/VDRL ถ้ามี risk", "strength": "heuristic", "exception": "ฝ่ามือฝ่าเท้าเป็น = secondary syphilis จนกว่าจะพิสูจน์" },
+    { "id": "six-p", "ifSee": "Papule แบนสีม่วงคันที่ข้อมือด้านใน + ลายขาวในปาก", "think": "Lichen planus → anti-HCV + ทบทวนยา", "strength": "rule" },
+    { "id": "mucosa-two", "ifSee": "ผื่นหลังเริ่มยา + แผลในปากและตา + ผิวเจ็บ/ลอก", "think": "SJS/TEN → หยุดยาทุกตัวที่สงสัย, admit, SCORTEN, consult ตา", "strength": "rule" },
+    { "id": "same-spot", "ifSee": "วงม่วงที่เดิมทุกครั้งหลังกินยาแก้ปวด", "think": "Fixed drug eruption → หยุดยา + allergy card", "strength": "rule" },
+    { "id": "wheal-shock", "ifSee": "ลมพิษทั่วตัว + wheeze/BP ต่ำ หลังกินอาหารทะเล", "think": "Anaphylaxis → adrenaline 0.5 mg IM ต้นขาทันที ไม่รอ lab", "strength": "rule" },
+    { "id": "late-fever-face", "ifSee": "ไข้ หน้าบวม ผื่นทั่วตัว หลังยาใหม่หลายสัปดาห์ + eosinophilia", "think": "DRESS → admit + systemic steroid taper ช้า", "strength": "heuristic", "exception": "Eosinophilia อาจยังไม่ขึ้นในช่วงแรก" }
+  ],
+  "distractorPatterns": [
+    { "id": "pred-psoriasis", "pattern": "Psoriasis กำเริบ → ให้ prednisolone กิน", "kill": "หยุด steroid แล้วเสี่ยง pustular/erythrodermic flare — ใช้ topical/phototherapy/methotrexate/biologic" },
+    { "id": "antihistamine-first", "pattern": "Anaphylaxis → ให้ chlorpheniramine IV ก่อน", "kill": "Adrenaline IM เป็นยาแรก; antihistamine ไม่แก้ airway/shock" },
+    { "id": "short-pred-acd", "pattern": "ACD กว้าง → prednisolone 5 วันแล้วหยุด", "kill": "สั้นเกิน → rebound; taper 2–3 สัปดาห์" },
+    { "id": "rechallenge", "pattern": "ผื่นแพ้ยารุนแรงหายแล้ว → ลองให้ยาเดิมขนาดต่ำเพื่อยืนยัน", "kill": "ห้าม rechallenge ใน SCAR — ใช้ timeline/causality และ allergy card" },
+    { "id": "potent-face", "pattern": "Seborrheic dermatitis ที่หน้า → clobetasol", "kill": "Potent TCS บนหน้า → atrophy, perioral dermatitis; ใช้ ketoconazole ± TCS อ่อนสั้น/TCI" },
+    { "id": "steroid-before-koh", "pattern": "ผื่นวงกลมคันที่ขา → ทา potent steroid ทันที", "kill": "ทำ KOH ก่อน — tinea เลียนแบบ nummular eczema" }
+  ],
+  "trapPairs": [
+    { "id": "seb-vs-psoriasis", "a": "seborrheic-dermatitis", "b": "psoriasis", "decider": "Greasy yellow scale ไม่เลยไรผม vs silvery plaque หนาขอบชัดเลยไรผม + ศอกเข่า/เล็บ" },
+    { "id": "ad-vs-contact", "a": "atopic-dermatitis", "b": "contact-dermatitis", "decider": "Flexural เรื้อรังตามอายุ + atopy vs ผื่นตรงรูปสิ่งสัมผัส" },
+    { "id": "dress-vs-mpe", "a": "dress", "b": "simple-drug-eruption", "decider": "Onset หลายสัปดาห์ + หน้าบวม + eosinophilia + ตับ/ไต = DRESS" },
+    { "id": "fde-vs-sjs", "a": "fixed-drug-eruption", "b": "sjs-ten", "decider": "วงม่วงที่เดิม mucosa น้อย vs mucosa ≥ 2 แห่ง + ไข้ + ผื่นกระจาย/Nikolsky" },
+    { "id": "lp-vs-psoriasis", "a": "lichen-planus", "b": "psoriasis", "decider": "Violaceous flat papule + Wickham striae ที่ flexor vs silvery plaque ที่ extensor" },
+    { "id": "pr-vs-psoriasis", "a": "pityriasis-rosea", "b": "psoriasis", "decider": "Herald patch + collarette หายเอง 6–8 สัปดาห์ vs guttate หยดน้ำ silvery หลัง Strep" }
+  ],
+  "games": {
+    "guessWho": [
+      {
+        "id": "gw-scaly-rash",
+        "title": "ผื่นแดงมีขุย — 7 ผู้ต้องสงสัย",
+        "targetSeconds": 120,
+        "difficulty": 1,
+        "basedOn": { "rules": ["location-tells", "koh-before-steroid"] },
+        "candidates": [
+          { "id": "psoriasis", "label": "Psoriasis", "cardId": "psoriasis" },
+          { "id": "pr", "label": "Pityriasis rosea", "cardId": "pityriasis-rosea" },
+          { "id": "lp", "label": "Lichen planus", "cardId": "lichen-planus" },
+          { "id": "seb", "label": "Seborrheic dermatitis", "cardId": "seborrheic-dermatitis" },
+          { "id": "nummular", "label": "Nummular eczema", "cardId": "nummular-eczema" },
+          { "id": "ad", "label": "Atopic dermatitis", "cardId": "atopic-dermatitis" },
+          { "id": "tinea", "label": "Tinea corporis" }
+        ],
+        "questions": [
+          { "id": "q-eczema", "text": "เป็นกลุ่ม eczema/dermatitis (คัน, vesicle–oozing หรือ greasy/แห้ง ขอบไม่คมแบบ plaque)?", "yes": ["seb", "nummular", "ad"] },
+          { "id": "q-oval", "text": "ผื่นเป็นวงรี/วงแหวนที่มี scale ชัดที่ขอบ?", "yes": ["pr", "tinea"] },
+          { "id": "q-koh", "text": "KOH บวก?", "yes": ["tinea"] },
+          { "id": "q-silvery", "text": "Plaque ขอบชัด silvery scale ที่ extensor + nail pitting?", "yes": ["psoriasis"] },
+          { "id": "q-greasy", "text": "Greasy yellow scale ที่ seborrheic area?", "yes": ["seb"] },
+          { "id": "q-flexural", "text": "Flexural เรื้อรังเป็น ๆ หาย ๆ + atopy?", "yes": ["ad"] },
+          { "id": "q-violaceous", "text": "Papule แบนสีม่วง + Wickham striae?", "yes": ["lp"] }
+        ],
+        "optimalTree": {
+          "question": "q-eczema",
+          "yes": {
+            "question": "q-greasy",
+            "yes": { "leaf": "seb" },
+            "no": { "question": "q-flexural", "yes": { "leaf": "ad" }, "no": { "leaf": "nummular" } }
+          },
+          "no": {
+            "question": "q-oval",
+            "yes": { "question": "q-koh", "yes": { "leaf": "tinea" }, "no": { "leaf": "pr" } },
+            "no": { "question": "q-silvery", "yes": { "leaf": "psoriasis" }, "no": { "leaf": "lp" } }
+          }
+        },
+        "explanation": "แบ่ง eczema vs papulosquamous ก่อน (3/4) แล้วใช้ตำแหน่ง/รูปร่าง; KOH ใช้เฉพาะในกิ่งที่มีวงแหวน — นี่คือกฎ KOH ก่อน steroid ในเวอร์ชันประหยัดตา"
+      },
+      {
+        "id": "gw-drug-rash",
+        "title": "ผื่นหลังได้ยา — 6 ผู้ต้องสงสัย",
+        "targetSeconds": 120,
+        "difficulty": 3,
+        "basedOn": { "rules": ["drug-timeline", "scar-red-flags"], "trapPairs": ["dress-vs-mpe", "fde-vs-sjs"] },
+        "candidates": [
+          { "id": "mpe", "label": "Simple maculopapular eruption", "cardId": "simple-drug-eruption" },
+          { "id": "dress", "label": "DRESS", "cardId": "dress" },
+          { "id": "agep", "label": "AGEP" },
+          { "id": "fde", "label": "Fixed drug eruption", "cardId": "fixed-drug-eruption" },
+          { "id": "sjs", "label": "SJS/TEN", "cardId": "sjs-ten" },
+          { "id": "urticaria", "label": "Urticaria", "cardId": "urticaria" }
+        ],
+        "questions": [
+          { "id": "q-fast", "text": "เกิดเร็ว (นาที–ภายใน 2 วันหลังได้ยา/ได้ยาซ้ำ)?", "yes": ["agep", "fde", "urticaria"] },
+          { "id": "q-wheal", "text": "Wheal แต่ละตัวหายใน < 24 ชม.?", "yes": ["urticaria"] },
+          { "id": "q-samespot", "text": "Patch ม่วงขึ้นที่เดิมทุกครั้ง?", "yes": ["fde"] },
+          { "id": "q-mucosa", "text": "Mucosal erosion ≥ 2 แห่ง + blister/Nikolsky?", "yes": ["sjs"] },
+          { "id": "q-eos", "text": "หน้าบวม + eosinophilia + ตับอักเสบ?", "yes": ["dress"] },
+          { "id": "q-pustule", "text": "Pustule เล็ก non-follicular บนพื้นแดง?", "yes": ["agep"] }
+        ],
+        "optimalTree": {
+          "question": "q-fast",
+          "yes": {
+            "question": "q-wheal",
+            "yes": { "leaf": "urticaria" },
+            "no": { "question": "q-samespot", "yes": { "leaf": "fde" }, "no": { "leaf": "agep" } }
+          },
+          "no": {
+            "question": "q-mucosa",
+            "yes": { "leaf": "sjs" },
+            "no": { "question": "q-eos", "yes": { "leaf": "dress" }, "no": { "leaf": "mpe" } }
+          }
+        },
+        "explanation": "Timeline แบ่งครึ่งได้พอดี (3/3) — คือกฎ drug-timeline; ฝั่งช้าใช้ SCAR red flags แยก SJS และ DRESS ออกจาก simple MPE ซึ่งเป็น trap pair ที่ข้อสอบชอบ"
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-bsa",
+        "targetSeconds": 60,
+        "difficulty": 1,
+        "basedOn": { "rules": ["scar-red-flags"] },
+        "case": "หญิง 40 ปี หลังเริ่ม carbamazepine 3 สัปดาห์ ไข้ แผลในปากและเยื่อบุตาอักเสบ ผิวลอก 15% BSA Nikolsky บวก",
+        "question": "จัดอยู่ในกลุ่มใด?",
+        "options": [
+          { "id": "em-major", "label": "Erythema multiforme major" },
+          { "id": "sjs", "label": "SJS (< 10%)" },
+          { "id": "overlap", "label": "SJS/TEN overlap (10–30%)" },
+          { "id": "ten", "label": "TEN (> 30%)" }
+        ],
+        "answer": "overlap",
+        "ruleIds": ["scar-red-flags"],
+        "why": "ผิวลอก 15% อยู่ในช่วง 10–30% = overlap; ยาเสี่ยง (carbamazepine — ควรตรวจ HLA-B*15:02 ก่อนเริ่ม) + mucosa 2 แห่ง"
+      },
+      {
+        "id": "lg-scorten",
+        "targetSeconds": 120,
+        "difficulty": 2,
+        "basedOn": { "rules": ["scar-red-flags"] },
+        "case": "ชาย 62 ปี TEN วันแรก ไม่มีมะเร็ง HR 124 ผิวลอก 15% BUN 32 mg/dL glucose 180 mg/dL HCO₃⁻ 18 mEq/L",
+        "question": "SCORTEN เท่าไร และ mortality โดยประมาณ?",
+        "options": [
+          { "id": "s3", "label": "3 คะแนน ≈ 35%" },
+          { "id": "s4", "label": "4 คะแนน ≈ 58%" },
+          { "id": "s5", "label": "5 คะแนน > 90%" },
+          { "id": "s2", "label": "2 คะแนน ≈ 12%" }
+        ],
+        "answer": "s5",
+        "ruleIds": ["scar-red-flags"],
+        "why": "อายุ ≥ 40 (1) + HR ≥ 120 (1) + BSA ≥ 10% (1) + BUN > 28 (1) + HCO₃⁻ < 20 (1) = 5; glucose 180 ไม่ถึงเกณฑ์, ไม่มี malignancy → ≥ 5 = mortality > 90% → ICU/burn unit"
+      },
+      {
+        "id": "lg-chronic-urticaria",
+        "targetSeconds": 90,
+        "difficulty": 2,
+        "basedOn": { "rules": ["wheal-under-24h"] },
+        "case": "หญิง 35 ปี ลมพิษขึ้นเกือบทุกวัน 10 สัปดาห์ แต่ละตัวหายในไม่กี่ชั่วโมงไม่ทิ้งรอย ไม่มี trigger ชัด กิน cetirizine 10 mg วันละครั้งแล้วยังไม่คุม",
+        "question": "การจัดกลุ่มและขั้นต่อไปที่ถูกต้อง?",
+        "options": [
+          { "id": "csu-updose", "label": "Chronic spontaneous urticaria → เพิ่ม 2nd-gen H1 ได้ถึง 4 เท่า" },
+          { "id": "acute-pred", "label": "Acute urticaria → prednisolone ระยะยาว" },
+          { "id": "csu-omalizumab", "label": "Chronic spontaneous urticaria → omalizumab ทันที" },
+          { "id": "vasculitis", "label": "Urticarial vasculitis → biopsy" }
+        ],
+        "answer": "csu-updose",
+        "ruleIds": ["wheal-under-24h"],
+        "why": "≥ 6 สัปดาห์ไม่มี trigger = chronic spontaneous; step ถัดจาก standard dose คือ up-dose ถึง 4× ก่อน omalizumab"
+      },
+      {
+        "id": "lg-wheal-48h",
+        "targetSeconds": 90,
+        "difficulty": 3,
+        "basedOn": { "rules": ["wheal-under-24h"], "errata": ["urticarial-vasculitis"] },
+        "case": "หญิง 45 ปี ผื่นนูนแดงคล้ายลมพิษ แต่ละตัวอยู่ 2–3 วัน แสบมากกว่าคัน หายแล้วเหลือรอยช้ำสีคล้ำ ปวดข้อ",
+        "question": "ข้อใดถูกที่สุด?",
+        "options": [
+          { "id": "csu", "label": "Chronic urticaria → antihistamine 4×" },
+          { "id": "uv-biopsy", "label": "ไม่ใช่ urticaria ธรรมดา → skin biopsy + C3/C4 (urticarial vasculitis)" },
+          { "id": "acei", "label": "ACEI angioedema → หยุด ACEI" },
+          { "id": "dermographism", "label": "Inducible urticaria → หลีกเลี่ยงการเกา" }
+        ],
+        "answer": "uv-biopsy",
+        "ruleIds": ["wheal-under-24h"],
+        "why": "กฎ wheal < 24 ชม. ไม่ทิ้งรอยถูกละเมิด → erratum: > 24 ชม. + แสบ + ทิ้งรอยช้ำ = urticarial vasculitis ต้อง biopsy"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-nickel",
+        "targetSeconds": 60,
+        "difficulty": 1,
+        "basedOn": { "rules": ["location-tells", "eczema-phase-vehicle"] },
+        "stem": "A 30-year-old woman has a 3-day history of itchy erythematous plaques with vesicles under her belt buckle and on both earlobes. What is the most likely diagnosis?",
+        "options": [
+          { "key": "A", "text": "Irritant contact dermatitis", "why": "ICD แสบ ไม่ใช่ pattern โลหะในคนที่ sensitized" },
+          { "key": "B", "text": "Allergic contact dermatitis to nickel" },
+          { "key": "C", "text": "Atopic dermatitis", "why": "ไม่ใช่ flexural เรื้อรัง" },
+          { "key": "D", "text": "Tinea corporis", "why": "ไม่ใช่ annular + KOH" },
+          { "key": "E", "text": "Psoriasis", "why": "ไม่ใช่ silvery plaque ที่ extensor" }
+        ],
+        "answer": "B",
+        "tell": "Belt buckle + earrings = nickel",
+        "explanation": "ACD (type IV) ต่อ nickel — เลี่ยงสาร + TCS (acute oozing → wet compress ก่อน); patch test เมื่อผื่นสงบ"
+      },
+      {
+        "id": "mcq-psoriasis-steroid",
+        "targetSeconds": 75,
+        "difficulty": 2,
+        "basedOn": { "rules": ["psoriasis-systemic-disease"] },
+        "stem": "A 35-year-old man with plaque psoriasis received oral prednisolone from a clinic. One week after stopping it, he develops fever and numerous small pustules on erythematous skin over the trunk. Which statement is correct?",
+        "options": [
+          { "key": "A", "text": "This is folliculitis; give oral cloxacillin and discharge", "why": "Sterile pustule บนพื้นแดงหลังหยุด steroid" },
+          { "key": "B", "text": "Generalized pustular psoriasis triggered by steroid withdrawal; admit" },
+          { "key": "C", "text": "Restart high-dose prednisolone as the long-term treatment", "why": "ยิ่งทำให้วงจร flare" },
+          { "key": "D", "text": "Start propranolol for tachycardia", "why": "β-blocker กระตุ้น psoriasis" },
+          { "key": "E", "text": "Lithium is the preferred maintenance therapy", "why": "Lithium เป็น trigger" }
+        ],
+        "answer": "B",
+        "tell": "Psoriasis + systemic steroid withdrawal + fever + pustules",
+        "explanation": "Generalized pustular psoriasis เป็น unstable psoriasis → admit + cyclosporine หรือ acitretin; เลี่ยง systemic steroid และยา trigger"
+      },
+      {
+        "id": "mcq-dress",
+        "targetSeconds": 90,
+        "difficulty": 2,
+        "basedOn": { "rules": ["drug-timeline", "scar-red-flags"] },
+        "stem": "A 65-year-old Thai man started allopurinol 4 weeks ago. He now has fever, facial edema, generalized maculopapular rash, and cervical lymphadenopathy. Eosinophils are 2,800/mm³ and ALT is 320 U/L. No mucosal erosions. What is the best management?",
+        "options": [
+          { "key": "A", "text": "Continue allopurinol and add an antihistamine", "why": "ต้องหยุดยาต้นเหตุ" },
+          { "key": "B", "text": "Stop allopurinol, admit, and start systemic corticosteroids with a slow taper" },
+          { "key": "C", "text": "Switch to a lower dose of allopurinol", "why": "ห้าม rechallenge" },
+          { "key": "D", "text": "Oral acyclovir", "why": "ไม่ใช่การรักษา DRESS" },
+          { "key": "E", "text": "Prednisolone for 3 days then stop", "why": "Taper เร็ว → relapse" }
+        ],
+        "answer": "B",
+        "tell": "Weeks after allopurinol + facial edema + eosinophilia + hepatitis = DRESS",
+        "explanation": "DRESS: หยุดยา + admit + prednisolone 0.5–1 mg/kg/day taper ช้า 6–8 สัปดาห์; ควรตรวจ HLA-B*58:01 ก่อนเริ่ม allopurinol ตั้งแต่แรก"
+      },
+      {
+        "id": "mcq-pr-syphilis",
+        "targetSeconds": 90,
+        "difficulty": 3,
+        "basedOn": { "rules": ["location-tells"], "errata": ["pr-palms-syphilis"], "trapPairs": ["pr-vs-psoriasis"] },
+        "stem": "A 24-year-old sexually active man has oval scaly patches on the trunk in a Christmas-tree pattern. He also has scaly macules on both palms and generalized lymphadenopathy. He recalls no herald patch. What is the most appropriate next step?",
+        "options": [
+          { "key": "A", "text": "Reassure; pityriasis rosea resolves in 6–8 weeks", "why": "ฝ่ามือ + LN + sexually active ต้องตัด syphilis ก่อน" },
+          { "key": "B", "text": "KOH and topical terbinafine", "why": "ไม่ใช่ภาพ tinea" },
+          { "key": "C", "text": "Nontreponemal test (VDRL/RPR) with treponemal confirmation" },
+          { "key": "D", "text": "Start methotrexate for guttate psoriasis", "why": "ไม่มี silvery scale/Strep และข้ามขั้นตอน" },
+          { "key": "E", "text": "Oral acyclovir", "why": "ใช้ใน PR รุนแรง แต่ยังไม่ได้ตัด syphilis" }
+        ],
+        "answer": "C",
+        "tell": "PR-like rash + palms + lymphadenopathy",
+        "explanation": "Erratum: ผื่นคล้าย PR ที่มีฝ่ามือฝ่าเท้า = secondary syphilis จนกว่า VDRL จะลบ → บวกให้ benzathine penicillin G"
+      }
+    ]
+  }
+}

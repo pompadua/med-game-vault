@@ -76,6 +76,17 @@
     { "id": "status-epilepticus", "aliases": ["SE", "CSE", "convulsive status epilepticus", "ชักต่อเนื่อง"] },
     { "id": "exanthem", "aliases": ["exanthems", "exanthematous fever", "viral exanthem", "rash", "fever with rash", "ไข้ออกผื่น", "ผื่น"] },
     { "id": "drug-eruption", "aliases": ["drug rash", "drug allergy", "SJS", "TEN", "DRESS", "AGEP", "SCAR", "ผื่นแพ้ยา"] },
-    { "id": "kawasaki-disease", "aliases": ["KD", "Kawasaki", "mucocutaneous lymph node syndrome", "คาวาซากิ"] }
+    { "id": "kawasaki-disease", "aliases": ["KD", "Kawasaki", "mucocutaneous lymph node syndrome", "คาวาซากิ"] },
+    { "id": "arthritis", "aliases": ["joint pain", "monoarthritis", "polyarthritis", "septic arthritis", "synovial fluid", "osteoarthritis", "OA", "rheumatoid arthritis", "RA", "ข้ออักเสบ", "ปวดข้อ"] },
+    { "id": "gout", "aliases": ["crystal arthritis", "CPPD", "pseudogout", "hyperuricemia", "urate-lowering therapy", "ULT", "เกาต์"] },
+    { "id": "spondyloarthritis", "aliases": ["SpA", "axSpA", "ankylosing spondylitis", "AS", "psoriatic arthritis", "PsA", "reactive arthritis", "ReA", "HLA-B27"] },
+    { "id": "sle", "aliases": ["systemic lupus erythematosus", "lupus", "lupus nephritis", "ANA", "เอสแอลอี"] },
+    { "id": "low-back-pain", "aliases": ["LBP", "back pain", "HNP", "sciatica", "radiculopathy", "cauda equina", "spinal stenosis", "ปวดหลัง"] },
+    { "id": "skin-infection", "aliases": ["SSTI", "skin and soft tissue infection", "cellulitis", "necrotizing fasciitis", "impetigo", "herpes zoster", "scabies", "ผิวหนังติดเชื้อ"] },
+    { "id": "fungal-infection", "aliases": ["superficial fungal infection", "tinea", "dermatophytosis", "tinea versicolor", "candidiasis", "talaromycosis", "เชื้อรา", "กลาก", "เกลื้อน"] },
+    { "id": "sti", "aliases": ["STD", "sexually transmitted infection", "genital ulcer", "syphilis", "gonorrhea", "chancroid", "โรคติดต่อทางเพศสัมพันธ์"] },
+    { "id": "eczema", "aliases": ["dermatitis", "contact dermatitis", "atopic dermatitis", "AD", "seborrheic dermatitis", "nummular eczema", "dyshidrotic eczema", "ผื่นแพ้", "ผื่นผิวหนังอักเสบ"] },
+    { "id": "psoriasis", "aliases": ["papulosquamous", "pityriasis rosea", "lichen planus", "สะเก็ดเงิน"] },
+    { "id": "urticaria", "aliases": ["hives", "angioedema", "anaphylaxis", "ลมพิษ"] }
   ]
 }
