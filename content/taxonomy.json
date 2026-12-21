@@ -90,6 +90,11 @@
     { "id": "sti", "aliases": ["STD", "sexually transmitted infection", "genital ulcer", "syphilis", "gonorrhea", "chancroid", "โรคติดต่อทางเพศสัมพันธ์"] },
     { "id": "eczema", "aliases": ["dermatitis", "contact dermatitis", "atopic dermatitis", "AD", "seborrheic dermatitis", "nummular eczema", "dyshidrotic eczema", "ผื่นแพ้", "ผื่นผิวหนังอักเสบ"] },
     { "id": "psoriasis", "aliases": ["papulosquamous", "pityriasis rosea", "lichen planus", "สะเก็ดเงิน"] },
-    { "id": "urticaria", "aliases": ["hives", "angioedema", "anaphylaxis", "ลมพิษ"] }
+    { "id": "urticaria", "aliases": ["hives", "angioedema", "anaphylaxis", "ลมพิษ"] },
+    { "id": "physical-exam", "aliases": ["CVS exam", "cardiac examination", "auscultation", "JVP", "heart sounds", "ตรวจร่างกาย"] },
+    { "id": "arrhythmia", "aliases": ["AF", "atrial fibrillation", "SVT", "VT", "AV block", "tachyarrhythmia", "bradyarrhythmia", "หัวใจเต้นผิดจังหวะ"] },
+    { "id": "syncope", "aliases": ["TLOC", "transient loss of consciousness", "orthostatic hypotension", "vasovagal", "เป็นลม", "หมดสติชั่วคราว"] },
+    { "id": "acs", "aliases": ["acute coronary syndrome", "STEMI", "NSTEMI", "NSTE-ACS", "MI", "CAD", "chronic coronary syndrome", "stable angina", "กล้ามเนื้อหัวใจขาดเลือด"] },
+    { "id": "shock", "aliases": ["septic shock", "sepsis", "cardiogenic shock", "hypovolemic shock", "obstructive shock", "vasopressor", "ภาวะช็อก"] }
   ]
 }

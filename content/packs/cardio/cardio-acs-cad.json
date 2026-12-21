@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "id": "cardio-acs-cad",
+    "title": "ACS Board: Chest pain, STEMI/NSTE-ACS clock และ chronic coronary syndrome",
+    "subject": "cardio",
+    "rotation": "med",
+    "tags": ["acs", "ecg", "emergency", "pharmacology", "classification", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-21",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "esc-acs-2023", "title": "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44(38):3720-3826", "url": "https://pubmed.ncbi.nlm.nih.gov/37622654/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "acc-acs-2025", "title": "Rao SV et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation 2025;151(13):e771-e862", "url": "https://pubmed.ncbi.nlm.nih.gov/40014670/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "udmi-2018", "title": "Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138(20):e618-e651", "url": "https://pubmed.ncbi.nlm.nih.gov/30571511/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "esc-ccs-2024", "title": "Vrints C et al. 2024 ESC Guidelines for the management of chronic coronary syndromes. Eur Heart J 2024;45(36):3415-3537", "url": "https://pubmed.ncbi.nlm.nih.gov/39210710/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "chest-pain-2021", "title": "Gulati M et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation 2021;144(22):e368-e454", "url": "https://pubmed.ncbi.nlm.nih.gov/34709879/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "acc-aorta-2022", "title": "Isselbacher EM et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. J Am Coll Cardiol 2022;80(24):e223-e393", "url": "https://pubmed.ncbi.nlm.nih.gov/36334952/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "esc-pe-2019", "title": "Konstantinides SV et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J 2020;41(4):543-603", "url": "https://pubmed.ncbi.nlm.nih.gov/31504429/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "esc-pericardial-2015", "title": "Adler Y et al. 2015 ESC Guidelines for the diagnosis and management of pericardial diseases. Eur Heart J 2015;36(42):2921-2964", "url": "https://pubmed.ncbi.nlm.nih.gov/26320112/", "type": "guideline", "accessedAt": "2026-12-21" }
+    ]
+  },
+  "rulebook": {
+    "board": "เจ็บอก: vital signs + BP สองแขน + 12-lead EKG ภายใน 10 นาที แล้วตัด 5 โรคตายเร็ว (STEMI/ACS, aortic dissection, PE, tension pneumothorax, tamponade) ก่อนคิดโรคอื่น · ACS แยกด้วย EKG เป็น STEMI (เปิดเส้นตามนาฬิกา) และ NSTE-ACS (เลือกเวลา invasive ตาม risk) · chronic coronary syndrome รักษาทั้งอาการและป้องกันเหตุการณ์",
+    "pieces": [
+      { "id": "ekg10", "name": "EKG ใน 10 นาที", "role": "STE → reperfusion · ไม่ใช่ STE → troponin + risk" },
+      { "id": "troponin", "name": "hs-troponin 0/1–2 ชม.", "role": "ขึ้น-ลงเกิน 99th percentile + ischemia = MI" },
+      { "id": "risk", "name": "Risk strata (very high / high / not high)", "role": "กำหนดเวลา angiography ใน NSTE-ACS" },
+      { "id": "antithrombotic", "name": "Aspirin + P2Y12 + anticoagulant", "role": "ให้หลังตัด dissection" }
+    ],
+    "coreRules": [
+      {
+        "id": "five-killers",
+        "rule": "เจ็บอกทุกราย: ABC + vital + BP สองแขน + EKG ใน 10 นาที แล้วคิด 5 โรคตายเร็ว · onset ทันทีรุนแรงสุดตั้งแต่แรก → dissection/PE/pneumothorax · ค่อย ๆ มากขึ้นในหลายนาที → ischemia · ฉีกร้าวไปหลัง + BP แขนต่าง > 20 mmHg → dissection ห้าม antithrombotic",
+        "generates": [
+          "เจ็บอกฉีกร้าวหลัง BP แขนต่าง 40 mmHg → CTA aorta ห้าม aspirin",
+          "หอบ เจ็บเวลาหายใจ ขาบวมข้างเดียว → PE",
+          "แน่นอกขณะพัก 40 นาที เหงื่อแตก → ACS"
+        ],
+        "sourceIds": ["chest-pain-2021", "acc-aorta-2022"]
+      },
+      {
+        "id": "mi-definition",
+        "rule": "MI = troponin ขึ้นหรือลงโดยมีค่าอย่างน้อยหนึ่งค่าเกิน 99th percentile URL + หลักฐาน ischemia (อาการ, EKG ใหม่, Q wave, imaging, thrombus) · troponin สูงคงที่ไม่ขึ้นลง = chronic myocardial injury · troponin สูงจาก supply-demand (sepsis, tachyarrhythmia, anemia) = type 2 MI",
+        "generates": [
+          "Troponin 0 ชม. สูง 1 ชม. ขึ้นชัด + เจ็บอก → NSTEMI",
+          "CKD troponin สูงเท่าเดิมทุกครั้ง ไม่มีอาการ → chronic injury",
+          "Septic shock + AF rapid troponin ขึ้น → type 2 MI"
+        ],
+        "sourceIds": ["udmi-2018", "esc-acs-2023"]
+      },
+      {
+        "id": "stemi-clock",
+        "rule": "STEMI onset < 12 ชม. → reperfusion: primary PCI ถ้าจากการวินิจฉัยถึงเปิดเส้นได้ ≤ 120 นาที · ไม่ทัน → fibrinolysis ภายใน 10 นาทีหลังวินิจฉัย แล้วส่ง รพ. ที่ทำ PCI ทุกราย · 12–48 ชม. ทำ PCI ถ้ายังเจ็บ HF shock หรือ arrhythmia",
+        "generates": [
+          "Anterior STEMI รพ.ชุมชน ส่งต่อ 3 ชม. → fibrinolysis แล้วส่งต่อ",
+          "STEMI ที่ รพ.ศูนย์ cath lab พร้อม → primary PCI",
+          "STEMI onset 20 ชม. ยังเจ็บอยู่ → PCI"
+        ],
+        "sourceIds": ["esc-acs-2023"]
+      },
+      {
+        "id": "nste-timing",
+        "rule": "NSTE-ACS เลือกเวลา angiography ตาม risk: very high (shock/hemodynamic unstable, VT/VF, เจ็บดื้อยา, acute HF, mechanical complication, ST ขึ้นเป็นพัก) → immediate < 2 ชม. · high (NSTEMI ยืนยัน, ST-T เปลี่ยนแปลง, GRACE > 140) → early < 24 ชม. · ไม่ high → selective invasive ตาม non-invasive test",
+        "generates": [
+          "NSTEMI + cardiogenic shock → cath < 2 ชม.",
+          "NSTEMI troponin ขึ้นชัด stable → cath < 24 ชม.",
+          "เจ็บอกหาย troponin ปกติ 2 ครั้ง EKG ปกติ → non-invasive test"
+        ],
+        "sourceIds": ["esc-acs-2023"]
+      },
+      {
+        "id": "acs-drugs",
+        "rule": "ACS ทุกรายที่ตัด dissection แล้ว: aspirin loading → DAPT (P2Y12: ticagrelor/prasugrel ถ้าจะ PCI, clopidogrel ถ้าได้ fibrinolysis หรือเสี่ยงเลือดออก) + parenteral anticoagulant + high-intensity statin ทันที + beta-blocker เมื่อไม่มี HF/shock · nitrate บรรเทาอาการ ห้ามเมื่อ SBP < 90, RV infarct, PDE5 inhibitor",
+        "generates": [
+          "STEMI ได้ tenecteplase → clopidogrel (อายุ > 75 ไม่ loading)",
+          "NSTEMI จะทำ PCI → ticagrelor 180 mg",
+          "เคย stroke → ห้าม prasugrel"
+        ],
+        "sourceIds": ["esc-acs-2023", "acc-acs-2025"]
+      },
+      {
+        "id": "post-mi-clock",
+        "rule": "ภาวะแทรกซ้อนตามเวลา: 48 ชม.แรก VF/VT, AV block (inferior = nodal ชั่วคราว · anterior = infranodal) · วันที่ 3–5 mechanical (papillary rupture → acute MR, VSR → pansystolic murmur ใหม่ + shock, free wall rupture → tamponade/PEA) · สัปดาห์ LV thrombus/aneurysm · 2–10 สัปดาห์ Dressler",
+        "generates": [
+          "วันที่ 4 หลัง inferior MI หอบฉับพลัน pulmonary edema murmur ใหม่ → papillary muscle rupture",
+          "Pansystolic murmur ใหม่ + O₂ step-up ใน RV → VSR",
+          "หญิงสูงอายุ anterior MI ได้ lysis ช้า PEA ทันที → free wall rupture"
+        ],
+        "ruleOfThumb": true,
+        "sourceIds": ["esc-acs-2023"]
+      },
+      {
+        "id": "ccs-two-goals",
+        "rule": "Chronic coronary syndrome: angina ออกแรงหายใน 2–5 นาทีเมื่อพัก/อม nitrate · ประเมิน clinical likelihood → CCTA หรือ functional imaging · รักษา 2 เป้า: ป้องกันเหตุการณ์ (aspirin/clopidogrel + high-intensity statin LDL < 55 mg/dL + คุม risk factor) และคุมอาการ (beta-blocker หรือ CCB first-line + nitrate SL prn) · revascularization เมื่อดื้อยาหรือ anatomy เสี่ยง (left main, 3-vessel + EF ต่ำ/DM)",
+        "generates": [
+          "Stable angina ได้ aspirin + atorvastatin 40–80 + bisoprolol + ISDN SL prn",
+          "Left main stenosis → CABG",
+          "Angina รูปแบบเปลี่ยน/ขณะพัก → จัดการแบบ ACS"
+        ],
+        "sourceIds": ["esc-ccs-2024"]
+      }
+    ],
+    "winConditions": [
+      "ทำ EKG ใน 10 นาทีและวัด BP สองแขนก่อนให้ antithrombotic",
+      "เลือก PCI vs fibrinolysis ตามนาฬิกา 120 นาที",
+      "เลือกเวลา angiography ของ NSTE-ACS ตาม risk"
+    ],
+    "loseConditions": [
+      "ให้ aspirin/heparin ใน aortic dissection",
+      "รอผล troponin ก่อนส่ง reperfusion ใน STEMI",
+      "ให้ nitrate ในผู้ใช้ sildenafil หรือ RV infarct"
+    ],
+    "errata": [
+      { "id": "e-no-wait-troponin", "text": "STEMI ตัดสินจาก EKG + อาการ — ห้ามรอ troponin ก่อน reperfusion", "breaksRule": "mi-definition", "sourceIds": ["esc-acs-2023"] },
+      { "id": "e-troponin-not-mi", "text": "Troponin สูงไม่เท่ากับ ACS เสมอ: myocarditis, PE, sepsis, CKD, HF, tachyarrhythmia ทำให้สูงได้ ต้องดูการขึ้น-ลงและบริบท", "breaksRule": "mi-definition", "sourceIds": ["udmi-2018"] },
+      { "id": "e-lysis-transfer", "text": "Fibrinolysis ไม่ใช่จุดจบ: ทุกรายส่ง PCI center · ST ลด < 50% ที่ 60–90 นาที หรือยังเจ็บ → rescue PCI ทันที · สำเร็จ → angiography 2–24 ชม.", "breaksRule": "stemi-clock", "sourceIds": ["esc-acs-2023"] },
+      { "id": "e-lysis-elderly", "text": "Tenecteplase ในอายุ ≥ 75 ปีให้ครึ่งขนาด · clopidogrel ที่คู่ fibrinolysis อายุ > 75 ปีให้ 75 mg ไม่ loading 300 mg", "breaksRule": "acs-drugs", "sourceIds": ["esc-acs-2023"] },
+      { "id": "e-sk-repeat", "text": "Streptokinase เคยได้มาก่อนห้ามให้ซ้ำ (antibody) → ใช้ fibrin-specific agent", "breaksRule": "acs-drugs", "sourceIds": ["esc-acs-2023"] },
+      { "id": "e-nitrate-pde5", "text": "Nitrate ห้ามเมื่อใช้ PDE5 inhibitor (sildenafil ใน 24 ชม., tadalafil ใน 48 ชม.), SBP < 90 หรือ RV infarct", "breaksRule": "acs-drugs", "sourceIds": ["acc-acs-2025", "esc-acs-2023"] },
+      { "id": "e-dissection-mimic", "text": "Type A dissection อาจลามไปอุด RCA ทำ inferior STEMI — เจ็บฉีกร้าวหลัง/BP แขนต่าง/AR murmur ใหม่ต้อง CTA ก่อน antithrombotic", "breaksRule": "five-killers", "sourceIds": ["acc-aorta-2022"] },
+      { "id": "e-beta-shock", "text": "Beta-blocker IV ห้ามใน ACS ที่มี HF, low output, หรือเสี่ยง cardiogenic shock — เริ่ม oral เมื่อ stable", "breaksRule": "acs-drugs", "sourceIds": ["esc-acs-2023"] },
+      { "id": "e-ccs-unstable", "text": "Angina ใหม่ใน 2 เดือน, ถี่ขึ้น/นานขึ้น/แรงน้อยลง หรือขณะพัก > 20 นาที = ไม่ใช่ chronic แล้ว จัดการแบบ ACS · exertional syncope ต้องตัด severe AS ก่อน exercise test", "breaksRule": "ccs-two-goals", "sourceIds": ["esc-ccs-2024"] }
+    ],
+    "classification": [
+      {
+        "id": "col-cardiac",
+        "name": "Chest pain จากหัวใจ/หลอดเลือด",
+        "groups": [
+          { "id": "g-acs", "name": "ACS", "cardIds": ["stemi", "nstemi", "ua"] },
+          { "id": "g-ccs", "name": "Chronic coronary", "cardIds": ["stable-angina"] },
+          { "id": "g-vascular", "name": "Killer ที่ไม่ใช่ coronary", "cardIds": ["dissection", "pe", "pericarditis"] }
+        ]
+      },
+      {
+        "id": "col-post-mi",
+        "name": "Post-MI complication",
+        "hint": "ตามเวลา",
+        "groups": [
+          { "id": "g-early", "name": "48 ชม.แรก", "cardIds": ["rv-infarct"] },
+          { "id": "g-mechanical", "name": "วันที่ 3–5", "cardIds": ["papillary-rupture", "vsr"] },
+          { "id": "g-late", "name": "สัปดาห์", "cardIds": ["dressler"] }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "stemi",
+      "name": "STEMI",
+      "who": "ชายสูงอายุ HT DM DLP สูบบุหรี่",
+      "trigger": { "ruleId": "stemi-clock", "text": "Plaque แตก + thrombus อุดสนิท → transmural ischemia (time is myocardium)" },
+      "signature": "แน่นอกขณะพัก > 20 นาที ร้าวแขน/กราม เหงื่อแตก · ST ขึ้นตามเกณฑ์ 2 lead ติดกัน + reciprocal",
+      "lookAlikes": ["pericarditis", "dissection"],
+      "tells": [
+        { "vs": "pericarditis", "feature": "STEMI ST ขึ้นตาม territory มี reciprocal ไม่มี PR depression" },
+        { "vs": "dissection", "feature": "Dissection เจ็บฉีกร้าวหลังรุนแรงสุดทันที BP แขนต่าง" }
+      ],
+      "counter": "Aspirin เคี้ยว → primary PCI ≤ 120 นาที (หรือ lysis ใน 10 นาที) + P2Y12 + anticoagulant + statin",
+      "danger": "VF, cardiogenic shock, mechanical complication",
+      "memorize": [
+        { "id": "aspirin-load", "prompt": "Aspirin ใน ACS: loading และ maintenance", "fact": "Loading 150–300 mg oral (เคี้ยว) → 75–100 mg วันละครั้ง", "sourceId": "esc-acs-2023" },
+        { "id": "pci-120", "prompt": "STEMI: เลือก primary PCI เมื่อเวลาจากวินิจฉัยถึงเปิดเส้นไม่เกินเท่าไร · ถ้าไม่ทัน ให้ lysis ภายในกี่นาที", "fact": "≤ 120 นาที · ไม่ทันให้ fibrinolysis ภายใน 10 นาทีหลังวินิจฉัย", "sourceId": "esc-acs-2023" }
+      ],
+      "sourceIds": ["esc-acs-2023", "udmi-2018"]
+    },
+    {
+      "id": "nstemi",
+      "name": "NSTEMI",
+      "who": "ผู้สูงอายุ DM หญิง (อาการอาจไม่ typical)",
+      "trigger": { "ruleId": "nste-timing", "text": "Thrombus อุดไม่สนิท/ชั่วคราว → subendocardial necrosis" },
+      "signature": "แน่นอกขณะพัก EKG ST ลง/T หัวกลับ/ปกติ · hs-troponin ขึ้น-ลงเกิน 99th percentile",
+      "lookAlikes": ["ua"],
+      "tells": [
+        { "vs": "ua", "feature": "NSTEMI troponin ขึ้น · UA troponin ปกติ" }
+      ],
+      "counter": "DAPT + anticoagulant (enoxaparin/fondaparinux) + statin + beta-blocker · angiography ตาม risk (< 2 / < 24 ชม. / selective)",
+      "danger": "Progress เป็น STEMI · VT",
+      "memorize": [
+        { "id": "ticagrelor-dose", "prompt": "Ticagrelor และ prasugrel ขนาด loading/maintenance", "fact": "Ticagrelor 180 mg → 90 mg BID · prasugrel 60 mg → 10 mg OD (ห้ามถ้าเคย stroke/TIA)", "sourceId": "esc-acs-2023" }
+      ],
+      "sourceIds": ["esc-acs-2023"]
+    },
+    {
+      "id": "ua",
+      "name": "Unstable angina",
+      "who": "CAD เดิม angina เปลี่ยนรูปแบบ",
+      "trigger": { "ruleId": "mi-definition", "text": "Ischemia ขณะพักโดยไม่มี myocardial necrosis" },
+      "signature": "Angina ขณะพัก/ใหม่/crescendo · troponin ปกติ (hs-troponin ทำให้พบน้อยลง)",
+      "lookAlikes": ["nstemi", "stable-angina"],
+      "tells": [
+        { "vs": "nstemi", "feature": "Troponin ปกติซ้ำ 2 ครั้ง" },
+        { "vs": "stable-angina", "feature": "UA เกิดขณะพักหรือ pattern เปลี่ยน · stable เกิดที่ระดับแรงเดิม" }
+      ],
+      "counter": "จัดการแบบ NSTE-ACS ตาม risk",
+      "danger": "เป็น MI",
+      "memorize": [],
+      "sourceIds": ["esc-acs-2023"]
+    },
+    {
+      "id": "stable-angina",
+      "name": "Chronic coronary syndrome (stable angina)",
+      "who": "Risk factor CAD",
+      "trigger": { "ruleId": "ccs-two-goals", "text": "Stenosis > 70% ออกแรงแล้ว demand เกิน supply" },
+      "signature": "แน่นอกขณะออกแรงหรืออารมณ์ หายใน 2–5 นาทีเมื่อพักหรืออม nitrate pattern คงที่",
+      "lookAlikes": ["ua"],
+      "tells": [
+        { "vs": "ua", "feature": "Stable pattern คงที่ ไม่เกิดขณะพัก" }
+      ],
+      "counter": "Aspirin 75–100 mg + atorvastatin 40–80 mg (LDL < 55) + beta-blocker/CCB + ISDN SL prn · CCTA/functional test · revascularize เมื่อดื้อยาหรือ high-risk anatomy",
+      "danger": "เป็น ACS",
+      "memorize": [
+        { "id": "ldl-target", "prompt": "เป้า LDL-C ใน CAD (very high risk)", "fact": "< 55 mg/dL และลด ≥ 50% จากค่าเดิม", "sourceId": "esc-ccs-2024" }
+      ],
+      "sourceIds": ["esc-ccs-2024"]
+    },
+    {
+      "id": "dissection",
+      "name": "Acute aortic dissection",
+      "who": "HT ไม่คุม, Marfan, bicuspid AV, cocaine, ตั้งครรภ์",
+      "trigger": { "ruleId": "five-killers", "text": "Intima ฉีก เลือดเซาะในผนัง aorta" },
+      "signature": "เจ็บฉีกร้าวไปหลังรุนแรงสุดตั้งแต่แรก · BP แขนต่าง > 20 mmHg · pulse deficit · AR murmur ใหม่ · mediastinum กว้าง",
+      "lookAlikes": ["stemi"],
+      "tells": [
+        { "vs": "stemi", "feature": "Onset ทันทีรุนแรงสุด + pulse deficit + ฉีกไปหลัง" }
+      ],
+      "counter": "CTA aorta · IV beta-blocker (esmolol/labetalol) ก่อน vasodilator เป้า HR < 60 SBP < 120 · type A → ผ่าตัดด่วน · type B uncomplicated → ยา",
+      "danger": "ให้ antiplatelet/anticoagulant/lysis → เลือดออกถึงตาย · tamponade",
+      "memorize": [
+        { "id": "dissection-target", "prompt": "Acute aortic dissection เป้า HR และ SBP", "fact": "HR < 60 ครั้ง/นาที และ SBP < 120 mmHg โดยเริ่ม IV beta-blocker ก่อน", "sourceId": "acc-aorta-2022" }
+      ],
+      "sourceIds": ["acc-aorta-2022"]
+    },
+    {
+      "id": "pe",
+      "name": "Acute pulmonary embolism",
+      "who": "DVT, หลังผ่าตัด, นอนนาน, OCP, มะเร็ง",
+      "trigger": { "ruleId": "five-killers", "text": "ลิ่มเลือดอุด pulmonary artery → RV strain" },
+      "signature": "หอบเฉียบพลัน เจ็บอกเวลาหายใจ tachycardia SpO₂ ต่ำ ขาบวมข้างเดียว · EKG sinus tachy, RV strain, S1Q3T3",
+      "lookAlikes": ["stemi"],
+      "tells": [
+        { "vs": "stemi", "feature": "PE หอบเด่น + risk VTE + RV strain ไม่ใช่ territory" }
+      ],
+      "counter": "Wells/D-dimer → CTPA · anticoagulant · high-risk (shock) → systemic thrombolysis",
+      "danger": "Obstructive shock",
+      "memorize": [],
+      "sourceIds": ["esc-pe-2019"]
+    },
+    {
+      "id": "pericarditis",
+      "name": "Acute pericarditis",
+      "who": "หลังไวรัส, หลัง MI, uremia",
+      "trigger": { "ruleId": "five-killers", "text": "Pericardium อักเสบ" },
+      "signature": "เจ็บแปลบเวลาหายใจ นั่งโน้มตัวดีขึ้น friction rub · ST ขึ้นเว้า diffuse + PR depression",
+      "lookAlikes": ["stemi"],
+      "tells": [
+        { "vs": "stemi", "feature": "Diffuse ไม่ตาม territory ไม่มี reciprocal" }
+      ],
+      "counter": "NSAID/aspirin + colchicine 3 เดือน · echo หา effusion",
+      "danger": "Tamponade",
+      "memorize": [],
+      "sourceIds": ["esc-pericardial-2015"]
+    },
+    {
+      "id": "rv-infarct",
+      "name": "RV infarction (กับ inferior MI)",
+      "who": "Inferior STEMI จาก proximal RCA",
+      "trigger": { "ruleId": "post-mi-clock", "text": "RV ขาดเลือด → preload-dependent" },
+      "signature": "Hypotension + JVP สูง + ปอดใส · ST ขึ้น V4R ≥ 0.5 mm",
+      "lookAlikes": ["papillary-rupture"],
+      "tells": [
+        { "vs": "papillary-rupture", "feature": "RV infarct ปอดใส · papillary rupture pulmonary edema" }
+      ],
+      "counter": "IV fluid + reperfusion · ห้าม nitrate/morphine/diuretic",
+      "danger": "BP ตกหลัง nitrate",
+      "memorize": [],
+      "sourceIds": ["esc-acs-2023"]
+    },
+    {
+      "id": "papillary-rupture",
+      "name": "Papillary muscle rupture (acute MR)",
+      "who": "Inferior/posterior MI (posteromedial papillary มี blood supply เดียว)",
+      "trigger": { "ruleId": "post-mi-clock", "text": "Papillary muscle ตาย ฉีก → MR เฉียบพลัน" },
+      "signature": "วันที่ 3–5 pulmonary edema ฉับพลัน + shock · murmur อาจเบาหรือไม่ได้ยิน",
+      "lookAlikes": ["vsr", "rv-infarct"],
+      "tells": [
+        { "vs": "vsr", "feature": "Acute MR ปอดบวมน้ำเด่น · VSR มี O₂ step-up ใน RV" },
+        { "vs": "rv-infarct", "feature": "Acute MR มี pulmonary edema" }
+      ],
+      "counter": "Echo ด่วน · afterload reduction (nitroprusside) + IABP/MCS · ผ่าตัดฉุกเฉิน",
+      "danger": "เสียชีวิตเร็วถ้าไม่ผ่าตัด",
+      "memorize": [],
+      "sourceIds": ["esc-acs-2023"]
+    },
+    {
+      "id": "vsr",
+      "name": "Ventricular septal rupture",
+      "who": "Anterior MI (หรือ inferior) ครั้งแรก reperfusion ช้า",
+      "trigger": { "ruleId": "post-mi-clock", "text": "Septum ตายแตก → L-to-R shunt" },
+      "signature": "Pansystolic murmur ใหม่ดังที่ LSB + thrill + shock · O₂ step-up ระหว่าง RA กับ RV",
+      "lookAlikes": ["papillary-rupture"],
+      "tells": [
+        { "vs": "papillary-rupture", "feature": "VSR murmur ดังมี thrill · O₂ step-up" }
+      ],
+      "counter": "Echo · MCS · ผ่าตัด",
+      "danger": "Cardiogenic shock",
+      "memorize": [],
+      "sourceIds": ["esc-acs-2023"]
+    },
+    {
+      "id": "dressler",
+      "name": "Post-MI (Dressler) pericarditis",
+      "who": "หลัง MI 2–10 สัปดาห์",
+      "trigger": { "ruleId": "post-mi-clock", "text": "Autoimmune pericarditis" },
+      "signature": "ไข้ เจ็บอก pleuritic friction rub effusion",
+      "lookAlikes": ["pericarditis"],
+      "tells": [
+        { "vs": "pericarditis", "feature": "Dressler มีประวัติ MI ไม่กี่สัปดาห์ก่อน" }
+      ],
+      "counter": "Aspirin ขนาดต้านอักเสบ + colchicine · เลี่ยง NSAID อื่น/steroid ช่วงแรกหลัง MI",
+      "danger": "Tamponade",
+      "memorize": [],
+      "sourceIds": ["esc-pericardial-2015"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-arm-bp", "ifSee": "เจ็บอกฉีก + BP แขนต่าง/pulse deficit/AR murmur ใหม่", "think": "Aortic dissection → CTA ก่อนให้ aspirin/heparin", "strength": "rule" },
+    { "id": "x-pde5", "ifSee": "ACS + ใช้ sildenafil เมื่อวาน", "think": "ห้าม nitrate", "strength": "rule" },
+    { "id": "x-day4-edema", "ifSee": "วันที่ 3–5 หลัง MI pulmonary edema/shock ฉับพลัน", "think": "Mechanical complication → echo ด่วน", "strength": "rule" },
+    { "id": "x-community-lysis", "ifSee": "STEMI ที่ รพ.ชุมชน ส่งต่อเกิน 120 นาที", "think": "Fibrinolysis + clopidogrel แล้วส่งต่อทุกราย", "strength": "heuristic", "exception": "มีข้อห้าม lysis (เลือดออกในสมองเก่า, dissection, เลือดออก active) → ส่ง PCI แม้ช้า" },
+    { "id": "x-ast-pain-normal", "ifSee": "กดเจ็บที่ผนังอก", "think": "Chest wall pain", "strength": "heuristic", "exception": "กดเจ็บไม่ตัด ACS ในคนเสี่ยงสูง — ทำ EKG/troponin ก่อน" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-wait-trop", "pattern": "ตัวเลือก 'รอ troponin ก่อนส่ง PCI' ใน STEMI", "kill": "STEMI วินิจฉัยจาก EKG ส่ง reperfusion ทันที" },
+    { "id": "d-aspirin-dissection", "pattern": "ตัวเลือก aspirin/heparin ในเจ็บอกฉีกร้าวหลัง", "kill": "Dissection ห้าม antithrombotic" },
+    { "id": "d-prasugrel-stroke", "pattern": "ตัวเลือก prasugrel ในคนเคย stroke/TIA", "kill": "ห้าม prasugrel → ticagrelor/clopidogrel" },
+    { "id": "d-immediate-high", "pattern": "ตัวเลือก cath < 2 ชม. ใน NSTEMI stable", "kill": "< 2 ชม. สำหรับ very high risk · high risk < 24 ชม." }
+  ],
+  "trapPairs": [
+    { "id": "tp-stemi-dissection", "a": "stemi", "b": "dissection", "decider": "BP แขนต่าง/ฉีกไปหลัง/AR = dissection (ห้าม antithrombotic)" },
+    { "id": "tp-nstemi-ua", "a": "nstemi", "b": "ua", "decider": "Troponin ขึ้น-ลงเกิน 99th percentile = NSTEMI" },
+    { "id": "tp-mr-vsr", "a": "papillary-rupture", "b": "vsr", "decider": "Pulmonary edema เด่น murmur เบา = MR · murmur ดัง thrill + O₂ step-up = VSR" },
+    { "id": "tp-pericarditis-dressler", "a": "pericarditis", "b": "dressler", "decider": "มี MI 2–10 สัปดาห์ก่อน = Dressler (ใช้ aspirin)" }
+  ],
+  "games": {
+    "legality": [
+      {
+        "id": "lg-stemi-pci",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["stemi-clock"] },
+        "case": "ชาย 58 ปี แน่นอก 1 ชม. ST ขึ้น V1–V4 + ST ลง II III aVF · มาที่ รพ.ที่มี cath lab พร้อม BP 130/80",
+        "question": "ขั้นต่อไป?",
+        "options": [
+          { "id": "a", "label": "รอ hs-troponin 1 ชม." },
+          { "id": "b", "label": "Aspirin + P2Y12 + heparin → primary PCI" },
+          { "id": "c", "label": "Fibrinolysis ก่อนเสมอ" },
+          { "id": "d", "label": "Stress test" }
+        ],
+        "answer": "b",
+        "ruleIds": ["stemi-clock", "acs-drugs"],
+        "why": "STEMI + PCI ทันใน 120 นาที → primary PCI ไม่รอ troponin"
+      },
+      {
+        "id": "lg-community",
+        "targetSeconds": 45,
+        "difficulty": 1,
+        "basedOn": { "rules": ["stemi-clock"] },
+        "case": "Inferior STEMI onset 2 ชม. อยู่ รพ.ชุมชน ส่งต่อถึง cath lab ใช้ 3 ชม. ไม่มีข้อห้าม lysis",
+        "question": "ทางเลือกที่ดีที่สุด?",
+        "options": [
+          { "id": "a", "label": "Fibrinolysis ภายใน 10 นาที + clopidogrel แล้วส่งต่อ" },
+          { "id": "b", "label": "ส่งต่อไป PCI โดยไม่ให้อะไร" },
+          { "id": "c", "label": "Heparin อย่างเดียวรอดูอาการ" },
+          { "id": "d", "label": "ให้ lysis แล้วไม่ต้องส่งต่อ" }
+        ],
+        "answer": "a",
+        "ruleIds": ["stemi-clock"],
+        "why": "PCI ไม่ทัน 120 นาที → lysis เร็ว (clopidogrel คู่ lysis) และส่ง PCI center ทุกราย"
+      },
+      {
+        "id": "lg-nste-risk",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["nste-timing"] },
+        "case": "ชาย 62 ปี แน่นอก 40 นาทีตอนนี้หายแล้ว · ST ลด 1 mm V4–V6 · hs-troponin 0/1 ชม. ขึ้นชัด · GRACE 162 · BP 140/80 ไม่มี HF",
+        "question": "เวลาที่เหมาะสมในการทำ angiography?",
+        "options": [
+          { "id": "a", "label": "ทันที < 2 ชม." },
+          { "id": "b", "label": "Early invasive < 24 ชม." },
+          { "id": "c", "label": "Selective ตาม stress test" },
+          { "id": "d", "label": "ไม่ต้องทำ" }
+        ],
+        "answer": "b",
+        "ruleIds": ["nste-timing"],
+        "why": "NSTEMI + GRACE > 140 = high risk → < 24 ชม. · < 2 ชม. สำหรับ very high (shock, VT/VF, เจ็บดื้อยา, HF)"
+      },
+      {
+        "id": "lg-dissection",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["five-killers"], "errata": ["e-dissection-mimic"], "trapPairs": ["tp-stemi-dissection"] },
+        "case": "ชาย 60 ปี HT เจ็บอกฉีกร้าวไปหลังทันที BP ขวา 180/100 ซ้าย 140/80 · EKG ไม่มี ST ขึ้น",
+        "question": "ข้อใดห้ามทำ?",
+        "options": [
+          { "id": "a", "label": "CTA aorta" },
+          { "id": "b", "label": "Esmolol IV" },
+          { "id": "c", "label": "Aspirin 300 mg" },
+          { "id": "d", "label": "Bedside echo" }
+        ],
+        "answer": "c",
+        "ruleIds": ["five-killers"],
+        "why": "สงสัย dissection ห้าม antithrombotic · beta-blocker IV เป้า HR < 60 SBP < 120"
+      },
+      {
+        "id": "lg-rescue",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["stemi-clock"], "errata": ["e-lysis-transfer"] },
+        "case": "Anterior STEMI ได้ streptokinase ที่ รพ.ชุมชน 90 นาทีต่อมายังแน่นอก ST ลดจาก 3 mm เหลือ 2.5 mm",
+        "question": "แปลผลและทำอะไร?",
+        "options": [
+          { "id": "a", "label": "Reperfusion สำเร็จ angiography ภายใน 24 ชม." },
+          { "id": "b", "label": "ล้มเหลว (ST ลด < 50%) → rescue PCI ทันที" },
+          { "id": "c", "label": "ให้ streptokinase ซ้ำ" },
+          { "id": "d", "label": "รอ 24 ชม. ค่อยประเมิน" }
+        ],
+        "answer": "b",
+        "ruleIds": ["stemi-clock"],
+        "why": "ST ลด < 50% + ยังเจ็บที่ 60–90 นาที = failed lysis → rescue PCI · SK ห้ามซ้ำ"
+      },
+      {
+        "id": "lg-mech",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["post-mi-clock"], "trapPairs": ["tp-mr-vsr"] },
+        "case": "วันที่ 4 หลัง inferoposterior MI หอบฉับพลัน crepitation ทั้งสองปอด BP 80/50 murmur systolic เบาที่ apex · right heart cath ไม่มี O₂ step-up",
+        "question": "การวินิจฉัย?",
+        "options": [
+          { "id": "a", "label": "Ventricular septal rupture" },
+          { "id": "b", "label": "Papillary muscle rupture (acute MR)" },
+          { "id": "c", "label": "Dressler syndrome" },
+          { "id": "d", "label": "RV infarction" }
+        ],
+        "answer": "b",
+        "ruleIds": ["post-mi-clock"],
+        "why": "Inferoposterior MI + pulmonary edema + murmur เบา + ไม่มี step-up = papillary rupture · VSR มี step-up · RV infarct ปอดใส"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-chest-10",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["five-killers"] },
+        "stem": "A 55-year-old man arrives at the emergency department with acute chest pain. Within what time should a 12-lead ECG be obtained and interpreted?",
+        "options": [
+          { "key": "A", "text": "5 minutes", "why": "Not the standard target" },
+          { "key": "B", "text": "10 minutes" },
+          { "key": "C", "text": "30 minutes", "why": "Too slow for STEMI detection" },
+          { "key": "D", "text": "60 minutes", "why": "Too slow" },
+          { "key": "E", "text": "After troponin returns", "why": "ECG is never delayed for biomarkers" }
+        ],
+        "answer": "B",
+        "tell": "Door-to-ECG 10 นาที",
+        "explanation": "EKG ภายใน 10 นาทีของการมาถึง"
+      },
+      {
+        "id": "mcq-p2y12-lysis",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["acs-drugs"], "errata": ["e-lysis-elderly"] },
+        "stem": "A 68-year-old woman with STEMI receives tenecteplase because PCI is not available within 120 minutes. Which P2Y12 inhibitor is recommended with fibrinolysis?",
+        "options": [
+          { "key": "A", "text": "Ticagrelor 180 mg", "why": "Not established with fibrinolysis in the acute setting" },
+          { "key": "B", "text": "Prasugrel 60 mg", "why": "Not studied with fibrinolysis" },
+          { "key": "C", "text": "Clopidogrel 300 mg" },
+          { "key": "D", "text": "Cangrelor infusion", "why": "Used during PCI" },
+          { "key": "E", "text": "No P2Y12 inhibitor", "why": "DAPT reduces events after lysis" }
+        ],
+        "answer": "C",
+        "tell": "Lysis คู่ clopidogrel (> 75 ปี 75 mg)",
+        "explanation": "Clopidogrel เป็นตัวเดียวที่มีข้อมูลคู่ fibrinolysis"
+      },
+      {
+        "id": "mcq-ccs",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["ccs-two-goals"] },
+        "stem": "A 60-year-old man has exertional chest tightness relieved by rest within 3 minutes for 6 months, unchanged pattern. Which drug combination both prevents events and controls symptoms as first line?",
+        "options": [
+          { "key": "A", "text": "Aspirin, high-intensity statin, beta-blocker, sublingual nitrate PRN" },
+          { "key": "B", "text": "Long-acting nitrate alone", "why": "No event prevention" },
+          { "key": "C", "text": "Ranolazine alone", "why": "Second-line symptom drug only" },
+          { "key": "D", "text": "Warfarin and statin", "why": "Anticoagulant not indicated" },
+          { "key": "E", "text": "DAPT for life without statin", "why": "Statin is essential; DAPT not routine in CCS" }
+        ],
+        "answer": "A",
+        "tell": "CCS = ป้องกัน (aspirin + statin) + คุมอาการ (BB/CCB + nitrate prn)",
+        "explanation": "ESC CCS 2024"
+      },
+      {
+        "id": "mcq-pde5",
+        "targetSeconds": 60,
+        "difficulty": 3,
+        "basedOn": { "rules": ["acs-drugs"], "errata": ["e-nitrate-pde5"] },
+        "stem": "A 56-year-old man with NSTE-ACS has ongoing chest pain, BP 135/80. He took sildenafil 10 hours ago. Which therapy should be avoided?",
+        "options": [
+          { "key": "A", "text": "Aspirin", "why": "Indicated" },
+          { "key": "B", "text": "Sublingual nitroglycerin" },
+          { "key": "C", "text": "Enoxaparin", "why": "Indicated anticoagulant" },
+          { "key": "D", "text": "Atorvastatin 80 mg", "why": "Indicated" },
+          { "key": "E", "text": "Oral metoprolol", "why": "Reasonable without HF or shock" }
+        ],
+        "answer": "B",
+        "tell": "Sildenafil < 24 ชม. → ห้าม nitrate",
+        "explanation": "PDE5 inhibitor + nitrate → hypotension รุนแรง"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-ekg10", "targetSeconds": 10, "difficulty": 1, "basedOn": { "rules": ["five-killers"] }, "prompt": "Door-to-EKG", "answer": "≤ 10 นาที", "sourceId": "esc-acs-2023" },
+      { "id": "sr-pci120", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["stemi-clock"] }, "prompt": "STEMI: เกณฑ์เวลา PCI vs lysis", "answer": "PCI ได้ ≤ 120 นาทีจากวินิจฉัย ไม่ทัน → lysis ใน 10 นาที", "sourceId": "esc-acs-2023" },
+      { "id": "sr-nste", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["nste-timing"] }, "prompt": "NSTE-ACS: very high / high risk → angiography ภายใน", "answer": "Very high < 2 ชม. · high < 24 ชม.", "sourceId": "esc-acs-2023" },
+      { "id": "sr-rescue", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["stemi-clock"], "errata": ["e-lysis-transfer"] }, "prompt": "Failed lysis คือ", "answer": "ST ลด < 50% ใน lead ที่ขึ้นมากสุดที่ 60–90 นาที (หรือยังเจ็บ) → rescue PCI", "sourceId": "esc-acs-2023" },
+      { "id": "sr-dissection", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["five-killers"] }, "prompt": "Dissection: เป้า HR/SBP", "answer": "HR < 60 · SBP < 120", "sourceId": "acc-aorta-2022" },
+      { "id": "sr-tnk-elderly", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["acs-drugs"], "errata": ["e-lysis-elderly"] }, "prompt": "Tenecteplase อายุ ≥ 75 ปี", "answer": "ครึ่งขนาด", "sourceId": "esc-acs-2023" },
+      { "id": "sr-ldl", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["ccs-two-goals"], "errata": ["e-ccs-unstable"] }, "prompt": "เป้า LDL หลัง ACS/CCS", "answer": "< 55 mg/dL + ลด ≥ 50%", "sourceId": "esc-acs-2023" }
+    ]
+  }
+}

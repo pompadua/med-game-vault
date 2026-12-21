@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "id": "nephro-abg-acid-base",
+    "title": "ABG Board: Oxygenation, A-a gradient และ acid-base 5 ขั้น",
+    "subject": "nephro",
+    "rotation": "med",
+    "tags": ["acid-base", "electrolytes", "physiology", "emergency", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-21",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "sp-abg", "title": "Arterial Blood Gas Analysis: Fundamentals, Interpretation, and Clinical Utility. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK536919/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-aa-gradient", "title": "Physiology, Alveolar to Arterial Oxygen Gradient. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK545153/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-hypoxemia", "title": "Hypoxia and Hypoxemia. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482316/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-ag-ma", "title": "Anion Gap and Non-Anion Gap Metabolic Acidosis. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-acid-base", "title": "Physiology, Acid Base Balance. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-met-alk", "title": "Metabolic Alkalosis. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-resp-acidosis", "title": "Respiratory Acidosis. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482430/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "sp-pco2", "title": "Partial Pressure of Carbon Dioxide. StatPearls (NCBI Bookshelf)", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551648/", "type": "statpearls", "accessedAt": "2026-12-21" },
+      { "id": "berlin-ards-2012", "title": "ARDS Definition Task Force (Ranieri VM et al.). Acute respiratory distress syndrome: the Berlin Definition. JAMA 2012;307(23):2526-33", "url": "https://pubmed.ncbi.nlm.nih.gov/22797452/", "type": "article", "accessedAt": "2026-12-21" },
+      { "id": "kitabchi-2009", "title": "Kitabchi AE et al. Hyperglycemic crises in adult patients with diabetes (ADA consensus). Diabetes Care 2009;32(7):1335-43", "url": "https://pubmed.ncbi.nlm.nih.gov/19564476/", "type": "guideline", "accessedAt": "2026-12-21" }
+    ]
+  },
+  "rulebook": {
+    "board": "ABG ตอบ 3 คำถาม: เลือดได้ O₂ พอไหม (PaO₂, A-a gradient, P/F) · ระบาย CO₂ พอไหม (PaCO₂) · กรดหรือด่าง (pH, HCO₃) แล้วอ่าน acid-base 5 ขั้น pH → primary → compensation → anion gap → delta ถ้าค่าไม่ตรงสูตรคือมีโรคที่สองซ่อนอยู่",
+    "pieces": [
+      { "id": "ph", "name": "pH", "role": "ผลรวมของ HCO₃ (ไต) กับ CO₂ (ปอด)" },
+      { "id": "paco2", "name": "PaCO₂", "role": "ventilation ล้วน ๆ · ฐาน 40" },
+      { "id": "hco3", "name": "HCO₃", "role": "ด่างที่ไตคุม · ฐาน 24 (ใช้ค่าจาก electrolyte เวลาเดียวกัน)" },
+      { "id": "pao2", "name": "PaO₂ / A-a gradient / P/F", "role": "oxygenation และบอกว่าปัญหาอยู่ที่ปอดหรือไม่" },
+      { "id": "ag", "name": "Anion gap + delta ratio", "role": "กรดเพิ่มหรือเสีย HCO₃ และหาโรคซ่อน" }
+    ],
+    "coreRules": [
+      {
+        "id": "abg-validity",
+        "rule": "เช็กว่าเป็นเลือดแดงจริงก่อนแปลผล: SpO₂ ขณะเจาะควรใกล้ SaO₂ ใน ABG · ที่ room air PaO₂ สูงเกิน PAO₂ ไม่ได้ (PAO₂ ≈ 150 − PaCO₂/0.8) ดังนั้น PaO₂ + PaCO₂ ไม่ควรเกินราว 150 ถ้าเกิน = ฟองอากาศปนหรือผิดพลาด",
+        "generates": [
+          "Room air PaO₂ 120 + PaCO₂ 40 → ค่าไม่น่าเชื่อ เจาะซ้ำ",
+          "SpO₂ 98% แต่ ABG SaO₂ 70% → อาจได้เลือดดำ",
+          "HCO₃ ใน ABG เป็นค่าคำนวณ ไม่ใช่ค่าที่วัดตรง"
+        ],
+        "ruleOfThumb": true,
+        "sourceIds": ["sp-abg", "sp-aa-gradient"]
+      },
+      {
+        "id": "oxygenation-aa",
+        "rule": "Oxygenation: ที่ room air ใช้ PaO₂ + A-a gradient (PAO₂ − PaO₂ เทียบค่าปกติราว อายุ/4 + 4) · ได้ O₂ อยู่ใช้ P/F ratio (< 300 = gas exchange ผิดปกติ) · hypoxemia + A-a กว้าง = ปัญหาที่ปอด (V/Q mismatch, shunt, diffusion) · hypoxemia + A-a ปกติ = hypoventilation (PaCO₂ สูง) หรือ O₂ ในอากาศต่ำ",
+        "generates": [
+          "Opioid overdose: PaO₂ ต่ำ PaCO₂ สูง A-a ปกติ → hypoventilation",
+          "Pneumonia/PE/pulmonary edema: A-a กว้าง",
+          "FiO₂ 0.5 PaO₂ 100 → P/F 200 = ผิดปกติชัด",
+          "อายุ 40 ปี A-a ปกติไม่เกินราว 14 mmHg"
+        ],
+        "sourceIds": ["sp-aa-gradient", "sp-hypoxemia", "berlin-ards-2012"]
+      },
+      {
+        "id": "primary-direction",
+        "rule": "หา primary จากตัวที่เปลี่ยน 'ไปทางเดียวกับ pH': pH ต่ำ + HCO₃ ต่ำ = metabolic acidosis · pH ต่ำ + PaCO₂ สูง = respiratory acidosis · pH สูง + HCO₃ สูง = metabolic alkalosis · pH สูง + PaCO₂ ต่ำ = respiratory alkalosis",
+        "generates": [
+          "pH 7.20 HCO₃ 8 PaCO₂ 20 → primary metabolic acidosis",
+          "pH 7.30 PaCO₂ 70 HCO₃ 33 → primary respiratory acidosis",
+          "pH 7.62 PaCO₂ 20 → primary respiratory alkalosis"
+        ],
+        "sourceIds": ["sp-abg", "sp-acid-base"]
+      },
+      {
+        "id": "compensation-formula",
+        "rule": "ร่างกายชดเชยด้วยอีกฝั่ง 'ในทิศเดียวกัน' แต่ไม่เกินจนกลับปกติ: metabolic acidosis → Winter PaCO₂ = 1.5 × HCO₃ + 8 ± 2 · metabolic alkalosis → PaCO₂ ≈ 0.7 × HCO₃ + 20 ± 5 · respiratory acidosis → HCO₃ ↑ 1 (acute) / 4 (chronic) ต่อ PaCO₂ ↑ 10 · respiratory alkalosis → HCO₃ ↓ 2 (acute) / 4–5 (chronic) ต่อ PaCO₂ ↓ 10 · ค่าจริงหลุดจากที่คาด = มี disorder ที่สอง",
+        "generates": [
+          "MA HCO₃ 10 คาด PaCO₂ 23 ± 2 แต่ได้ 60 → ร่วม respiratory acidosis",
+          "PaCO₂ จริงต่ำกว่า Winter → ร่วม respiratory alkalosis",
+          "PaCO₂ 70 จาก 40: acute คาด HCO₃ 27 · chronic คาด 36 · ได้ 33 → acute on chronic"
+        ],
+        "sourceIds": ["sp-ag-ma", "sp-acid-base", "sp-met-alk", "sp-resp-acidosis", "sp-pco2"]
+      },
+      {
+        "id": "anion-gap",
+        "rule": "Metabolic acidosis ทุกรายคิด AG = Na − Cl − HCO₃ (ปกติราว 8–12) และแก้ albumin: AG + 2.5 × (4 − albumin) · AG กว้าง = มีกรดแปลกปลอมเพิ่ม (ketone, lactate, uremia, toxic alcohol, salicylate) · AG ปกติ = เสีย HCO₃ (diarrhea, RTA) → แยกด้วย urine AG (Na + K − Cl): ลบ = GI loss · บวก = RTA",
+        "generates": [
+          "pH 7.10 HCO₃ 6 Na 135 Cl 98 → AG 31 = high AG MA",
+          "Diarrhea: Cl สูง AG ปกติ urine AG ลบ",
+          "AG วัดได้ 10 albumin 2 → corrected AG 15"
+        ],
+        "sourceIds": ["sp-ag-ma"]
+      },
+      {
+        "id": "delta-ratio",
+        "rule": "เมื่อ AG กว้างให้คิด delta ratio = (AG − 12)/(24 − HCO₃): < 1 = มี normal AG MA ซ้อน · 1–2 = high AG MA ล้วน · > 2 = มี metabolic alkalosis ซ้อน (HCO₃ ลดน้อยกว่ากรดที่เพิ่ม)",
+        "generates": [
+          "AG 32 HCO₃ 8 → delta 1.25 = pure",
+          "Delta 2.5 ใน DKA ที่อาเจียนมาก → ร่วม metabolic alkalosis",
+          "Delta 0.6 → ร่วม normal AG MA"
+        ],
+        "sourceIds": ["sp-ag-ma"]
+      },
+      {
+        "id": "alkalosis-urine-cl",
+        "rule": "Metabolic alkalosis แยกด้วย urine Cl: < 20 mEq/L = saline-responsive (อาเจียน, NG suction, เคยใช้ diuretic) → 0.9% NaCl + KCl · > 20 = saline-resistant (hyperaldosteronism, Cushing, Bartter/Gitelman, ยังใช้ diuretic อยู่)",
+        "generates": [
+          "อาเจียนมาก Cl ต่ำ K ต่ำ urine Cl 10 → saline-responsive",
+          "HT ดื้อยา + K ต่ำ + urine Cl สูง ไม่ขาดน้ำ → primary hyperaldosteronism"
+        ],
+        "ruleOfThumb": true,
+        "sourceIds": ["sp-met-alk"]
+      }
+    ],
+    "winConditions": [
+      "อ่าน ABG ครบ: validity → oxygenation → ventilation → pH/primary → compensation → AG (แก้ albumin) → delta",
+      "บอก disorder ซ้อน (mixed) ได้จากค่าที่หลุดสูตร",
+      "เลือก test ยืนยันของแต่ละกิ่งได้: ketone, lactate, BUN/Cr, osmolar gap, urine AG, urine Cl"
+    ],
+    "loseConditions": [
+      "ข้าม albumin แล้วเรียก AG ปกติ",
+      "เห็น pH ปกติแล้วสรุปว่าไม่มี acid-base disorder",
+      "ใส่ hyperventilation ว่าเป็น anxiety ทั้งที่ SpO₂ ต่ำหรือ A-a กว้าง"
+    ],
+    "errata": [
+      { "id": "e-normal-ph-mixed", "text": "pH ปกติแต่ HCO₃ และ PaCO₂ ผิดปกติ = mixed disorder (การชดเชยไม่ทำให้ pH กลับปกติพอดี)", "breaksRule": "primary-direction", "sourceIds": ["sp-acid-base"] },
+      { "id": "e-albumin-hides-ag", "text": "Albumin ต่ำทำให้ AG ดูปกติทั้งที่มีกรดเพิ่ม (albumin ลด 1 g/dL ทำ AG ลดราว 2.5) — ต้องแก้ทุกครั้ง", "breaksRule": "anion-gap", "sourceIds": ["sp-ag-ma"] },
+      { "id": "e-shunt-no-o2", "text": "Shunt (ARDS, consolidation ทั้งกลีบ, intracardiac shunt): ให้ O₂ 100% แล้ว PaO₂ แทบไม่ขึ้น ต่างจาก V/Q mismatch ที่ตอบสนองต่อ O₂", "breaksRule": "oxygenation-aa", "sourceIds": ["sp-hypoxemia"] },
+      { "id": "e-mehb-spo2", "text": "Methemoglobinemia: SpO₂ ต่ำ (ราว 85%) ทั้งที่ PaO₂ ปกติหรือสูง · CO poisoning: SpO₂ ปกติหลอกทั้งที่ O₂ content ต่ำ — SpO₂ ไม่ตรงกับ PaO₂ ไม่ได้แปลว่าเจาะผิดเสมอ", "breaksRule": "abg-validity", "sourceIds": ["sp-abg"] },
+      { "id": "e-diuretic-urine-cl", "text": "Diuretic-induced alkalosis: ขณะยังได้ยา urine Cl สูง (ดูเหมือน saline-resistant) · หยุดยาแล้ว urine Cl ต่ำ", "breaksRule": "alkalosis-urine-cl", "sourceIds": ["sp-met-alk"] },
+      { "id": "e-swu-alk-formula", "text": "ชีทบรรยาย มศว ใช้สูตร metabolic alkalosis PaCO₂ = 0.9 × HCO₃ + 12 ± 3 ต่างจากตำรา (0.7 × HCO₃ + 20 ± 5) — ยังหาแหล่งตีพิมพ์ของสูตร 0.9 ไม่พบ ใช้ตอบข้อสอบของคณะถ้าโจทย์อ้างสูตรนี้ ค่าที่ได้ใกล้กันในช่วง HCO₃ 28–34", "breaksRule": "compensation-formula", "ruleOfThumb": true },
+      { "id": "e-chronic-co2-o2", "text": "Chronic CO₂ retainer (COPD): ให้ O₂ แบบ controlled เป้า SpO₂ 88–92% ไม่ใช่ให้ 100% — O₂ มากเกินทำให้ CO₂ คั่งเพิ่ม", "breaksRule": "oxygenation-aa", "sourceIds": ["sp-resp-acidosis"] }
+    ],
+    "classification": [
+      {
+        "id": "col-metabolic",
+        "name": "Metabolic (HCO₃ เปลี่ยนก่อน)",
+        "groups": [
+          { "id": "g-hagma", "name": "High AG MA", "hint": "กรดเพิ่ม", "cardIds": ["dka", "lactic", "uremic", "methanol"] },
+          { "id": "g-nagma", "name": "Normal AG MA", "hint": "เสีย HCO₃ → urine AG", "cardIds": ["diarrhea", "rta"] },
+          { "id": "g-malk", "name": "Metabolic alkalosis", "hint": "urine Cl", "cardIds": ["vomiting", "hyperaldo"] }
+        ]
+      },
+      {
+        "id": "col-respiratory",
+        "name": "Respiratory (PaCO₂ เปลี่ยนก่อน)",
+        "groups": [
+          { "id": "g-racid", "name": "Respiratory acidosis", "hint": "PaCO₂ > 45", "cardIds": ["copd", "opioid"] },
+          { "id": "g-ralk", "name": "Respiratory alkalosis", "hint": "PaCO₂ < 35 → ดู A-a", "cardIds": ["anxiety-hv", "pe"] }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "dka",
+      "name": "Diabetic ketoacidosis",
+      "who": "T1DM หรือ T2DM ขาดยา/ติดเชื้อ",
+      "trigger": { "ruleId": "anion-gap", "text": "Insulin ขาด → ketone สะสม = กรดเพิ่ม AG กว้าง" },
+      "signature": "Kussmaul breathing · กลิ่นผลไม้ · ขาดน้ำ ปวดท้อง อาเจียน · glucose สูง serum ketone บวก AG กว้าง",
+      "lookAlikes": ["lactic", "methanol"],
+      "tells": [
+        { "vs": "lactic", "feature": "DKA = ketone บวก + glucose สูง · lactic = lactate สูง ไม่มี ketonemia เด่น" },
+        { "vs": "methanol", "feature": "DKA glucose/ketone สูง · methanol มี osmolar gap สูง + ตามัว ไม่มี ketosis เด่น" }
+      ],
+      "counter": "0.9% NaCl → เช็ก K ก่อนเริ่ม insulin infusion → หา trigger",
+      "danger": "K ตกเมื่อให้ insulin → arrhythmia · cerebral edema · hypoglycemia",
+      "memorize": [
+        { "id": "dka-criteria", "prompt": "เกณฑ์ DKA (ADA 2009): glucose, pH, HCO₃", "fact": "Glucose > 250 mg/dL · pH ≤ 7.30 · HCO₃ ≤ 18 mEq/L · ketone บวก · AG กว้าง", "sourceId": "kitabchi-2009" },
+        { "id": "dka-k-insulin", "prompt": "DKA: K ต่ำกว่าเท่าไรต้องเลื่อน insulin และให้ K ก่อน (ADA 2009)", "fact": "K < 3.3 mEq/L → ให้ K ก่อน ยังไม่เริ่ม insulin", "sourceId": "kitabchi-2009" }
+      ],
+      "sourceIds": ["kitabchi-2009", "sp-ag-ma"]
+    },
+    {
+      "id": "lactic",
+      "name": "Lactic acidosis",
+      "who": "Shock, sepsis, ischemic bowel, ชัก (type A) · Metformin, ตับวาย (type B)",
+      "trigger": { "ruleId": "anion-gap", "text": "Tissue hypoperfusion → anaerobic metabolism → lactate" },
+      "signature": "AG กว้าง + lactate สูง + BP ต่ำ ปลายมือเย็น",
+      "lookAlikes": ["dka"],
+      "tells": [
+        { "vs": "dka", "feature": "Lactic: lactate สูง ketone ไม่เด่น บริบท shock/sepsis" }
+      ],
+      "counter": "แก้ perfusion (fluid, vasopressor, source control) · หยุด Metformin",
+      "danger": "Ischemic bowel ที่ตรวจท้องได้น้อย — lactate สูงไม่ทราบสาเหตุให้คิดถึง",
+      "memorize": [],
+      "sourceIds": ["sp-ag-ma"]
+    },
+    {
+      "id": "uremic",
+      "name": "Uremic acidosis",
+      "who": "AKI หรือ CKD ระยะท้าย",
+      "trigger": { "ruleId": "anion-gap", "text": "ไตขับ sulfate/phosphate ไม่ได้" },
+      "signature": "AG กว้าง + BUN/Cr สูง · ซึม บวม อาจมี pericardial rub",
+      "lookAlikes": ["lactic"],
+      "tells": [
+        { "vs": "lactic", "feature": "Uremic: BUN/Cr สูงมาก lactate ไม่สูง" }
+      ],
+      "counter": "แก้ต้นเหตุ AKI · pH ต่ำมาก/K สูง/น้ำเกิน → dialysis",
+      "danger": "Hyperkalemia ร่วม",
+      "memorize": [],
+      "sourceIds": ["sp-ag-ma"]
+    },
+    {
+      "id": "methanol",
+      "name": "Methanol (toxic alcohol) poisoning",
+      "who": "ดื่มเหล้าเถื่อน ป่วยพร้อมกันหลายคน",
+      "trigger": { "ruleId": "anion-gap", "text": "Methanol → formic acid (พิษต่อ optic nerve)" },
+      "signature": "ตามัว ซึม · AG กว้างมาก + osmolar gap สูง",
+      "lookAlikes": ["dka"],
+      "tells": [
+        { "vs": "dka", "feature": "Methanol: osmolar gap สูง + อาการทางตา glucose ไม่สูง" }
+      ],
+      "counter": "Fomepizole (หรือ ethanol) + hemodialysis",
+      "danger": "ตาบอดถาวร เสียชีวิต — เริ่มรักษาเมื่อสงสัย ไม่ต้องรอ level",
+      "memorize": [],
+      "sourceIds": ["sp-ag-ma"]
+    },
+    {
+      "id": "diarrhea",
+      "name": "Diarrhea (normal AG MA)",
+      "who": "ท้องร่วงเป็นน้ำ, ileostomy, laxative",
+      "trigger": { "ruleId": "anion-gap", "text": "เสีย HCO₃ ทางอุจจาระ ไตยังขับ NH₄⁺ ได้" },
+      "signature": "Hyperchloremic MA · K ต่ำ · urine AG ลบ",
+      "lookAlikes": ["rta"],
+      "tells": [
+        { "vs": "rta", "feature": "Urine AG ลบ (ไตขับ NH₄Cl ได้) = diarrhea · บวก = RTA" }
+      ],
+      "counter": "Fluid (Ringer lactate) + แก้ K",
+      "danger": "Hypokalemia รุนแรง · ให้ bicarbonate ก่อนแก้ K ทำ K ตกต่อ",
+      "memorize": [],
+      "sourceIds": ["sp-ag-ma"]
+    },
+    {
+      "id": "rta",
+      "name": "Renal tubular acidosis",
+      "who": "นิ่วไต, Sjögren, ยา (Amphotericin B, Tenofovir)",
+      "trigger": { "ruleId": "anion-gap", "text": "ไตขับ acid ไม่ได้ (distal) หรือดูด HCO₃ กลับไม่ได้ (proximal)" },
+      "signature": "Normal AG MA · urine AG บวก · distal RTA urine pH > 5.5 · K ต่ำ อ่อนแรง",
+      "lookAlikes": ["diarrhea"],
+      "tells": [
+        { "vs": "diarrhea", "feature": "RTA urine AG บวก ไม่มีประวัติท้องร่วง" }
+      ],
+      "counter": "Oral alkali (sodium bicarbonate หรือ potassium citrate) · ส่ง nephrologist",
+      "danger": "Hypokalemic paralysis, nephrocalcinosis",
+      "memorize": [],
+      "sourceIds": ["sp-ag-ma"]
+    },
+    {
+      "id": "vomiting",
+      "name": "Vomiting / NG suction (saline-responsive alkalosis)",
+      "who": "อาเจียนมาก, gastric outlet obstruction, NG suction",
+      "trigger": { "ruleId": "alkalosis-urine-cl", "text": "เสีย HCl + volume ลด → ไตเก็บ HCO₃" },
+      "signature": "Metabolic alkalosis + Cl ต่ำ + K ต่ำ + ขาดน้ำ · urine Cl < 20",
+      "lookAlikes": ["hyperaldo"],
+      "tells": [
+        { "vs": "hyperaldo", "feature": "Vomiting ขาดน้ำ urine Cl ต่ำ · hyperaldo volume ไม่ขาด HT urine Cl สูง" }
+      ],
+      "counter": "0.9% NaCl + KCl · รักษาสาเหตุของการอาเจียน",
+      "danger": "Hypokalemia → arrhythmia",
+      "memorize": [],
+      "sourceIds": ["sp-met-alk"]
+    },
+    {
+      "id": "hyperaldo",
+      "name": "Primary hyperaldosteronism",
+      "who": "HT ดื้อยา + K ต่ำ",
+      "trigger": { "ruleId": "alkalosis-urine-cl", "text": "Aldosterone สูง → เก็บ Na ขับ K และ H⁺" },
+      "signature": "Metabolic alkalosis + K ต่ำ + HT · volume ไม่ขาด · urine Cl > 20",
+      "lookAlikes": ["vomiting"],
+      "tells": [
+        { "vs": "vomiting", "feature": "Hyperaldo: HT + urine Cl สูง ให้ NaCl ไม่ดีขึ้น" }
+      ],
+      "counter": "Aldosterone/renin ratio · spironolactone หรือผ่าตัด adenoma",
+      "danger": "Hypokalemia, stroke จาก HT",
+      "memorize": [],
+      "sourceIds": ["sp-met-alk"]
+    },
+    {
+      "id": "copd",
+      "name": "COPD exacerbation (respiratory acidosis)",
+      "who": "สูบบุหรี่ CO₂ คั่งเรื้อรัง",
+      "trigger": { "ruleId": "compensation-formula", "text": "Ventilation ไม่พอ → CO₂ คั่ง · เรื้อรังไตเก็บ HCO₃" },
+      "signature": "PaCO₂ สูง + HCO₃ สูงแบบ chronic · ซึม asterixis wheeze",
+      "lookAlikes": ["opioid"],
+      "tells": [
+        { "vs": "opioid", "feature": "COPD มี HCO₃ ขึ้นแบบ chronic + wheeze · opioid acute HCO₃ ขึ้นน้อย pinpoint pupil" }
+      ],
+      "counter": "Controlled O₂ เป้า SpO₂ 88–92% · bronchodilator + steroid · NIPPV เมื่อ pH < 7.35 และ PaCO₂ > 45",
+      "danger": "CO₂ narcosis → respiratory arrest",
+      "memorize": [
+        { "id": "resp-acid-comp", "prompt": "Respiratory acidosis: HCO₃ เพิ่มเท่าไรต่อ PaCO₂ ↑ 10 (acute vs chronic)", "fact": "Acute ↑ 1 · chronic ↑ 4 mEq/L", "sourceId": "sp-resp-acidosis" }
+      ],
+      "sourceIds": ["sp-resp-acidosis"]
+    },
+    {
+      "id": "opioid",
+      "name": "Opioid overdose (acute respiratory acidosis)",
+      "who": "ผู้ใช้สารเสพติด หรือได้ opioid analgesic",
+      "trigger": { "ruleId": "oxygenation-aa", "text": "กดศูนย์หายใจ → hypoventilation A-a ปกติ" },
+      "signature": "Pinpoint pupil หายใจช้า ซึม · PaCO₂ สูง HCO₃ ขึ้นน้อย · hypoxemia แต่ A-a ปกติ",
+      "lookAlikes": ["copd"],
+      "tells": [
+        { "vs": "copd", "feature": "Opioid: A-a ปกติ + HCO₃ ไม่ขึ้นตาม (acute) + pupil เล็ก" }
+      ],
+      "counter": "Bag-mask ventilation + naloxone",
+      "danger": "Naloxone หมดฤทธิ์ก่อน opioid ออกฤทธิ์ยาว → กดหายใจซ้ำ",
+      "memorize": [],
+      "sourceIds": ["sp-aa-gradient"]
+    },
+    {
+      "id": "anxiety-hv",
+      "name": "Anxiety hyperventilation",
+      "who": "คนหนุ่มสาว หลังเครียด",
+      "trigger": { "ruleId": "oxygenation-aa", "text": "หายใจเร็วโดยปอดปกติ → CO₂ ต่ำ A-a ปกติ" },
+      "signature": "ชาปาก มือจีบ (carpopedal spasm) · SpO₂ ปกติ A-a ปกติ · acute respiratory alkalosis",
+      "lookAlikes": ["pe"],
+      "tells": [
+        { "vs": "pe", "feature": "Anxiety: SpO₂ และ A-a ปกติ · PE: SpO₂ ต่ำ A-a กว้าง HR เร็ว" }
+      ],
+      "counter": "Reassure หายใจช้า · ไม่ใช้ถุงกระดาษ · ตัด PE และ metabolic acidosis ก่อน",
+      "danger": "Diagnosis of exclusion — วินิจฉัยเร็วเกินแล้วพลาด PE",
+      "memorize": [
+        { "id": "resp-alk-comp", "prompt": "Respiratory alkalosis: HCO₃ ลดเท่าไรต่อ PaCO₂ ↓ 10 (acute vs chronic)", "fact": "Acute ↓ 2 · chronic ↓ 4–5 mEq/L", "sourceId": "sp-pco2" }
+      ],
+      "sourceIds": ["sp-pco2"]
+    },
+    {
+      "id": "pe",
+      "name": "Pulmonary embolism (respiratory alkalosis)",
+      "who": "นอนนาน มะเร็ง ขาบวมข้างเดียว",
+      "trigger": { "ruleId": "oxygenation-aa", "text": "V/Q mismatch → hypoxemia กระตุ้นหายใจเร็ว" },
+      "signature": "หอบทันที HR เร็ว SpO₂ ต่ำ · PaCO₂ ต่ำ · A-a gradient กว้าง",
+      "lookAlikes": ["anxiety-hv"],
+      "tells": [
+        { "vs": "anxiety-hv", "feature": "PE: A-a กว้าง + hypoxemia" }
+      ],
+      "counter": "Wells → CTPA · anticoagulant · shock → thrombolysis",
+      "danger": "Obstructive shock",
+      "memorize": [],
+      "sourceIds": ["sp-hypoxemia"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-ph-normal", "ifSee": "pH ปกติแต่ HCO₃ และ PaCO₂ ผิดปกติทั้งคู่", "think": "Mixed disorder — ไม่ใช่ 'compensate สมบูรณ์'", "strength": "rule" },
+    { "id": "x-hv-low-spo2", "ifSee": "Respiratory alkalosis + SpO₂ ต่ำ หรือ A-a กว้าง", "think": "PE, pneumonia, edema ก่อน anxiety", "strength": "rule" },
+    { "id": "x-alc-group", "ifSee": "ดื่มเหล้าเถื่อน ป่วยหลายคน ตามัว", "think": "Methanol → osmolar gap, fomepizole, dialysis", "strength": "heuristic", "exception": "Ethylene glycol มีนิ่ว oxalate และ AKI เด่นแทนอาการตา" },
+    { "id": "x-delta-high", "ifSee": "DKA ที่อาเจียนมาก + HCO₃ ลดน้อยกว่า AG ที่เพิ่ม", "think": "Delta > 2 = metabolic alkalosis ซ้อน", "strength": "rule" },
+    { "id": "x-k-before-bicarb", "ifSee": "Normal AG MA + K ต่ำ", "think": "แก้ K ก่อนให้ bicarbonate (bicarb ดัน K เข้าเซลล์)", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-abg-hco3", "pattern": "ตัวเลือกบอกว่า HCO₃ ใน ABG เป็นค่าที่วัดตรง", "kill": "ABG วัด pH, PaO₂, PaCO₂ · HCO₃ คำนวณ" },
+    { "id": "d-uncorrected-ag", "pattern": "โจทย์ให้ albumin ต่ำ แล้วมีตัวเลือก 'AG ปกติ'", "kill": "แก้ albumin ก่อนเสมอ (+2.5 ต่อ albumin ที่หายไป 1 g/dL)" },
+    { "id": "d-uag-reverse", "pattern": "ตัวเลือก diarrhea ในโจทย์ urine AG บวก", "kill": "Urine AG บวก = ไตขับ NH₄⁺ ไม่ได้ = RTA · ลบ = diarrhea" },
+    { "id": "d-alternans-pf", "pattern": "ตัวเลือก P/F = FiO₂/PaO₂ หรือใช้ FiO₂ เป็น %", "kill": "P/F = PaO₂ ÷ FiO₂ (ทศนิยม) เช่น 100/0.5 = 200" }
+  ],
+  "trapPairs": [
+    { "id": "tp-diarrhea-rta", "a": "diarrhea", "b": "rta", "decider": "Urine AG ลบ = diarrhea · บวก = RTA" },
+    { "id": "tp-vomit-aldo", "a": "vomiting", "b": "hyperaldo", "decider": "Urine Cl < 20 + ขาดน้ำ = vomiting · > 20 + HT = hyperaldosteronism" },
+    { "id": "tp-anxiety-pe", "a": "anxiety-hv", "b": "pe", "decider": "A-a gradient: ปกติ = anxiety · กว้าง = PE" },
+    { "id": "tp-copd-opioid", "a": "copd", "b": "opioid", "decider": "HCO₃ ขึ้นแบบ chronic (≈ 4 ต่อ 10) = COPD · ขึ้นแค่ ≈ 1 ต่อ 10 + pupil เล็ก = opioid" }
+  ],
+  "games": {
+    "engine": [
+      {
+        "id": "en-vomiting",
+        "targetSeconds": 90,
+        "difficulty": 2,
+        "basedOn": { "rules": ["alkalosis-urine-cl", "compensation-formula"] },
+        "perturbation": "หญิง 30 ปี อาเจียนมากต่อเนื่อง 1 สัปดาห์จาก pyloric obstruction",
+        "equation": "เสีย HCl + volume → ไตเก็บ Na และ HCO₃ (aldosterone ↑) แลกกับ K⁺ และ H⁺",
+        "cells": [
+          { "id": "c-hco3", "variable": "Serum HCO₃", "answer": "up", "why": "เสีย H⁺ และไตเก็บ HCO₃ จาก volume ลด", "ruleId": "primary-direction" },
+          { "id": "c-cl", "variable": "Serum Cl", "answer": "down", "why": "เสีย HCl", "ruleId": "alkalosis-urine-cl" },
+          { "id": "c-k", "variable": "Serum K", "answer": "down", "why": "Aldosterone ↑ ขับ K ทางไต", "ruleId": "alkalosis-urine-cl" },
+          { "id": "c-paco2", "variable": "PaCO₂", "answer": "up", "why": "ชดเชยด้วยหายใจช้าลง (≈ 0.7 × HCO₃ + 20)", "ruleId": "compensation-formula" },
+          { "id": "c-urine-cl", "variable": "Urine Cl", "answer": "down", "why": "Volume ลด ไตเก็บ NaCl ทุกตัว (< 20)", "ruleId": "alkalosis-urine-cl" },
+          { "id": "c-urine-ph", "variable": "Urine pH (ระยะหลัง volume ลดมาก)", "answer": "down", "why": "Paradoxical aciduria: ไตเก็บ Na แลก H⁺ เพราะ K ต่ำและ volume ลด แม้เลือดเป็นด่าง", "ruleId": "alkalosis-urine-cl", "counterIntuitive": true }
+        ]
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-dka-read",
+        "targetSeconds": 60,
+        "difficulty": 1,
+        "basedOn": { "rules": ["primary-direction", "compensation-formula", "anion-gap"] },
+        "case": "หญิง 22 ปี T1DM ขาดยา 2 วัน หายใจหอบลึก · pH 7.10 PaCO₂ 18 HCO₃ 6 · Na 135 Cl 98 glucose 450 ketone บวก",
+        "question": "อ่าน ABG นี้ว่าอย่างไร?",
+        "options": [
+          { "id": "a", "label": "High AG MA with appropriate respiratory compensation (DKA)" },
+          { "id": "b", "label": "High AG MA + respiratory acidosis" },
+          { "id": "c", "label": "Normal AG MA" },
+          { "id": "d", "label": "Respiratory alkalosis + metabolic acidosis" }
+        ],
+        "answer": "a",
+        "ruleIds": ["compensation-formula", "anion-gap"],
+        "why": "AG 135 − 98 − 6 = 31 · Winter 1.5 × 6 + 8 = 17 ± 2 → 18 ตรง = compensate เหมาะสม"
+      },
+      {
+        "id": "lg-aa-opioid",
+        "targetSeconds": 50,
+        "difficulty": 1,
+        "basedOn": { "rules": ["oxygenation-aa"] },
+        "case": "ชาย 30 ปี ซึม pupil เล็ก RR 6 · room air PaO₂ 55 PaCO₂ 70 · อายุ 30",
+        "question": "กลไก hypoxemia?",
+        "options": [
+          { "id": "a", "label": "Shunt — ต้อง intubate ให้ PEEP" },
+          { "id": "b", "label": "Hypoventilation — A-a ปกติ (≈ 7)" },
+          { "id": "c", "label": "V/Q mismatch — A-a กว้าง" },
+          { "id": "d", "label": "Diffusion defect" }
+        ],
+        "answer": "b",
+        "ruleIds": ["oxygenation-aa"],
+        "why": "PAO₂ = 150 − 70/0.8 = 62.5 · A-a = 62.5 − 55 = 7.5 ≤ 30/4 + 4 = 11.5 → ปกติ = hypoventilation → ventilate + naloxone"
+      },
+      {
+        "id": "lg-mixed-winter",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["compensation-formula", "delta-ratio"] },
+        "case": "pH 7.15 PaCO₂ 60 HCO₃ 10 · Na 140 Cl 110",
+        "question": "Disorder ทั้งหมด?",
+        "options": [
+          { "id": "a", "label": "Pure high AG MA" },
+          { "id": "b", "label": "MA + respiratory acidosis (และ AG 20, delta 0.57 → ร่วม normal AG MA)" },
+          { "id": "c", "label": "Respiratory acidosis อย่างเดียว" },
+          { "id": "d", "label": "Metabolic alkalosis" }
+        ],
+        "answer": "b",
+        "ruleIds": ["compensation-formula", "delta-ratio"],
+        "why": "Winter คาด 23 ± 2 แต่ได้ 60 → respiratory acidosis ร่วม · AG 20 delta (20 − 12)/(24 − 10) = 0.57 < 1 → normal AG MA ร่วม"
+      },
+      {
+        "id": "lg-copd-acute-chronic",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["compensation-formula"] },
+        "case": "ชาย 68 ปี COPD หอบมากขึ้น 3 วัน ซึม asterixis · pH 7.30 PaCO₂ 70 HCO₃ 33",
+        "question": "ภาวะ respiratory acidosis นี้เป็นแบบใด?",
+        "options": [
+          { "id": "a", "label": "Acute ล้วน" },
+          { "id": "b", "label": "Chronic ล้วน" },
+          { "id": "c", "label": "Acute on chronic" },
+          { "id": "d", "label": "Respiratory acidosis + metabolic acidosis" }
+        ],
+        "answer": "c",
+        "ruleIds": ["compensation-formula"],
+        "why": "PaCO₂ ↑ 30: acute คาด HCO₃ 27 · chronic คาด 36 · ได้ 33 อยู่ระหว่าง = acute on chronic → NIPPV"
+      },
+      {
+        "id": "lg-albumin",
+        "targetSeconds": 60,
+        "difficulty": 3,
+        "basedOn": { "rules": ["anion-gap"], "errata": ["e-albumin-hides-ag"] },
+        "case": "ผู้ป่วย sepsis ใน ICU · pH 7.28 HCO₃ 16 PaCO₂ 32 · Na 138 Cl 112 · albumin 2.0 g/dL",
+        "question": "แปลผล AG อย่างไร?",
+        "options": [
+          { "id": "a", "label": "AG 10 ปกติ → normal AG MA จาก NSS" },
+          { "id": "b", "label": "Corrected AG 15 → มี high AG MA (เช่น lactate) ซ่อนอยู่" },
+          { "id": "c", "label": "AG ติดลบ → lab error" },
+          { "id": "d", "label": "Respiratory alkalosis ล้วน" }
+        ],
+        "answer": "b",
+        "ruleIds": ["anion-gap"],
+        "why": "AG 138 − 112 − 16 = 10 · + 2.5 × (4 − 2) = 15 → กว้าง → เจาะ lactate · ถ้าไม่แก้ albumin จะพลาด lactic acidosis"
+      },
+      {
+        "id": "lg-anxiety-trap",
+        "targetSeconds": 60,
+        "difficulty": 3,
+        "basedOn": { "rules": ["oxygenation-aa"], "trapPairs": ["tp-anxiety-pe"] },
+        "case": "หญิง 28 ปี กินยาคุม หายใจเร็ว ชาปาก หลังทะเลาะกับแฟน · room air pH 7.50 PaCO₂ 28 PaO₂ 68 · HR 118",
+        "question": "ขั้นต่อไปที่เหมาะสม?",
+        "options": [
+          { "id": "a", "label": "Reassure ให้หายใจในถุงกระดาษ" },
+          { "id": "b", "label": "A-a กว้าง (≈ 47) → ประเมิน PE (Wells, CTPA)" },
+          { "id": "c", "label": "Diazepam แล้วกลับบ้าน" },
+          { "id": "d", "label": "ไม่ต้องทำอะไร เพราะ pH ชดเชยแล้ว" }
+        ],
+        "answer": "b",
+        "ruleIds": ["oxygenation-aa"],
+        "why": "PAO₂ = 150 − 28/0.8 = 115 · A-a = 47 กว้างมาก → ไม่ใช่ anxiety · ยาคุม + tachycardia → PE"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-rta",
+        "targetSeconds": 60,
+        "difficulty": 1,
+        "basedOn": { "rules": ["anion-gap"] },
+        "stem": "A 35-year-old woman with Sjögren syndrome has weakness. pH 7.29, HCO3 15 mEq/L, Na 138, Cl 113, K 2.8 mEq/L. Urine Na 40, K 30, Cl 50 mEq/L; urine pH 6.5. No diarrhea. Which is the most likely diagnosis?",
+        "options": [
+          { "key": "A", "text": "Diarrhea-related bicarbonate loss", "why": "Urine AG would be negative and there is no diarrhea" },
+          { "key": "B", "text": "Distal renal tubular acidosis" },
+          { "key": "C", "text": "Diabetic ketoacidosis", "why": "AG is normal (10)" },
+          { "key": "D", "text": "Lactic acidosis", "why": "High AG expected" },
+          { "key": "E", "text": "Primary hyperaldosteronism", "why": "Causes metabolic alkalosis, not acidosis" }
+        ],
+        "answer": "B",
+        "tell": "Normal AG MA + urine AG บวก (40 + 30 − 50 = +20) + urine pH > 5.5",
+        "explanation": "AG 138 − 113 − 15 = 10 ปกติ · urine AG บวก = ไตขับ NH₄⁺ ไม่ได้ · Sjögren เป็นสาเหตุ distal RTA"
+      },
+      {
+        "id": "mcq-delta",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["delta-ratio"] },
+        "stem": "A patient with diabetic ketoacidosis has had persistent vomiting for 3 days. Na 140, Cl 88, HCO3 18 mEq/L. What is the best interpretation?",
+        "options": [
+          { "key": "A", "text": "Pure high anion gap metabolic acidosis", "why": "Delta ratio is far above 2" },
+          { "key": "B", "text": "High anion gap metabolic acidosis with concurrent normal anion gap acidosis", "why": "That needs delta < 1" },
+          { "key": "C", "text": "High anion gap metabolic acidosis with concurrent metabolic alkalosis" },
+          { "key": "D", "text": "Respiratory alkalosis only", "why": "Ignores AG of 34" },
+          { "key": "E", "text": "Laboratory error", "why": "Values are internally plausible" }
+        ],
+        "answer": "C",
+        "tell": "Delta > 2 = HCO₃ ลดน้อยกว่าที่ควร",
+        "explanation": "AG 140 − 88 − 18 = 34 · delta (34 − 12)/(24 − 18) = 3.7 > 2 → metabolic alkalosis จากอาเจียนซ้อน"
+      },
+      {
+        "id": "mcq-pf",
+        "targetSeconds": 40,
+        "difficulty": 2,
+        "basedOn": { "rules": ["oxygenation-aa"] },
+        "stem": "A patient on FiO2 0.5 has PaO2 100 mmHg. What is the PaO2/FiO2 ratio and its meaning?",
+        "options": [
+          { "key": "A", "text": "50 — normal", "why": "Divided the wrong way" },
+          { "key": "B", "text": "200 — markedly abnormal gas exchange" },
+          { "key": "C", "text": "500 — normal", "why": "500 would need PaO2 250" },
+          { "key": "D", "text": "300 — borderline", "why": "Arithmetic error" },
+          { "key": "E", "text": "Cannot be calculated on supplemental oxygen", "why": "P/F is designed for patients on oxygen" }
+        ],
+        "answer": "B",
+        "tell": "P/F = PaO₂ ÷ FiO₂ (ทศนิยม)",
+        "explanation": "100/0.5 = 200 · < 300 = gas exchange ผิดปกติ (Berlin ARDS: 200–300 mild, 100–200 moderate)"
+      },
+      {
+        "id": "mcq-diuretic",
+        "targetSeconds": 60,
+        "difficulty": 3,
+        "basedOn": { "rules": ["alkalosis-urine-cl"], "errata": ["e-diuretic-urine-cl"], "trapPairs": ["tp-vomit-aldo"] },
+        "stem": "A 70-year-old woman taking hydrochlorothiazide (last dose this morning) has pH 7.49, HCO3 32 mEq/L, K 2.9 mEq/L, normal blood pressure, and urine Cl 45 mEq/L. What is the most likely cause?",
+        "options": [
+          { "key": "A", "text": "Primary hyperaldosteronism", "why": "She is normotensive and on a thiazide" },
+          { "key": "B", "text": "Diuretic-induced metabolic alkalosis" },
+          { "key": "C", "text": "Surreptitious vomiting", "why": "Urine Cl would be < 20" },
+          { "key": "D", "text": "Respiratory alkalosis", "why": "HCO3 is primarily elevated" },
+          { "key": "E", "text": "Cushing syndrome", "why": "Usually hypertensive with other features" }
+        ],
+        "answer": "B",
+        "tell": "ยังได้ diuretic อยู่ urine Cl จะสูงหลอก",
+        "explanation": "Thiazide ขับ NaCl ขณะออกฤทธิ์ → urine Cl สูง ทั้งที่เป็น contraction alkalosis · หยุดยาแล้ว urine Cl จะต่ำ"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-winter", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["compensation-formula"] }, "prompt": "Winter formula", "answer": "PaCO₂ = 1.5 × HCO₃ + 8 ± 2", "sourceId": "sp-ag-ma" },
+      { "id": "sr-ag-albumin", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["anion-gap"] }, "prompt": "Corrected AG สำหรับ albumin", "answer": "AG + 2.5 × (4 − albumin)", "sourceId": "sp-ag-ma" },
+      { "id": "sr-pao2", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["oxygenation-aa"] }, "prompt": "PAO₂ ที่ room air ระดับน้ำทะเล (สูตรย่อ)", "answer": "PAO₂ ≈ 150 − PaCO₂/0.8", "sourceId": "sp-aa-gradient" },
+      { "id": "sr-aa-normal", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["oxygenation-aa"] }, "prompt": "A-a gradient ปกติตามอายุ (สูตรประมาณ)", "answer": "อายุ/4 + 4", "sourceId": "sp-hypoxemia" },
+      { "id": "sr-met-alk", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["compensation-formula"] }, "prompt": "PaCO₂ ที่คาดใน metabolic alkalosis (ตำรา)", "answer": "0.7 × HCO₃ + 20 ± 5", "sourceId": "sp-met-alk" },
+      { "id": "sr-delta", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["delta-ratio"] }, "prompt": "Delta ratio < 1, 1–2, > 2 แปลว่าอะไร", "answer": "< 1 ร่วม normal AG MA · 1–2 pure · > 2 ร่วม metabolic alkalosis", "sourceId": "sp-ag-ma" },
+      { "id": "sr-pf", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["oxygenation-aa"] }, "prompt": "P/F ratio เท่าไรถือว่า gas exchange ผิดปกติ (เกณฑ์บน ARDS)", "answer": "≤ 300", "sourceId": "berlin-ards-2012" },
+      { "id": "sr-shunt", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["oxygenation-aa"], "errata": ["e-shunt-no-o2"] }, "prompt": "ให้ O₂ 100% แล้ว PaO₂ แทบไม่ขึ้น = กลไกอะไร", "answer": "Shunt (ARDS, consolidation, intracardiac shunt)", "sourceId": "sp-hypoxemia" }
+    ]
+  }
+}

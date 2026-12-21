@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "id": "cardio-syncope",
+    "title": "Syncope Board: Reflex, orthostatic, cardiac และ mimic",
+    "subject": "cardio",
+    "rotation": "med",
+    "tags": ["syncope", "arrhythmia", "ecg", "emergency", "classification", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-21",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "esc-syncope-2018", "title": "Brignole M et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J 2018;39(21):1883-1948", "url": "https://pubmed.ncbi.nlm.nih.gov/29562304/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "acc-syncope-2017", "title": "Shen WK et al. 2017 ACC/AHA/HRS Guideline for the Evaluation and Management of Patients With Syncope. Circulation 2017;136(5):e60-e122", "url": "https://pubmed.ncbi.nlm.nih.gov/28280231/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "oh-consensus-2011", "title": "Freeman R et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. Clin Auton Res 2011;21(2):69-72", "url": "https://pubmed.ncbi.nlm.nih.gov/21431947/", "type": "article", "accessedAt": "2026-12-21" },
+      { "id": "aha-als-2025", "title": "Wigginton JG et al. Part 9: Adult Advanced Life Support: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152(16 Suppl 2):S538-S577", "url": "https://pubmed.ncbi.nlm.nih.gov/41122884/", "type": "guideline", "accessedAt": "2026-12-21" },
+      { "id": "acc-vhd-2020", "title": "Otto CM et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation 2021;143(5):e72-e227", "url": "https://pubmed.ncbi.nlm.nih.gov/33332150/", "type": "guideline", "accessedAt": "2026-12-21" }
+    ]
+  },
+  "rulebook": {
+    "board": "Syncope = หมดสติชั่วคราวจากสมองขาดเลือดทั้งสมอง (BP = CO × SVR ตก) เริ่มเร็ว สั้น ฟื้นเองสมบูรณ์ · งานแรกคือหา high-risk feature ของ cardiac syncope ที่ตายได้ แล้วจึงแยก reflex, orthostatic, arrhythmic, structural และ mimic ที่ไม่ใช่ syncope",
+    "pieces": [
+      { "id": "history", "name": "ประวัติ 3 ช่วง (คนเห็นเหตุการณ์)", "role": "ก่อน: ท่า trigger prodrome · ระหว่าง: กระตุก สีหน้า · หลัง: ฟื้นเร็วหรือสับสน" },
+      { "id": "orthostatic-bp", "name": "Orthostatic BP + HR", "role": "นอน 5 นาที แล้วยืนวัดที่ 1 และ 3 นาที" },
+      { "id": "ekg", "name": "12-lead EKG", "role": "ทุกราย: block, pause, QT, Brugada, pre-excitation, ischemia" },
+      { "id": "monitor", "name": "Monitor / Holter / ILR / echo / tilt / CSM", "role": "เลือกตามกิ่งและความถี่ของอาการ" }
+    ],
+    "coreRules": [
+      {
+        "id": "tloc-def",
+        "rule": "Syncope = TLOC จาก global cerebral hypoperfusion: เริ่มเร็ว สั้น (มัก < 1 นาที) ฟื้นเองสมบูรณ์ ไม่สับสนหลังตื่น · TLOC ที่ไม่ใช่ hypoperfusion = mimic: epileptic seizure (postictal สับสนนาน กัดข้างลิ้น), hypoglycemia (ฟื้นช้าจนได้ glucose), psychogenic pseudosyncope (บ่อย นาน หลับตา BP/HR ปกติ)",
+        "generates": [
+          "หมดสติ 30 วินาที ฟื้นทันทีไม่สับสน → syncope",
+          "ตื่นมาสับสน 30 นาที กัดข้างลิ้น → epileptic seizure",
+          "DM ใช้ insulin เหงื่อแตก ฟื้นช้า → hypoglycemia (mimic)"
+        ],
+        "sourceIds": ["esc-syncope-2018"]
+      },
+      {
+        "id": "high-risk-first",
+        "rule": "ตัดสิน high risk ก่อนแยกกิ่ง: หมดสติขณะออกแรงหรือขณะนอน · ใจสั่นนำ · ไม่มี prodrome · โรคหัวใจโครงสร้าง/EF ต่ำ/MI เก่า · ญาติเสียชีวิตเฉียบพลันอายุน้อย · SBP < 90 · EKG ผิดปกติ (Mobitz II/complete block, pause > 3 วินาที, VT, bifascicular block, QT ยาว, Brugada type 1, pre-excitation, ischemia) → admit + EKG monitor",
+        "generates": [
+          "หมดสติขณะวิ่ง → AS, HCM หรือ VT → admit, echo",
+          "หมดสติขณะนอนดูทีวี ไม่มีเตือน → arrhythmia → monitor",
+          "EKG bifascicular block + syncope → คิด intermittent complete heart block"
+        ],
+        "sourceIds": ["esc-syncope-2018", "acc-syncope-2017"]
+      },
+      {
+        "id": "reflex-pattern",
+        "rule": "Reflex syncope = vagal ↑ (HR ช้า, cardioinhibitory) + sympathetic ↓ (หลอดเลือดขยาย, vasodepressor) · มี trigger ชัด (ยืนนาน ร้อน เจ็บ กลัว เห็นเลือด · ไอ ปัสสาวะ ถ่าย · หันคอ) + prodrome (เหงื่อแตก คลื่นไส้ ซีด ตาลาย) + ตรวจร่างกายและ EKG ปกติ → วินิจฉัยจากประวัติ ไม่อันตราย",
+        "generates": [
+          "พยาบาลยืนช่วยผ่าตัด 2 ชม. เหงื่อออก ตาลาย แล้วหมดสติ → vasovagal",
+          "ชายสูงวัยหมดสติขณะปัสสาวะตอนดึก → situational",
+          "ผู้สูงอายุหมดสติขณะโกนหนวดหันคอ → carotid sinus syndrome"
+        ],
+        "sourceIds": ["esc-syncope-2018"]
+      },
+      {
+        "id": "orthostatic-rule",
+        "rule": "Orthostatic hypotension = ยืนแล้ว SBP ลด ≥ 20 หรือ DBP ลด ≥ 10 mmHg (หรือ SBP < 90) ภายใน 3 นาที · ดู HR ต่อ: HR ขึ้นชดเชยดี → volume ไม่พอหรือยา · HR แทบไม่ขึ้น → neurogenic (autonomic failure: DM, Parkinson, MSA, amyloid)",
+        "generates": [
+          "เพิ่งเพิ่ม Doxazosin ล้มหลังลุกจากเตียง SBP ตก 35 HR ขึ้น → drug-induced OH",
+          "DM นาน ท้องผูก ปัสสาวะลำบาก SBP ตก HR ไม่ขึ้น → neurogenic OH",
+          "ถ่ายดำ ยืนแล้วหน้ามืด HR ขึ้นมาก → volume depletion จาก GI bleed"
+        ],
+        "sourceIds": ["oh-consensus-2011", "esc-syncope-2018"]
+      },
+      {
+        "id": "ekg-everyone",
+        "rule": "ทุกรายได้ history + PE + orthostatic BP + 12-lead EKG · แล้วเลือก test ตามกิ่ง: murmur/โรคหัวใจ → echo · high risk → in-hospital monitor · อาการบ่อยรายสัปดาห์ → Holter · นานห่าง → implantable loop recorder · reflex ไม่ชัด → tilt test · อายุ > 40 สงสัย CSS → carotid sinus massage",
+        "generates": [
+          "ทุกรายที่มาด้วย syncope ต้องได้ 12-lead EKG",
+          "CT brain และ EEG ไม่ใช่ test routine ของ syncope",
+          "Syncope ซ้ำห่างกันหลายเดือน หา cause ไม่ได้ → implantable loop recorder"
+        ],
+        "sourceIds": ["esc-syncope-2018", "acc-syncope-2017"]
+      },
+      {
+        "id": "treat-by-mechanism",
+        "rule": "รักษาตามกลไก: reflex → อธิบาย เลี่ยง trigger counter-pressure maneuver น้ำ เกลือ (pacemaker เฉพาะ cardioinhibitory ที่พิสูจน์ asystole) · OH → หยุดยาต้นเหตุ ให้ volume นอนหัวสูง ถุงน่อง ± midodrine/fludrocortisone · bradyarrhythmia → pacemaker · VT/EF ต่ำ/channelopathy → ICD · AS → AVR · torsades → magnesium",
+        "generates": [
+          "Vasovagal → สอนไขว้ขาเกร็ง กำมือ นอนยกขาเมื่อมี prodrome",
+          "Complete heart block + syncope → permanent pacemaker",
+          "Severe symptomatic AS + exertional syncope → TAVI/SAVR"
+        ],
+        "sourceIds": ["esc-syncope-2018", "acc-vhd-2020"]
+      }
+    ],
+    "winConditions": [
+      "แยก syncope ออกจาก mimic ได้จากประวัติ 3 ช่วง",
+      "จับ high-risk feature ได้ก่อนจำหน่ายผู้ป่วย",
+      "อ่าน orthostatic BP + HR แล้วบอกกลไกได้"
+    ],
+    "loseConditions": [
+      "วินิจฉัย epilepsy จากการกระตุกสั้น ๆ อย่างเดียว",
+      "ส่ง CT brain/EEG routine แต่ไม่ทำ EKG",
+      "จำหน่ายผู้ป่วย exertional syncope เพราะ EKG แรกปกติ"
+    ],
+    "errata": [
+      { "id": "e-convulsive-syncope", "text": "Syncope กระตุกสั้นไม่เป็นจังหวะได้ (< 15 วินาที, convulsive syncope) — อย่าวินิจฉัยชักจากการกระตุกอย่างเดียว", "breaksRule": "tloc-def", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-incontinence", "text": "ปัสสาวะราดแยก seizure กับ syncope ไม่ได้ — ตัวแยกที่ดีคือ postictal confusion นานและกัดข้างลิ้น", "breaksRule": "tloc-def", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-elderly-fall", "text": "ผู้สูงอายุอาจไม่มี prodrome และจำไม่ได้ว่าหมดสติ มาด้วย 'ล้ม' — ต้องคิด syncope (โดยเฉพาะ arrhythmia, CSS) ด้วย", "breaksRule": "reflex-pattern", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-delayed-oh", "text": "Delayed OH: BP ตกหลัง 3 นาที — orthostatic BP 3 นาทีปกติไม่ตัด OH ต้อง tilt test", "breaksRule": "orthostatic-rule", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-pots", "text": "POTS: ยืนแล้ว HR เพิ่ม > 30 ครั้ง/นาที (หรือ > 120) โดย BP ไม่ตก — ไม่ใช่ OH พบในหญิงสาว", "breaksRule": "orthostatic-rule", "sourceIds": ["oh-consensus-2011"] },
+      { "id": "e-csm-bruit", "text": "ห้ามทำ carotid sinus massage ถ้ามี carotid bruit, carotid stenosis หรือ stroke/TIA ใน 3 เดือน", "breaksRule": "ekg-everyone", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-ekg-normal-monitor", "text": "EKG แรกปกติไม่ตัด arrhythmic syncope เพราะ arrhythmia มาเป็นพัก ๆ — high risk ยังต้อง monitor", "breaksRule": "ekg-everyone", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-vasodepressor-pacer", "text": "Pacemaker ไม่ช่วย vasodepressor reflex (BP ตกจากหลอดเลือดขยาย ไม่ใช่ HR ช้า) · beta-blocker ไม่แนะนำใน vasovagal", "breaksRule": "treat-by-mechanism", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-midodrine-night", "text": "Neurogenic OH มี supine hypertension — ให้ midodrine ช่วงกลางวัน ห้ามกินก่อนนอน และนอนหัวสูง", "breaksRule": "treat-by-mechanism", "sourceIds": ["esc-syncope-2018"] },
+      { "id": "e-torsades-no-amio", "text": "Torsades de pointes ห้าม amiodarone (ยืด QT เพิ่ม) — ใช้ magnesium + หยุดยายืด QT + แก้ K", "breaksRule": "treat-by-mechanism", "sourceIds": ["aha-als-2025"] }
+    ],
+    "classification": [
+      {
+        "id": "col-benign",
+        "name": "Syncope ที่ไม่ใช่หัวใจ",
+        "hint": "มี trigger/ท่า",
+        "groups": [
+          { "id": "g-reflex", "name": "Reflex", "hint": "trigger + prodrome", "cardIds": ["vasovagal", "css"] },
+          { "id": "g-oh", "name": "Orthostatic", "hint": "ยืนแล้วเป็น", "cardIds": ["oh-volume", "oh-drug", "oh-neuro"] }
+        ]
+      },
+      {
+        "id": "col-cardiac",
+        "name": "Cardiac syncope",
+        "hint": "ไม่มีเตือน · ออกแรง/นอน · EKG ผิด",
+        "groups": [
+          { "id": "g-arrhythmic", "name": "Arrhythmic", "cardIds": ["brady", "vt", "long-qt", "brugada"] },
+          { "id": "g-structural", "name": "Structural", "cardIds": ["as-syncope", "hcm-syncope"] }
+        ]
+      },
+      {
+        "id": "col-mimic",
+        "name": "Mimic (ไม่ใช่ syncope)",
+        "groups": [
+          { "id": "g-mimic", "name": "ไม่ใช่ hypoperfusion", "cardIds": ["seizure", "hypoglycemia"] }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "vasovagal",
+      "name": "Vasovagal syncope",
+      "who": "คนหนุ่มสาว พบบ่อยที่สุด",
+      "trigger": { "ruleId": "reflex-pattern", "text": "ยืนนาน ร้อน เจ็บ กลัว → vagal ↑ sympathetic ↓" },
+      "signature": "Prodrome เหงื่อแตก คลื่นไส้ ซีด ตาลาย → หมดสติสั้น ฟื้นเร็ว จำเหตุการณ์ก่อนหมดสติได้ · ตรวจและ EKG ปกติ",
+      "lookAlikes": ["seizure", "oh-drug"],
+      "tells": [
+        { "vs": "seizure", "feature": "Vasovagal ฟื้นทันทีไม่สับสน · seizure postictal สับสนนาทีถึงชั่วโมง" },
+        { "vs": "oh-drug", "feature": "Vasovagal มี trigger ทางอารมณ์/ยืนนาน · OH เกิดทันทีหลังลุกยืนและ BP ตกเมื่อวัด orthostatic" }
+      ],
+      "counter": "อธิบายว่าไม่อันตราย เลี่ยง trigger · prodrome → นอนลงยกขา/นั่งยอง · counter-pressure (ไขว้ขาเกร็ง กำมือ) · น้ำ เกลือ · tilt test ถ้าไม่ชัด",
+      "danger": "บาดเจ็บจากการล้ม · อาชีพเสี่ยง (ขับรถสาธารณะ ทำงานที่สูง)",
+      "memorize": [
+        { "id": "vasis", "prompt": "Tilt test VASIS: type 1, 2, 3 คืออะไร", "fact": "Type 1 mixed (BP และ HR ตก HR ไม่ต่ำกว่า 40) · type 2 cardioinhibitory (2A HR < 40, 2B asystole ≥ 3 วินาที) · type 3 vasodepressor (BP ตก HR ลด < 10%)", "sourceId": "esc-syncope-2018" }
+      ],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "css",
+      "name": "Carotid sinus syndrome",
+      "who": "ผู้สูงอายุ > 40 ปี ล้มบ่อยหาเหตุไม่ได้",
+      "trigger": { "ruleId": "reflex-pattern", "text": "Carotid sinus ไวเกิน กดเบา ๆ ก็ HR ช้าหรือ BP ตก" },
+      "signature": "หมดสติเมื่อหันคอ โกนหนวด คอปกแน่น",
+      "lookAlikes": ["brady"],
+      "tells": [
+        { "vs": "brady", "feature": "CSS มี trigger ที่คอและ CSM ทำให้เกิดซ้ำ · conduction disease ไม่มี trigger EKG/Holter มี block" }
+      ],
+      "counter": "ฟัง carotid bruit ก่อน → CSM นอนและยืนภายใต้ monitor · cardioinhibitory → dual-chamber pacemaker",
+      "danger": "CSM ในคนมี carotid plaque → stroke",
+      "memorize": [
+        { "id": "csm-positive", "prompt": "Carotid sinus massage ให้ผลบวกเมื่อใด", "fact": "Asystole/pause > 3 วินาที หรือ SBP ตก > 50 mmHg พร้อมอาการเดิมซ้ำ (กด 5–10 วินาที ทั้งนอนและยืน)", "sourceId": "esc-syncope-2018" }
+      ],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "oh-volume",
+      "name": "Orthostatic hypotension จาก volume depletion",
+      "who": "อาเจียน ท้องเสีย เลือดออก (melena) กินน้ำน้อย",
+      "trigger": { "ruleId": "orthostatic-rule", "text": "Intravascular volume ลด ยืนแล้ว preload ตก" },
+      "signature": "Orthostatic BP ตก + HR ขึ้นมาก · ผิวแห้ง · PR หาถ่ายดำ",
+      "lookAlikes": ["oh-neuro"],
+      "tells": [
+        { "vs": "oh-neuro", "feature": "Volume: HR ขึ้นชดเชยมาก · neurogenic: HR แทบไม่ขึ้น" }
+      ],
+      "counter": "CBC, BUN/Cr, electrolyte · IV 0.9% NaCl หรือ PRC · หาแหล่งเลือดออก",
+      "danger": "GI bleed ที่ซ่อนอยู่ · sepsis · adrenal insufficiency",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "oh-drug",
+      "name": "Drug-induced orthostatic hypotension",
+      "who": "ผู้สูงอายุที่เพิ่งเริ่ม/เพิ่ม antihypertensive, diuretic, nitrate, alpha-blocker (Doxazosin, Tamsulosin), antidepressant",
+      "trigger": { "ruleId": "orthostatic-rule", "text": "ยาขยายหลอดเลือดหรือขับน้ำ → ยืนแล้ว BP ตก" },
+      "signature": "ล้ม/หน้ามืดหลังลุกยืน · orthostatic BP ตก + HR ขึ้นพอควร · EKG ปกติ",
+      "lookAlikes": ["vasovagal"],
+      "tells": [
+        { "vs": "vasovagal", "feature": "Drug OH สัมพันธ์กับการลุกยืนและการเริ่มยา · ไม่มี emotional trigger" }
+      ],
+      "counter": "หยุดหรือลดยา เป้า BP ไม่เข้มเกินในผู้สูงอายุ",
+      "danger": "ผู้สูงอายุล้มกระดูกสะโพกหัก/เลือดออกในสมอง (ถ้ากิน anticoagulant)",
+      "memorize": [
+        { "id": "oh-criteria", "prompt": "เกณฑ์ classic orthostatic hypotension", "fact": "SBP ลด ≥ 20 mmHg หรือ DBP ลด ≥ 10 mmHg ภายใน 3 นาทีหลังยืน (ESC เพิ่ม: SBP < 90)", "sourceId": "oh-consensus-2011" }
+      ],
+      "sourceIds": ["oh-consensus-2011"]
+    },
+    {
+      "id": "oh-neuro",
+      "name": "Neurogenic orthostatic hypotension (autonomic failure)",
+      "who": "DM นาน, Parkinson, MSA, amyloidosis, alcohol",
+      "trigger": { "ruleId": "orthostatic-rule", "text": "Sympathetic ไม่ทำงาน → ยืนแล้วไม่มี vasoconstriction และ HR ไม่ขึ้น" },
+      "signature": "BP ตกเมื่อยืน แต่ HR แทบไม่ขึ้น · ท้องผูก ปัสสาวะลำบาก ไม่มีเหงื่อ · supine hypertension",
+      "lookAlikes": ["oh-volume"],
+      "tells": [
+        { "vs": "oh-volume", "feature": "Neurogenic HR ไม่ขึ้น + มีอาการ autonomic อื่น" }
+      ],
+      "counter": "หาโรคต้นเหตุ · น้ำ เกลือ นอนหัวสูง ถุงน่องรัด · midodrine (กลางวัน) หรือ fludrocortisone",
+      "danger": "Supine hypertension · ล้มบ่อย",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "brady",
+      "name": "Bradyarrhythmia (Mobitz II / complete heart block / sinus pause)",
+      "who": "ผู้สูงอายุ conduction disease, ยา beta-blocker/non-DHP CCB/Digoxin",
+      "trigger": { "ruleId": "high-risk-first", "text": "HR ช้าหรือหยุด → CO ตก (Stokes-Adams)" },
+      "signature": "หมดสติทันทีไม่มีเตือน บาดเจ็บจากการล้ม · HR ช้า cannon a wave · EKG AV block/pause > 3 วินาที/bifascicular block",
+      "lookAlikes": ["css"],
+      "tells": [
+        { "vs": "css", "feature": "Brady เกิดได้ทุกท่าไม่มี trigger · CSS มี trigger ที่คอ" }
+      ],
+      "counter": "Monitor + pacing pad · symptomatic → atropine → transcutaneous pacing · หยุดยาที่ทำให้ช้า → permanent pacemaker",
+      "danger": "Asystole · atropine มักไม่ได้ผลใน infranodal block",
+      "memorize": [
+        { "id": "atropine-dose", "prompt": "Atropine ใน symptomatic bradycardia (ACLS)", "fact": "1 mg IV ทุก 3–5 นาที สูงสุด 3 mg · ไม่ได้ผล → pacing หรือ dopamine/epinephrine infusion", "sourceId": "aha-als-2025" }
+      ],
+      "sourceIds": ["aha-als-2025", "esc-syncope-2018"]
+    },
+    {
+      "id": "vt",
+      "name": "Ventricular tachycardia (scar-related)",
+      "who": "MI เก่า, cardiomyopathy EF ต่ำ",
+      "trigger": { "ruleId": "high-risk-first", "text": "HR เร็วมาก diastolic filling สั้น → CO ตก" },
+      "signature": "ใจสั่นนำแล้วหมดสติ · MI เก่า/HF · EKG Q wave หรือ LBBB เดิม",
+      "lookAlikes": ["hcm-syncope"],
+      "tells": [
+        { "vs": "hcm-syncope", "feature": "Scar VT มี MI เก่า EF ต่ำ · HCM คนหนุ่ม septum หนา" }
+      ],
+      "counter": "Monitor · unstable → synchronized cardioversion · echo EF · EF ต่ำ + syncope → ICD",
+      "danger": "Sudden cardiac death",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "long-qt",
+      "name": "Long QT → torsades de pointes",
+      "who": "ได้ยายืด QT (amiodarone, sotalol, macrolide, fluoroquinolone, haloperidol, ondansetron) + K/Mg ต่ำ หรือ congenital",
+      "trigger": { "ruleId": "high-risk-first", "text": "Repolarization ยาว → early afterdepolarization → torsades" },
+      "signature": "Syncope ซ้ำในคนที่ admit ได้ยายืด QT · QTc ยาว (> 500 ms เสี่ยงสูง) · monitor QRS บิดรอบเส้นฐาน",
+      "lookAlikes": ["brugada"],
+      "tells": [
+        { "vs": "brugada", "feature": "Long QT: QTc ยาว + ยา/electrolyte · Brugada: coved ST ใน V1–V2 QTc ปกติ" }
+      ],
+      "counter": "Magnesium sulfate 2 g IV · หยุดยายืด QT · แก้ K ให้ ≥ 4 · ไม่หยุด → overdrive pacing · ไม่มีชีพจร → defibrillate",
+      "danger": "Torsades → VF",
+      "memorize": [
+        { "id": "torsades-mg", "prompt": "Torsades de pointes ที่ยังมีชีพจร ยาแรกคืออะไร ขนาดเท่าไร", "fact": "Magnesium sulfate 2 g IV + หยุดยายืด QT + แก้ K (ห้าม amiodarone)", "sourceId": "aha-als-2025" }
+      ],
+      "sourceIds": ["esc-syncope-2018", "aha-als-2025"]
+    },
+    {
+      "id": "brugada",
+      "name": "Brugada syndrome",
+      "who": "ชายหนุ่มไทยอีสาน (ไหลตาย) ญาติตายกะทันหันตอนหลับ",
+      "trigger": { "ruleId": "high-risk-first", "text": "Sodium channel ผิดปกติ → VF ขณะพัก/หลับ ไข้กระตุ้น" },
+      "signature": "หมดสติหรือหายใจเฮือกตอนหลับ · EKG type 1: coved ST elevation ≥ 2 mm ใน V1–V2 + T ลบ",
+      "lookAlikes": ["long-qt"],
+      "tells": [
+        { "vs": "long-qt", "feature": "Brugada: ST coved V1–V2 ไข้ทำให้ชัด · long QT: QTc ยาว" }
+      ],
+      "counter": "EKG ซ้ำตอนไข้หรือวาง lead สูงขึ้น · syncope จาก arrhythmia → ICD · ลดไข้ทันที เลี่ยงยาที่กระตุ้น",
+      "danger": "VF ขณะหลับ (sudden unexplained death)",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "as-syncope",
+      "name": "Aortic stenosis (exertional syncope)",
+      "who": "ผู้สูงอายุ calcific AS",
+      "trigger": { "ruleId": "high-risk-first", "text": "ลิ้นแคบ CO เพิ่มตามการออกแรงไม่ได้ + reflex vasodilatation" },
+      "signature": "หมดสติขณะออกแรง + angina/หอบ · SEM RUSB ร้าวคอ · parvus et tardus · S2 เบา",
+      "lookAlikes": ["hcm-syncope"],
+      "tells": [
+        { "vs": "hcm-syncope", "feature": "AS ผู้สูงอายุ murmur เบาลงตอน Valsalva ร้าวคอ · HCM คนหนุ่ม ดังขึ้นตอน Valsalva" }
+      ],
+      "counter": "Echo · severe symptomatic → TAVI หรือ SAVR · เลี่ยง nitrate/vasodilator",
+      "danger": "Sudden death หลังเริ่มมีอาการ",
+      "memorize": [
+        { "id": "severe-as-echo", "prompt": "Severe AS บน echo (เกณฑ์หลัก)", "fact": "Vmax ≥ 4 m/s หรือ mean gradient ≥ 40 mmHg (AVA ≤ 1.0 cm²)", "sourceId": "acc-vhd-2020" }
+      ],
+      "sourceIds": ["acc-vhd-2020"]
+    },
+    {
+      "id": "hcm-syncope",
+      "name": "Hypertrophic cardiomyopathy",
+      "who": "คนหนุ่ม นักกีฬา ญาติตายเฉียบพลัน",
+      "trigger": { "ruleId": "high-risk-first", "text": "LVOT obstruction เพิ่มตอนออกแรง + VT" },
+      "signature": "หมดสติขณะออกแรง · SEM ที่ LSB ดังขึ้นตอน Valsalva/ยืน · EKG LVH, Q ลึกแคบ",
+      "lookAlikes": ["as-syncope", "vt"],
+      "tells": [
+        { "vs": "as-syncope", "feature": "HCM อายุน้อย murmur ดังขึ้นเมื่อ preload ลด" },
+        { "vs": "vt", "feature": "HCM มี murmur + septum หนาบน echo แม้ไม่มี MI เก่า" }
+      ],
+      "counter": "Echo · beta-blocker · งดกีฬาหนัก ห้ามขาดน้ำ · unexplained syncope → ICD",
+      "danger": "Sudden cardiac death ในนักกีฬา",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "seizure",
+      "name": "Epileptic seizure (mimic)",
+      "who": "ทุกวัย อาจมีประวัติชักเดิม",
+      "trigger": { "ruleId": "tloc-def", "text": "Neuron ปล่อยประจุผิดปกติ ไม่ใช่ hypoperfusion" },
+      "signature": "Aura · กลอกตา · tonic-clonic เป็นจังหวะนาน · กัดข้างลิ้น · postictal สับสนนาทีถึงชั่วโมง · ปวดกล้ามเนื้อ",
+      "lookAlikes": ["vasovagal"],
+      "tells": [
+        { "vs": "vasovagal", "feature": "Postictal confusion นาน + กัดข้างลิ้น = seizure" }
+      ],
+      "counter": "DTX, electrolyte · EEG, CT/MRI brain · ส่งต่อ neuro",
+      "danger": "Status epilepticus",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    },
+    {
+      "id": "hypoglycemia",
+      "name": "Hypoglycemia (mimic)",
+      "who": "DM ใช้ insulin หรือ sulfonylurea, alcohol, อดอาหาร",
+      "trigger": { "ruleId": "tloc-def", "text": "สมองขาดกลูโคส ไม่ใช่ hypoperfusion" },
+      "signature": "เหงื่อแตก ใจสั่น สับสน · ฟื้นช้าจนได้ glucose",
+      "lookAlikes": ["vasovagal"],
+      "tells": [
+        { "vs": "vasovagal", "feature": "Hypoglycemia ฟื้นช้าไม่สมบูรณ์จนได้น้ำตาล · vasovagal ฟื้นเองภายในนาที" }
+      ],
+      "counter": "DTX ทุกราย → glucose IV · ปรับยา DM",
+      "danger": "Sulfonylurea ทำ hypoglycemia ซ้ำหลายชั่วโมง",
+      "memorize": [],
+      "sourceIds": ["esc-syncope-2018"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-exertional", "ifSee": "หมดสติขณะออกแรง", "think": "AS, HCM, VT → admit + echo", "strength": "rule" },
+    { "id": "x-supine", "ifSee": "หมดสติขณะนอนหรือใจสั่นนำ", "think": "Arrhythmic syncope → monitor", "strength": "rule" },
+    { "id": "x-prodrome-normal-ekg", "ifSee": "Trigger + prodrome ชัด + ตรวจและ EKG ปกติ + เป็นซ้ำแบบเดิมนานปี", "think": "Reflex syncope low risk → อธิบาย จำหน่าย", "strength": "heuristic", "exception": "ผู้สูงอายุหรือมีโรคหัวใจ ต้องตัด arrhythmia ก่อน" },
+    { "id": "x-isan-night", "ifSee": "ชายหนุ่มอีสาน หายใจเฮือกตอนหลับ ญาติตายกะทันหัน", "think": "Brugada → EKG V1–V2 (lead สูง/ตอนไข้)", "strength": "heuristic", "exception": "Nocturnal seizure ก็มาด้วยอาการตอนหลับได้ — ดู postictal" },
+    { "id": "x-qt-drugs", "ifSee": "Syncope ในคน admit ที่ได้ levofloxacin/macrolide/ondansetron/haloperidol + ท้องเสีย", "think": "Torsades จาก QT ยาว + K/Mg ต่ำ", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-ct-routine", "pattern": "ตัวเลือก CT brain หรือ EEG เป็น test แรกของทุกราย", "kill": "Test ที่ทุกรายต้องได้คือ 12-lead EKG + orthostatic BP" },
+    { "id": "d-pots-30", "pattern": "ตัวเลือก 'SBP ลด ≥ 30 mmHg' เป็นเกณฑ์ OH", "kill": "OH = SBP ≥ 20 หรือ DBP ≥ 10 · ตัวเลข 30 คือ HR ของ POTS" },
+    { "id": "d-incontinence", "pattern": "ตัวเลือก 'ปัสสาวะราด' เป็นตัวแยก seizure", "kill": "แยกไม่ได้ · ใช้ postictal confusion และกัดข้างลิ้น" },
+    { "id": "d-pacer-all", "pattern": "ตัวเลือก pacemaker ใน vasovagal ทุกชนิด", "kill": "Pacemaker เฉพาะ cardioinhibitory ที่พิสูจน์ asystole ในอายุ > 40" }
+  ],
+  "trapPairs": [
+    { "id": "tp-vasovagal-seizure", "a": "vasovagal", "b": "seizure", "decider": "หลังตื่น: ฟื้นทันที = syncope · สับสนนาน + กัดข้างลิ้น = seizure" },
+    { "id": "tp-ohvol-ohneuro", "a": "oh-volume", "b": "oh-neuro", "decider": "HR ตอนยืน: ขึ้นมาก = volume/ยา · ไม่ขึ้น = neurogenic" },
+    { "id": "tp-as-hcm", "a": "as-syncope", "b": "hcm-syncope", "decider": "Valsalva: AS เบาลง · HCM ดังขึ้น (และอายุ)" },
+    { "id": "tp-longqt-brugada", "a": "long-qt", "b": "brugada", "decider": "QTc ยาว + ยา = long QT · coved ST V1–V2 + ไข้ = Brugada" }
+  ],
+  "games": {
+    "deduction": [
+      {
+        "id": "dd-elderly-tv",
+        "targetSeconds": 180,
+        "difficulty": 2,
+        "basedOn": { "rules": ["high-risk-first", "ekg-everyone"] },
+        "title": "หมดสติขณะนั่งดูทีวี",
+        "chiefComplaint": "ชาย 80 ปี หมดสติทันทีขณะนั่งดูทีวี หัวแตก ฟื้นเองใน 1 นาที",
+        "vitals": "BP 150/60 HR ? RR 18 SpO₂ 97%",
+        "budget": 10,
+        "clues": [
+          { "id": "c-prodrome", "kind": "history", "cost": 1, "label": "ถามอาการเตือนก่อนหมดสติ", "reveals": "ไม่มีเหงื่อแตก คลื่นไส้ หรือใจสั่นนำ หมดสติทันที", "strength": "strong", "why": "ไม่มี prodrome + บาดเจ็บ = arrhythmic มากกว่า reflex" },
+          { "id": "c-drugs", "kind": "history", "cost": 1, "label": "ทบทวนยา", "reveals": "Amlodipine อย่างเดียว ไม่ได้ beta-blocker/digoxin", "strength": "moderate", "why": "ตัด drug-induced bradycardia" },
+          { "id": "c-pulse-jvp", "kind": "pe", "cost": 2, "label": "จับชีพจรและดูคอ", "reveals": "HR 38 สม่ำเสมอ · cannon a wave เป็นพัก ๆ", "strength": "strong", "why": "Cannon a + HR ช้า = AV dissociation" },
+          { "id": "c-orthostatic", "kind": "bedside", "cost": 3, "label": "Orthostatic BP", "reveals": "BP ไม่ตกเมื่อยืน", "strength": "weak", "why": "ตัด OH แต่ไม่ช่วยชี้ทาง" },
+          { "id": "c-ekg", "kind": "bedside", "cost": 3, "label": "12-lead EKG", "reveals": "P 84/min กับ QRS 38/min ไม่สัมพันธ์กัน QRS 150 ms", "strength": "strong", "why": "Complete heart block escape กว้าง = infranodal" },
+          { "id": "c-ct", "kind": "imaging", "cost": 5, "label": "CT brain", "reveals": "Scalp hematoma ไม่มีเลือดออกในสมอง", "strength": "weak", "why": "ประเมินการบาดเจ็บ ไม่ใช่หา cause" }
+        ],
+        "diagnosisOptions": [
+          { "id": "dx-chb", "label": "Infranodal complete heart block" },
+          { "id": "dx-vasovagal", "label": "Vasovagal syncope" },
+          { "id": "dx-oh", "label": "Orthostatic hypotension" },
+          { "id": "dx-seizure", "label": "Epileptic seizure" }
+        ],
+        "nextStepOptions": [
+          { "id": "ns-pace", "label": "ติด pad transcutaneous pacing → permanent pacemaker" },
+          { "id": "ns-atropine-dc", "label": "Atropine แล้วจำหน่าย" },
+          { "id": "ns-eeg", "label": "EEG + ยากันชัก" },
+          { "id": "ns-reassure", "label": "อธิบายและสอน counter-pressure" }
+        ],
+        "answer": { "diagnosis": "dx-chb", "nextStep": "ns-pace" },
+        "optimalLine": ["c-prodrome", "c-pulse-jvp", "c-ekg"],
+        "explanation": "ไม่มี prodrome + บาดเจ็บ = high risk → ตรวจชีพจรเจอ HR 38 + cannon a → EKG ยืนยัน CHB escape กว้าง → atropine มักไม่ได้ผล ติด pad และใส่ permanent pacemaker · CT ไม่ได้หาสาเหตุ"
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-vasovagal",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["reflex-pattern", "high-risk-first"] },
+        "case": "พยาบาล 23 ปี ยืนช่วยผ่าตัด 2 ชม. ตาลาย เหงื่อออก คลื่นไส้ หน้าซีด แล้วหมดสติ 1 นาที ฟื้นเองจำเหตุการณ์ได้ เป็นแบบเดิม 3 ครั้งใน 2 ปี ตรวจร่างกายและ EKG ปกติ",
+        "question": "ขั้นต่อไป?",
+        "options": [
+          { "id": "a", "label": "Admit monitor + echo" },
+          { "id": "b", "label": "อธิบาย เลี่ยง trigger สอน counter-pressure จำหน่ายได้" },
+          { "id": "c", "label": "EEG + CT brain" },
+          { "id": "d", "label": "เริ่ม metoprolol" }
+        ],
+        "answer": "b",
+        "ruleIds": ["reflex-pattern", "treat-by-mechanism"],
+        "why": "Trigger + prodrome + ตรวจ/EKG ปกติ ไม่มี high-risk feature = vasovagal low risk · beta-blocker ไม่ได้ผล"
+      },
+      {
+        "id": "lg-doxazosin",
+        "targetSeconds": 45,
+        "difficulty": 1,
+        "basedOn": { "rules": ["orthostatic-rule"] },
+        "case": "หญิง 78 ปี HT เพิ่งได้ Doxazosin เพิ่ม ล้มในห้องน้ำหลังลุกจากเตียง · นอน BP 140/80 HR 78 · ยืน 3 นาที BP 105/70 HR 92 · EKG sinus ปกติ",
+        "question": "การวินิจฉัยและการรักษา?",
+        "options": [
+          { "id": "a", "label": "Drug-induced OH — หยุด/ลด Doxazosin" },
+          { "id": "b", "label": "Neurogenic OH — เริ่ม midodrine" },
+          { "id": "c", "label": "Vasovagal — tilt test" },
+          { "id": "d", "label": "Carotid sinus syndrome — CSM" }
+        ],
+        "answer": "a",
+        "ruleIds": ["orthostatic-rule"],
+        "why": "SBP ตก 35 ภายใน 3 นาที HR ขึ้นชดเชย = ไม่ใช่ neurogenic · สัมพันธ์กับยา alpha-blocker ใหม่"
+      },
+      {
+        "id": "lg-neurogenic",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["orthostatic-rule"], "trapPairs": ["tp-ohvol-ohneuro"] },
+        "case": "ชาย 50 ปี DM 20 ปี มึนจะเป็นลมเวลายืน ท้องผูก ปัสสาวะลำบาก · tilt: นอน BP 121/67 HR 62 → 80° ที่ 11 นาที BP 62/44 HR 60 หมดสติ",
+        "question": "แปลผล?",
+        "options": [
+          { "id": "a", "label": "Vasovagal type 2B" },
+          { "id": "b", "label": "Neurogenic (delayed) OH จาก autonomic neuropathy" },
+          { "id": "c", "label": "POTS" },
+          { "id": "d", "label": "Hypovolemia" }
+        ],
+        "answer": "b",
+        "ruleIds": ["orthostatic-rule"],
+        "why": "BP ตกมากแต่ HR ไม่ขึ้นเลย + autonomic symptom = neurogenic · ตกหลัง 3 นาที = delayed · POTS BP ไม่ตก"
+      },
+      {
+        "id": "lg-exertional",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["high-risk-first", "treat-by-mechanism"] },
+        "case": "ชาย 76 ปี หมดสติขณะเดินขึ้นบันได เจ็บอกเวลาออกแรง 3 เดือน SEM grade 4 ที่ RUSB ร้าวคอ carotid ขึ้นช้า · echo Vmax 4.8 m/s AVA 0.6 cm² EF 55%",
+        "question": "การจัดการ?",
+        "options": [
+          { "id": "a", "label": "Nitroglycerin SL สำหรับ angina แล้วติดตาม" },
+          { "id": "b", "label": "Severe symptomatic AS → ส่ง TAVI หรือ SAVR" },
+          { "id": "c", "label": "Tilt test" },
+          { "id": "d", "label": "ICD" }
+        ],
+        "answer": "b",
+        "ruleIds": ["treat-by-mechanism"],
+        "why": "Exertional syncope + Vmax ≥ 4 = severe symptomatic AS → AVR · nitrate ทำ BP ตก"
+      },
+      {
+        "id": "lg-convulsive",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["tloc-def"], "errata": ["e-convulsive-syncope", "e-incontinence"], "trapPairs": ["tp-vasovagal-seizure"] },
+        "case": "ชาย 20 ปี เห็นเลือดตอนเจาะเลือด หน้าซีด เหงื่อแตก แล้วล้ม เพื่อนเห็นแขนขากระตุก 5 วินาที ปัสสาวะราด ฟื้นภายใน 30 วินาที ไม่สับสน ไม่กัดลิ้น",
+        "question": "การวินิจฉัย?",
+        "options": [
+          { "id": "a", "label": "Epileptic seizure — เริ่มยากันชัก" },
+          { "id": "b", "label": "Vasovagal (convulsive) syncope" },
+          { "id": "c", "label": "Psychogenic pseudoseizure" },
+          { "id": "d", "label": "Hypoglycemia" }
+        ],
+        "answer": "b",
+        "ruleIds": ["tloc-def", "reflex-pattern"],
+        "why": "Trigger + prodrome + กระตุกสั้น < 15 วินาที + ฟื้นทันที = convulsive syncope · ปัสสาวะราดแยกไม่ได้"
+      },
+      {
+        "id": "lg-torsades",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["high-risk-first", "treat-by-mechanism"], "errata": ["e-torsades-no-amio"], "trapPairs": ["tp-longqt-brugada"] },
+        "case": "หญิง 60 ปี admit pneumonia ได้ levofloxacin + ondansetron ท้องเสีย หมดสติชั่วครู่ 2 ครั้ง · monitor: wide QRS บิดรอบเส้นฐานเป็นช่วง · QTc 560 ms · K 2.9 Mg 1.4 mg/dL · ตอนนี้ยังมีชีพจร",
+        "question": "การรักษาที่เหมาะที่สุด?",
+        "options": [
+          { "id": "a", "label": "Amiodarone 150 mg IV" },
+          { "id": "b", "label": "Magnesium sulfate 2 g IV + หยุด levofloxacin/ondansetron + แก้ K" },
+          { "id": "c", "label": "Adenosine 6 mg" },
+          { "id": "d", "label": "ICD ทันที" }
+        ],
+        "answer": "b",
+        "ruleIds": ["treat-by-mechanism"],
+        "why": "Acquired long QT → torsades: magnesium + หยุดยา + แก้ K/Mg · amiodarone ยืด QT ทำให้แย่ลง · ICD ไม่ใช่สำหรับสาเหตุที่แก้ได้"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-ekg-all",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["ekg-everyone"] },
+        "stem": "Which investigation should be performed in every patient presenting with syncope?",
+        "options": [
+          { "key": "A", "text": "Echocardiography", "why": "Indicated when murmur or structural heart disease is suspected" },
+          { "key": "B", "text": "Tilt-table test", "why": "Reserved for suspected reflex syncope that is unclear" },
+          { "key": "C", "text": "12-lead ECG" },
+          { "key": "D", "text": "Electroencephalography", "why": "Only when seizure is suspected" },
+          { "key": "E", "text": "CT brain", "why": "Not routine; low yield without focal deficits or head trauma" }
+        ],
+        "answer": "C",
+        "tell": "Initial evaluation = history + PE + orthostatic BP + 12-lead ECG",
+        "explanation": "ESC 2018: ECG ทุกราย · test อื่นเลือกตามกิ่ง"
+      },
+      {
+        "id": "mcq-csm",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["ekg-everyone", "reflex-pattern"] },
+        "stem": "A 72-year-old man has recurrent falls with brief loss of consciousness while shaving. Before performing carotid sinus massage, which finding is a contraindication?",
+        "options": [
+          { "key": "A", "text": "Age over 60 years", "why": "CSM is recommended for patients over 40" },
+          { "key": "B", "text": "Carotid bruit" },
+          { "key": "C", "text": "Hypertension", "why": "Not a contraindication" },
+          { "key": "D", "text": "Diabetes mellitus", "why": "Not a contraindication" },
+          { "key": "E", "text": "Atrial fibrillation", "why": "Not a contraindication" }
+        ],
+        "answer": "B",
+        "tell": "CSM ห้ามเมื่อ bruit/stenosis/stroke หรือ TIA ใน 3 เดือน",
+        "explanation": "CSM อาจทำให้ plaque หลุดเกิด stroke"
+      },
+      {
+        "id": "mcq-bifascicular",
+        "targetSeconds": 60,
+        "difficulty": 2,
+        "basedOn": { "rules": ["high-risk-first"] },
+        "stem": "A 74-year-old woman had sudden syncope without warning while seated. ECG shows sinus rhythm with RBBB and left anterior fascicular block. Examination and initial monitoring are normal. What is the most appropriate management?",
+        "options": [
+          { "key": "A", "text": "Discharge with reassurance", "why": "Bifascicular block with syncope is high risk" },
+          { "key": "B", "text": "Admit for ECG monitoring and evaluate for intermittent high-grade AV block" },
+          { "key": "C", "text": "Start fludrocortisone", "why": "No evidence of orthostatic hypotension" },
+          { "key": "D", "text": "Tilt-table test first", "why": "Arrhythmic cause must be excluded first" },
+          { "key": "E", "text": "Start metoprolol", "why": "May worsen conduction disease" }
+        ],
+        "answer": "B",
+        "tell": "Bifascicular block + syncope ไม่มีเตือน = high risk",
+        "explanation": "สงสัย paroxysmal complete heart block → monitor (± EP study/ILR) → pacemaker ถ้ายืนยัน"
+      },
+      {
+        "id": "mcq-elderly-fall",
+        "targetSeconds": 60,
+        "difficulty": 3,
+        "basedOn": { "rules": ["reflex-pattern", "ekg-everyone"], "errata": ["e-elderly-fall", "e-ekg-normal-monitor"] },
+        "stem": "An 82-year-old man is brought in after an unexplained fall with facial injury. He denies losing consciousness and cannot recall the event. Initial ECG is normal. Which statement is most correct?",
+        "options": [
+          { "key": "A", "text": "Syncope is excluded because he denies loss of consciousness", "why": "Older adults often have amnesia for syncope" },
+          { "key": "B", "text": "Syncope remains possible; arrhythmic causes should be evaluated despite a normal initial ECG" },
+          { "key": "C", "text": "Vasovagal syncope is the most likely cause", "why": "No trigger or prodrome; elderly need arrhythmia excluded" },
+          { "key": "D", "text": "A normal ECG rules out arrhythmia", "why": "Arrhythmias are intermittent" },
+          { "key": "E", "text": "Order EEG first", "why": "No features of seizure" }
+        ],
+        "answer": "B",
+        "tell": "ผู้สูงอายุ 'ล้ม' ไม่ทราบสาเหตุ + บาดเจ็บที่หน้า = ล้มโดยไม่ยื่นมือกัน คิด syncope",
+        "explanation": "ผู้สูงอายุจำการหมดสติไม่ได้ และ EKG แรกปกติไม่ตัด arrhythmia → monitor/Holter/ILR · พิจารณา CSS"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-oh", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["orthostatic-rule"] }, "prompt": "เกณฑ์ orthostatic hypotension", "answer": "SBP ↓ ≥ 20 หรือ DBP ↓ ≥ 10 mmHg ภายใน 3 นาทีหลังยืน", "sourceId": "oh-consensus-2011" },
+      { "id": "sr-csm", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["reflex-pattern"] }, "prompt": "CSM ผลบวก", "answer": "Pause > 3 วินาที หรือ SBP ↓ > 50 mmHg + อาการซ้ำ", "sourceId": "esc-syncope-2018" },
+      { "id": "sr-pots", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["orthostatic-rule"], "errata": ["e-pots"] }, "prompt": "POTS: HR เพิ่มเท่าไรเมื่อยืน โดย BP ไม่ตก", "answer": "> 30 ครั้ง/นาที (หรือ > 120)", "sourceId": "oh-consensus-2011" },
+      { "id": "sr-atropine", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["treat-by-mechanism"] }, "prompt": "Atropine ขนาดและขนาดสูงสุด (ACLS)", "answer": "1 mg IV q 3–5 นาที สูงสุด 3 mg", "sourceId": "aha-als-2025" },
+      { "id": "sr-brugada", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["high-risk-first"] }, "prompt": "Brugada type 1 บน EKG", "answer": "Coved ST elevation ≥ 2 mm ใน V1–V2 + T ลบ", "sourceId": "esc-syncope-2018" },
+      { "id": "sr-csm-contra", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["ekg-everyone"], "errata": ["e-csm-bruit"] }, "prompt": "ข้อห้ามของ carotid sinus massage", "answer": "Carotid bruit/stenosis, stroke หรือ TIA ใน 3 เดือน", "sourceId": "esc-syncope-2018" }
+    ]
+  }
+}
