@@ -23,6 +23,298 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "arthritis-approach",
+        "title": "Approach ข้ออักเสบ: tempo × จำนวนข้อ × pattern",
+        "ruleIds": [
+          "hot-joint-tap-first",
+          "inflammatory-vs-mechanical",
+          "tempo-count-pattern",
+          "crystal-proves"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ปวดข้อ",
+            "tone": "start"
+          },
+          {
+            "id": "hot",
+            "label": "ข้อเดียวร้อนแดงเฉียบพลัน = septic จนกว่าพิสูจน์",
+            "tone": "danger",
+            "cardId": "septic-arthritis"
+          },
+          {
+            "id": "tap",
+            "label": "เจาะข้อ (cell, Gram, culture, crystal) + H/C → IV antibiotic",
+            "tone": "step"
+          },
+          {
+            "id": "cr",
+            "label": "Crystal?",
+            "tone": "decision"
+          },
+          {
+            "id": "gout",
+            "label": "Needle + strongly negative = gout",
+            "tone": "ok",
+            "cardId": "gout"
+          },
+          {
+            "id": "cppd",
+            "label": "Rhomboid + weakly positive = CPPD",
+            "tone": "ok",
+            "cardId": "cppd"
+          },
+          {
+            "id": "inf",
+            "label": "ตึงเช้า > 30 นาที ดีขึ้นเมื่อขยับ?",
+            "tone": "decision"
+          },
+          {
+            "id": "mech",
+            "label": "Mechanical (gelling < 30 นาที)",
+            "tone": "step",
+            "cardId": "oa"
+          },
+          {
+            "id": "pat",
+            "label": "Pattern?",
+            "tone": "decision"
+          },
+          {
+            "id": "sym",
+            "label": "Symmetric small joints → RA / SLE",
+            "tone": "step",
+            "cardId": "ra"
+          },
+          {
+            "id": "spa",
+            "label": "Axial / DIP / lower-limb asymmetric → SpA",
+            "tone": "step",
+            "cardId": "psa"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "hot",
+            "label": "acute mono"
+          },
+          {
+            "from": "hot",
+            "to": "tap"
+          },
+          {
+            "from": "tap",
+            "to": "cr"
+          },
+          {
+            "from": "cr",
+            "to": "gout"
+          },
+          {
+            "from": "cr",
+            "to": "cppd"
+          },
+          {
+            "from": "s",
+            "to": "inf",
+            "label": "chronic"
+          },
+          {
+            "from": "inf",
+            "to": "mech",
+            "label": "ไม่"
+          },
+          {
+            "from": "inf",
+            "to": "pat",
+            "label": "ใช่"
+          },
+          {
+            "from": "pat",
+            "to": "sym"
+          },
+          {
+            "from": "pat",
+            "to": "spa"
+          }
+        ]
+      },
+      {
+        "id": "serology-ttt",
+        "title": "Serology ยืนยันเมื่อคลินิกเข้า → treat-to-target",
+        "ruleIds": [
+          "serology-supports",
+          "treat-to-target"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "คลินิกเข้า",
+            "tone": "start"
+          },
+          {
+            "id": "ccp",
+            "label": "Anti-CCP = specific → RA",
+            "tone": "step",
+            "cardId": "ra"
+          },
+          {
+            "id": "ana",
+            "label": "ANA = ประตูของ SLE (ลบแทบตัด)",
+            "tone": "step",
+            "cardId": "sle"
+          },
+          {
+            "id": "b27",
+            "label": "HLA-B27 / RF บวกได้ในคนปกติ: ห้าม screen",
+            "tone": "note"
+          },
+          {
+            "id": "ra",
+            "label": "RA → MTX สัปดาห์ละครั้ง + steroid ระยะสั้น",
+            "tone": "ok"
+          },
+          {
+            "id": "sle",
+            "label": "SLE → hydroxychloroquine ทุกราย",
+            "tone": "ok"
+          },
+          {
+            "id": "gt",
+            "label": "Gout มีข้อบ่ง → ULT start low go slow ให้ SU < 6",
+            "tone": "ok"
+          },
+          {
+            "id": "ax",
+            "label": "Axial SpA: csDMARD ไม่ได้ผล → NSAID + exercise → TNFi/IL-17i",
+            "tone": "danger",
+            "cardId": "axspa"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "ccp"
+          },
+          {
+            "from": "s",
+            "to": "ana"
+          },
+          {
+            "from": "s",
+            "to": "b27"
+          },
+          {
+            "from": "ccp",
+            "to": "ra"
+          },
+          {
+            "from": "ana",
+            "to": "sle"
+          },
+          {
+            "from": "s",
+            "to": "gt"
+          },
+          {
+            "from": "s",
+            "to": "ax"
+          }
+        ]
+      },
+      {
+        "id": "low-back-pain",
+        "title": "Low back pain",
+        "ruleIds": [
+          "back-pain-red-flag-first",
+          "inflammatory-vs-mechanical"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ปวดหลังส่วนล่าง",
+            "tone": "start"
+          },
+          {
+            "id": "rf",
+            "label": "Red flag? (cauda equina, deficit, ไข้/IVDU, มะเร็ง, fracture, AAA)",
+            "tone": "decision"
+          },
+          {
+            "id": "urg",
+            "label": "Imaging / ส่งต่อด่วน",
+            "tone": "danger"
+          },
+          {
+            "id": "rad",
+            "label": "Radiculopathy? (ร้าวต่ำกว่าเข่า SLR บวก)",
+            "tone": "decision"
+          },
+          {
+            "id": "hnp",
+            "label": "HNP",
+            "tone": "step",
+            "cardId": "hnp"
+          },
+          {
+            "id": "ibp",
+            "label": "ชายหนุ่ม > 3 เดือน ดีขึ้นเมื่อขยับ ตื่นกลางดึก?",
+            "tone": "decision"
+          },
+          {
+            "id": "ax",
+            "label": "Axial SpA → MRI SI (X-ray ปกติไม่ตัด)",
+            "tone": "step",
+            "cardId": "axspa"
+          },
+          {
+            "id": "mech",
+            "label": "Mechanical < 6 สัปดาห์ → ไม่ imaging, stay active",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "rf"
+          },
+          {
+            "from": "rf",
+            "to": "urg",
+            "label": "มี"
+          },
+          {
+            "from": "rf",
+            "to": "rad",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "rad",
+            "to": "hnp",
+            "label": "ใช่"
+          },
+          {
+            "from": "rad",
+            "to": "ibp",
+            "label": "ไม่"
+          },
+          {
+            "from": "ibp",
+            "to": "ax",
+            "label": "ใช่"
+          },
+          {
+            "from": "ibp",
+            "to": "mech",
+            "label": "ไม่"
+          }
+        ]
+      }
+    ],
     "board": "ผู้ป่วยปวดข้อหรือปวดหลังมาที่ ward อายุรกรรม — ทุกตาถามว่า (1) อักเสบไหม ในข้อไหม (2) mechanical หรือ inflammatory (3) acute/chronic × กี่ข้อ × pattern แล้วเลือก test แรกที่ชี้ขาด โรคที่ฆ่าข้อเร็วที่สุด (septic) ต้องถูกตัดก่อนเสมอ",
     "pieces": [
       { "id": "synovial-fluid", "name": "Synovial fluid (cell count, Gram/culture, crystal)", "role": "อาวุธหลักของ monoarthritis — ตอบทั้ง infection และ crystal ในการเจาะครั้งเดียว" },
@@ -422,6 +714,123 @@
     "guessWho": [
       {
         "id": "gw-hot-joint",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เป็นข้อติดเชื้อจริง (Gram/culture/NAAT มีโอกาสพบเชื้อ)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "มี tenosynovitis + pustule + ปวดย้ายที่?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-dgi",
+              "label": "DGI",
+              "tone": "ok",
+              "cardId": "dgi"
+            },
+            {
+              "id": "leaf-septic",
+              "label": "Septic arthritis",
+              "tone": "ok",
+              "cardId": "septic-arthritis"
+            },
+            {
+              "id": "q3",
+              "label": "เจอ crystal ใน synovial fluid?",
+              "tone": "decision"
+            },
+            {
+              "id": "q4",
+              "label": "Crystal รูปเข็ม strongly negative birefringence?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-gout",
+              "label": "Gout",
+              "tone": "ok",
+              "cardId": "gout"
+            },
+            {
+              "id": "leaf-cppd",
+              "label": "CPPD",
+              "tone": "ok",
+              "cardId": "cppd"
+            },
+            {
+              "id": "q5",
+              "label": "มีท้องเสียหรือปัสสาวะแสบนำมา 1–4 สัปดาห์?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-rea",
+              "label": "Reactive arthritis",
+              "tone": "ok",
+              "cardId": "reactive-arthritis"
+            },
+            {
+              "id": "leaf-bursitis",
+              "label": "Bursitis",
+              "tone": "ok",
+              "cardId": "bursitis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-dgi",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-septic",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-gout",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-cppd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-rea",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-bursitis",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "Acute mono/oligoarthritis — 6 ผู้ต้องสงสัย",
         "targetSeconds": 90,
         "difficulty": 1,
@@ -455,6 +864,144 @@
       },
       {
         "id": "gw-chronic-back",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "อยู่ในครอบครัว SpA (enthesitis/dactylitis, RF ลบ, สัมพันธ์ HLA-B27)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "อาการเด่นที่หลัง/SI joint?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-axspa",
+              "label": "Ankylosing spondylitis",
+              "tone": "ok",
+              "cardId": "axspa"
+            },
+            {
+              "id": "q3",
+              "label": "มี psoriasis หรือ nail pitting?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-psa",
+              "label": "Psoriatic arthritis",
+              "tone": "ok",
+              "cardId": "psa"
+            },
+            {
+              "id": "leaf-rea",
+              "label": "Reactive arthritis",
+              "tone": "ok",
+              "cardId": "reactive-arthritis"
+            },
+            {
+              "id": "q4",
+              "label": "Mechanical (ตึงเช้า < 30 นาที ปวดหลังใช้ ดีขึ้นเมื่อพัก)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q5",
+              "label": "ปวดร้าวลงขาต่ำกว่าเข่า + SLR บวก?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hnp",
+              "label": "HNP / mechanical LBP",
+              "tone": "ok",
+              "cardId": "hnp"
+            },
+            {
+              "id": "leaf-oa",
+              "label": "Osteoarthritis",
+              "tone": "ok",
+              "cardId": "oa"
+            },
+            {
+              "id": "q6",
+              "label": "ANA บวก + หลายระบบ (ผื่น แผลในปาก ไต เลือด)?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-sle",
+              "label": "SLE",
+              "tone": "ok",
+              "cardId": "sle"
+            },
+            {
+              "id": "leaf-ra",
+              "label": "Rheumatoid arthritis",
+              "tone": "ok",
+              "cardId": "ra"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-axspa",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-psa",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-rea",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-hnp",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-oa",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-sle",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-ra",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q6",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "Chronic arthritis และปวดหลัง — 7 ผู้ต้องสงสัย",
         "targetSeconds": 120,
         "difficulty": 3,
@@ -496,6 +1043,64 @@
     "deduction": [
       {
         "id": "dd-podagra",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาย 52 ปี 1st MTP ซ้ายบวมแดงตี 3 หลังงานเลี้ยง",
+              "tone": "start"
+            },
+            {
+              "id": "hx",
+              "label": "เคยข้อเท้าบวมหายเอง · กิน HCTZ",
+              "tone": "step"
+            },
+            {
+              "id": "sf",
+              "label": "เจาะข้อ: Gram + crystal",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "Needle crystal strongly negative · Gram ลบ = gout",
+              "tone": "ok",
+              "cardId": "gout"
+            },
+            {
+              "id": "tx",
+              "label": "Colchicine ขนาดต่ำ / NSAID ใน 24 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "ult",
+              "label": "ULT ตามข้อบ่ง (start low + HLA-B*5801)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hx"
+            },
+            {
+              "from": "hx",
+              "to": "sf"
+            },
+            {
+              "from": "sf",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "ult",
+              "label": "ภายหลัง"
+            }
+          ]
+        },
         "title": "ปวดนิ้วหัวแม่เท้ากลางดึก",
         "targetSeconds": 120,
         "difficulty": 1,
@@ -528,6 +1133,73 @@
       },
       {
         "id": "dd-migratory",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หญิง 22 ปี migratory polyarthritis + ไข้",
+              "tone": "start"
+            },
+            {
+              "id": "hx",
+              "label": "คู่นอนใหม่ · เริ่มช่วงมีประจำเดือน",
+              "tone": "step"
+            },
+            {
+              "id": "pe",
+              "label": "Tenosynovitis + pustule บนฐานแดง",
+              "tone": "step"
+            },
+            {
+              "id": "naat",
+              "label": "NAAT cervix/rectum/pharynx",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "DGI",
+              "tone": "ok",
+              "cardId": "dgi"
+            },
+            {
+              "id": "tx",
+              "label": "Ceftriaxone 1 g IV + doxycycline + ตรวจ HIV/syphilis + รักษาคู่",
+              "tone": "ok"
+            },
+            {
+              "id": "sf",
+              "label": "SF มักไม่ช่วยใน DGI",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hx"
+            },
+            {
+              "from": "hx",
+              "to": "pe"
+            },
+            {
+              "from": "pe",
+              "to": "naat"
+            },
+            {
+              "from": "naat",
+              "to": "dx",
+              "label": "บวก"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "pe",
+              "to": "sf"
+            }
+          ]
+        },
         "title": "ปวดข้อย้ายที่ + ไข้ในหญิงสาว",
         "targetSeconds": 150,
         "difficulty": 2,
@@ -560,6 +1232,63 @@
       },
       {
         "id": "dd-postop-knee",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หญิง 78 ปี หลังผ่าตัด 2 วัน เข่าบวมร้อน + ไข้",
+              "tone": "start"
+            },
+            {
+              "id": "cnt",
+              "label": "SF WBC 62,000 PMN 92%",
+              "tone": "step"
+            },
+            {
+              "id": "cry",
+              "label": "Rhomboid weakly positive · Gram ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "CPP arthritis — septic ยังตัดไม่ได้",
+              "tone": "ok",
+              "cardId": "cppd"
+            },
+            {
+              "id": "tx",
+              "label": "IV antibiotic จนกว่า culture ลบ 48–72 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "ห้ามฉีด steroid เข้าข้อก่อน culture ลบ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cnt"
+            },
+            {
+              "from": "cnt",
+              "to": "cry"
+            },
+            {
+              "from": "cry",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "no"
+            }
+          ]
+        },
         "title": "เข่าบวมร้อนหลังผ่าตัดสะโพก",
         "targetSeconds": 180,
         "difficulty": 3,
@@ -594,6 +1323,75 @@
     "legality": [
       {
         "id": "lg-ra-score",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Synovitis MCP/PIP สองข้าง + wrist · anti-CCP สูง · CRP สูง · 3 เดือน",
+              "tone": "start"
+            },
+            {
+              "id": "j",
+              "label": "> 10 ข้อ (มีข้อเล็ก) → 5",
+              "tone": "step"
+            },
+            {
+              "id": "sr",
+              "label": "Anti-CCP > 3× ULN → 3",
+              "tone": "step"
+            },
+            {
+              "id": "ap",
+              "label": "CRP ผิดปกติ → 1",
+              "tone": "step"
+            },
+            {
+              "id": "du",
+              "label": "≥ 6 สัปดาห์ → 1",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "รวม 10 (≥ 6 = definite RA)",
+              "tone": "ok",
+              "cardId": "ra"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "j"
+            },
+            {
+              "from": "case",
+              "to": "sr"
+            },
+            {
+              "from": "case",
+              "to": "ap"
+            },
+            {
+              "from": "case",
+              "to": "du"
+            },
+            {
+              "from": "j",
+              "to": "ans"
+            },
+            {
+              "from": "sr",
+              "to": "ans"
+            },
+            {
+              "from": "ap",
+              "to": "ans"
+            },
+            {
+              "from": "du",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 1,
         "basedOn": { "rules": ["tempo-count-pattern", "serology-supports"] },
@@ -611,6 +1409,67 @@
       },
       {
         "id": "lg-caspar",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เข่า+ข้อเท้าอักเสบ · psoriasis ตอนนี้ · RF ลบ",
+              "tone": "start"
+            },
+            {
+              "id": "ent",
+              "label": "Entry: inflammatory articular disease",
+              "tone": "step"
+            },
+            {
+              "id": "ps",
+              "label": "Current psoriasis → 2",
+              "tone": "step"
+            },
+            {
+              "id": "rf",
+              "label": "RF ลบ → 1",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "รวม 3 ≥ 3 = PsA",
+              "tone": "ok",
+              "cardId": "psa"
+            },
+            {
+              "id": "no",
+              "label": "ไม่ต้องมี DIP หรือเล็บ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ent"
+            },
+            {
+              "from": "ent",
+              "to": "ps"
+            },
+            {
+              "from": "ent",
+              "to": "rf"
+            },
+            {
+              "from": "ps",
+              "to": "ans"
+            },
+            {
+              "from": "rf",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "no"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["tempo-count-pattern"] },
@@ -628,6 +1487,56 @@
       },
       {
         "id": "lg-sle-entry",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ไข้ ข้ออักเสบ แผลในปาก pleural effusion · C3 ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ANA ≥ 1:80 เคยบวก?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ไม่ผ่าน entry ไม่นับคะแนน",
+              "tone": "danger"
+            },
+            {
+              "id": "oth",
+              "label": "หาโรคอื่น",
+              "tone": "step"
+            },
+            {
+              "id": "pts",
+              "label": "ใช่ → นับคะแนน (≥ 10 = SLE)",
+              "tone": "ok",
+              "cardId": "sle"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ANA ลบซ้ำ"
+            },
+            {
+              "from": "ans",
+              "to": "oth"
+            },
+            {
+              "from": "q",
+              "to": "pts",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["serology-supports"] },
@@ -645,6 +1554,55 @@
       },
       {
         "id": "lg-dip-rf",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "DIP อักเสบหลายนิ้ว + nail pitting + dactylitis · RF บวกต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ใช้ RA criteria ได้?",
+              "tone": "decision"
+            },
+            {
+              "id": "no",
+              "label": "ไม่ — DIP ไม่นับ + มีโรคอื่นอธิบาย",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "คิด PsA (CASPAR)",
+              "tone": "ok",
+              "cardId": "psa"
+            },
+            {
+              "id": "rf",
+              "label": "RF บวกต่ำพบได้ในคนทั่วไป",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "no",
+              "label": "DIP"
+            },
+            {
+              "from": "no",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "rf"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 3,
         "basedOn": { "rules": ["serology-supports", "tempo-count-pattern"], "trapPairs": ["ra-vs-psa"] },
@@ -664,6 +1622,57 @@
     "mcq": [
       {
         "id": "mcq-hot-knee",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "DM + แผลเท้า · ไข้ + เข่าร้อนบวม",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ทำอะไรก่อน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "เจาะข้อ + H/C → empirical IV antibiotic",
+              "tone": "ok",
+              "cardId": "septic-arthritis"
+            },
+            {
+              "id": "abx",
+              "label": "ให้ antibiotic ก่อนเจาะ: culture ลบ",
+              "tone": "danger"
+            },
+            {
+              "id": "st",
+              "label": "ฉีด steroid / X-ray ตัด septic: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ถูก"
+            },
+            {
+              "from": "q",
+              "to": "abx",
+              "label": "ผิด"
+            },
+            {
+              "from": "q",
+              "to": "st",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["hot-joint-tap-first"] },
@@ -681,6 +1690,55 @@
       },
       {
         "id": "mcq-allopurinol-hla",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไทย · flare 3 ครั้ง/ปี + tophus",
+              "tone": "start"
+            },
+            {
+              "id": "ind",
+              "label": "มีข้อบ่ง ULT",
+              "tone": "step"
+            },
+            {
+              "id": "hla",
+              "label": "HLA-B*5801?",
+              "tone": "decision"
+            },
+            {
+              "id": "pos",
+              "label": "บวก → febuxostat / uricosuric",
+              "tone": "danger"
+            },
+            {
+              "id": "neg",
+              "label": "ลบ → allopurinol start low go slow ถึง SU < 6",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ind"
+            },
+            {
+              "from": "ind",
+              "to": "hla"
+            },
+            {
+              "from": "hla",
+              "to": "pos",
+              "label": "บวก"
+            },
+            {
+              "from": "hla",
+              "to": "neg",
+              "label": "ลบ"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["treat-to-target"] },
@@ -698,6 +1756,66 @@
       },
       {
         "id": "mcq-young-ibp",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาย 24 ปี ปวดหลัง 6 เดือน ดีขึ้นเมื่อขยับ + ตาแดง",
+              "tone": "start"
+            },
+            {
+              "id": "ibp",
+              "label": "Inflammatory back pain + uveitis",
+              "tone": "step"
+            },
+            {
+              "id": "xr",
+              "label": "X-ray pelvis ปกติ",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "MRI SI → NSAID + exercise",
+              "tone": "ok",
+              "cardId": "axspa"
+            },
+            {
+              "id": "re",
+              "label": "Reassure: X-ray ปกติไม่ตัด",
+              "tone": "danger"
+            },
+            {
+              "id": "mtx",
+              "label": "Methotrexate: ไม่ได้ผลกับ axial",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ibp"
+            },
+            {
+              "from": "ibp",
+              "to": "xr"
+            },
+            {
+              "from": "xr",
+              "to": "ans",
+              "label": "ทำต่อ"
+            },
+            {
+              "from": "xr",
+              "to": "re",
+              "label": "ผิด"
+            },
+            {
+              "from": "ans",
+              "to": "mtx",
+              "label": "ไม่ใช้"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["inflammatory-vs-mechanical"], "errata": ["young-ibp-not-mechanical"] },
@@ -715,6 +1833,56 @@
       },
       {
         "id": "mcq-cppd-septic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ + เข่าบวม · SF WBC 85,000",
+              "tone": "start"
+            },
+            {
+              "id": "cr",
+              "label": "Rhomboid weakly positive · Gram ลบ",
+              "tone": "step",
+              "cardId": "cppd"
+            },
+            {
+              "id": "q",
+              "label": "ตัด septic ได้?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ได้ → empirical IV antibiotic รอ culture",
+              "tone": "ok"
+            },
+            {
+              "id": "st",
+              "label": "Steroid เข้าข้อ / colchicine แล้วกลับบ้าน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cr"
+            },
+            {
+              "from": "cr",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่ได้"
+            },
+            {
+              "from": "q",
+              "to": "st",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["crystal-proves"], "errata": ["crystal-not-exclude-septic"] },

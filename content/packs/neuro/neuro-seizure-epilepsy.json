@@ -24,6 +24,194 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "first-seizure",
+        "title": "ชักครั้งแรก: ใช่ชักไหม → provoked ไหม → epilepsy ไหม",
+        "ruleIds": [
+          "mimic-provoked-gate",
+          "epilepsy-definition",
+          "onset-semiology"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "หมดสติ/กระตุก",
+            "tone": "start"
+          },
+          {
+            "id": "g1",
+            "label": "ใช่ชักไหม? (postictal นาน, กัดข้างลิ้น)",
+            "tone": "decision"
+          },
+          {
+            "id": "syn",
+            "label": "Prodrome ซีด ฟื้นเร็ว = syncope",
+            "tone": "step",
+            "cardId": "syncope"
+          },
+          {
+            "id": "g2",
+            "label": "Provoked? (metabolic, alcohol, insult ≤ 1 wk)",
+            "tone": "decision"
+          },
+          {
+            "id": "prov",
+            "label": "แก้สาเหตุ ไม่ใช่ epilepsy",
+            "tone": "step",
+            "cardId": "metabolic-provoked"
+          },
+          {
+            "id": "remote",
+            "label": "Lesion เก่าที่หายแล้ว = unprovoked",
+            "tone": "note",
+            "cardId": "remote-symptomatic"
+          },
+          {
+            "id": "g3",
+            "label": "≥ 2 ครั้ง หรือ 1 ครั้ง + risk ≥ 60%?",
+            "tone": "decision"
+          },
+          {
+            "id": "epi",
+            "label": "Epilepsy → เริ่ม ASM",
+            "tone": "ok"
+          },
+          {
+            "id": "low",
+            "label": "ครั้งแรก risk ต่ำ → ตัดสินใจร่วมกับผู้ป่วย",
+            "tone": "step",
+            "cardId": "first-unprovoked"
+          },
+          {
+            "id": "on",
+            "label": "Onset?",
+            "tone": "decision"
+          },
+          {
+            "id": "foc",
+            "label": "Focal (aware / impaired / → bilateral)",
+            "tone": "step",
+            "cardId": "mtle"
+          },
+          {
+            "id": "gen",
+            "label": "Generalized (absence, GTC, myoclonic)",
+            "tone": "step",
+            "cardId": "jme"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "g1"
+          },
+          {
+            "from": "g1",
+            "to": "syn",
+            "label": "ไม่"
+          },
+          {
+            "from": "g1",
+            "to": "g2",
+            "label": "ใช่"
+          },
+          {
+            "from": "g2",
+            "to": "prov",
+            "label": "ใช่"
+          },
+          {
+            "from": "g2",
+            "to": "g3",
+            "label": "ไม่"
+          },
+          {
+            "from": "g2",
+            "to": "remote",
+            "label": "ระวัง"
+          },
+          {
+            "from": "g3",
+            "to": "epi",
+            "label": "ใช่"
+          },
+          {
+            "from": "g3",
+            "to": "low",
+            "label": "ไม่"
+          },
+          {
+            "from": "epi",
+            "to": "on"
+          },
+          {
+            "from": "on",
+            "to": "foc"
+          },
+          {
+            "from": "on",
+            "to": "gen"
+          }
+        ]
+      },
+      {
+        "id": "se-clock",
+        "title": "Status epilepticus clock",
+        "ruleIds": [
+          "se-clock",
+          "asm-match"
+        ],
+        "direction": "right",
+        "nodes": [
+          {
+            "id": "t0",
+            "label": "0–5 นาที: ABC + O₂ + DTX (thiamine ก่อน glucose)",
+            "tone": "start"
+          },
+          {
+            "id": "t5",
+            "label": "5–20 นาที: BZD ขนาดพอ ซ้ำได้ 1 ครั้ง (IM midazolam ถ้าไม่มี IV)",
+            "tone": "ok"
+          },
+          {
+            "id": "t20",
+            "label": "20–40 นาที: LEV 60 / VPA 40 / (fos)PHT 20 mg/kg",
+            "tone": "ok"
+          },
+          {
+            "id": "t40",
+            "label": "ยังชัก = refractory → intubate + anesthetic + ICU + cEEG",
+            "tone": "danger"
+          },
+          {
+            "id": "ncse",
+            "label": "หยุดกระตุกแต่ไม่ฟื้น → EEG หา NCSE",
+            "tone": "note",
+            "cardId": "ncse"
+          }
+        ],
+        "edges": [
+          {
+            "from": "t0",
+            "to": "t5"
+          },
+          {
+            "from": "t5",
+            "to": "t20"
+          },
+          {
+            "from": "t20",
+            "to": "t40"
+          },
+          {
+            "from": "t20",
+            "to": "ncse",
+            "label": "ไม่ฟื้น"
+          }
+        ]
+      }
+    ],
     "board": "ผู้ใหญ่ \"ชัก/หมดสติ\" — ถามตามลำดับ: ยังชักอยู่ไหม (นาฬิกา 5 นาที → SE) → ใช่ชักจริงไหม (syncope/PNES) → มีตัวกระตุ้นเฉียบพลันไหม (provoked → แก้สาเหตุ) → unprovoked: risk ซ้ำสูงไหม (เริ่ม ASM?) → classify onset (focal/generalized) → เลือก ASM แล้วตัดตัวที่ห้ามในคนนั้น → ติดตามตามอาการ ไม่ใช่ตามระดับยา",
     "pieces": [
       { "id": "clock", "name": "นาฬิกา t1 / t2", "role": "GTC: t1 = 5 นาที เริ่มยา · t2 = 30 นาที เริ่มเสียหายถาวร" },
@@ -386,6 +574,47 @@
     "legality": [
       {
         "id": "lg-alcohol-provoked",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ดื่มทุกวัน หยุด 2 วัน → GTC · tremor เหงื่อออก · lab ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Provoked?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Alcohol withdrawal = provoked → BZD + thiamine ไม่ต้อง ASM ระยะยาว",
+              "tone": "ok",
+              "cardId": "alcohol-withdrawal"
+            },
+            {
+              "id": "epi",
+              "label": "เริ่ม ASM ตลอดชีวิต: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "epi",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["mimic-provoked-gate"] },
@@ -403,6 +632,46 @@
       },
       {
         "id": "lg-epilepsy-def",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ILAE 2014: epilepsy คือ?",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Unprovoked?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Unprovoked 2 ครั้งห่าง > 24 ชม. = epilepsy",
+              "tone": "ok"
+            },
+            {
+              "id": "prov",
+              "label": "Hypoglycemia / stroke วันแรก / alcohol withdrawal = provoked",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "prov",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 1,
         "basedOn": { "rules": ["epilepsy-definition"] },
@@ -420,6 +689,46 @@
       },
       {
         "id": "lg-remote-start",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ชักครั้งแรกตอนหลับ · head injury 5 ปีก่อน · MRI gliosis",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Lesion เก่าที่หายแล้ว = provoked?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ = remote symptomatic (unprovoked) + nocturnal → risk ≥ 60%",
+              "tone": "ok",
+              "cardId": "remote-symptomatic"
+            },
+            {
+              "id": "asm",
+              "label": "Epilepsy ตั้งแต่ครั้งแรก → เริ่ม ASM",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "asm"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["epilepsy-definition"], "errata": ["e-remote-symptomatic"] },
@@ -437,6 +746,54 @@
       },
       {
         "id": "lg-mtle-drug",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Epigastric rising → เหม่อ เคี้ยวปาก → สับสนหลังเป็น",
+              "tone": "start"
+            },
+            {
+              "id": "mri",
+              "label": "MRI: right hippocampal sclerosis",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Focal impaired awareness (MTLE)",
+              "tone": "step",
+              "cardId": "mtle"
+            },
+            {
+              "id": "ans",
+              "label": "Carbamazepine (HLA-B*15:02 ลบ) / levetiracetam",
+              "tone": "ok"
+            },
+            {
+              "id": "surg",
+              "label": "ดื้อ 2 ยา → ผ่าตัด",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "mri"
+            },
+            {
+              "from": "mri",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "surg"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["onset-semiology", "asm-match"] },
@@ -454,6 +811,55 @@
       },
       {
         "id": "lg-phenytoin-level",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Phenytoin ไม่ชัก 1 ปี · total level ต่ำ · albumin 2.4",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "คุมได้ + ไม่มี toxicity?",
+              "tone": "decision"
+            },
+            {
+              "id": "alb",
+              "label": "Albumin ต่ำ → total ต่ำหลอก (free ปกติ/สูง)",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "ให้ขนาดเดิม (พิจารณา free level)",
+              "tone": "ok"
+            },
+            {
+              "id": "up",
+              "label": "เพิ่มยาตาม total: เสี่ยง toxicity",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "alb",
+              "label": "ใช่"
+            },
+            {
+              "from": "alb",
+              "to": "ans"
+            },
+            {
+              "from": "alb",
+              "to": "up",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": { "rules": ["treat-patient"], "errata": ["e-phenytoin-albumin"] },
@@ -471,6 +877,56 @@
       },
       {
         "id": "lg-jme-woman",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "กระตุกแขนตอนเช้า + GTC หลังอดนอน · polyspike-wave · วางแผนมีบุตร",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "JME (generalized)",
+              "tone": "step",
+              "cardId": "jme"
+            },
+            {
+              "id": "ans",
+              "label": "Levetiracetam (หรือ lamotrigine)",
+              "tone": "ok"
+            },
+            {
+              "id": "vpa",
+              "label": "Valproate: teratogenic",
+              "tone": "danger"
+            },
+            {
+              "id": "cbz",
+              "label": "CBZ/PHT: myoclonic แย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "vpa",
+              "label": "เลี่ยง"
+            },
+            {
+              "from": "dx",
+              "to": "cbz",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["asm-match"], "errata": ["e-absence-na-blocker", "e-valproate-women"], "trapPairs": ["tp-mtle-absence"] },
@@ -490,6 +946,116 @@
     "matchups": [
       {
         "id": "mu-asm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เลือก ASM",
+              "tone": "start"
+            },
+            {
+              "id": "foc",
+              "label": "Focal epilepsy",
+              "tone": "decision"
+            },
+            {
+              "id": "f1",
+              "label": "CBZ (HLA-B*15:02 ลบ) / LEV / LTG",
+              "tone": "ok"
+            },
+            {
+              "id": "abs",
+              "label": "Absence / JME",
+              "tone": "decision"
+            },
+            {
+              "id": "a1",
+              "label": "Valproate / levetiracetam",
+              "tone": "ok"
+            },
+            {
+              "id": "a2",
+              "label": "CBZ / PHT: แย่ลง",
+              "tone": "danger"
+            },
+            {
+              "id": "wom",
+              "label": "หญิงวัยเจริญพันธุ์",
+              "tone": "decision"
+            },
+            {
+              "id": "w1",
+              "label": "Levetiracetam / lamotrigine",
+              "tone": "ok"
+            },
+            {
+              "id": "w2",
+              "label": "Valproate: teratogenic",
+              "tone": "danger"
+            },
+            {
+              "id": "se",
+              "label": "SE second-line IV",
+              "tone": "decision"
+            },
+            {
+              "id": "s1",
+              "label": "LEV 60 / VPA 40 mg/kg",
+              "tone": "ok"
+            },
+            {
+              "id": "s2",
+              "label": "PHT 20 mg/kg ใน NSS ≤ 50 mg/min",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "foc"
+            },
+            {
+              "from": "s",
+              "to": "abs"
+            },
+            {
+              "from": "s",
+              "to": "wom"
+            },
+            {
+              "from": "s",
+              "to": "se"
+            },
+            {
+              "from": "foc",
+              "to": "f1"
+            },
+            {
+              "from": "abs",
+              "to": "a1"
+            },
+            {
+              "from": "abs",
+              "to": "a2"
+            },
+            {
+              "from": "wom",
+              "to": "w1"
+            },
+            {
+              "from": "wom",
+              "to": "w2"
+            },
+            {
+              "from": "se",
+              "to": "s1"
+            },
+            {
+              "from": "se",
+              "to": "s2"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["asm-match", "se-clock"] },
@@ -557,6 +1123,103 @@
     "campaign": [
       {
         "id": "cp-se-er",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ขาดยา · GTC ต่อเนื่อง 8 นาที (60 kg)",
+              "tone": "start"
+            },
+            {
+              "id": "e1",
+              "label": "ABC + DTX + diazepam 10 mg IV",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "รอดู 20 นาที / diazepam 2 mg",
+              "tone": "danger"
+            },
+            {
+              "id": "e2",
+              "label": "Diazepam 2 ครั้งยังชัก",
+              "tone": "step"
+            },
+            {
+              "id": "e2o",
+              "label": "Levetiracetam 3,600 mg (60 mg/kg) IV",
+              "tone": "ok"
+            },
+            {
+              "id": "x2",
+              "label": "Phenytoin ผสม D5W push เร็ว",
+              "tone": "danger"
+            },
+            {
+              "id": "x3",
+              "label": "Diazepam ครั้งที่ 3, 4",
+              "tone": "danger"
+            },
+            {
+              "id": "e3",
+              "label": "หยุดกระตุก 1 ชม. แต่ไม่ฟื้น + ตากระตุก",
+              "tone": "step"
+            },
+            {
+              "id": "e3o",
+              "label": "สงสัย NCSE → cEEG + ICU",
+              "tone": "ok",
+              "cardId": "ncse"
+            },
+            {
+              "id": "x4",
+              "label": "ถือเป็น postictal ส่ง ward",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "e1"
+            },
+            {
+              "from": "e1",
+              "to": "e2"
+            },
+            {
+              "from": "e2",
+              "to": "e2o"
+            },
+            {
+              "from": "e2o",
+              "to": "e3"
+            },
+            {
+              "from": "e3",
+              "to": "e3o"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "e2",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "e2",
+              "to": "x3",
+              "label": "harmful"
+            },
+            {
+              "from": "e3",
+              "to": "x4",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 240,
         "difficulty": 2,
         "basedOn": { "rules": ["se-clock"], "errata": ["e-ncse", "e-phenytoin-dextrose"], "trapPairs": ["tp-cse-ncse"] },
@@ -604,6 +1267,56 @@
     "mcq": [
       {
         "id": "mcq-seizure-vs-syncope",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หมดสติแล้วกระตุก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "หลังตื่น?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "สับสน 40 นาที = seizure",
+              "tone": "ok"
+            },
+            {
+              "id": "syn",
+              "label": "ฟื้นเร็ว + prodrome + ซีด = syncope",
+              "tone": "step",
+              "cardId": "syncope"
+            },
+            {
+              "id": "jerk",
+              "label": "กระตุก 5 วินาทีแยกไม่ได้ (convulsive syncope)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "สับสนนาน"
+            },
+            {
+              "from": "q",
+              "to": "syn",
+              "label": "ฟื้นเร็ว"
+            },
+            {
+              "from": "s",
+              "to": "jerk"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["mimic-provoked-gate"] },
@@ -621,6 +1334,45 @@
       },
       {
         "id": "mcq-se-t1",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Tonic-clonic seizure",
+              "tone": "start"
+            },
+            {
+              "id": "t1",
+              "label": "t1 = 5 นาที → เริ่มรักษา SE",
+              "tone": "ok"
+            },
+            {
+              "id": "t2",
+              "label": "t2 = 30 นาที → เสียหายถาวร",
+              "tone": "danger"
+            },
+            {
+              "id": "foc",
+              "label": "Focal impaired: t1 10 · t2 > 60 นาที",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "t1"
+            },
+            {
+              "from": "t1",
+              "to": "t2"
+            },
+            {
+              "from": "s",
+              "to": "foc",
+              "label": "focal"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["se-clock"] },
@@ -638,6 +1390,56 @@
       },
       {
         "id": "mcq-im-midazolam",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "GTC 7 นาที · เปิด IV ไม่ได้",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มี IV?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → IM midazolam 10 mg (RAMPART)",
+              "tone": "ok"
+            },
+            {
+              "id": "iv",
+              "label": "มี → diazepam IV",
+              "tone": "step"
+            },
+            {
+              "id": "oral",
+              "label": "ยากิน: ห้ามใน SE",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "iv",
+              "label": "มี"
+            },
+            {
+              "from": "q",
+              "to": "oral",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["se-clock"] },
@@ -655,6 +1457,37 @@
       },
       {
         "id": "mcq-renal-asm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "CKD: ASM ตัวไหนต้องปรับขนาด?",
+              "tone": "start"
+            },
+            {
+              "id": "ren",
+              "label": "ขับทางไต: levetiracetam (gabapentin, pregabalin, topiramate)",
+              "tone": "ok"
+            },
+            {
+              "id": "liv",
+              "label": "ผ่านตับ: phenytoin, valproate, carbamazepine, phenobarbital",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ren",
+              "label": "ปรับตาม CrCl"
+            },
+            {
+              "from": "s",
+              "to": "liv",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["asm-match"] },
@@ -672,6 +1505,38 @@
       },
       {
         "id": "mcq-absence-cbz",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Absence seizure",
+              "tone": "start",
+              "cardId": "absence"
+            },
+            {
+              "id": "ok",
+              "label": "Valproate / ethosuximide (lamotrigine ทางเลือก)",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "Carbamazepine (Na-channel blocker): แย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ok",
+              "label": "ใช้"
+            },
+            {
+              "from": "s",
+              "to": "ans",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["asm-match"], "errata": ["e-absence-na-blocker"] },

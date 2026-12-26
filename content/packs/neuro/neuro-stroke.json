@@ -26,6 +26,347 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "localize",
+        "title": "หา lesion: UMN → cortical sign? → crossed sign? → territory",
+        "ruleIds": [
+          "localize-ladder",
+          "territory-map"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "UMN pattern (spastic, DTR ↑, Babinski)",
+            "tone": "start"
+          },
+          {
+            "id": "cs",
+            "label": "มี cortical sign? (aphasia, neglect, gaze, field cut)",
+            "tone": "decision"
+          },
+          {
+            "id": "ctx",
+            "label": "Cortex → territory ไหน?",
+            "tone": "step"
+          },
+          {
+            "id": "mca",
+            "label": "Face/arm > leg + aphasia/neglect = MCA",
+            "tone": "ok",
+            "cardId": "mca"
+          },
+          {
+            "id": "aca",
+            "label": "Leg > arm + incontinence + abulia = ACA",
+            "tone": "ok",
+            "cardId": "aca"
+          },
+          {
+            "id": "pca",
+            "label": "Hemianopia macular sparing = PCA",
+            "tone": "ok",
+            "cardId": "pca"
+          },
+          {
+            "id": "cr",
+            "label": "Crossed sign (CN ข้างเดียวกัน + ตัวตรงข้าม)?",
+            "tone": "decision"
+          },
+          {
+            "id": "bs",
+            "label": "Brainstem",
+            "tone": "step"
+          },
+          {
+            "id": "web",
+            "label": "CN III + hemiparesis ตรงข้าม = Weber",
+            "tone": "step",
+            "cardId": "weber"
+          },
+          {
+            "id": "wal",
+            "label": "ไม่มีอ่อนแรง + crossed sensory + Horner = Wallenberg",
+            "tone": "note",
+            "cardId": "wallenberg"
+          },
+          {
+            "id": "lac",
+            "label": "Face = arm = leg ไม่มี cortical sign = lacunar",
+            "tone": "ok",
+            "cardId": "lacunar"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "cs"
+          },
+          {
+            "from": "cs",
+            "to": "ctx",
+            "label": "มี"
+          },
+          {
+            "from": "ctx",
+            "to": "mca"
+          },
+          {
+            "from": "ctx",
+            "to": "aca"
+          },
+          {
+            "from": "ctx",
+            "to": "pca"
+          },
+          {
+            "from": "cs",
+            "to": "cr",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "cr",
+            "to": "bs",
+            "label": "มี"
+          },
+          {
+            "from": "bs",
+            "to": "web"
+          },
+          {
+            "from": "bs",
+            "to": "wal"
+          },
+          {
+            "from": "cr",
+            "to": "lac",
+            "label": "ไม่มี"
+          }
+        ]
+      },
+      {
+        "id": "ais-fast-track",
+        "title": "Fast track: DTX → CT → reperfusion → ป้องกันตาม TOAST",
+        "ruleIds": [
+          "dtx-ct-gate",
+          "reperfusion-window",
+          "bp-dial",
+          "toast-prevention"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "สงสัย stroke",
+            "tone": "start"
+          },
+          {
+            "id": "dtx",
+            "label": "DTX ก่อนทุกอย่าง (ตัด hypoglycemia)",
+            "tone": "step",
+            "cardId": "hypoglycemia-mimic"
+          },
+          {
+            "id": "ct",
+            "label": "CT brain NC: มีเลือด?",
+            "tone": "decision"
+          },
+          {
+            "id": "ich",
+            "label": "ICH → ich bundle",
+            "tone": "danger"
+          },
+          {
+            "id": "iv",
+            "label": "Disabling + ≤ 4.5 ชม. จาก LKW?",
+            "tone": "decision"
+          },
+          {
+            "id": "bp",
+            "label": "BP ต้อง < 185/110 ก่อน IVT",
+            "tone": "note"
+          },
+          {
+            "id": "ivt",
+            "label": "IVT (alteplase 0.9 / tenecteplase 0.25 mg/kg)",
+            "tone": "ok"
+          },
+          {
+            "id": "lvo",
+            "label": "สงสัย LVO → CTA → EVT ถึง 24 ชม.",
+            "tone": "ok"
+          },
+          {
+            "id": "no",
+            "label": "ไม่เข้าเกณฑ์ → permissive BP ≤ 220/120",
+            "tone": "step"
+          },
+          {
+            "id": "pre",
+            "label": "TOAST?",
+            "tone": "decision"
+          },
+          {
+            "id": "ce",
+            "label": "AF/cardioembolic → OAC",
+            "tone": "ok",
+            "cardId": "cardioembolic"
+          },
+          {
+            "id": "oth",
+            "label": "Non-CE → antiplatelet (minor/high-risk TIA → DAPT 21 วัน)",
+            "tone": "ok",
+            "cardId": "laa-carotid"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "dtx"
+          },
+          {
+            "from": "dtx",
+            "to": "ct"
+          },
+          {
+            "from": "ct",
+            "to": "ich",
+            "label": "มี"
+          },
+          {
+            "from": "ct",
+            "to": "iv",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "iv",
+            "to": "bp",
+            "label": "ใช่"
+          },
+          {
+            "from": "bp",
+            "to": "ivt"
+          },
+          {
+            "from": "ivt",
+            "to": "lvo"
+          },
+          {
+            "from": "iv",
+            "to": "no",
+            "label": "ไม่"
+          },
+          {
+            "from": "ivt",
+            "to": "pre"
+          },
+          {
+            "from": "no",
+            "to": "pre"
+          },
+          {
+            "from": "pre",
+            "to": "ce"
+          },
+          {
+            "from": "pre",
+            "to": "oth"
+          }
+        ]
+      },
+      {
+        "id": "ich-bundle",
+        "title": "ICH bundle",
+        "ruleIds": [
+          "ich-bundle",
+          "bp-dial"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ICH บน CT",
+            "tone": "start"
+          },
+          {
+            "id": "rev",
+            "label": "Reverse anticoagulant ทันที (warfarin → 4F-PCC + vit K IV)",
+            "tone": "ok"
+          },
+          {
+            "id": "bp",
+            "label": "SBP 150–220 → 140 (ไม่ต่ำกว่า 130)",
+            "tone": "ok"
+          },
+          {
+            "id": "icp",
+            "label": "หัวสูง 30° + osmotherapy เมื่อ ICP สูง",
+            "tone": "step"
+          },
+          {
+            "id": "cer",
+            "label": "Cerebellar ICH ทรุด/กด brainstem → suboccipital evacuation",
+            "tone": "danger",
+            "cardId": "cerebellar-ich"
+          },
+          {
+            "id": "no",
+            "label": "ห้าม steroid · ไม่ให้ platelet ในคนกิน antiplatelet",
+            "tone": "danger"
+          },
+          {
+            "id": "loc",
+            "label": "ตำแหน่ง?",
+            "tone": "decision"
+          },
+          {
+            "id": "deep",
+            "label": "Deep (putamen, thalamus, pons) = hypertensive",
+            "tone": "step",
+            "cardId": "hypertensive-ich"
+          },
+          {
+            "id": "lob",
+            "label": "Lobar ซ้ำในผู้สูงอายุ = CAA",
+            "tone": "step",
+            "cardId": "caa"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "rev"
+          },
+          {
+            "from": "s",
+            "to": "bp"
+          },
+          {
+            "from": "s",
+            "to": "icp"
+          },
+          {
+            "from": "s",
+            "to": "cer",
+            "label": "cerebellum"
+          },
+          {
+            "from": "s",
+            "to": "no"
+          },
+          {
+            "from": "s",
+            "to": "loc"
+          },
+          {
+            "from": "loc",
+            "to": "deep"
+          },
+          {
+            "from": "loc",
+            "to": "lob"
+          }
+        ]
+      }
+    ],
     "board": "ผู้ป่วย deficit ทันที — สองกระดานเล่นพร้อมกัน: (1) Localization: UMN/LMN → cortical vs subcortical vs brainstem → territory · (2) Clock: DTX → CT NC (เลือด?) → last known well ≤ 4.5 hr + disabling → IVT · LVO → EVT ≤ 24 hr · ไม่เข้าเกณฑ์ → antiplatelet/DAPT · มีเลือด → ICH bundle (BP 140, reverse, cerebellar → ผ่า) · แล้วปิดเกมด้วย TOAST → secondary prevention",
     "pieces": [
       { "id": "lkw", "name": "Last known well", "role": "นาฬิกาที่ตัดสิน IVT (≤ 4.5 hr) และ EVT (≤ 24 hr) — ไม่ใช่เวลาที่พบอาการ" },
@@ -462,6 +803,47 @@
     "legality": [
       {
         "id": "lg-lacunar",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "อ่อนแรงซีกขวา face = arm = leg · ไม่ชา · ไม่มี cortical sign",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Cortical sign?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี = pure motor lacunar → left posterior limb internal capsule (SVD)",
+              "tone": "ok",
+              "cardId": "lacunar"
+            },
+            {
+              "id": "th",
+              "label": "Pure sensory = thalamus",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "ans",
+              "to": "th",
+              "label": "อย่าสับสน"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["localize-ladder"] },
@@ -479,6 +861,49 @@
       },
       {
         "id": "lg-aca",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ขาซ้ายอ่อนแรง+ชา · แขน/หน้าปกติ · ปัสสาวะราด ตอบช้า",
+              "tone": "start"
+            },
+            {
+              "id": "pat",
+              "label": "Leg > arm + incontinence + abulia = ACA",
+              "tone": "step"
+            },
+            {
+              "id": "side",
+              "label": "อาการซ้าย → lesion ขวา",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Right ACA",
+              "tone": "ok",
+              "cardId": "aca"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "pat"
+            },
+            {
+              "from": "pat",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "side"
+            },
+            {
+              "from": "side",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 1,
         "basedOn": { "rules": ["territory-map"] },
@@ -496,6 +921,55 @@
       },
       {
         "id": "lg-ivt-bp",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "อ่อนแรงซีกซ้าย LKW 2 ชม. · DTX 132 · CT ไม่มีเลือด",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "BP 196/104 < 185/110?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ลด BP ก่อน แล้วให้ IVT",
+              "tone": "ok"
+            },
+            {
+              "id": "coag",
+              "label": "ไม่ได้กิน anticoagulant → ไม่ต้องรอ PT/INR",
+              "tone": "note"
+            },
+            {
+              "id": "asp",
+              "label": "Aspirin แล้ว admit: เสียโอกาส reperfusion",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "case",
+              "to": "coag"
+            },
+            {
+              "from": "q",
+              "to": "asp",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["reperfusion-window", "bp-dial", "dtx-ct-gate"] },
@@ -513,6 +987,46 @@
       },
       {
         "id": "lg-abcd2",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "แขนขวาอ่อนแรง 40 นาทีหายสนิท · MRI ไม่พบ infarct",
+              "tone": "start"
+            },
+            {
+              "id": "sc",
+              "label": "Age 1 + BP 1 + weakness 2 + 10–59 นาที 1 + DM 0 = 5",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "ABCD² ≥ 4 + ไม่ใช่ cardioembolic?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "High-risk TIA → aspirin + clopidogrel 21 วัน",
+              "tone": "ok",
+              "cardId": "tia-high-risk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "sc"
+            },
+            {
+              "from": "sc",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["toast-prevention"] },
@@ -530,6 +1044,55 @@
       },
       {
         "id": "lg-wallenberg",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Vertigo เดินเซ เสียงแหบ กลืนลำบาก · CT ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "f",
+              "label": "Horner ขวา + ชาหน้าขวา/ตัวซ้าย + ataxia ขวา · ไม่อ่อนแรง",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Right lateral medulla (PICA/vertebral)",
+              "tone": "step",
+              "cardId": "wallenberg"
+            },
+            {
+              "id": "ans",
+              "label": "MRI DWI + CTA/MRA (หา vertebral dissection)",
+              "tone": "ok"
+            },
+            {
+              "id": "per",
+              "label": "Peripheral vertigo เพราะ CT ปกติ: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "f"
+            },
+            {
+              "from": "f",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "per",
+              "label": "กับดัก"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["localize-ladder"], "errata": ["e-wallenberg-no-weakness", "e-ct-normal"] },
@@ -547,6 +1110,57 @@
       },
       {
         "id": "lg-dapt-vs-oac",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Non-valvular AF · minor stroke NIHSS 3 · เกิน 4.5 ชม.",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Cardioembolic?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → DOAC เริ่มราววันที่ 3 (1-3-6-12)",
+              "tone": "ok",
+              "cardId": "cardioembolic"
+            },
+            {
+              "id": "dapt",
+              "label": "DAPT: ใช้เฉพาะ non-cardioembolic",
+              "tone": "danger"
+            },
+            {
+              "id": "hep",
+              "label": "Heparin ทันที: bleeding ↑",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "dapt",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "q",
+              "to": "hep",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["toast-prevention"], "errata": ["e-dapt-not-ce"], "trapPairs": ["tp-ce-laa"] },
@@ -566,6 +1180,112 @@
     "campaign": [
       {
         "id": "cp-ais-er",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Aphasia + right hemiparesis · LKW 08:30 · AF",
+              "tone": "start"
+            },
+            {
+              "id": "s1",
+              "label": "DTX → CT NC ด่วน (stroke fast track)",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "รอ lab ก่อน CT / nifedipine SL",
+              "tone": "danger"
+            },
+            {
+              "id": "s2",
+              "label": "CT ไม่มีเลือด + hyperdense MCA · ใน 4.5 ชม.",
+              "tone": "step"
+            },
+            {
+              "id": "s2o",
+              "label": "IVT + CTA หา LVO → EVT",
+              "tone": "ok",
+              "cardId": "mca"
+            },
+            {
+              "id": "x2",
+              "label": "Aspirin แล้ว admit",
+              "tone": "danger"
+            },
+            {
+              "id": "s3",
+              "label": "ระหว่างยา: ปวดหัว อาเจียน GCS ลด",
+              "tone": "step"
+            },
+            {
+              "id": "s3o",
+              "label": "หยุดยา → CT ด่วน → coag/fibrinogen",
+              "tone": "ok"
+            },
+            {
+              "id": "x3",
+              "label": "Mannitol แล้วให้ยาต่อ",
+              "tone": "danger"
+            },
+            {
+              "id": "s4o",
+              "label": "24 ชม. CT ซ้ำไม่มีเลือด → aspirin · วางแผน OAC",
+              "tone": "ok"
+            },
+            {
+              "id": "x4",
+              "label": "Heparin infusion เพราะ AF",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "s1"
+            },
+            {
+              "from": "s1",
+              "to": "s2"
+            },
+            {
+              "from": "s2",
+              "to": "s2o"
+            },
+            {
+              "from": "s2o",
+              "to": "s3"
+            },
+            {
+              "from": "s3",
+              "to": "s3o"
+            },
+            {
+              "from": "s3o",
+              "to": "s4o"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "s2",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "s3",
+              "to": "x3",
+              "label": "harmful"
+            },
+            {
+              "from": "s4o",
+              "to": "x4",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 240,
         "difficulty": 1,
         "basedOn": { "rules": ["dtx-ct-gate", "reperfusion-window", "bp-dial"] },
@@ -619,6 +1339,93 @@
       },
       {
         "id": "cp-ich-warfarin",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Warfarin + vertigo อาเจียน เดินไม่ได้ · BP 210/110",
+              "tone": "start"
+            },
+            {
+              "id": "h1",
+              "label": "CT NC + PT/INR ด่วน",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "Dimenhydrinate ถือเป็น peripheral",
+              "tone": "danger"
+            },
+            {
+              "id": "h2",
+              "label": "Right cerebellar hematoma 3.5 cm · INR 3.8",
+              "tone": "step",
+              "cardId": "cerebellar-ich"
+            },
+            {
+              "id": "h2o",
+              "label": "4F-PCC + vit K IV · SBP ~140 · consult neurosurgery",
+              "tone": "ok"
+            },
+            {
+              "id": "x2",
+              "label": "ลด SBP < 110 เร็ว ๆ",
+              "tone": "danger"
+            },
+            {
+              "id": "h3",
+              "label": "GCS 10 · 4th ventricle ถูกกด · hydrocephalus",
+              "tone": "step"
+            },
+            {
+              "id": "h3o",
+              "label": "Suboccipital craniectomy + evacuation ด่วน",
+              "tone": "ok"
+            },
+            {
+              "id": "x3",
+              "label": "EVD อย่างเดียว / dexamethasone",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "h1"
+            },
+            {
+              "from": "h1",
+              "to": "h2"
+            },
+            {
+              "from": "h2",
+              "to": "h2o"
+            },
+            {
+              "from": "h2o",
+              "to": "h3"
+            },
+            {
+              "from": "h3",
+              "to": "h3o"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "h2",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "h3",
+              "to": "x3",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 240,
         "difficulty": 3,
         "basedOn": { "rules": ["ich-bundle", "bp-dial"], "errata": ["e-cerebellar-not-evd-alone", "e-ich-not-below-130"], "trapPairs": ["tp-basilar-cerebellar"] },
@@ -666,6 +1473,107 @@
     "matchups": [
       {
         "id": "mu-antithrombotic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Antithrombotic ตามสถานการณ์",
+              "tone": "start"
+            },
+            {
+              "id": "minor",
+              "label": "Minor stroke ไม่มี AF",
+              "tone": "decision"
+            },
+            {
+              "id": "m1",
+              "label": "Aspirin + clopidogrel 21 วัน",
+              "tone": "ok"
+            },
+            {
+              "id": "af",
+              "label": "AF ระยะยาว",
+              "tone": "decision"
+            },
+            {
+              "id": "a1",
+              "label": "DOAC (ดีกว่า warfarin)",
+              "tone": "ok"
+            },
+            {
+              "id": "a2",
+              "label": "Aspirin / DAPT แทน OAC",
+              "tone": "danger"
+            },
+            {
+              "id": "ivt",
+              "label": "12 ชม. หลัง IVT",
+              "tone": "decision"
+            },
+            {
+              "id": "i1",
+              "label": "ห้าม antithrombotic ทุกชนิดใน 24 ชม.",
+              "tone": "danger"
+            },
+            {
+              "id": "mv",
+              "label": "Mechanical mitral valve",
+              "tone": "decision"
+            },
+            {
+              "id": "v1",
+              "label": "Warfarin INR 2.5–3.5",
+              "tone": "ok"
+            },
+            {
+              "id": "v2",
+              "label": "DOAC: ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "minor"
+            },
+            {
+              "from": "s",
+              "to": "af"
+            },
+            {
+              "from": "s",
+              "to": "ivt"
+            },
+            {
+              "from": "s",
+              "to": "mv"
+            },
+            {
+              "from": "minor",
+              "to": "m1"
+            },
+            {
+              "from": "af",
+              "to": "a1"
+            },
+            {
+              "from": "af",
+              "to": "a2"
+            },
+            {
+              "from": "ivt",
+              "to": "i1"
+            },
+            {
+              "from": "mv",
+              "to": "v1"
+            },
+            {
+              "from": "mv",
+              "to": "v2"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": { "rules": ["toast-prevention", "ich-bundle"], "errata": ["e-no-aspirin-24h-post-ivt", "e-dapt-not-ce"] },
@@ -733,6 +1641,59 @@
     "mcq": [
       {
         "id": "mcq-macular-sparing",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Left homonymous hemianopia + macular sparing",
+              "tone": "start"
+            },
+            {
+              "id": "hom",
+              "label": "Homonymous = หลัง chiasm ฝั่งตรงข้าม",
+              "tone": "step"
+            },
+            {
+              "id": "mac",
+              "label": "Macular sparing = occipital cortex (MCA ช่วยเลี้ยง)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Right occipital lobe (PCA)",
+              "tone": "ok",
+              "cardId": "pca"
+            },
+            {
+              "id": "tr",
+              "label": "Optic tract: ไม่ spare macula",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hom"
+            },
+            {
+              "from": "hom",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "mac"
+            },
+            {
+              "from": "mac",
+              "to": "ans"
+            },
+            {
+              "from": "mac",
+              "to": "tr",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["territory-map"] },
@@ -750,6 +1711,46 @@
       },
       {
         "id": "mcq-tnk-dose",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Thrombolytic ใน acute ischemic stroke",
+              "tone": "start"
+            },
+            {
+              "id": "tnk",
+              "label": "Tenecteplase 0.25 mg/kg single bolus (max 25 mg)",
+              "tone": "ok"
+            },
+            {
+              "id": "alt",
+              "label": "Alteplase 0.9 mg/kg (max 90) · 10% bolus + 60 นาที",
+              "tone": "step"
+            },
+            {
+              "id": "stemi",
+              "label": "0.5 mg/kg = ขนาด STEMI ไม่ใช่ stroke",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tnk"
+            },
+            {
+              "from": "s",
+              "to": "alt",
+              "label": "เทียบเท่า"
+            },
+            {
+              "from": "tnk",
+              "to": "stemi",
+              "label": "อย่าสับสน"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["reperfusion-window"] },
@@ -767,6 +1768,56 @@
       },
       {
         "id": "mcq-permissive",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Ischemic stroke 2 วัน ไม่ได้ reperfusion · BP 200/110",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "> 220/120 หรือมีข้อบ่งชี้ (MI, dissection, HF, AKI)?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ไม่ลด BP (permissive)",
+              "tone": "ok"
+            },
+            {
+              "id": "low",
+              "label": "ใช่ → ลดราว 15% ใน 24 ชม.",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "Nifedipine SL / ลดสู่ < 140/90: penumbra ตาย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "low",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["bp-dial"] },
@@ -784,6 +1835,55 @@
       },
       {
         "id": "mcq-ich-warfarin",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Warfarin + putaminal ICH · INR 4.2",
+              "tone": "start"
+            },
+            {
+              "id": "pcc",
+              "label": "4F-PCC: แก้ INR ในไม่กี่นาที (หมดใน 6–8 ชม.)",
+              "tone": "ok"
+            },
+            {
+              "id": "vk",
+              "label": "+ Vitamin K IV: คงผลต่อ",
+              "tone": "ok"
+            },
+            {
+              "id": "ffp",
+              "label": "FFP: ใช้เมื่อไม่มี PCC (ช้า volume มาก)",
+              "tone": "note"
+            },
+            {
+              "id": "x",
+              "label": "Protamine / platelet: ไม่ใช่",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pcc"
+            },
+            {
+              "from": "s",
+              "to": "vk"
+            },
+            {
+              "from": "s",
+              "to": "ffp",
+              "label": "สำรอง"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["ich-bundle"] },
@@ -801,6 +1901,75 @@
       },
       {
         "id": "mcq-ich-score",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Putaminal ICH 5×4×4 cm + IVH · GCS 11 · อายุ 70",
+              "tone": "start"
+            },
+            {
+              "id": "v",
+              "label": "Volume 5×4×4÷2 = 40 mL (≥ 30) → 1",
+              "tone": "step"
+            },
+            {
+              "id": "g",
+              "label": "GCS 5–12 → 1",
+              "tone": "step"
+            },
+            {
+              "id": "i",
+              "label": "IVH → 1",
+              "tone": "step"
+            },
+            {
+              "id": "z",
+              "label": "Supratentorial 0 · อายุ < 80 → 0",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ICH score 3 → mortality ~72%",
+              "tone": "ok",
+              "cardId": "hypertensive-ich"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "v"
+            },
+            {
+              "from": "s",
+              "to": "g"
+            },
+            {
+              "from": "s",
+              "to": "i"
+            },
+            {
+              "from": "s",
+              "to": "z"
+            },
+            {
+              "from": "v",
+              "to": "ans"
+            },
+            {
+              "from": "g",
+              "to": "ans"
+            },
+            {
+              "from": "i",
+              "to": "ans"
+            },
+            {
+              "from": "z",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["ich-bundle"], "trapPairs": ["tp-hich-caa"] },

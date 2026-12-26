@@ -25,6 +25,299 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "csf-ladder",
+        "title": "อ่าน CSF ทีละช่อง → กลุ่มเชื้อ",
+        "ruleIds": [
+          "csf-ladder",
+          "onset-host"
+        ],
+        "nodes": [
+          {
+            "id": "csf",
+            "label": "CSF: cell + glucose + protein + OP",
+            "tone": "start"
+          },
+          {
+            "id": "cell",
+            "label": "Cell เด่นชนิดไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "pmn",
+            "label": "PMN + glucose ratio ต่ำ = bacteria",
+            "tone": "step",
+            "cardId": "pneumococcal"
+          },
+          {
+            "id": "lym",
+            "label": "Lymphocyte: glucose?",
+            "tone": "decision"
+          },
+          {
+            "id": "vir",
+            "label": "ปกติ = virus",
+            "tone": "step",
+            "cardId": "viral-meningitis"
+          },
+          {
+            "id": "tb",
+            "label": "ต่ำ + protein สูงมาก (g/dL) = TB",
+            "tone": "step",
+            "cardId": "tbm"
+          },
+          {
+            "id": "cr",
+            "label": "ต่ำ + OP สูงมาก inflammation น้อย = crypto",
+            "tone": "step",
+            "cardId": "crypto"
+          },
+          {
+            "id": "eos",
+            "label": "Eosinophil ≥ 10% + glucose ปกติ = parasite",
+            "tone": "step",
+            "cardId": "angio"
+          },
+          {
+            "id": "early",
+            "label": "TB/Listeria/S. suis ระยะแรก PMN เด่นได้",
+            "tone": "note"
+          },
+          {
+            "id": "host",
+            "label": "Host: อายุ ≥ 50/alcohol → Listeria · หมูดิบ → S. suis · CD4 < 100 → crypto",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "csf",
+            "to": "cell"
+          },
+          {
+            "from": "cell",
+            "to": "pmn",
+            "label": "PMN"
+          },
+          {
+            "from": "cell",
+            "to": "lym",
+            "label": "lympho"
+          },
+          {
+            "from": "lym",
+            "to": "vir",
+            "label": "ปกติ"
+          },
+          {
+            "from": "lym",
+            "to": "tb",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "lym",
+            "to": "cr",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "cell",
+            "to": "eos",
+            "label": "eosinophil"
+          },
+          {
+            "from": "pmn",
+            "to": "early",
+            "label": "ระวัง"
+          },
+          {
+            "from": "csf",
+            "to": "host"
+          }
+        ]
+      },
+      {
+        "id": "dont-wait",
+        "title": "ห้ามรอ: ยาก่อน → CT เมื่อมี indication → LP",
+        "ruleIds": [
+          "dont-wait",
+          "bact-regimen",
+          "temporal-acyclovir"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "สงสัย bacterial meningitis",
+            "tone": "start"
+          },
+          {
+            "id": "bc",
+            "label": "Blood culture",
+            "tone": "step"
+          },
+          {
+            "id": "dx",
+            "label": "Dexamethasone + ceftriaxone 2 g q12h ± vancomycin (ภายใน 1 ชม.)",
+            "tone": "ok"
+          },
+          {
+            "id": "amp",
+            "label": "อายุ > 50 / alcohol / ภูมิต่ำ / ตั้งครรภ์ → + ampicillin (Listeria)",
+            "tone": "note",
+            "cardId": "listeria"
+          },
+          {
+            "id": "ct",
+            "label": "มี indication CT? (ซึม, ชักใหม่, papilledema, focal, ภูมิต่ำ)",
+            "tone": "decision"
+          },
+          {
+            "id": "ctd",
+            "label": "CT ก่อน LP",
+            "tone": "step"
+          },
+          {
+            "id": "lp",
+            "label": "LP",
+            "tone": "ok"
+          },
+          {
+            "id": "enc",
+            "label": "ไข้ + encephalopathy",
+            "tone": "start"
+          },
+          {
+            "id": "acv",
+            "label": "Acyclovir IV ทันที (จนตัด HSV ได้)",
+            "tone": "ok",
+            "cardId": "hsv"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "bc"
+          },
+          {
+            "from": "bc",
+            "to": "dx"
+          },
+          {
+            "from": "dx",
+            "to": "ct"
+          },
+          {
+            "from": "dx",
+            "to": "amp"
+          },
+          {
+            "from": "ct",
+            "to": "ctd",
+            "label": "มี"
+          },
+          {
+            "from": "ctd",
+            "to": "lp"
+          },
+          {
+            "from": "ct",
+            "to": "lp",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "enc",
+            "to": "acv"
+          }
+        ]
+      },
+      {
+        "id": "subacute",
+        "title": "Subacute: TBM vs crypto",
+        "ruleIds": [
+          "subacute-protocols"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "Subacute 1–4 สัปดาห์ + lymphocyte + glucose ต่ำ",
+            "tone": "start"
+          },
+          {
+            "id": "q",
+            "label": "CrAg / India ink?",
+            "tone": "decision"
+          },
+          {
+            "id": "cr",
+            "label": "บวก = crypto",
+            "tone": "step",
+            "cardId": "crypto"
+          },
+          {
+            "id": "crt",
+            "label": "L-AmB 10 mg/kg ครั้งเดียว + flucytosine + fluconazole 2 wk",
+            "tone": "ok"
+          },
+          {
+            "id": "icp",
+            "label": "ICP สูง → therapeutic LP ซ้ำ (ห้าม mannitol/steroid)",
+            "tone": "note"
+          },
+          {
+            "id": "tb",
+            "label": "ลบ + protein สูงมาก + CN palsy = TBM",
+            "tone": "step",
+            "cardId": "tbm"
+          },
+          {
+            "id": "tbt",
+            "label": "2HRZE/10HR + pyridoxine + dexamethasone (HIV-negative)",
+            "tone": "ok"
+          },
+          {
+            "id": "art",
+            "label": "ทั้งสองโรค: เลื่อน ART หลังเริ่มยา",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "q"
+          },
+          {
+            "from": "q",
+            "to": "cr",
+            "label": "บวก"
+          },
+          {
+            "from": "cr",
+            "to": "crt"
+          },
+          {
+            "from": "cr",
+            "to": "icp"
+          },
+          {
+            "from": "q",
+            "to": "tb",
+            "label": "ลบ"
+          },
+          {
+            "from": "tb",
+            "to": "tbt"
+          },
+          {
+            "from": "crt",
+            "to": "art"
+          },
+          {
+            "from": "tbt",
+            "to": "art"
+          }
+        ]
+      }
+    ],
     "board": "ไข้ + ปวดศีรษะ ± ซึม: ถาม 3 ข้อ — (1) อยู่ชั้นไหน: meninges (คอแข็ง) vs parenchyma (ซึม ชัก focal) · (2) เร็วแค่ไหน: acute = bacteria/virus · subacute = TB/crypto · (3) CSF บอกอะไร: pressure → สี → cell → protein → glucose ratio → special test · ระหว่างนั้นห้ามรอ: สงสัย bacterial → blood culture + dexamethasone + antibiotic · ไข้ + encephalopathy → acyclovir",
     "pieces": [
       { "id": "csf", "name": "CSF 6 ช่อง", "role": "OP · สี · cell type · protein · CSF/serum glucose · special test — แต่ละช่องตัดกลุ่มเชื้อ" },
@@ -401,6 +694,165 @@
     "guessWho": [
       {
         "id": "gw-csf-8",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "CSF/serum glucose ratio ต่ำ (< 0.5)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "CSF PMN เด่น + onset acute (< 1 สัปดาห์)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "ประวัติหมูดิบ + sensorineural hearing loss?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-ssuis",
+              "label": "S. suis meningitis",
+              "tone": "ok",
+              "cardId": "s-suis"
+            },
+            {
+              "id": "leaf-c-pneumo",
+              "label": "Pneumococcal meningitis",
+              "tone": "ok",
+              "cardId": "pneumococcal"
+            },
+            {
+              "id": "q4",
+              "label": "India ink / CrAg positive?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-crypto",
+              "label": "Cryptococcal meningitis",
+              "tone": "ok",
+              "cardId": "crypto"
+            },
+            {
+              "id": "leaf-c-tbm",
+              "label": "TB meningitis",
+              "tone": "ok",
+              "cardId": "tbm"
+            },
+            {
+              "id": "q5",
+              "label": "CSF eosinophil ≥ 10%?",
+              "tone": "decision"
+            },
+            {
+              "id": "q6",
+              "label": "Radicular pain/myelitis หรือ CSF มีเลือด?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-gnatho",
+              "label": "Gnathostoma",
+              "tone": "ok",
+              "cardId": "gnatho"
+            },
+            {
+              "id": "leaf-c-angio",
+              "label": "Angiostrongylus",
+              "tone": "ok",
+              "cardId": "angio"
+            },
+            {
+              "id": "q7",
+              "label": "มี encephalopathy (สับสน พฤติกรรมเปลี่ยน ชัก) + temporal lobe lesion?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-hsv",
+              "label": "HSV encephalitis",
+              "tone": "ok",
+              "cardId": "hsv"
+            },
+            {
+              "id": "leaf-c-viral",
+              "label": "Viral meningitis",
+              "tone": "ok",
+              "cardId": "viral-meningitis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-c-ssuis",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-pneumo",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-crypto",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-tbm",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-c-gnatho",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-c-angio",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q6",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-c-hsv",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-c-viral",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q7",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["csf-ladder", "onset-host"] },
@@ -443,6 +895,45 @@
     "legality": [
       {
         "id": "lg-csf-bacterial",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ไข้ คอแข็ง 1 วัน",
+              "tone": "start"
+            },
+            {
+              "id": "csf",
+              "label": "CSF ขุ่น · WBC 2,400 PMN 90% · glucose 30/150",
+              "tone": "step"
+            },
+            {
+              "id": "r",
+              "label": "Glucose ratio 0.2 (ต่ำ)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "PMN + glucose ต่ำ + acute = bacterial",
+              "tone": "ok",
+              "cardId": "pneumococcal"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "csf"
+            },
+            {
+              "from": "csf",
+              "to": "r"
+            },
+            {
+              "from": "r",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 1,
         "basedOn": { "rules": ["csf-ladder"] },
@@ -460,6 +951,56 @@
       },
       {
         "id": "lg-ct-indication",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "สงสัย bacterial meningitis · GCS 15 ไม่มี focal/papilledema/ชัก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มี indication CT?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → blood culture → LP ได้เลย + dexamethasone + antibiotic",
+              "tone": "ok"
+            },
+            {
+              "id": "ct",
+              "label": "มี → ยาก่อน แล้ว CT → LP",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "รอ CT / รอผล CSF ก่อนให้ยา: ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "ct",
+              "label": "มี"
+            },
+            {
+              "from": "q",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["dont-wait"] },
@@ -477,6 +1018,55 @@
       },
       {
         "id": "lg-tbm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ไข้ต่ำ น้ำหนักลด 3 สัปดาห์ + CN VI palsy",
+              "tone": "start"
+            },
+            {
+              "id": "csf",
+              "label": "CSF straw · lympho · protein 2.1 g/L · glucose ratio 0.3 · India ink ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "TBM (HIV-negative)",
+              "tone": "step",
+              "cardId": "tbm"
+            },
+            {
+              "id": "ans",
+              "label": "2HRZE/10HR + pyridoxine + dexamethasone taper",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอ TB culture 6–8 สัปดาห์: ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "csf"
+            },
+            {
+              "from": "csf",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "wait",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["csf-ladder", "subacute-protocols"] },
@@ -494,6 +1084,55 @@
       },
       {
         "id": "lg-angio",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "กินก้อยหอยโข่ง → ปวดศีรษะรุนแรง ชาแปลบ ไม่มีไข้",
+              "tone": "start"
+            },
+            {
+              "id": "csf",
+              "label": "CSF eosinophil 40% · glucose ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Angiostrongylus",
+              "tone": "step",
+              "cardId": "angio"
+            },
+            {
+              "id": "ans",
+              "label": "Analgesic + LP ซ้ำ + prednisolone 14 วัน",
+              "tone": "ok"
+            },
+            {
+              "id": "alb",
+              "label": "Albendazole เดี่ยว: อักเสบมากขึ้น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "csf"
+            },
+            {
+              "from": "csf",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "alb",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["csf-ladder"] },
@@ -511,6 +1150,55 @@
       },
       {
         "id": "lg-crypto-icp",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HIV CD4 28 · ปวดศีรษะ 3 สัปดาห์ ตามัว · CT ไม่มี mass",
+              "tone": "start"
+            },
+            {
+              "id": "csf",
+              "label": "OP 42 cmH₂O · India ink บวก",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Crypto + ICP สูง (CSF outflow อุด)",
+              "tone": "danger",
+              "cardId": "crypto"
+            },
+            {
+              "id": "ans",
+              "label": "Therapeutic LP ซ้ำทุกวันให้ OP < 20",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Mannitol / steroid / ห้าม LP: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "csf"
+            },
+            {
+              "from": "csf",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["subacute-protocols"], "errata": ["e-crypto-lp-icp", "e-crypto-no-mannitol"], "trapPairs": ["tp-tbm-crypto"] },
@@ -528,6 +1216,47 @@
       },
       {
         "id": "lg-listeria",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "68 ปี DM · ไข้ ซึม คอแข็ง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ > 50 / ภูมิต่ำ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Dexamethasone + ceftriaxone + vancomycin + ampicillin",
+              "tone": "ok",
+              "cardId": "listeria"
+            },
+            {
+              "id": "miss",
+              "label": "ขาด ampicillin: Listeria ดื้อ cephalosporin",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "miss",
+              "label": "ระวัง"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": { "rules": ["bact-regimen"], "errata": ["e-listeria-cephalosporin"], "trapPairs": ["tp-pneumo-listeria"] },
@@ -547,6 +1276,95 @@
     "campaign": [
       {
         "id": "cp-bact-er",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "56 ปี ดื่มสุรา + ลาบหมูดิบ · ไข้ ซึม คอแข็ง",
+              "tone": "start"
+            },
+            {
+              "id": "b1",
+              "label": "Blood culture → dexamethasone + ceftriaxone + ampicillin → CT (ซึม) → LP",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "CT ก่อนให้ยา: เพิ่ม mortality",
+              "tone": "danger"
+            },
+            {
+              "id": "x2",
+              "label": "LP ก่อนยา/ก่อน CT: ผิดลำดับ",
+              "tone": "danger"
+            },
+            {
+              "id": "b2",
+              "label": "CSF PMN + glucose ต่ำ · GPC in chains",
+              "tone": "step"
+            },
+            {
+              "id": "b2o",
+              "label": "S. suis → ปรับยาตาม culture + audiometry",
+              "tone": "ok",
+              "cardId": "s-suis"
+            },
+            {
+              "id": "x3",
+              "label": "หยุดยารอ culture: ผิด",
+              "tone": "danger"
+            },
+            {
+              "id": "b3",
+              "label": "ผู้สัมผัสไม่ต้อง chemoprophylaxis (ไม่ติดคนสู่คน)",
+              "tone": "ok"
+            },
+            {
+              "id": "n3",
+              "label": "Ciprofloxacin = prophylaxis ของ meningococcus",
+              "tone": "note",
+              "cardId": "meningococcal"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "b1"
+            },
+            {
+              "from": "b1",
+              "to": "b2"
+            },
+            {
+              "from": "b2",
+              "to": "b2o"
+            },
+            {
+              "from": "b2o",
+              "to": "b3"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "s",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "b2",
+              "to": "x3",
+              "label": "harmful"
+            },
+            {
+              "from": "b3",
+              "to": "n3",
+              "label": "ไม่ใช่โรคนี้"
+            }
+          ]
+        },
         "targetSeconds": 240,
         "difficulty": 1,
         "basedOn": { "rules": ["dont-wait", "bact-regimen", "onset-host"] },
@@ -591,6 +1409,93 @@
       },
       {
         "id": "cp-hsv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ + สับสน + ได้กลิ่นแปลก + ชัก",
+              "tone": "start"
+            },
+            {
+              "id": "v1",
+              "label": "Acyclovir IV ทันที + hydration + ASM → LP, MRI, EEG",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "รอ MRI/PCR ก่อนให้ยา",
+              "tone": "danger"
+            },
+            {
+              "id": "v2",
+              "label": "MRI medial temporal · CSF lympho + RBC · PCR ลบ (วันแรก)",
+              "tone": "step"
+            },
+            {
+              "id": "v2o",
+              "label": "ให้ acyclovir ต่อ + PCR ซ้ำใน 3–7 วัน",
+              "tone": "ok",
+              "cardId": "hsv"
+            },
+            {
+              "id": "x2",
+              "label": "หยุดยาเพราะ PCR ลบ",
+              "tone": "danger"
+            },
+            {
+              "id": "v3",
+              "label": "PCR ซ้ำบวก · Cr 0.8 → 1.6",
+              "tone": "step"
+            },
+            {
+              "id": "v3o",
+              "label": "Hydration + ปรับขนาดตามไต · IV ครบ 14–21 วัน",
+              "tone": "ok"
+            },
+            {
+              "id": "x3",
+              "label": "เปลี่ยนเป็นยากินแล้วกลับบ้าน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "v1"
+            },
+            {
+              "from": "v1",
+              "to": "v2"
+            },
+            {
+              "from": "v2",
+              "to": "v2o"
+            },
+            {
+              "from": "v2o",
+              "to": "v3"
+            },
+            {
+              "from": "v3",
+              "to": "v3o"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "v2",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "v3",
+              "to": "x3",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 200,
         "difficulty": 3,
         "basedOn": { "rules": ["temporal-acyclovir"], "errata": ["e-hsv-pcr-early-neg"], "trapPairs": ["tp-viral-hsv"] },
@@ -635,6 +1540,57 @@
     "mcq": [
       {
         "id": "mcq-encephalitis-vs-meningitis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ + ปวดศีรษะ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "เนื้อสมองเกี่ยวข้องไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "men",
+              "label": "Meningitis: คอแข็ง สติดีช่วงแรก",
+              "tone": "step",
+              "cardId": "viral-meningitis"
+            },
+            {
+              "id": "ans",
+              "label": "Encephalitis: พฤติกรรมเปลี่ยน ชัก focal",
+              "tone": "ok",
+              "cardId": "hsv"
+            },
+            {
+              "id": "com",
+              "label": "ไข้ ปวดศีรษะ คลื่นไส้: มีได้ทั้งคู่",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "men",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "com"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["temporal-acyclovir"] },
@@ -652,6 +1608,56 @@
       },
       {
         "id": "mcq-ampicillin",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "68 ปี สงสัย bacterial meningitis",
+              "tone": "start"
+            },
+            {
+              "id": "base",
+              "label": "Dexamethasone + ceftriaxone + vancomycin",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "อายุ > 50?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "+ Ampicillin (Listeria ดื้อ cephalosporin)",
+              "tone": "ok",
+              "cardId": "listeria"
+            },
+            {
+              "id": "acv",
+              "label": "Acyclovir: เพิ่มเมื่อมี encephalopathy ไม่ใช่ตามอายุ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "base"
+            },
+            {
+              "from": "base",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "acv",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["bact-regimen"] },
@@ -669,6 +1675,55 @@
       },
       {
         "id": "mcq-crypto-induction",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HIV-associated cryptococcal meningitis",
+              "tone": "start",
+              "cardId": "crypto"
+            },
+            {
+              "id": "ind",
+              "label": "Induction 2 wk: L-AmB 10 mg/kg ครั้งเดียว + flucytosine + fluconazole",
+              "tone": "ok"
+            },
+            {
+              "id": "con",
+              "label": "Consolidation: fluconazole 800 mg 8 wk",
+              "tone": "step"
+            },
+            {
+              "id": "mai",
+              "label": "Maintenance: fluconazole 200 mg",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "Fluconazole เดี่ยว / AmB ขนาดต่ำ: อ่อนเกิน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ind"
+            },
+            {
+              "from": "ind",
+              "to": "con"
+            },
+            {
+              "from": "con",
+              "to": "mai"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["subacute-protocols"] },
@@ -686,6 +1741,66 @@
       },
       {
         "id": "mcq-rabies-cat3",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "สุนัขจรกัดมือ เลือดออก · ไม่เคยฉีดวัคซีน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Category?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "เลือดออก = category III",
+              "tone": "danger",
+              "cardId": "rabies"
+            },
+            {
+              "id": "pep",
+              "label": "ล้างแผล 15 นาที + vaccine + RIG รอบแผล",
+              "tone": "ok"
+            },
+            {
+              "id": "c2",
+              "label": "Category II → vaccine อย่างเดียว",
+              "tone": "step"
+            },
+            {
+              "id": "wait",
+              "label": "รอดูสุนัข 10 วันก่อนเริ่ม: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "III"
+            },
+            {
+              "from": "ans",
+              "to": "pep"
+            },
+            {
+              "from": "q",
+              "to": "c2",
+              "label": "II"
+            },
+            {
+              "from": "ans",
+              "to": "wait",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["temporal-acyclovir"] },
@@ -703,6 +1818,56 @@
       },
       {
         "id": "mcq-tbm-vs-crypto",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HIV ไม่ได้ ART · ปวดศีรษะ 3 สัปดาห์ ตามัว",
+              "tone": "start"
+            },
+            {
+              "id": "csf",
+              "label": "OP 450 mmH₂O · WBC 20 · glucose 0.35",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "OP สูงมาก + cell น้อย?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "คิด crypto → CrAg / India ink",
+              "tone": "ok",
+              "cardId": "crypto"
+            },
+            {
+              "id": "tb",
+              "label": "ส่ง AFB/Xpert ร่วมเพื่อตัด TB",
+              "tone": "note",
+              "cardId": "tbm"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "csf"
+            },
+            {
+              "from": "csf",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "tb"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["csf-ladder"], "errata": ["e-hiv-crypto-few-cells"], "trapPairs": ["tp-tbm-crypto"] },

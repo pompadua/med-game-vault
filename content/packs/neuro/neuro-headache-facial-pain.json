@@ -22,6 +22,249 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "headache-approach",
+        "title": "ปวดศีรษะ: SNOOP ก่อน → time pattern → ชื่อโรค",
+        "ruleIds": [
+          "snoop-first",
+          "pattern-tells",
+          "migraine-profile"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ปวดศีรษะ",
+            "tone": "start"
+          },
+          {
+            "id": "flag",
+            "label": "มี SNOOP red flag?",
+            "tone": "decision"
+          },
+          {
+            "id": "sec",
+            "label": "Secondary จนกว่าพิสูจน์ได้ → imaging/LP ตามเหตุ",
+            "tone": "danger"
+          },
+          {
+            "id": "pap",
+            "label": "Papilledema/focal/ซึม → imaging ก่อน LP",
+            "tone": "note"
+          },
+          {
+            "id": "pat",
+            "label": "ไม่มี + exam ปกติ: time pattern?",
+            "tone": "decision"
+          },
+          {
+            "id": "ar",
+            "label": "Acute recurrent",
+            "tone": "step"
+          },
+          {
+            "id": "mig",
+            "label": "ตุบ ๆ + คลื่นไส้/กลัวแสงเสียง = migraine",
+            "tone": "ok",
+            "cardId": "migraine"
+          },
+          {
+            "id": "clu",
+            "label": "รอบตาข้างเดียว 15–180 นาที + autonomic = cluster",
+            "tone": "step",
+            "cardId": "cluster"
+          },
+          {
+            "id": "cnp",
+            "label": "Chronic non-progressive",
+            "tone": "step"
+          },
+          {
+            "id": "tth",
+            "label": "บีบรัดสองข้าง ไม่คลื่นไส้ = TTH",
+            "tone": "ok",
+            "cardId": "tth"
+          },
+          {
+            "id": "moh",
+            "label": "นับวันใช้ยา → MOH",
+            "tone": "note",
+            "cardId": "moh"
+          },
+          {
+            "id": "cp",
+            "label": "Chronic progressive = mass/IICP",
+            "tone": "danger",
+            "cardId": "iicp-mass"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "flag"
+          },
+          {
+            "from": "flag",
+            "to": "sec",
+            "label": "มี"
+          },
+          {
+            "from": "sec",
+            "to": "pap"
+          },
+          {
+            "from": "flag",
+            "to": "pat",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "pat",
+            "to": "ar",
+            "label": "acute recurrent"
+          },
+          {
+            "from": "ar",
+            "to": "mig"
+          },
+          {
+            "from": "ar",
+            "to": "clu"
+          },
+          {
+            "from": "pat",
+            "to": "cnp",
+            "label": "chronic คงที่"
+          },
+          {
+            "from": "cnp",
+            "to": "tth"
+          },
+          {
+            "from": "cnp",
+            "to": "moh"
+          },
+          {
+            "from": "pat",
+            "to": "cp",
+            "label": "progressive"
+          }
+        ]
+      },
+      {
+        "id": "migraine-tx",
+        "title": "Migraine: acute ladder + preventive + นับวันใช้ยา",
+        "ruleIds": [
+          "acute-vs-preventive",
+          "overuse-counter",
+          "tgn-electric"
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Migraine attack",
+            "tone": "start",
+            "cardId": "migraine"
+          },
+          {
+            "id": "nsaid",
+            "label": "NSAID ± antiemetic",
+            "tone": "ok"
+          },
+          {
+            "id": "trip",
+            "label": "ไม่ได้ผล → triptan (± naproxen)",
+            "tone": "step"
+          },
+          {
+            "id": "ci",
+            "label": "CAD/stroke/PAD/HT คุมไม่ได้ → ห้าม triptan",
+            "tone": "danger"
+          },
+          {
+            "id": "dit",
+            "label": "→ gepant / lasmiditan",
+            "tone": "step"
+          },
+          {
+            "id": "prev",
+            "label": "Attack บ่อย/disabling? (≥ 6 วัน/เดือน)",
+            "tone": "decision"
+          },
+          {
+            "id": "pv",
+            "label": "Preventive: propranolol, amitriptyline, flunarizine, topiramate",
+            "tone": "ok"
+          },
+          {
+            "id": "val",
+            "label": "Valproate: เลี่ยงในหญิงวัยเจริญพันธุ์",
+            "tone": "note"
+          },
+          {
+            "id": "moh",
+            "label": "ใช้ยาเกินเกณฑ์ > 3 เดือน = MOH → หยุดยา + preventive",
+            "tone": "danger",
+            "cardId": "moh"
+          },
+          {
+            "id": "tgn",
+            "label": "TGN: ไฟช็อต + trigger ไม่มีชา",
+            "tone": "start",
+            "cardId": "tgn"
+          },
+          {
+            "id": "cbz",
+            "label": "MRI + carbamazepine (ตรวจ HLA-B*15:02)",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "nsaid"
+          },
+          {
+            "from": "nsaid",
+            "to": "trip"
+          },
+          {
+            "from": "trip",
+            "to": "dit"
+          },
+          {
+            "from": "trip",
+            "to": "ci",
+            "label": "ข้อห้าม"
+          },
+          {
+            "from": "ci",
+            "to": "dit"
+          },
+          {
+            "from": "a",
+            "to": "prev"
+          },
+          {
+            "from": "prev",
+            "to": "pv",
+            "label": "ใช่"
+          },
+          {
+            "from": "pv",
+            "to": "val"
+          },
+          {
+            "from": "a",
+            "to": "moh",
+            "label": "ระวัง"
+          },
+          {
+            "from": "tgn",
+            "to": "cbz"
+          }
+        ]
+      }
+    ],
     "board": "ผู้ป่วยมาด้วย \"ปวดศีรษะ/ปวดหน้า\" — ถามตามลำดับ: มี red flag (SNOOP) ไหม → ถ้ามี เดินเส้น secondary (thunderclap → CT/LP · ไข้+คอแข็ง → antibiotic · progressive/IICP → imaging · > 50 + jaw claudication → ESR + steroid) → ถ้าไม่มี ใช้ ICHD-3 ตั้งชื่อ primary (migraine / TTH / cluster) หรือ craniofacial (TGN) → นับวันใช้ยาแก้ปวดหา MOH → เลือก acute + preventive",
     "pieces": [
       { "id": "snoop", "name": "SNOOP red flags", "role": "ประตูแรก: Systemic · Neurologic · Onset sudden · Older > 50 · Pattern change — มีข้อใด = คิด secondary ก่อน" },
@@ -407,6 +650,165 @@
     "guessWho": [
       {
         "id": "gw-headache-8",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เป็น secondary headache ตาม ICHD-3 (มีสาเหตุ organic/ยา)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "Investigation แรกที่ต้องสั่งคือ neuroimaging?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "Onset แบบ thunderclap (ถึงจุดสูงสุดใน 1 นาที)?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-sah",
+              "label": "Subarachnoid hemorrhage",
+              "tone": "ok",
+              "cardId": "sah"
+            },
+            {
+              "id": "leaf-c-iicp",
+              "label": "Mass / IICP",
+              "tone": "ok",
+              "cardId": "iicp-mass"
+            },
+            {
+              "id": "q4",
+              "label": "อายุ > 50 + jaw claudication / temporal artery กดเจ็บ?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-gca",
+              "label": "Giant cell arteritis",
+              "tone": "ok",
+              "cardId": "gca"
+            },
+            {
+              "id": "leaf-c-moh",
+              "label": "Medication-overuse headache",
+              "tone": "ok",
+              "cardId": "moh"
+            },
+            {
+              "id": "q5",
+              "label": "แต่ละ attack สั้น ≤ 3 ชั่วโมงเสมอ?",
+              "tone": "decision"
+            },
+            {
+              "id": "q6",
+              "label": "มี cranial autonomic sign ข้างเดียวกัน (น้ำตา คัดจมูก ptosis)?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-cluster",
+              "label": "Cluster headache",
+              "tone": "ok",
+              "cardId": "cluster"
+            },
+            {
+              "id": "leaf-c-tgn",
+              "label": "Trigeminal neuralgia",
+              "tone": "ok",
+              "cardId": "tgn"
+            },
+            {
+              "id": "q7",
+              "label": "มีคลื่นไส้/อาเจียนเป็นลักษณะเด่น?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-migraine",
+              "label": "Migraine",
+              "tone": "ok",
+              "cardId": "migraine"
+            },
+            {
+              "id": "leaf-c-tth",
+              "label": "Tension-type headache",
+              "tone": "ok",
+              "cardId": "tth"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-c-sah",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-iicp",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-gca",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-moh",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-c-cluster",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-c-tgn",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q6",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-c-migraine",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-c-tth",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q7",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["snoop-first", "pattern-tells", "migraine-profile", "tgn-electric"] },
@@ -449,6 +851,46 @@
     "legality": [
       {
         "id": "lg-migraine-wo-aura",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ตุบ ๆ ข้างเดียว 8–12 ชม. · คลื่นไส้ กลัวแสง · > 10 ครั้ง",
+              "tone": "start"
+            },
+            {
+              "id": "crit",
+              "label": "≥ 5 attacks · 4–72 ชม. · 2 ใน 4 + 1 ใน 2 = ครบ ICHD-3",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Red flag / exam ผิด?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี = migraine without aura → ไม่ต้อง imaging",
+              "tone": "ok",
+              "cardId": "migraine"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "crit"
+            },
+            {
+              "from": "crit",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["migraine-profile"] },
@@ -466,6 +908,46 @@
       },
       {
         "id": "lg-tth-chronic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "บีบรัดสองข้าง 20 วัน/เดือน 6 เดือน · ไม่คลื่นไส้",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "≥ 15 วัน/เดือน > 3 เดือน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Chronic TTH → amitriptyline 10 mg hs",
+              "tone": "ok",
+              "cardId": "tth"
+            },
+            {
+              "id": "moh",
+              "label": "Paracetamol 8 วัน (< 15) → ยังไม่ใช่ MOH",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "moh"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["pattern-tells"] },
@@ -483,6 +965,56 @@
       },
       {
         "id": "lg-preventive-threshold",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Migraine 4 วัน/เดือน · disability บางส่วนทุกครั้ง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "≥ 6 วัน / ≥ 4 วัน disability บางส่วน / ≥ 3 วัน disability รุนแรง?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "เข้าเกณฑ์ → offer preventive",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "รอ ≥ 15 วัน: นั่นคือเกณฑ์ chronic",
+              "tone": "danger"
+            },
+            {
+              "id": "trip",
+              "label": "Triptan ทุกวัน: ทำ MOH",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "x",
+              "label": "ผิด"
+            },
+            {
+              "from": "q",
+              "to": "trip",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["acute-vs-preventive"] },
@@ -500,6 +1032,56 @@
       },
       {
         "id": "lg-moh-combination",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ปวด 18 วัน/เดือน 4 เดือน · paracetamol + caffeine 12 วัน/เดือน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยาชนิดไหน?",
+              "tone": "decision"
+            },
+            {
+              "id": "simp",
+              "label": "Simple analgesic: เกณฑ์ ≥ 15 วัน",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Combination: เกณฑ์ ≥ 10 วัน → 12 วัน = MOH",
+              "tone": "danger",
+              "cardId": "moh"
+            },
+            {
+              "id": "tx",
+              "label": "หยุดยาที่ overuse + preventive",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "simp",
+              "label": "simple"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "combination"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["overuse-counter"], "errata": ["e-moh-combination-10"] },
@@ -517,6 +1099,46 @@
       },
       {
         "id": "lg-gca",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "72 ปี ปวดขมับใหม่ + jaw claudication + ตามัว · ESR 95",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "สงสัย GCA → เสี่ยงตาบอดถาวร",
+              "tone": "danger",
+              "cardId": "gca"
+            },
+            {
+              "id": "ans",
+              "label": "High-dose steroid ทันที แล้วตาม biopsy",
+              "tone": "ok"
+            },
+            {
+              "id": "bx",
+              "label": "Biopsy ก่อนแล้วค่อยให้ steroid: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "bx",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": { "rules": ["snoop-first"], "errata": ["e-gca-steroid-first"] },
@@ -534,6 +1156,57 @@
       },
       {
         "id": "lg-secondary-tgn",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "28 ปี ปวดแปลบแก้มสองข้าง · เคยตามัวขวา · ชาแก้มซ้าย",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ < 40 / bilateral / sensory loss?",
+              "tone": "decision"
+            },
+            {
+              "id": "cl",
+              "label": "ไม่มี = classical TGN → carbamazepine",
+              "tone": "step",
+              "cardId": "tgn"
+            },
+            {
+              "id": "ans",
+              "label": "มี = secondary TGN (MS) → MRI brain",
+              "tone": "danger"
+            },
+            {
+              "id": "phn",
+              "label": "ไม่มีผื่นนำ → ไม่ใช่ PHN",
+              "tone": "note",
+              "cardId": "phn"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "cl",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "มี"
+            },
+            {
+              "from": "case",
+              "to": "phn"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["tgn-electric"], "errata": ["e-tgn-sensory-loss"], "trapPairs": ["tp-tgn-phn"] },
@@ -553,6 +1226,107 @@
     "matchups": [
       {
         "id": "mu-headache-drugs",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เลือกยาตามสถานการณ์",
+              "tone": "start"
+            },
+            {
+              "id": "acute",
+              "label": "Migraine attack",
+              "tone": "decision"
+            },
+            {
+              "id": "nsaid",
+              "label": "NSAID first-line → sumatriptan second-line",
+              "tone": "ok"
+            },
+            {
+              "id": "cad",
+              "label": "Migraine + CAD",
+              "tone": "decision"
+            },
+            {
+              "id": "trip",
+              "label": "Sumatriptan: ห้าม (coronary vasoconstriction)",
+              "tone": "danger"
+            },
+            {
+              "id": "dit",
+              "label": "Lasmiditan / gepant ได้",
+              "tone": "ok"
+            },
+            {
+              "id": "prev",
+              "label": "ป้องกันในหญิงวัยเจริญพันธุ์",
+              "tone": "decision"
+            },
+            {
+              "id": "pro",
+              "label": "Propranolol / amitriptyline",
+              "tone": "ok"
+            },
+            {
+              "id": "val",
+              "label": "Valproate: teratogenic",
+              "tone": "danger"
+            },
+            {
+              "id": "tgn",
+              "label": "Trigeminal neuralgia",
+              "tone": "decision"
+            },
+            {
+              "id": "cbz",
+              "label": "Carbamazepine/oxcarbazepine (ตรวจ HLA-B*15:02)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "acute"
+            },
+            {
+              "from": "s",
+              "to": "cad"
+            },
+            {
+              "from": "s",
+              "to": "prev"
+            },
+            {
+              "from": "s",
+              "to": "tgn"
+            },
+            {
+              "from": "acute",
+              "to": "nsaid"
+            },
+            {
+              "from": "cad",
+              "to": "trip"
+            },
+            {
+              "from": "cad",
+              "to": "dit"
+            },
+            {
+              "from": "prev",
+              "to": "pro"
+            },
+            {
+              "from": "prev",
+              "to": "val"
+            },
+            {
+              "from": "tgn",
+              "to": "cbz"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["acute-vs-preventive", "tgn-electric"] },
@@ -640,6 +1414,63 @@
     "mcq": [
       {
         "id": "mcq-ichd-d",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ICHD-3 migraine without aura",
+              "tone": "start"
+            },
+            {
+              "id": "a",
+              "label": "A: ≥ 5 attacks · B: 4–72 ชม.",
+              "tone": "step"
+            },
+            {
+              "id": "c",
+              "label": "C: 2 ใน 4 (ข้างเดียว ตุบ ปานกลาง–รุนแรง แย่ลงเมื่อขยับ)",
+              "tone": "step"
+            },
+            {
+              "id": "d",
+              "label": "D: 1 ใน 2",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "คลื่นไส้ และ/หรือ อาเจียน · หรือ กลัวแสง + เสียง",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "ต้องคลื่นไส้และอาเจียนทั้งคู่: ไม่จริง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "a"
+            },
+            {
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "from": "d",
+              "to": "ans"
+            },
+            {
+              "from": "d",
+              "to": "x",
+              "label": "ไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["migraine-profile"] },
@@ -657,6 +1488,55 @@
       },
       {
         "id": "mcq-papilledema-ix",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หลังคลอด 2 สัปดาห์ · ปวดหัว progressive + อาเจียน + ชัก",
+              "tone": "start"
+            },
+            {
+              "id": "pap",
+              "label": "Papilledema สองข้าง · CT NC ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "สงสัย CVT",
+              "tone": "danger",
+              "cardId": "cvt"
+            },
+            {
+              "id": "ans",
+              "label": "CT venography / MR venography",
+              "tone": "ok"
+            },
+            {
+              "id": "lp",
+              "label": "LP ก่อน: ผิด (papilledema)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pap"
+            },
+            {
+              "from": "pap",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "pap",
+              "to": "lp",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["snoop-first"], "errata": ["e-papilledema-no-lp"] },
@@ -674,6 +1554,46 @@
       },
       {
         "id": "mcq-triptan-cad",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Migraine + coronary stent",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยาที่หดหลอดเลือด?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Sumatriptan (5-HT1B): ห้าม",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "NSAID ระยะสั้น, paracetamol, lasmiditan, gepant",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ok",
+              "label": "ไม่หด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["acute-vs-preventive"], "errata": ["e-triptan-ci"] },
@@ -691,6 +1611,55 @@
       },
       {
         "id": "mcq-tgn-hla",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ปวดไฟช็อตที่แก้มตอนแปรงฟัน · sensory ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Classical TGN",
+              "tone": "step",
+              "cardId": "tgn"
+            },
+            {
+              "id": "cbz",
+              "label": "First-line: carbamazepine",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "ตรวจ HLA-B*15:02 ก่อน (SJS/TEN)",
+              "tone": "ok"
+            },
+            {
+              "id": "oth",
+              "label": "B*58:01 = allopurinol · B*57:01 = abacavir",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "cbz"
+            },
+            {
+              "from": "cbz",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "oth",
+              "label": "อย่าสับสน"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["tgn-electric"] },
@@ -708,6 +1677,48 @@
       },
       {
         "id": "mcq-aura-vs-tia",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "อาการชั่วคราวทางตา/แขนขา",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Positive ลามช้า หรือ negative ทันที?",
+              "tone": "decision"
+            },
+            {
+              "id": "aura",
+              "label": "Positive ลาม ≥ 5 นาที + ปวดตาม = aura",
+              "tone": "step",
+              "cardId": "migraine-aura"
+            },
+            {
+              "id": "ans",
+              "label": "Negative เต็มที่ตั้งแต่เริ่ม = TIA",
+              "tone": "danger",
+              "cardId": "tia-mimic"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "aura",
+              "label": "positive"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "negative"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["migraine-profile"], "trapPairs": ["tp-aura-tia"] },
