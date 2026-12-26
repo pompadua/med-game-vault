@@ -633,10 +633,10 @@ button:disabled {
   display: grid;
   gap: 4px;
 }
-.source-refs {
-  white-space: nowrap;
-}
+/* แต่ละ ref ไม่ถูกตัดกลางคำ แต่หลาย ref ขึ้นบรรทัดใหม่ได้ (ไม่งั้นดันหน้ากว้างเกินจอมือถือ) */
 .source-ref {
+  display: inline-block;
+  white-space: nowrap;
   font-size: 0.75rem;
   margin-left: 2px;
   text-decoration: none;
@@ -2192,4 +2192,18 @@ li.q-ok {
 .diagram-block {
   min-width: 0;
   max-width: 100%;
+}
+/* ข้อความยาวที่ไม่มีจุดตัดบรรทัด (เช่น คำต่อกันด้วย "/") ห้ามดันทั้งหน้าให้กว้างเกินจอ:
+   คอลัมน์ grid กว้างไม่เกินกล่อง ลูกหดได้ แล้วตัดคำที่ยาวเกินลงบรรทัดใหม่ */
+.stack,
+.rules {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stack > *,
+.rules > *,
+.rule-head > * {
+  min-width: 0;
+}
+.page {
+  overflow-wrap: break-word;
 }
