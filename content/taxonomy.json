@@ -95,6 +95,16 @@
     { "id": "arrhythmia", "aliases": ["AF", "atrial fibrillation", "SVT", "VT", "AV block", "tachyarrhythmia", "bradyarrhythmia", "หัวใจเต้นผิดจังหวะ"] },
     { "id": "syncope", "aliases": ["TLOC", "transient loss of consciousness", "orthostatic hypotension", "vasovagal", "เป็นลม", "หมดสติชั่วคราว"] },
     { "id": "acs", "aliases": ["acute coronary syndrome", "STEMI", "NSTEMI", "NSTE-ACS", "MI", "CAD", "chronic coronary syndrome", "stable angina", "กล้ามเนื้อหัวใจขาดเลือด"] },
-    { "id": "shock", "aliases": ["septic shock", "sepsis", "cardiogenic shock", "hypovolemic shock", "obstructive shock", "vasopressor", "ภาวะช็อก"] }
+    { "id": "shock", "aliases": ["septic shock", "sepsis", "cardiogenic shock", "hypovolemic shock", "obstructive shock", "vasopressor", "ภาวะช็อก"] },
+    { "id": "hemolysis", "aliases": ["hemolytic anemia", "AIHA", "G6PD deficiency", "hereditary spherocytosis", "PNH", "MAHA", "TTP", "ภาวะเม็ดเลือดแดงแตก"] },
+    { "id": "blood-smear", "aliases": ["peripheral blood smear", "PBS", "RBC morphology", "schistocyte", "spherocyte", "เสมียร์เลือด"] },
+    { "id": "transfusion", "aliases": ["blood transfusion", "PRC", "platelet transfusion", "FFP", "cryoprecipitate", "transfusion reaction", "iron chelation", "massive transfusion", "การให้เลือด"] },
+    { "id": "snakebite", "aliases": ["snake bite", "envenoming", "antivenom", "20WBCT", "pit viper", "cobra", "krait", "Russell viper", "งูกัด"] },
+    { "id": "toxicology", "aliases": ["poisoning", "toxin", "envenomation", "พิษวิทยา"] },
+    { "id": "leukemia", "aliases": ["AML", "ALL", "APL", "CML", "CLL", "acute leukemia", "leukostasis", "มะเร็งเม็ดเลือดขาว"] },
+    { "id": "lymphoma", "aliases": ["Hodgkin lymphoma", "NHL", "DLBCL", "lymphadenopathy", "มะเร็งต่อมน้ำเหลือง"] },
+    { "id": "multiple-myeloma", "aliases": ["myeloma", "MGUS", "plasma cell disorder", "CRAB", "SPEP"] },
+    { "id": "febrile-neutropenia", "aliases": ["FN", "neutropenic fever", "ANC", "MASCC", "ไข้ในผู้ป่วยเม็ดเลือดขาวต่ำ"] },
+    { "id": "tumor-lysis-syndrome", "aliases": ["TLS", "oncologic emergency", "rasburicase", "hyperuricemia"] }
   ]
 }

@@ -1,0 +1,1291 @@
+{
+  "meta": {
+    "id": "heme-malignancy-febrile-neutropenia",
+    "title": "Hematologic malignancy & oncologic emergencies: APL/AML/ALL, CML/CLL, lymphoma, myeloma, febrile neutropenia, TLS",
+    "subject": "heme",
+    "rotation": "med",
+    "tags": [
+      "leukemia",
+      "lymphoma",
+      "multiple-myeloma",
+      "febrile-neutropenia",
+      "tumor-lysis-syndrome",
+      "emergency",
+      "nle"
+    ],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-26",
+    "verifiedAt": null,
+    "sources": [
+      {
+        "id": "eln-apl-2019",
+        "title": "Sanz MA et al. Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet. Blood 2019;133(15):1630-1643",
+        "url": "https://doi.org/10.1182/blood-2019-01-894980",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "eln-cml-2020",
+        "title": "Hochhaus A et al. European LeukemiaNet 2020 recommendations for treating chronic myeloid leukemia. Leukemia 2020;34(4):966-984",
+        "url": "https://doi.org/10.1038/s41375-020-0776-2",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "iwcll-2018",
+        "title": "Hallek M et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. Blood 2018;131(25):2745-2760",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29540348/",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "lugano-2014",
+        "title": "Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014;32(27):3059-68",
+        "url": "https://doi.org/10.1200/JCO.2013.54.8800",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "imwg-2014",
+        "title": "Rajkumar SV et al. International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma. Lancet Oncol 2014;15(12):e538-48",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25439696/",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "mm-2024",
+        "title": "Rajkumar SV. Multiple myeloma: 2024 update on diagnosis, risk-stratification, and management. Am J Hematol 2024;99(9):1802-1824",
+        "url": "https://doi.org/10.1002/ajh.27422",
+        "type": "review",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "idsa-fn-2011",
+        "title": "Freifeld AG et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the IDSA. Clin Infect Dis 2011;52(4):e56-93",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21258094/",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "seom-fn-2018",
+        "title": "Carmona-Bayonas A et al. SEOM clinical guideline on prevention and treatment of febrile neutropenia (2018). Clin Transl Oncol 2019;21(1):75-86",
+        "url": "https://doi.org/10.1007/s12094-018-1983-4",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "cairo-tls-2004",
+        "title": "Cairo MS, Bishop M. Tumour lysis syndrome: new therapeutic strategies and classification. Br J Haematol 2004;127(1):3-11",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15384972/",
+        "type": "review",
+        "accessedAt": "2026-12-26"
+      },
+      {
+        "id": "cpic-g6pd-2022",
+        "title": "Gammal RS et al. Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype. Clin Pharmacol Ther 2023;113(5):973-985",
+        "url": "https://doi.org/10.1002/cpt.2735",
+        "type": "guideline",
+        "accessedAt": "2026-12-26"
+      }
+    ]
+  },
+  "rulebook": {
+    "board": "มะเร็งเม็ดเลือดแบ่งตามเซลล์และความเร็ว: acute leukemia (blast ล้นไขกระดูก → ซีด ไข้ เลือดออก) vs chronic (CML: granulocyte ทุกระยะ ม้ามโต · CLL: lymphocyte ตัวเล็กผู้สูงอายุ) · lymphoma (ต่อมโตไม่เจ็บ → excisional biopsy) · myeloma (plasma cell → CRAB) · เกมนี้ชนะด้วยการรู้ว่าใครรอไม่ได้: APL (ATRA ทันที), febrile neutropenia (ยาภายใน 1 ชม.), TLS (น้ำ + ลด uric acid), hypercalcemia/cord compression",
+    "pieces": [
+      {
+        "id": "cbc-smear",
+        "name": "CBC + smear",
+        "role": "Blast, promyelocyte + Auer rod, smudge cell, basophilia, rouleaux, ANC"
+      },
+      {
+        "id": "bm-flow",
+        "name": "Bone marrow + flow cytometry + cytogenetics",
+        "role": "ยืนยัน leukemia/lineage, PML-RARA, BCR-ABL1"
+      },
+      {
+        "id": "node-bx",
+        "name": "Excisional lymph node biopsy",
+        "role": "เห็นโครงสร้างต่อม — FNA ไม่พอวินิจฉัย lymphoma"
+      },
+      {
+        "id": "spep-flc",
+        "name": "SPEP/IFE + serum free light chain",
+        "role": "หา M-protein และ light chain"
+      },
+      {
+        "id": "pet-ct",
+        "name": "PET-CT (Lugano)",
+        "role": "Staging lymphoma ที่จับ FDG"
+      },
+      {
+        "id": "tls-labs",
+        "name": "K, PO₄, Ca, uric acid, Cr, LDH",
+        "role": "เฝ้าระวัง tumor lysis"
+      }
+    ],
+    "coreRules": [
+      {
+        "id": "r-acute",
+        "rule": "Acute leukemia = blast ล้นไขกระดูก → pancytopenia (ซีด ติดเชื้อ เลือดออก) ± WBC สูงจาก blast · AML (ผู้ใหญ่, Auer rod, เหงือกบวมใน monocytic) vs ALL (เด็ก/วัยรุ่น, ต่อมโต, mediastinal mass, CNS) · ยืนยันด้วย BM + flow · smear ที่มี promyelocyte + Auer rod เป็นกำ + DIC = APL (เร่งด่วนที่สุด)",
+        "generates": [
+          "ไข้ ซีด จุดเลือดออก WBC 80,000 blast 70% Auer rod → AML",
+          "วัยรุ่น ก้อน mediastinum blast TdT+ → ALL",
+          "เลือดออกตามไรฟัน fibrinogen ต่ำ promyelocyte → APL"
+        ],
+        "sourceIds": [
+          "eln-apl-2019"
+        ]
+      },
+      {
+        "id": "r-chronic",
+        "rule": "Chronic leukemia: CML = WBC สูงมากเห็น granulocyte ทุกระยะ basophilia ม้ามโตมาก → BCR::ABL1 → TKI แล้วติดตาม molecular milestones · CLL = clonal B lymphocyte ≥ 5,000/µL CD5+ CD19+ CD23+ smudge cell → ส่วนใหญ่ watch and wait รักษาเมื่อมีข้อบ่งชี้ (active disease) เท่านั้น",
+        "generates": [
+          "ม้ามโตถึงสะดือ WBC 180,000 basophil 6% → CML ส่ง BCR::ABL1",
+          "ชาย 70 ปี lymphocyte 22,000 smudge cell ไม่มีอาการ Hb ปกติ → CLL เฝ้าดู",
+          "CLL Hb 8.5 จากไขกระดูก → มีข้อบ่งชี้รักษา"
+        ],
+        "sourceIds": [
+          "eln-cml-2020",
+          "iwcll-2018"
+        ]
+      },
+      {
+        "id": "r-lymphoma",
+        "rule": "ต่อมน้ำเหลืองโตน่าสงสัย (โตต่อเนื่อง แข็งยาง ไม่เจ็บ supraclavicular ± B symptoms) → excisional biopsy ทั้งต่อม (FNA ไม่พอ) · ห้ามให้ steroid ก่อนได้ชิ้นเนื้อถ้ายังรอได้ · staging Lugano ด้วย PET-CT · ตรวจ HBV ก่อนให้ rituximab",
+        "generates": [
+          "FNA ต่อมคอได้ 'atypical lymphoid cells' → excisional biopsy",
+          "ต่อมโตเหนือและใต้กะบังลม → stage III",
+          "DLBCL จะได้ R-CHOP anti-HBc บวก → antiviral prophylaxis"
+        ],
+        "sourceIds": [
+          "lugano-2014"
+        ]
+      },
+      {
+        "id": "r-myeloma",
+        "rule": "ผู้สูงอายุ ปวดหลัง ซีด Cr สูง globulin สูง/ESR สูงมาก Ca สูง = คิดถึง myeloma → SPEP/IFE + serum FLC + BM · วินิจฉัยเมื่อ clonal plasma cell ≥ 10% (หรือ plasmacytoma) + CRAB หรือ SLiM · imaging ใช้ whole-body low-dose CT/PET/MRI ไม่ใช่ bone scan",
+        "generates": [
+          "ปวดหลัง Hb 8 Cr 2.9 albumin/globulin 3.0/7.4 → SPEP + FLC",
+          "Bone scan ปกติ → ยังไม่ตัด myeloma",
+          "M-protein 1.2 g/dL BMPC 5% ไม่มี CRAB → MGUS ติดตาม"
+        ],
+        "sourceIds": [
+          "imwg-2014",
+          "mm-2024"
+        ]
+      },
+      {
+        "id": "r-fn",
+        "rule": "Febrile neutropenia = ไข้ (ครั้งเดียว ≥ 38.3 °C หรือ ≥ 38.0 °C นาน 1 ชม.) + ANC < 500 (หรือคาดว่าจะ < 500 ใน 48 ชม.) → hemoculture 2 ชุด แล้วให้ antipseudomonal β-lactam (cefepime, pip-tazo หรือ carbapenem) ภายใน 1 ชม. · ประเมินความเสี่ยง (MASCC) · vancomycin เฉพาะมีข้อบ่งชี้ · ไม่ตรวจทางทวารหนัก",
+        "generates": [
+          "วันที่ 10 หลัง chemo T 38.6 ANC 245 → culture + pip-tazo ภายใน 1 ชม.",
+          "FN + แผลสายสวนแดงมีหนอง → เพิ่ม vancomycin",
+          "FN ไข้วันที่ 3 stable culture ลบ → ให้ยาเดิมต่อ ไม่ต้องเพิ่ม vancomycin"
+        ],
+        "sourceIds": [
+          "idsa-fn-2011",
+          "seom-fn-2018"
+        ]
+      },
+      {
+        "id": "r-tls",
+        "rule": "Tumor lysis: เซลล์แตกพร้อมกัน → K ↑ PO₄ ↑ uric acid ↑ Ca ↓ → AKI, arrhythmia, ชัก · เสี่ยงสูง: Burkitt, ALL/AML WBC สูง, lymphoma ก้อนใหญ่ LDH สูง, CLL ที่ได้ venetoclax · ป้องกันด้วยน้ำเกลือมาก + allopurinol · เสี่ยงสูงมาก/เป็นแล้ว → rasburicase (ตรวจ G6PD ก่อน) · dialysis เมื่อ K/PO₄ ดื้อหรือปัสสาวะไม่ออก",
+        "generates": [
+          "Burkitt ก่อน chemo → hydration + rasburicase",
+          "หลัง chemo วันแรก K 6.8 PO₄ 7.5 Ca 6.5 → TLS",
+          "G6PD deficiency + TLS → ห้าม rasburicase ใช้ allopurinol + dialysis เร็ว"
+        ],
+        "sourceIds": [
+          "cairo-tls-2004",
+          "cpic-g6pd-2022"
+        ]
+      }
+    ],
+    "winConditions": [
+      "จับ APL จาก smear + DIC แล้วสั่ง ATRA ทันที",
+      "แยก CML/CLL/leukemoid reaction และรู้เกณฑ์เริ่มรักษา CLL",
+      "สั่ง excisional biopsy และ SPEP/FLC ได้ถูกจังหวะ",
+      "ให้ antibiotic FN ภายใน 1 ชม. และป้องกัน/รักษา TLS ถูกวิธี"
+    ],
+    "loseConditions": [
+      "รอผล PML-RARA ก่อนให้ ATRA",
+      "ให้ steroid 'ลองดู' ก่อนตัดต่อมน้ำเหลือง",
+      "รอผล culture ก่อนให้ยาใน FN หรือตรวจทางทวารหนัก",
+      "ให้ rasburicase ในคนขาด G6PD · ให้ contrast/NSAIDs ในคนสงสัย myeloma ไตเสื่อม"
+    ],
+    "errata": [
+      {
+        "id": "e-apl-low-wbc",
+        "text": "APL มัก WBC ต่ำ/pancytopenia (ไม่ใช่ WBC สูง) และเลือดออกจาก DIC เด่น · ห้าม leukapheresis ใน APL · ระวัง differentiation syndrome หลังเริ่ม ATRA/ATO (ไข้ หอบ น้ำท่วมปอด น้ำหนักขึ้น) → dexamethasone",
+        "breaksRule": "r-acute",
+        "sourceIds": [
+          "eln-apl-2019"
+        ]
+      },
+      {
+        "id": "e-cll-watch",
+        "text": "CLL ที่ไม่มีอาการ แม้ lymphocyte สูงมาก ไม่ต้องรักษา — การรักษาเร็วไม่ช่วยให้อยู่นานขึ้น (เริ่มเมื่อมี active disease ตาม iwCLL)",
+        "breaksRule": "r-chronic",
+        "sourceIds": [
+          "iwcll-2018"
+        ]
+      },
+      {
+        "id": "e-bone-scan-myeloma",
+        "text": "Myeloma เป็น lytic ล้วน (osteoblast ถูกกด) → bone scan และ ALP มักปกติทั้งที่กระดูกพัง",
+        "breaksRule": "r-myeloma",
+        "sourceIds": [
+          "imwg-2014"
+        ]
+      },
+      {
+        "id": "e-dipstick-light-chain",
+        "text": "Urine dipstick จับ albumin เป็นหลัก — light chain (Bence Jones) ทำให้ dipstick protein ลบ/trace แต่ UPCR สูงมาก",
+        "breaksRule": "r-myeloma",
+        "sourceIds": [
+          "mm-2024"
+        ]
+      },
+      {
+        "id": "e-fn-no-fever-sign",
+        "text": "ผู้ป่วย neutropenia ไม่มีหนอง ไม่มี infiltrate ชัด อาการเฉพาะที่น้อย · ผู้ที่ได้ steroid อาจไม่มีไข้แต่ช็อก — อย่ารออาการชัด",
+        "breaksRule": "r-fn",
+        "sourceIds": [
+          "idsa-fn-2011"
+        ]
+      },
+      {
+        "id": "e-ca-tls",
+        "text": "TLS Ca ต่ำไม่มีอาการ ห้ามให้ calcium แก้ตัวเลข (Ca × PO₄ ตกตะกอนในไต) — ให้เฉพาะมีอาการ/EKG เปลี่ยน",
+        "breaksRule": "r-tls",
+        "sourceIds": [
+          "cairo-tls-2004"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "apl",
+      "name": "Acute promyelocytic leukemia (APL)",
+      "who": "ผู้ใหญ่วัยกลางคน · เลือดออกรุนแรงเป็นอาการเด่น",
+      "trigger": {
+        "ruleId": "r-acute",
+        "text": "Promyelocyte ผิดปกติ + Auer rod เป็นกำ (faggot cell) + DIC"
+      },
+      "signature": "t(15;17) PML::RARA · DIC/hyperfibrinolysis: fibrinogen ต่ำ D-dimer สูง เลือดออกในสมอง/ปอด · WBC มักต่ำ",
+      "lookAlikes": [
+        "aml"
+      ],
+      "tells": [
+        {
+          "vs": "aml",
+          "feature": "APL: DIC เด่น promyelocyte faggot cell WBC ต่ำ · AML อื่น: blast ไม่มี DIC เด่น"
+        }
+      ],
+      "counter": "ATRA ทันทีที่สงสัยจาก smear · ATRA + arsenic trioxide (low/intermediate risk) · ATRA + ATO/chemo ใน high risk · platelet/cryo/FFP เชิงรุก · เฝ้า differentiation syndrome",
+      "danger": "Early death จากเลือดออก · differentiation syndrome",
+      "memorize": [
+        {
+          "id": "apl-risk",
+          "prompt": "APL แบ่ง high risk ด้วยอะไร",
+          "fact": "WBC > 10 × 10⁹/L = high risk · ≤ 10 = low/intermediate (ใช้ ATRA + ATO ไม่ต้อง chemo)",
+          "sourceId": "eln-apl-2019"
+        },
+        {
+          "id": "apl-support",
+          "prompt": "เป้าการให้ส่วนประกอบเลือดใน APL ช่วงแรก",
+          "fact": "Platelet > 30–50 × 10⁹/L, fibrinogen > 100–150 mg/dL",
+          "sourceId": "eln-apl-2019"
+        },
+        {
+          "id": "apl-ds",
+          "prompt": "Differentiation syndrome รักษาอย่างไร",
+          "fact": "Dexamethasone 10 mg IV ทุก 12 ชม. (± หยุด ATRA/ATO ชั่วคราวถ้ารุนแรง)",
+          "sourceId": "eln-apl-2019"
+        }
+      ],
+      "sourceIds": [
+        "eln-apl-2019"
+      ]
+    },
+    {
+      "id": "aml",
+      "name": "Acute myeloid leukemia",
+      "who": "ผู้ใหญ่/สูงอายุ · หลัง MDS หรือ chemo/radiation เดิม",
+      "trigger": {
+        "ruleId": "r-acute",
+        "text": "Pancytopenia หรือ WBC สูงจาก myeloblast + Auer rod"
+      },
+      "signature": "ซีด ไข้ เลือดออก · gum hypertrophy/ผิวหนังใน monocytic subtype · myeloblast MPO+ Auer rod · hyperleukocytosis → leukostasis (หอบ สับสน)",
+      "lookAlikes": [
+        "apl",
+        "all"
+      ],
+      "tells": [
+        {
+          "vs": "apl",
+          "feature": "AML: myeloblast ไม่มี DIC รุนแรง · APL: promyelocyte DIC"
+        },
+        {
+          "vs": "all",
+          "feature": "AML: ผู้ใหญ่ Auer rod MPO+ · ALL: เด็ก TdT+ lymphoblast CNS/mediastinum"
+        }
+      ],
+      "counter": "Refer hematologist วันนี้ · induction (เช่น 7+3) ในผู้ที่ fit · ผู้สูงอายุ unfit: azacitidine + venetoclax · leukostasis: hydroxyurea/cytoreduction เลี่ยง PRC ที่เพิ่มความหนืด · ป้องกัน TLS",
+      "danger": "Leukostasis, DIC, ติดเชื้อ, TLS",
+      "memorize": [],
+      "sourceIds": [
+        "eln-apl-2019"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "Acute lymphoblastic leukemia",
+      "who": "เด็กเป็นหลัก ผู้ใหญ่ได้ (Ph+ พบมากขึ้นในผู้ใหญ่)",
+      "trigger": {
+        "ruleId": "r-acute",
+        "text": "ปวดกระดูก ต่อมโต ตับม้ามโต ± mediastinal mass + lymphoblast"
+      },
+      "signature": "Lymphoblast TdT+ · T-ALL: mediastinal mass (SVC syndrome) · CNS involvement → intrathecal therapy",
+      "lookAlikes": [
+        "aml"
+      ],
+      "tells": [
+        {
+          "vs": "aml",
+          "feature": "ALL: TdT+ ไม่มี Auer rod เด็ก · AML: MPO+ Auer rod ผู้ใหญ่"
+        }
+      ],
+      "counter": "Refer · multi-agent chemo + CNS prophylaxis (intrathecal) · Ph+ เพิ่ม TKI · ป้องกัน TLS",
+      "danger": "TLS, SVC syndrome, vincristine เข้า intrathecal ผิดทาง (ถึงตาย)",
+      "memorize": []
+    },
+    {
+      "id": "cml",
+      "name": "Chronic myeloid leukemia",
+      "who": "วัยกลางคน · มักพบ WBC สูงโดยบังเอิญหรืออิ่มเร็ว ม้ามโตมาก",
+      "trigger": {
+        "ruleId": "r-chronic",
+        "text": "WBC สูงมาก granulocyte ทุกระยะ basophilia ม้ามโตมาก"
+      },
+      "signature": "t(9;22) BCR::ABL1 · myelocyte peak, basophil/eosinophil สูง · ม้ามโต · leukostasis พบน้อยกว่า AML",
+      "lookAlikes": [
+        "cll",
+        "leukemoid"
+      ],
+      "tells": [
+        {
+          "vs": "cll",
+          "feature": "CML: granulocyte ทุกระยะ ม้ามโตมาก · CLL: lymphocyte ตัวเล็ก smudge cell ต่อมโต"
+        },
+        {
+          "vs": "leukemoid",
+          "feature": "CML: basophilia ม้ามโตมาก BCR::ABL1+ · leukemoid: มีติดเชื้อ/อักเสบ ไม่มี basophilia"
+        }
+      ],
+      "counter": "BCR::ABL1 (PCR/FISH) · TKI (imatinib หรือ 2G-TKI) · ติดตาม BCR::ABL1 IS ตาม milestone · ไม่ถึงเป้า → ถามการกินยา ตรวจ mutation เปลี่ยน TKI · T315I → ponatinib",
+      "danger": "Blast crisis",
+      "memorize": [
+        {
+          "id": "cml-milestones",
+          "prompt": "ELN 2020 molecular milestones ของ CML (BCR::ABL1 IS)",
+          "fact": "3 เดือน ≤ 10% · 6 เดือน ≤ 1% · 12 เดือน ≤ 0.1% (MMR)",
+          "sourceId": "eln-cml-2020"
+        },
+        {
+          "id": "cml-imatinib",
+          "prompt": "ขนาด imatinib มาตรฐานใน chronic phase",
+          "fact": "400 mg วันละครั้ง",
+          "sourceId": "eln-cml-2020"
+        }
+      ],
+      "sourceIds": [
+        "eln-cml-2020"
+      ]
+    },
+    {
+      "id": "leukemoid",
+      "name": "Leukemoid reaction",
+      "who": "ติดเชื้อรุนแรง (C. difficile, TB), ภาวะอักเสบ, มะเร็งบางชนิด, ยา steroid/G-CSF",
+      "trigger": {
+        "ruleId": "r-chronic",
+        "text": "WBC สูงมาก neutrophil + left shift มีสาเหตุชัด"
+      },
+      "signature": "Neutrophil + band + toxic granulation/Döhle body · ไม่มี basophilia · ม้ามไม่โตมาก · BCR::ABL1 ลบ",
+      "lookAlikes": [
+        "cml"
+      ],
+      "tells": [
+        {
+          "vs": "cml",
+          "feature": "Leukemoid: toxic granulation มีสาเหตุ หายเมื่อรักษาสาเหตุ · CML: basophilia ม้ามโต BCR::ABL1+"
+        }
+      ],
+      "counter": "รักษาสาเหตุ · ถ้าไม่ชัดส่ง BCR::ABL1",
+      "danger": "เหมาเป็น CML แล้วพลาดการติดเชื้อรุนแรง",
+      "memorize": [
+        {
+          "id": "leukemoid-vs-cml",
+          "prompt": "Test ที่แยก CML จาก leukemoid reaction ได้ชัดที่สุด",
+          "fact": "BCR::ABL1 (PCR/FISH)",
+          "sourceId": "eln-cml-2020"
+        }
+      ],
+      "sourceIds": [
+        "eln-cml-2020"
+      ]
+    },
+    {
+      "id": "cll",
+      "name": "Chronic lymphocytic leukemia",
+      "who": "ผู้สูงอายุ · มักพบ lymphocytosis โดยบังเอิญ",
+      "trigger": {
+        "ruleId": "r-chronic",
+        "text": "Lymphocyte ตัวเล็กสูง smudge cell ± ต่อมโต"
+      },
+      "signature": "Clonal B cell CD5+ CD19+ CD23+ (CD20 dim) · smudge cell · AIHA/ITP ร่วม · hypogammaglobulinemia → ติดเชื้อ · Richter transformation (ต่อมโตเร็ว LDH สูง)",
+      "lookAlikes": [
+        "cml"
+      ],
+      "tells": [
+        {
+          "vs": "cml",
+          "feature": "CLL: lymphocyte smudge cell · CML: granulocyte basophilia ม้ามโตมาก"
+        }
+      ],
+      "counter": "ไม่มีข้อบ่งชี้ → watch and wait · มีข้อบ่งชี้ → BTK inhibitor หรือ venetoclax-obinutuzumab (ตรวจ TP53/del17p ก่อน) · วัคซีน ป้องกันติดเชื้อ",
+      "danger": "ติดเชื้อ, AIHA, Richter transformation",
+      "memorize": [
+        {
+          "id": "cll-dx",
+          "prompt": "iwCLL: เกณฑ์วินิจฉัย CLL",
+          "fact": "Clonal B lymphocyte ≥ 5 × 10⁹/L ในเลือดนาน ≥ 3 เดือน ร่วมกับ immunophenotype CD5+ CD19+ CD23+ (light chain restricted)",
+          "sourceId": "iwcll-2018"
+        },
+        {
+          "id": "cll-treat-ind",
+          "prompt": "iwCLL: ข้อบ่งชี้เริ่มรักษา CLL (active disease)",
+          "fact": "Marrow failure (Hb < 10 g/dL หรือ platelet < 100 × 10⁹/L) · ม้ามโต ≥ 6 cm ใต้ชายโครง/โตเร็ว · ต่อม ≥ 10 cm/โตเร็ว · lymphocyte doubling < 6 เดือน · AIHA/ITP ที่ไม่ตอบ steroid · อาการทั่วไป (B symptoms)",
+          "sourceId": "iwcll-2018"
+        }
+      ],
+      "sourceIds": [
+        "iwcll-2018"
+      ]
+    },
+    {
+      "id": "hodgkin",
+      "name": "Hodgkin lymphoma",
+      "who": "สองยอดอายุ: วัยหนุ่มสาวและผู้สูงอายุ",
+      "trigger": {
+        "ruleId": "r-lymphoma",
+        "text": "ต่อมคอ/supraclavicular/mediastinum โตไม่เจ็บ คัน B symptoms ลามต่อเนื่องเป็นลำดับ"
+      },
+      "signature": "Reed-Sternberg cell CD15+ CD30+ ในพื้นหลัง inflammatory · คันทั้งตัว · ปวดต่อมหลังดื่มสุรา (พบน้อยแต่จำเพาะ) · หายขาดได้ส่วนใหญ่",
+      "lookAlikes": [
+        "dlbcl"
+      ],
+      "tells": [
+        {
+          "vs": "dlbcl",
+          "feature": "Hodgkin: คนหนุ่มสาว ลามเป็นลำดับ RS cell CD15/CD30 · DLBCL: ก้อนโตเร็วเป็นสัปดาห์ extranodal CD20+"
+        }
+      ],
+      "counter": "Excisional biopsy → PET-CT staging → ABVD-based chemo ± radiation (advanced: brentuximab/anti-PD-1 regimens) · เตรียม echo, PFT (bleomycin), fertility preservation",
+      "danger": "Bleomycin lung toxicity, มะเร็งที่สองและโรคหัวใจระยะยาว",
+      "memorize": [
+        {
+          "id": "lugano-stage",
+          "prompt": "Lugano staging I–IV",
+          "fact": "I: ต่อมกลุ่มเดียว · II: ≥ 2 กลุ่มฝั่งเดียวของกะบังลม · III: สองฝั่งของกะบังลม (หรือเหนือกะบังลม + ม้าม) · IV: แพร่ไปอวัยวะนอกต่อมแบบไม่ต่อเนื่อง (ตับ ไขกระดูก ปอด)",
+          "sourceId": "lugano-2014"
+        },
+        {
+          "id": "lugano-ab",
+          "prompt": "การเติม A/B ตาม Lugano ใช้กับใคร",
+          "fact": "ใช้เฉพาะ Hodgkin lymphoma (B = ไข้ > 38 °C, เหงื่อออกกลางคืน, น้ำหนักลด > 10% ใน 6 เดือน)",
+          "sourceId": "lugano-2014"
+        }
+      ],
+      "sourceIds": [
+        "lugano-2014"
+      ]
+    },
+    {
+      "id": "dlbcl",
+      "name": "Diffuse large B-cell lymphoma",
+      "who": "NHL ที่พบบ่อยที่สุด ผู้ใหญ่/สูงอายุ",
+      "trigger": {
+        "ruleId": "r-lymphoma",
+        "text": "ก้อนโตเร็วเป็นสัปดาห์ LDH สูง ± extranodal"
+      },
+      "signature": "Sheet ของ large B cell CD20+ Ki-67 สูง · aggressive แต่หายขาดได้ด้วย R-CHOP · LDH สูง เสี่ยง TLS",
+      "lookAlikes": [
+        "hodgkin"
+      ],
+      "tells": [
+        {
+          "vs": "hodgkin",
+          "feature": "DLBCL: โตเร็ว CD20+ กระโดดไป extranodal · Hodgkin: RS cell ลามเป็นลำดับ"
+        }
+      ],
+      "counter": "Excisional biopsy · PET-CT · HBsAg/anti-HBc ก่อน rituximab (บวก → antiviral) · echo ก่อน doxorubicin · R-CHOP (หรือ pola-R-CHP) · ป้องกัน TLS",
+      "danger": "HBV reactivation จาก rituximab, TLS, FN ช่วง nadir",
+      "memorize": [],
+      "sourceIds": [
+        "lugano-2014"
+      ]
+    },
+    {
+      "id": "myeloma",
+      "name": "Multiple myeloma",
+      "who": "อายุ > 60 ปี · ต่อจาก MGUS/smoldering",
+      "trigger": {
+        "ruleId": "r-myeloma",
+        "text": "ปวดหลัง ซีด Cr สูง Ca สูง globulin สูง ESR สูงมาก"
+      },
+      "signature": "Rouleaux · protein gap สูง · lytic lesion (bone scan ไม่ติด) · cast nephropathy · ติดเชื้อซ้ำ · CRAB/SLiM",
+      "lookAlikes": [
+        "mgus"
+      ],
+      "tells": [
+        {
+          "vs": "mgus",
+          "feature": "Myeloma: มี CRAB/SLiM หรือ BMPC ≥ 60% · MGUS: M-protein < 3 g/dL BMPC < 10% ไม่มี end-organ damage"
+        }
+      ],
+      "counter": "แก้ hypercalcemia (NSS + zoledronic acid ± calcitonin, dexamethasone) · หยุด NSAIDs/contrast · fit: daratumumab + VRd → ASCT → lenalidomide maintenance · acyclovir เมื่อได้ bortezomib · VTE prophylaxis เมื่อได้ lenalidomide · ตรวจฟันก่อน bisphosphonate",
+      "danger": "Cord compression, hypercalcemia, AKI, ติดเชื้อ (pneumococcus)",
+      "memorize": [
+        {
+          "id": "imwg-crab",
+          "prompt": "IMWG 2014: CRAB คืออะไร",
+          "fact": "C: Ca > 11 mg/dL (หรือ > ULN 1 mg/dL) · R: CrCl < 40 mL/min หรือ Cr > 2 mg/dL · A: Hb < 10 g/dL (หรือ < LLN 2 g/dL) · B: lytic lesion ≥ 1 จุดจาก skeletal survey/CT/PET-CT",
+          "sourceId": "imwg-2014"
+        },
+        {
+          "id": "imwg-slim",
+          "prompt": "IMWG 2014: SLiM criteria",
+          "fact": "BM clonal plasma cell ≥ 60% · involved/uninvolved FLC ratio ≥ 100 · MRI focal lesion > 1 จุด (≥ 5 mm)",
+          "sourceId": "imwg-2014"
+        },
+        {
+          "id": "mm-prophylaxis",
+          "prompt": "ยาป้องกันที่ต้องให้คู่ bortezomib และ lenalidomide",
+          "fact": "Bortezomib → acyclovir/valacyclovir (zoster) · lenalidomide → aspirin หรือ anticoagulant (VTE)",
+          "sourceId": "mm-2024"
+        }
+      ],
+      "sourceIds": [
+        "imwg-2014",
+        "mm-2024"
+      ]
+    },
+    {
+      "id": "mgus",
+      "name": "MGUS / smoldering myeloma",
+      "who": "ผู้สูงอายุ พบ M-protein โดยบังเอิญ",
+      "trigger": {
+        "ruleId": "r-myeloma",
+        "text": "M-protein แต่ไม่มี CRAB/SLiM"
+      },
+      "signature": "MGUS: M-protein < 3 g/dL และ BMPC < 10% · smoldering: M-protein ≥ 3 g/dL และ/หรือ BMPC 10–59% · ไม่มี end-organ damage",
+      "lookAlikes": [
+        "myeloma"
+      ],
+      "tells": [
+        {
+          "vs": "myeloma",
+          "feature": "MGUS/smoldering: ไม่มี CRAB/SLiM ติดตาม · myeloma: มี → รักษา"
+        }
+      ],
+      "counter": "ไม่รักษา ติดตาม (MGUS เป็นระยะ, smoldering ถี่กว่า) · สอนอาการเตือน",
+      "danger": "เปลี่ยนเป็น myeloma (MGUS ~1%/ปี)",
+      "memorize": [
+        {
+          "id": "mgus-def",
+          "prompt": "IMWG 2014: นิยาม non-IgM MGUS",
+          "fact": "M-protein < 3 g/dL, BM clonal plasma cell < 10%, ไม่มี CRAB ที่เกิดจาก plasma cell disorder",
+          "sourceId": "imwg-2014"
+        }
+      ],
+      "sourceIds": [
+        "imwg-2014"
+      ]
+    },
+    {
+      "id": "fn",
+      "name": "Febrile neutropenia",
+      "who": "หลัง chemo วันที่ 7–14 (nadir), AML/HSCT, mucositis, central line",
+      "trigger": {
+        "ruleId": "r-fn",
+        "text": "ไข้ + ANC < 500"
+      },
+      "signature": "ไข้มักเป็นอาการเดียว · gram-negative (Pseudomonas) ฆ่าเร็ว · หาแหล่ง: ปาก สายสวน ผิวหนัง รอบทวาร (ดูไม่คลำใน) ปอด ท้อง (typhlitis) · ไข้ > 4–7 วันคิดถึงเชื้อรา",
+      "lookAlikes": [
+        "tls"
+      ],
+      "tells": [
+        {
+          "vs": "tls",
+          "feature": "FN: ไข้ ANC ต่ำ ช่วง nadir · TLS: K/PO₄/uric สูง Ca ต่ำ ช่วง 0–7 วันแรกของ chemo"
+        }
+      ],
+      "counter": "Culture 2 ชุด (peripheral + catheter) → cefepime/pip-tazo/meropenem ภายใน 1 ชม. · ช็อก: carbapenem ± amikacin ± vancomycin · vancomycin เฉพาะข้อบ่งชี้ · low risk (MASCC ≥ 21) อาจกิน cipro + amox-clav · ไข้นานเกิน 4–7 วัน high risk → ประเมินเชื้อรา (CT chest, galactomannan) + antifungal",
+      "danger": "Septic shock ในไม่กี่ชั่วโมง",
+      "memorize": [
+        {
+          "id": "fn-def",
+          "prompt": "IDSA: นิยาม febrile neutropenia",
+          "fact": "ไข้ ≥ 38.3 °C ครั้งเดียว หรือ ≥ 38.0 °C นาน ≥ 1 ชม. + ANC < 500/µL หรือคาดว่าจะ < 500 ใน 48 ชม.",
+          "sourceId": "idsa-fn-2011"
+        },
+        {
+          "id": "fn-vanco",
+          "prompt": "เมื่อไรเพิ่ม vancomycin ตั้งแต่แรกใน FN",
+          "fact": "สงสัยสายสวนติดเชื้อ, ผิวหนัง/soft tissue ติดเชื้อ, pneumonia, hemodynamic unstable หรือเคยมี MRSA — ไม่ให้ทุกราย",
+          "sourceId": "idsa-fn-2011"
+        },
+        {
+          "id": "fn-mascc",
+          "prompt": "MASCC score เท่าไรถือว่าเสี่ยงต่ำ",
+          "fact": "≥ 21",
+          "sourceId": "idsa-fn-2011"
+        },
+        {
+          "id": "fn-gcsf",
+          "prompt": "G-CSF primary prophylaxis ให้เมื่อสูตร chemo เสี่ยง FN เท่าไร",
+          "fact": "> 20%",
+          "sourceId": "seom-fn-2018"
+        }
+      ],
+      "sourceIds": [
+        "idsa-fn-2011",
+        "seom-fn-2018"
+      ]
+    },
+    {
+      "id": "tls",
+      "name": "Tumor lysis syndrome",
+      "who": "Burkitt, ALL, AML WBC สูง, lymphoma ก้อนใหญ่ LDH สูง, CLL ได้ venetoclax · ตั้งแต่ก่อน chemo ถึงไม่กี่วันหลังเริ่ม",
+      "trigger": {
+        "ruleId": "r-tls",
+        "text": "K ↑ PO₄ ↑ uric acid ↑ Ca ↓ ± AKI หลังเริ่มรักษา"
+      },
+      "signature": "Lab TLS (Cairo-Bishop) ≥ 2 ค่าผิดปกติ · clinical TLS = lab TLS + Cr สูง/arrhythmia/ชัก",
+      "lookAlikes": [
+        "fn"
+      ],
+      "tells": [
+        {
+          "vs": "fn",
+          "feature": "TLS: electrolyte ผิด ไม่จำเป็นต้องไข้ · FN: ไข้ ANC ต่ำ"
+        }
+      ],
+      "counter": "ป้องกัน: IV hydration ให้ปัสสาวะออกมาก + allopurinol เริ่มก่อน chemo · เสี่ยงสูง/เป็นแล้ว: rasburicase (ตรวจ G6PD ก่อน) · K สูง: calcium gluconate ถ้า EKG เปลี่ยน, insulin-glucose · dialysis เมื่อดื้อ · ไม่ alkalinize ปัสสาวะเป็นประจำ",
+      "danger": "Hyperkalemia arrhythmia, AKI",
+      "memorize": [
+        {
+          "id": "cairo-bishop-lab",
+          "prompt": "Cairo-Bishop: laboratory TLS (ผู้ใหญ่)",
+          "fact": "≥ 2 ข้อภายใน 3 วันก่อนถึง 7 วันหลังเริ่มรักษา: uric acid ≥ 8 mg/dL · K ≥ 6 mmol/L · PO₄ ≥ 4.5 mg/dL · Ca ≤ 7 mg/dL (หรือเปลี่ยน 25% จากเดิม)",
+          "sourceId": "cairo-tls-2004"
+        },
+        {
+          "id": "rasburicase-g6pd",
+          "prompt": "ทำไมต้องตรวจ G6PD ก่อนให้ rasburicase",
+          "fact": "Rasburicase สร้าง H₂O₂ → hemolysis และ methemoglobinemia ในคนขาด G6PD (ห้ามใช้)",
+          "sourceId": "cpic-g6pd-2022"
+        }
+      ],
+      "sourceIds": [
+        "cairo-tls-2004",
+        "cpic-g6pd-2022"
+      ]
+    }
+  ],
+  "exploits": [
+    {
+      "id": "x-promyelocyte-dic",
+      "ifSee": "Promyelocyte/Auer rod เป็นกำ + fibrinogen ต่ำ",
+      "think": "APL → ATRA ทันที + cryo/platelet",
+      "strength": "rule"
+    },
+    {
+      "id": "x-basophil-spleen",
+      "ifSee": "WBC สูงมาก + basophilia + ม้ามโตมาก",
+      "think": "CML → BCR::ABL1",
+      "strength": "rule"
+    },
+    {
+      "id": "x-fna-atypical",
+      "ifSee": "FNA ต่อมได้ผลไม่ชัด/atypical",
+      "think": "Excisional biopsy ทั้งต่อม",
+      "strength": "rule"
+    },
+    {
+      "id": "x-back-anemia-cr",
+      "ifSee": "ผู้สูงอายุ ปวดหลัง + ซีด + Cr สูง + globulin สูง",
+      "think": "Myeloma → SPEP/IFE + FLC",
+      "strength": "rule"
+    },
+    {
+      "id": "x-fever-chemo-d10",
+      "ifSee": "ไข้วันที่ 7–14 หลัง chemo",
+      "think": "FN → culture แล้ว antibiotic ใน 1 ชม. ไม่รอผล CBC ถ้าช้า",
+      "strength": "heuristic",
+      "exception": "ANC ปกติ → ประเมินแบบไข้ทั่วไป"
+    },
+    {
+      "id": "x-g6pd-rasbu",
+      "ifSee": "ต้องให้ rasburicase",
+      "think": "ตรวจ G6PD ก่อน — ขาด → allopurinol + dialysis เร็ว",
+      "strength": "rule"
+    },
+    {
+      "id": "x-cll-incidental",
+      "ifSee": "ผู้สูงอายุ lymphocytosis ไม่มีอาการ Hb/platelet ปกติ",
+      "think": "CLL early → watch and wait",
+      "strength": "rule"
+    }
+  ],
+  "distractorPatterns": [
+    {
+      "id": "d-wait-pmlrara",
+      "pattern": "รอผล PML-RARA/BM ก่อนให้ ATRA",
+      "kill": "ELN: ให้ ATRA ทันทีที่สงสัย"
+    },
+    {
+      "id": "d-steroid-node",
+      "pattern": "Prednisolone 'ลองดู' ต่อมโตก่อน biopsy",
+      "kill": "Steroid ทำให้ biopsy อ่านไม่ได้ — biopsy ก่อน"
+    },
+    {
+      "id": "d-bone-scan-mm",
+      "pattern": "Bone scan เป็น imaging แรกของ myeloma",
+      "kill": "ใช้ whole-body low-dose CT/PET/MRI"
+    },
+    {
+      "id": "d-vanco-all",
+      "pattern": "เพิ่ม vancomycin ทุกราย FN หรือเมื่อไข้วันที่ 3 โดยไม่มีข้อบ่งชี้",
+      "kill": "IDSA: vancomycin เฉพาะข้อบ่งชี้"
+    },
+    {
+      "id": "d-treat-early-cll",
+      "pattern": "เริ่ม chemo ใน CLL ไม่มีอาการเพราะ lymphocyte สูง",
+      "kill": "iwCLL: รักษาเมื่อ active disease เท่านั้น"
+    }
+  ],
+  "trapPairs": [
+    {
+      "id": "tp-cml-leukemoid",
+      "a": "cml",
+      "b": "leukemoid",
+      "decider": "Basophilia + ม้ามโตมาก + BCR::ABL1+ = CML · toxic granulation + สาเหตุชัด = leukemoid"
+    },
+    {
+      "id": "tp-apl-aml",
+      "a": "apl",
+      "b": "aml",
+      "decider": "DIC + promyelocyte faggot cell = APL (ATRA วันนี้) · myeloblast ไม่มี DIC เด่น = AML อื่น"
+    },
+    {
+      "id": "tp-myeloma-mgus",
+      "a": "myeloma",
+      "b": "mgus",
+      "decider": "มี CRAB/SLiM = myeloma (รักษา) · ไม่มี = MGUS/smoldering (ติดตาม)"
+    },
+    {
+      "id": "tp-hodgkin-dlbcl",
+      "a": "hodgkin",
+      "b": "dlbcl",
+      "decider": "RS cell CD15/CD30 ลามเป็นลำดับ = Hodgkin · large B cell CD20+ โตเร็ว extranodal = DLBCL"
+    },
+    {
+      "id": "tp-fn-tls",
+      "a": "fn",
+      "b": "tls",
+      "decider": "ไข้ + ANC < 500 ช่วง nadir = FN · K/PO₄/uric สูง Ca ต่ำ ช่วงแรกของ chemo = TLS"
+    }
+  ],
+  "games": {
+    "deduction": [
+      {
+        "id": "dd-fn-shock",
+        "targetSeconds": 180,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-fn"
+          ]
+        },
+        "title": "ไข้วันที่ 10 หลัง R-CHOP",
+        "chiefComplaint": "ชาย 58 ปี DLBCL ได้ R-CHOP รอบแรก 10 วันก่อน ไข้หนาวสั่น 2 ชม. อ่อนเพลีย",
+        "vitals": "T 38.6 °C BP 84/50 HR 122 RR 24",
+        "budget": 8,
+        "clues": [
+          {
+            "id": "c-cbc",
+            "kind": "lab",
+            "cost": 1,
+            "label": "CBC with differential",
+            "reveals": "WBC 700 PMN 30% band 5% → ANC 245",
+            "strength": "strong",
+            "why": "ANC < 500 + ไข้ = FN"
+          },
+          {
+            "id": "c-exam",
+            "kind": "pe",
+            "cost": 1,
+            "label": "ตรวจหาแหล่ง (ปาก สาย ผิว รอบทวารแบบดู)",
+            "reveals": "Mucositis เล็กน้อย port ไม่แดง ปอดใส",
+            "strength": "moderate",
+            "why": "ไม่มีข้อบ่งชี้ vancomycin เฉพาะที่ แต่ BP ต่ำเป็นข้อบ่งชี้"
+          },
+          {
+            "id": "c-culture",
+            "kind": "lab",
+            "cost": 1,
+            "label": "Hemoculture 2 ชุด + lactate",
+            "reveals": "ส่งแล้ว lactate 4.1",
+            "strength": "strong",
+            "why": "Culture ก่อนยา ไม่ทำให้ยาช้า"
+          },
+          {
+            "id": "c-cxr",
+            "kind": "imaging",
+            "cost": 2,
+            "label": "CXR",
+            "reveals": "ปกติ",
+            "strength": "weak",
+            "why": "CXR ปกติไม่ตัด pneumonia ใน neutropenia"
+          },
+          {
+            "id": "c-ct",
+            "kind": "imaging",
+            "cost": 4,
+            "label": "CT chest/abdomen",
+            "reveals": "ไม่พบแหล่ง",
+            "strength": "weak",
+            "why": "ไม่ควรทำก่อนให้ยา"
+          }
+        ],
+        "diagnosisOptions": [
+          {
+            "id": "dx-fn-shock",
+            "label": "High-risk febrile neutropenia with septic shock"
+          },
+          {
+            "id": "dx-tls",
+            "label": "Tumor lysis syndrome"
+          },
+          {
+            "id": "dx-drug-fever",
+            "label": "Drug fever"
+          },
+          {
+            "id": "dx-tumor-fever",
+            "label": "Tumor fever"
+          }
+        ],
+        "nextStepOptions": [
+          {
+            "id": "ns-carba",
+            "label": "Meropenem ± amikacin + vancomycin (shock) ภายใน 1 ชม. + fluid + ICU"
+          },
+          {
+            "id": "ns-wait-culture",
+            "label": "รอผล culture แล้วค่อยเลือกยา"
+          },
+          {
+            "id": "ns-oral",
+            "label": "Ciprofloxacin + amox-clav กิน กลับบ้าน"
+          },
+          {
+            "id": "ns-gcsf-only",
+            "label": "G-CSF อย่างเดียว"
+          }
+        ],
+        "answer": {
+          "diagnosis": "dx-fn-shock",
+          "nextStep": "ns-carba"
+        },
+        "optimalLine": [
+          "c-cbc",
+          "c-culture",
+          "c-exam"
+        ],
+        "explanation": "ANC 245 + ไข้ + BP ต่ำ = high-risk FN ช็อก → culture แล้ว broad-spectrum (carbapenem ± aminoglycoside, เพิ่ม vancomycin เพราะ hemodynamic unstable) ภายใน 1 ชม. · CXR ปกติไม่ตัดปอดอักเสบ"
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-cll-watch",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-chronic"
+          ]
+        },
+        "case": "ชาย 72 ปี lymphocyte 28,000 CD5+ CD23+ smudge cell ต่อมคอ 1.5 cm Hb 13.4 platelet 190,000 ไม่มีอาการ",
+        "question": "เริ่มรักษาไหม",
+        "options": [
+          {
+            "id": "treat",
+            "label": "เริ่ม BTK inhibitor"
+          },
+          {
+            "id": "watch",
+            "label": "Watch and wait"
+          }
+        ],
+        "answer": "watch",
+        "ruleIds": [
+          "r-chronic"
+        ],
+        "why": "ไม่มีข้อบ่งชี้ active disease ตาม iwCLL"
+      },
+      {
+        "id": "lg-atra-now",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-acute"
+          ]
+        },
+        "case": "Smear พบ promyelocyte ผิดปกติ Auer rod เป็นกำ fibrinogen 90 mg/dL ส่ง PML-RARA แล้ว ผลอีก 3 วัน",
+        "question": "เริ่ม ATRA เมื่อไร",
+        "options": [
+          {
+            "id": "now",
+            "label": "ทันที"
+          },
+          {
+            "id": "wait",
+            "label": "รอผล PML-RARA"
+          }
+        ],
+        "answer": "now",
+        "ruleIds": [
+          "r-acute"
+        ],
+        "why": "ELN 2019: ATRA ทันทีที่สงสัย APL ลด early death จากเลือดออก"
+      },
+      {
+        "id": "lg-steroid-node",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": {
+          "rules": [
+            "r-lymphoma"
+          ]
+        },
+        "case": "หญิง 24 ปี ก้อน supraclavicular 3 cm คัน เหงื่อออกกลางคืน หายใจปกติ นัดผ่าตัดตัดต่อมอีก 3 วัน",
+        "question": "ให้ prednisolone ลดก้อนระหว่างรอได้ไหม",
+        "options": [
+          {
+            "id": "yes",
+            "label": "ได้"
+          },
+          {
+            "id": "no",
+            "label": "ไม่ได้ รอชิ้นเนื้อก่อน"
+          }
+        ],
+        "answer": "no",
+        "ruleIds": [
+          "r-lymphoma"
+        ],
+        "why": "Steroid ทำให้ชิ้นเนื้ออ่านไม่ได้ (โดยเฉพาะ lymphoma) — ให้ก่อนได้เฉพาะเมื่ออาการคุกคามชีวิตเช่น SVC รุนแรง"
+      },
+      {
+        "id": "lg-fn-day3",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": {
+          "rules": [
+            "r-fn"
+          ]
+        },
+        "case": "FN ได้ cefepime วันที่ 3 ยังมีไข้ hemodynamics ดี culture ลบ ไม่มีแหล่งใหม่",
+        "question": "เพิ่ม vancomycin ไหม",
+        "options": [
+          {
+            "id": "add",
+            "label": "เพิ่ม"
+          },
+          {
+            "id": "continue",
+            "label": "ให้ยาเดิมต่อ หาแหล่งซ้ำ"
+          }
+        ],
+        "answer": "continue",
+        "ruleIds": [
+          "r-fn"
+        ],
+        "why": "IDSA: ไข้ต่อเนื่องอย่างเดียวในผู้ป่วย stable ไม่ใช่ข้อบ่งชี้เพิ่ม vancomycin"
+      },
+      {
+        "id": "lg-tls-calcium",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": {
+          "rules": [
+            "r-tls"
+          ],
+          "errata": [
+            "e-ca-tls"
+          ],
+          "trapPairs": [
+            "tp-fn-tls"
+          ]
+        },
+        "case": "Burkitt หลัง chemo วันที่ 1 K 5.6 PO₄ 8.1 Ca 6.8 uric 11 ไม่มีอาการ EKG ปกติ",
+        "question": "ให้ calcium gluconate แก้ Ca ต่ำไหม",
+        "options": [
+          {
+            "id": "give",
+            "label": "ให้"
+          },
+          {
+            "id": "hold",
+            "label": "ไม่ให้ (ไม่มีอาการ) เน้นน้ำ + ลด uric + พิจารณา dialysis"
+          }
+        ],
+        "answer": "hold",
+        "ruleIds": [
+          "r-tls"
+        ],
+        "why": "PO₄ สูงมาก ให้ Ca → ตกตะกอน Ca-PO₄ ในไต · ให้เฉพาะมีอาการ/EKG เปลี่ยน"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-cml-milestone",
+        "targetSeconds": 75,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-chronic"
+          ]
+        },
+        "stem": "A 50-year-old woman with chronic-phase CML started imatinib 400 mg daily. At 3 months the BCR::ABL1 transcript level (IS) is 25%. What is the most appropriate next step?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Continue the same dose and recheck in 6 months",
+            "why": "Missing the 3-month milestone needs action now"
+          },
+          {
+            "key": "B",
+            "text": "Check adherence and drug interactions, then test for ABL1 kinase mutations and change TKI"
+          },
+          {
+            "key": "C",
+            "text": "Stop TKI and start hydroxyurea",
+            "why": "Hydroxyurea is only for temporary cytoreduction"
+          },
+          {
+            "key": "D",
+            "text": "Splenectomy",
+            "why": "No role"
+          },
+          {
+            "key": "E",
+            "text": "Start interferon alone",
+            "why": "Not standard second line"
+          }
+        ],
+        "answer": "B",
+        "tell": "3 เดือน BCR::ABL1 > 10% = ไม่ถึง milestone",
+        "explanation": "ELN 2020: ≤ 10% ที่ 3 เดือน, ≤ 1% ที่ 6 เดือน, ≤ 0.1% ที่ 12 เดือน · ไม่ถึง → ถามการกินยา ยาตีกัน ตรวจ mutation แล้วเปลี่ยน TKI"
+      },
+      {
+        "id": "mcq-myeloma",
+        "targetSeconds": 80,
+        "difficulty": 2,
+        "basedOn": {
+          "rules": [
+            "r-myeloma"
+          ],
+          "errata": [
+            "e-dipstick-light-chain"
+          ]
+        },
+        "stem": "A 66-year-old man has back pain for 3 months. Hb 8.2 g/dL, creatinine 2.9 mg/dL, albumin 3.0 g/dL, globulin 7.4 g/dL, corrected calcium 12.7 mg/dL. Urine dipstick protein is trace but UPCR is 4 g/g. Which test best establishes the diagnosis after SPEP/FLC show an IgG M-spike?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bone scintigraphy",
+            "why": "Lytic lesions are often missed on bone scan"
+          },
+          {
+            "key": "B",
+            "text": "Bone marrow biopsy for clonal plasma cells"
+          },
+          {
+            "key": "C",
+            "text": "Contrast-enhanced CT abdomen",
+            "why": "Contrast risks worsening AKI; low-dose non-contrast CT is for bone survey"
+          },
+          {
+            "key": "D",
+            "text": "Renal biopsy as the first step",
+            "why": "Marrow confirms the clonal disorder more simply"
+          },
+          {
+            "key": "E",
+            "text": "Serum PTH only",
+            "why": "Hypercalcemia with high globulin points to myeloma, not hyperparathyroidism"
+          }
+        ],
+        "answer": "B",
+        "tell": "ปวดหลัง + ซีด + ไต + Ca สูง + globulin สูง + dipstick ไม่ตรง UPCR",
+        "explanation": "IMWG: clonal BMPC ≥ 10% + CRAB = myeloma · dipstick จับ albumin เป็นหลักจึงพลาด light chain"
+      },
+      {
+        "id": "mcq-rasburicase",
+        "targetSeconds": 80,
+        "difficulty": 3,
+        "basedOn": {
+          "rules": [
+            "r-tls"
+          ],
+          "trapPairs": [
+            "tp-fn-tls"
+          ]
+        },
+        "stem": "A 19-year-old man with Burkitt lymphoma is about to start chemotherapy. LDH is 6 times the upper limit, uric acid 10.5 mg/dL, creatinine 1.4 mg/dL. Screening shows G6PD deficiency. Which plan is most appropriate for tumor lysis prevention?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Rasburicase 0.2 mg/kg IV",
+            "why": "Contraindicated in G6PD deficiency: hemolysis and methemoglobinemia"
+          },
+          {
+            "key": "B",
+            "text": "Aggressive IV hydration with allopurinol (or febuxostat) and early nephrology involvement for dialysis"
+          },
+          {
+            "key": "C",
+            "text": "Urine alkalinization with sodium bicarbonate as main therapy",
+            "why": "No longer routine; promotes calcium-phosphate deposition"
+          },
+          {
+            "key": "D",
+            "text": "Delay chemotherapy for 2 weeks",
+            "why": "Burkitt is very fast-growing; delay is harmful"
+          },
+          {
+            "key": "E",
+            "text": "Calcium gluconate infusion prophylactically",
+            "why": "Worsens calcium-phosphate precipitation"
+          }
+        ],
+        "answer": "B",
+        "tell": "TLS เสี่ยงสูงมาก + G6PD deficiency",
+        "explanation": "ปกติ Burkitt + uric สูงใช้ rasburicase แต่ G6PD deficiency ห้าม (CPIC) → hydration + xanthine oxidase inhibitor + เตรียม dialysis เร็ว"
+      }
+    ],
+    "speedrun": [
+      {
+        "id": "sr-t1517",
+        "targetSeconds": 15,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-acute"
+          ]
+        },
+        "prompt": "t(15;17)",
+        "answer": "APL (PML::RARA)",
+        "sourceId": "eln-apl-2019"
+      },
+      {
+        "id": "sr-t922",
+        "targetSeconds": 15,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-chronic"
+          ]
+        },
+        "prompt": "t(9;22)",
+        "answer": "CML (BCR::ABL1) — พบใน Ph+ ALL ได้ด้วย",
+        "sourceId": "eln-cml-2020"
+      },
+      {
+        "id": "sr-smudge",
+        "targetSeconds": 15,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-chronic"
+          ]
+        },
+        "prompt": "Smudge cell",
+        "answer": "CLL",
+        "sourceId": "iwcll-2018"
+      },
+      {
+        "id": "sr-rs",
+        "targetSeconds": 15,
+        "difficulty": 1,
+        "basedOn": {
+          "rules": [
+            "r-lymphoma"
+          ]
+        },
+        "prompt": "Reed-Sternberg cell CD15+ CD30+",
+        "answer": "Hodgkin lymphoma",
+        "sourceId": "lugano-2014"
+      },
+      {
+        "id": "sr-mascc",
+        "targetSeconds": 15,
+        "difficulty": 2,
+        "basedOn": {
+          "rules": [
+            "r-fn"
+          ]
+        },
+        "prompt": "MASCC score เสี่ยงต่ำ",
+        "answer": "≥ 21",
+        "sourceId": "idsa-fn-2011"
+      },
+      {
+        "id": "sr-tls-set",
+        "targetSeconds": 15,
+        "difficulty": 2,
+        "basedOn": {
+          "rules": [
+            "r-tls"
+          ]
+        },
+        "prompt": "ชุด electrolyte ของ TLS",
+        "answer": "K ↑ PO₄ ↑ uric acid ↑ Ca ↓",
+        "sourceId": "cairo-tls-2004"
+      },
+      {
+        "id": "sr-alp-mm",
+        "targetSeconds": 20,
+        "difficulty": 3,
+        "basedOn": {
+          "rules": [
+            "r-myeloma"
+          ],
+          "errata": [
+            "e-bone-scan-myeloma"
+          ]
+        },
+        "prompt": "กระดูกพังหลายจุดแต่ bone scan และ ALP ปกติ",
+        "answer": "Multiple myeloma (lytic ล้วน osteoblast ถูกกด)",
+        "sourceId": "imwg-2014"
+      }
+    ]
+  }
+}

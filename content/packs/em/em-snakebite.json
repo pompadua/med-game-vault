@@ -1,0 +1,447 @@
+{
+  "meta": {
+    "id": "em-snakebite",
+    "title": "Snakebite (Thailand): neurotoxic vs hematotoxic vs myotoxic, 20WBCT, antivenom indications & reactions",
+    "subject": "em",
+    "rotation": "med",
+    "tags": ["snakebite", "toxicology", "emergency", "bleeding-disorders", "classification"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-26",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "who-snake-2016", "title": "WHO Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition (2016)", "url": "https://www.who.int/publications/i/item/9789290225300", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "mpv-thai-2021", "title": "Tangtrongchitr T et al. Malayan Pit Viper Envenomation and Treatment in Thailand (Ramathibodi Poison Center 2016–2018). Ther Clin Risk Manag 2021;17:1257-1266", "url": "https://doi.org/10.2147/TCRM.S337199", "type": "article", "accessedAt": "2026-12-26" },
+      { "id": "rv-thai-2026", "title": "Tansuwannarat P et al. Siamese Russell's viper bite: epidemiology, clinical characteristics, and outcomes (Thailand 2014–2023). Clin Toxicol 2026;64(10):908-916", "url": "https://doi.org/10.1080/15563650.2026.2659252", "type": "article", "accessedAt": "2026-12-26" },
+      { "id": "wbct-meta-2021", "title": "Lamb T et al. The 20-minute whole blood clotting test (20WBCT) for snakebite coagulopathy — systematic review and meta-analysis. PLoS Negl Trop Dis 2021;15(8):e0009657", "url": "https://doi.org/10.1371/journal.pntd.0009657", "type": "review", "accessedAt": "2026-12-26" }
+    ]
+  },
+  "rulebook": {
+    "board": "งูพิษในไทยแบ่งตามพิษที่เด่น: Elapidae (เห่า จงอาง สามเหลี่ยม ทับสมิงคลา) = neurotoxic · Viperidae (กะปะ เขียวหางไหม้ แมวเซา) = hematotoxic · งูทะเล = myotoxic · ไม่ต้องรู้ชนิดงูก็รักษาได้ถ้าจับ syndrome ได้: หนังตาตก/กลืนลำบาก = ประสาท · 20WBCT ไม่แข็ง/เลือดออก = เลือด · ปวดกล้ามเนื้อ ปัสสาวะสีโค้ก = กล้ามเนื้อ · เซรุ่มให้เมื่อมีข้อบ่งชี้ ไม่ให้ทุกราย และต้องพร้อม adrenaline เสมอ",
+    "pieces": [
+      { "id": "first-aid", "name": "First aid", "role": "ล้างแผล ให้อวัยวะอยู่นิ่ง ส่งโรงพยาบาลเร็ว · ไม่ขันชะเนาะ ไม่กรีด ไม่ดูด" },
+      { "id": "wbct", "name": "20-minute whole blood clotting test", "role": "เลือด 2 mL ในหลอดแก้วใหม่ สะอาด แห้ง ตั้งนิ่ง 20 นาที แล้วเอียง: ไม่แข็ง = coagulopathy" },
+      { "id": "neuro-exam", "name": "ตรวจ ptosis, ophthalmoplegia, bulbar, การหายใจ", "role": "หา neurotoxicity ก่อนหายใจล้มเหลว" },
+      { "id": "labs", "name": "CBC, PT/INR, fibrinogen, Cr, CK, UA, K", "role": "ยืนยัน coagulopathy, AKI, rhabdomyolysis" },
+      { "id": "antivenom", "name": "Antivenom (equine F(ab')2)", "role": "Monovalent ตามชนิดงู หรือ polyvalent (hematotoxic/neurotoxic) เมื่อไม่ทราบชนิด" },
+      { "id": "airway", "name": "Airway / ventilator", "role": "ชีวิตรอดใน neurotoxic ขึ้นกับการช่วยหายใจทันเวลา" }
+    ],
+    "coreRules": [
+      {
+        "id": "r-first-aid",
+        "rule": "First aid: ให้ผู้ป่วยสงบ ถอดแหวน/กำไล ให้อวัยวะที่ถูกกัดอยู่นิ่ง (ดามได้) และพาไปโรงพยาบาลเร็ว · ห้ามขันชะเนาะแน่น ห้ามกรีด ดูด จี้ ประคบน้ำแข็ง · งูพ่นพิษเข้าตา: ล้างตาด้วยน้ำปริมาณมาก",
+        "generates": [
+          "ญาติขันชะเนาะมาแน่น → อย่าคลายทันทีก่อนพร้อมรับมือ",
+          "พิษเข้าตาจากงูเห่าพ่นพิษ → ล้างตา ไม่ต้องใช้เซรุ่ม",
+          "ญาติถามว่าควรกรีดดูดพิษไหม → ไม่ควร"
+        ],
+        "sourceIds": ["who-snake-2016"]
+      },
+      {
+        "id": "r-syndrome",
+        "rule": "จับ syndrome: neurotoxic (ptosis, ophthalmoplegia, กลืนลำบาก น้ำลายไหล อ่อนแรง หายใจล้มเหลว) · hematotoxic (เลือดออก 20WBCT ไม่แข็ง platelet ต่ำ ± บวมมาก/เนื้อตายในงูกะปะ เขียวหางไหม้; บวมน้อยแต่ DIC + AKI ในแมวเซา) · myotoxic (งูทะเล: ปวดกล้ามเนื้อ ปัสสาวะสีโค้ก K สูง)",
+        "generates": [
+          "หนังตาตกหลังถูกกัด 2 ชม. → neurotoxic",
+          "แผลบวมพองมีตุ่มน้ำ เลือดออกตามไรฟัน → hematotoxic (กะปะ)",
+          "ชาวประมง ปวดกล้ามเนื้อทั้งตัว ปัสสาวะดำ → งูทะเล"
+        ],
+        "sourceIds": ["who-snake-2016"]
+      },
+      {
+        "id": "r-20wbct",
+        "rule": "20WBCT ทำได้ข้างเตียง: เลือดไม่แข็งใน 20 นาที = coagulopathy ที่สำคัญ (จำเพาะสูง ไวพอสมควร) · ทำซ้ำเป็นระยะเพื่อเฝ้าระวังและหลังให้เซรุ่มเพื่อตัดสินให้ซ้ำ · หลอดต้องเป็นแก้วใหม่ สะอาด แห้ง (หลอดพลาสติก/ล้างด้วยผงซักฟอกให้ผลผิด)",
+        "generates": [
+          "20WBCT ไม่แข็งหลังงูเขียวหางไหม้กัด → ให้เซรุ่ม",
+          "ใช้หลอดพลาสติก → เลือดไม่แข็งลวง",
+          "20WBCT แข็งดีแต่ INR 1.3 → coagulopathy เล็กน้อยอาจหลุดจาก 20WBCT"
+        ],
+        "sourceIds": ["who-snake-2016", "wbct-meta-2021"]
+      },
+      {
+        "id": "r-av-hemato",
+        "rule": "Hematotoxic ให้เซรุ่มเมื่อมี systemic envenoming: เลือดออกในระบบ, 20WBCT/VCT ผิดปกติ, INR > 1.2, platelet < 50,000/µL (ข้อบ่งชี้ของสภากาชาดไทย) หรือบวมลุกลามรุนแรง · ไม่มีข้อบ่งชี้ = เฝ้าดูและตรวจซ้ำ (กะปะ/เขียวหางไหม้ ≥ 24–48 ชม.) · หลังให้ เจาะ 20WBCT/INR ซ้ำราว 6 ชม. ยังผิดปกติให้ซ้ำ · ขนาดเซรุ่มเด็กเท่าผู้ใหญ่",
+        "generates": [
+          "กะปะกัด บวมเล็กน้อย INR 1.0 platelet ปกติ → ไม่ให้เซรุ่ม เฝ้าดูต่อ",
+          "INR 1.5 หลังกะปะกัด → ให้เซรุ่ม",
+          "6 ชม.หลังเซรุ่ม 20WBCT ยังไม่แข็ง → ให้ซ้ำ"
+        ],
+        "sourceIds": ["mpv-thai-2021", "who-snake-2016"]
+      },
+      {
+        "id": "r-av-neuro",
+        "rule": "Neurotoxic: งานแรกคือทางเดินหายใจ — กลืนไม่ได้ น้ำลายไหล หายใจตื้น/paradoxical → ใส่ท่อช่วยหายใจ · ให้เซรุ่มเมื่อมีอาการ neurotoxic (งูเห่า/จงอาง) · งูสามเหลี่ยม/ทับสมิงคลา (presynaptic) ให้เร็วตั้งแต่สงสัยเพราะเมื่อเป็นอัมพาตแล้วเซรุ่มแก้ไม่ได้ · cobra (postsynaptic) ทดสอบ neostigmine ร่วม atropine ได้",
+        "generates": [
+          "งูเห่ากัด ptosis + กลืนลำบาก → intubate + เซรุ่มงูเห่า",
+          "นอนบนพื้นตอนกลางคืน ตื่นมาปวดท้อง หนังตาตก ไม่มีรอยเขี้ยว → สงสัยงูสามเหลี่ยม/ทับสมิงคลา",
+          "อัมพาตทั้งตัวหลังงูทับสมิงคลา ได้เซรุ่มแล้วยังไม่ดีขึ้น → ช่วยหายใจต่อ (อาจเป็นสัปดาห์)"
+        ],
+        "sourceIds": ["who-snake-2016"]
+      },
+      {
+        "id": "r-av-reaction",
+        "rule": "ทุกครั้งที่ให้เซรุ่ม: ไม่ต้องทำ skin test (ทำนายไม่ได้) เตรียม adrenaline 0.5 mg IM (ผู้ใหญ่) ไว้ข้างเตียง · early reaction (ภายใน 10–180 นาที: ลมพิษ หอบ BP ตก) → หยุดเซรุ่ม ให้ adrenaline IM ± antihistamine แล้วให้ต่อช้าลงถ้ายังจำเป็น · late reaction (serum sickness 1–12 วัน (เฉลี่ย ~7 วัน): ไข้ ผื่น ปวดข้อ) → antihistamine/prednisolone",
+        "generates": [
+          "เริ่มเซรุ่ม 15 นาที ลมพิษ หอบ wheeze → หยุด adrenaline 0.5 mg IM",
+          "หลังได้เซรุ่ม 7 วัน ไข้ ปวดข้อ ผื่น → serum sickness",
+          "ขอ skin test ก่อนให้เซรุ่ม → ไม่แนะนำ"
+        ],
+        "sourceIds": ["who-snake-2016"]
+      }
+    ],
+    "winConditions": [
+      "บอก syndrome ได้แม้ไม่เห็นงู และเลือกเซรุ่ม monovalent/polyvalent ถูก",
+      "ใช้ 20WBCT และข้อบ่งชี้ (INR > 1.2, platelet < 50,000, เลือดออก) ตัดสินให้เซรุ่ม",
+      "ใส่ท่อช่วยหายใจทันก่อน respiratory failure ใน neurotoxic",
+      "รับมือ antivenom reaction ด้วย adrenaline ได้ทันที"
+    ],
+    "loseConditions": [
+      "ให้เซรุ่มทุกรายโดยไม่มีข้อบ่งชี้ หรือจำหน่ายกะปะกัดก่อนเฝ้าดูพอ",
+      "รอให้เซรุ่มแก้อัมพาตแทนการใส่ท่อช่วยหายใจ",
+      "ทำ fasciotomy ขณะเลือดยังไม่แข็ง",
+      "ให้ FFP/platelet แทนเซรุ่มใน venom-induced coagulopathy"
+    ],
+    "errata": [
+      { "id": "e-late-coag", "text": "Lab แรกปกติไม่ได้แปลว่าไม่มีพิษ: coagulopathy จากกะปะเริ่มได้หลายชั่วโมง (median ราว 6 ชม.) → ตรวจซ้ำและเฝ้าอย่างน้อย 24–48 ชม.", "breaksRule": "r-av-hemato", "sourceIds": ["mpv-thai-2021"] },
+      { "id": "e-krait-painless", "text": "งูสามเหลี่ยม/ทับสมิงคลากัดแทบไม่เจ็บ ไม่บวม รอยเขี้ยวเล็กหาไม่เจอ (มักกัดตอนนอนกลางคืน) — ไม่มีอาการเฉพาะที่ไม่ได้ตัด envenoming", "breaksRule": "r-syndrome", "sourceIds": ["who-snake-2016"] },
+      { "id": "e-av-no-reverse-paralysis", "text": "เซรุ่มไม่ย้อน presynaptic paralysis ที่เกิดแล้ว (krait) และไม่ป้องกันการหายใจล้มเหลวทันที — การช่วยหายใจเป็นตัวช่วยชีวิต", "breaksRule": "r-av-neuro", "sourceIds": ["who-snake-2016"] },
+      { "id": "e-tourniquet-release", "text": "คลายชะเนาะที่รัดแน่นมานาน อาจเกิดพิษทั่วร่างกายทันที — เตรียมเซรุ่ม/ทางเดินหายใจก่อนค่อย ๆ คลาย", "breaksRule": "r-first-aid", "sourceIds": ["who-snake-2016"] },
+      { "id": "e-fasciotomy-coag", "text": "บวมมากไม่เท่ากับ compartment syndrome — fasciotomy เมื่อยืนยันความดันช่องกล้ามเนื้อสูงและแก้ coagulopathy ด้วยเซรุ่มแล้วเท่านั้น", "breaksRule": "r-av-hemato", "sourceIds": ["who-snake-2016"] }
+    ]
+  },
+  "cards": [
+    {
+      "id": "cobra",
+      "name": "งูเห่า / งูจงอาง (Naja, Ophiophagus)",
+      "who": "พบทั่วประเทศ กัดได้ทั้งกลางวัน · งูเห่าพ่นพิษเข้าตาได้",
+      "trigger": { "ruleId": "r-av-neuro", "text": "Neurotoxic + มีอาการเฉพาะที่ (ปวด บวม อาจเนื้อตาย)" },
+      "signature": "Postsynaptic α-neurotoxin (reversible) · ptosis → ophthalmoplegia → bulbar → หายใจล้มเหลวภายในไม่กี่ชั่วโมง · แผลปวดบวม เนื้อตายได้ (งูเห่า)",
+      "lookAlikes": ["krait"],
+      "tells": [
+        { "vs": "krait", "feature": "Cobra: แผลปวดบวมชัด กัดได้ทุกเวลา neostigmine ตอบสนอง · krait: ไม่เจ็บไม่บวม กัดตอนนอนกลางคืน ปวดท้อง neostigmine ไม่ค่อยได้ผล" }
+      ],
+      "counter": "Airway ก่อน · เซรุ่มงูเห่า/จงอาง (หรือ polyvalent neurotoxic) เมื่อมีอาการ neurotoxic · ทดลอง neostigmine + atropine · ดูแลแผลเนื้อตาย · พิษเข้าตาล้างด้วยน้ำมาก",
+      "danger": "หายใจล้มเหลวเร็ว",
+      "memorize": [
+        { "id": "cobra-neostigmine", "prompt": "ทำไม neostigmine ช่วยใน cobra แต่ไม่ค่อยช่วยใน krait", "fact": "Cobra toxin จับ postsynaptic receptor แบบ reversible — เพิ่ม ACh แย่งได้ · krait β-bungarotoxin ทำลายปลายประสาท presynaptic", "sourceId": "who-snake-2016" }
+      ],
+      "sourceIds": ["who-snake-2016"]
+    },
+    {
+      "id": "krait",
+      "name": "งูสามเหลี่ยม / งูทับสมิงคลา (Bungarus)",
+      "who": "กัดตอนกลางคืนขณะนอนบนพื้น ชนบท",
+      "trigger": { "ruleId": "r-av-neuro", "text": "ตื่นมาปวดท้อง/อ่อนแรง หนังตาตก ไม่มีแผลชัด" },
+      "signature": "Presynaptic neurotoxin (irreversible) · แผลไม่เจ็บไม่บวม · ปวดท้อง · อัมพาตแบบ descending อาจต้องใช้เครื่องช่วยหายใจหลายวันถึงหลายสัปดาห์",
+      "lookAlikes": ["cobra"],
+      "tells": [
+        { "vs": "cobra", "feature": "Krait: ไม่มี local sign กัดตอนนอน · cobra: ปวดบวมที่แผล" }
+      ],
+      "counter": "สงสัยแล้วให้เซรุ่มเร็ว (ก่อนอัมพาตเต็มที่) · ช่วยหายใจนานพอ · ประคับประคองจนฟื้น",
+      "danger": "พลาดวินิจฉัยเพราะไม่มีแผล · หยุดช่วยหายใจเร็วเกิน",
+      "memorize": [
+        { "id": "krait-features", "prompt": "ลักษณะที่ชี้ว่าเป็นงูสามเหลี่ยม/ทับสมิงคลา", "fact": "กัดตอนกลางคืนขณะนอนบนพื้น · แผลแทบไม่มีอาการ · ปวดท้อง · อัมพาตที่ฟื้นช้า", "sourceId": "who-snake-2016" }
+      ],
+      "sourceIds": ["who-snake-2016"]
+    },
+    {
+      "id": "mpv",
+      "name": "งูกะปะ (Malayan pit viper, Calloselasma rhodostoma)",
+      "who": "สวนยาง ภาคใต้/ตะวันออก/ทั่วประเทศ บริเวณเท้าถูกกัดบ่อย",
+      "trigger": { "ruleId": "r-av-hemato", "text": "Hematotoxic + บวมพอง ตุ่มน้ำ เนื้อตายเฉพาะที่" },
+      "signature": "ปวดบวมมาก bleb/blister เนื้อตาย · defibrination → 20WBCT ไม่แข็ง เลือดออก · compartment syndrome/necrotizing fasciitis ได้",
+      "lookAlikes": ["gpv", "russell"],
+      "tells": [
+        { "vs": "gpv", "feature": "กะปะ: local necrosis/ตุ่มน้ำมาก coagulopathy บ่อยกว่า · เขียวหางไหม้: บวมลามแต่เนื้อตายน้อย พบในเมือง" },
+        { "vs": "russell", "feature": "กะปะ: บวมมาก ไม่ค่อย AKI · แมวเซา: บวมน้อย DIC + AKI เด่น" }
+      ],
+      "counter": "ให้เซรุ่มงูกะปะเมื่อมีข้อบ่งชี้ · เฝ้าอย่างน้อย 48 ชม. ตรวจ 20WBCT/INR/platelet ซ้ำ · ยกแขนขา ดูแลแผล fasciotomy เฉพาะยืนยัน compartment syndrome หลังแก้ coag",
+      "danger": "Compartment syndrome, necrotizing fasciitis, เลือดออก",
+      "memorize": [
+        { "id": "mpv-observe", "prompt": "งูกะปะกัด เฝ้าดูนานแค่ไหน และทำไม", "fact": "อย่างน้อย 48 ชม. — การเฝ้า 24 ชม. จับ systemic effect ได้ ~94% และ 48 ชม. ~99% (Ramathibodi Poison Center)", "sourceId": "mpv-thai-2021" },
+        { "id": "mpv-local", "prompt": "Severe local complication ในงูกะปะพบราวเท่าไร", "fact": "ราว 10% (compartment syndrome ~7%, necrotizing fasciitis ~3%)", "sourceId": "mpv-thai-2021" }
+      ],
+      "sourceIds": ["mpv-thai-2021", "who-snake-2016"]
+    },
+    {
+      "id": "gpv",
+      "name": "งูเขียวหางไหม้ (green pit viper, Trimeresurus)",
+      "who": "ในเมืองและชานเมือง (รวมกรุงเทพฯ) กัดมือเท้าบ่อย",
+      "trigger": { "ruleId": "r-av-hemato", "text": "บวมลามขึ้นต้นแขนขา ± coagulopathy (มัก fibrinogen ต่ำ)" },
+      "signature": "บวมลามเร็ว ปวด · coagulopathy พบได้แต่เลือดออกรุนแรงน้อย · lab แรกมักปกติแล้วผิดภายหลัง",
+      "lookAlikes": ["mpv"],
+      "tells": [
+        { "vs": "mpv", "feature": "เขียวหางไหม้: เมือง บวมมากแต่เนื้อตายน้อย · กะปะ: สวนยาง ตุ่มน้ำ เนื้อตาย" }
+      ],
+      "counter": "เซรุ่มงูเขียวหางไหม้เมื่อมีข้อบ่งชี้ · ไม่มีข้อบ่งชี้ ตรวจ coag ซ้ำและนัดติดตามตามแนวทาง",
+      "danger": "จำหน่ายเร็วเพราะ lab แรกปกติ",
+      "memorize": [
+        { "id": "gpv-urban", "prompt": "งู hematotoxic ที่พบบ่อยในเขตเมืองของไทย", "fact": "งูเขียวหางไหม้ (Trimeresurus) — บวมเด่น coagulopathy ส่วนใหญ่ไม่รุนแรง", "sourceId": "who-snake-2016" }
+      ],
+      "sourceIds": ["who-snake-2016"]
+    },
+    {
+      "id": "russell",
+      "name": "งูแมวเซา (Siamese Russell's viper, Daboia siamensis)",
+      "who": "ทุ่งนา ภาคกลาง/ตะวันออก",
+      "trigger": { "ruleId": "r-av-hemato", "text": "บวมไม่มาก แต่ DIC รุนแรง + AKI + rhabdomyolysis" },
+      "signature": "พิษกระตุ้น FX และ FV → consumptive coagulopathy · AKI ราวครึ่งหนึ่ง · thrombocytopenia, rhabdomyolysis · บวมเฉพาะที่น้อยกว่างูกะปะ",
+      "lookAlikes": ["mpv"],
+      "tells": [
+        { "vs": "mpv", "feature": "แมวเซา: AKI เด่น บวมน้อย · กะปะ: บวม/เนื้อตายเด่น ไม่ค่อย AKI" }
+      ],
+      "counter": "ให้เซรุ่มงูแมวเซาเร็วเมื่อมีข้อบ่งชี้ (ภายใน 2 ชม. ลดการฟอกไต) · ติดตาม Cr ปัสสาวะ K · dialysis เมื่อจำเป็น",
+      "danger": "AKI ต้องฟอกไต, เลือดออกในอวัยวะสำคัญ",
+      "memorize": [
+        { "id": "rv-aki", "prompt": "งูแมวเซาในไทย: AKI พบราวเท่าไร และอะไรลดการฟอกไต", "fact": "AKI ราว 50% · เซรุ่มภายใน 2 ชม. สัมพันธ์กับการฟอกไตน้อยลง (OR ~0.15)", "sourceId": "rv-thai-2026" }
+      ],
+      "sourceIds": ["rv-thai-2026"]
+    },
+    {
+      "id": "sea-snake",
+      "name": "งูทะเล (sea snake)",
+      "who": "ชาวประมง นักว่ายน้ำ ชายฝั่ง",
+      "trigger": { "ruleId": "r-syndrome", "text": "ปวดตึงกล้ามเนื้อทั่วตัว 30 นาที–หลายชั่วโมงหลังกัด + ปัสสาวะสีโค้ก" },
+      "signature": "Myotoxic → rhabdomyolysis, myoglobinuria (dipstick blood บวก RBC ไม่มี), K สูง, AKI · อาจมี neurotoxic ร่วม · แผลไม่ค่อยเจ็บ",
+      "lookAlikes": ["russell"],
+      "tells": [
+        { "vs": "russell", "feature": "งูทะเล: ไม่มี coagulopathy CK สูงมาก · แมวเซา: coagulopathy + AKI" }
+      ],
+      "counter": "เฝ้า CK, K, Cr, EKG · น้ำเกลือให้ปัสสาวะออกมาก · แก้ hyperkalemia · dialysis · ใส่ท่อเลี่ยง succinylcholine (K สูง)",
+      "danger": "Hyperkalemia หัวใจหยุดเต้น, AKI",
+      "memorize": [
+        { "id": "sea-myoglobin", "prompt": "งูทะเลกัด UA ได้ blood บวกแต่ไม่มี RBC แปลว่าอะไร", "fact": "Myoglobinuria จาก rhabdomyolysis", "sourceId": "who-snake-2016" }
+      ],
+      "sourceIds": ["who-snake-2016"]
+    },
+    {
+      "id": "av-reaction",
+      "name": "Antivenom reaction (early anaphylactic / pyrogenic / late serum sickness)",
+      "who": "ผู้ที่ได้เซรุ่มม้า — พบบ่อย (ในงูกะปะราว 1/3 ของผู้ที่ได้)",
+      "trigger": { "ruleId": "r-av-reaction", "text": "ลมพิษ หอบ BP ตก ไข้หนาวสั่น ระหว่างให้เซรุ่ม หรือไข้ผื่นปวดข้อหลายวันต่อมา" },
+      "signature": "Early: ภายใน 10–180 นาที ลมพิษ angioedema bronchospasm hypotension · pyrogenic: ไข้หนาวสั่น · late: serum sickness 1–12 วัน (เฉลี่ย ~7 วัน)",
+      "lookAlikes": ["cobra"],
+      "tells": [
+        { "vs": "cobra", "feature": "Reaction: หอบ wheeze ลมพิษ หลังเริ่มเซรุ่ม · neurotoxic: ptosis กลืนลำบาก หายใจตื้นไม่มีลมพิษ" }
+      ],
+      "counter": "หยุดเซรุ่ม → adrenaline 0.5 mg IM (ผู้ใหญ่) ± antihistamine/steroid → อาการหายแล้วให้ต่อช้าลงถ้ายังมีข้อบ่งชี้ · serum sickness: antihistamine/prednisolone",
+      "danger": "Anaphylaxis ถึงตาย · หยุดเซรุ่มถาวรทั้งที่ผู้ป่วยยังต้องได้",
+      "memorize": [
+        { "id": "av-reaction-rate", "prompt": "งูกะปะในไทย: allergic reaction ต่อเซรุ่มพบราวเท่าไร", "fact": "ราว 35% ของผู้ที่ได้เซรุ่ม", "sourceId": "mpv-thai-2021" },
+        { "id": "av-adrenaline", "prompt": "ขนาด adrenaline สำหรับ early antivenom reaction ในผู้ใหญ่", "fact": "0.5 mg (0.5 mL ของ 1:1,000) IM ที่ต้นขา", "sourceId": "who-snake-2016" }
+      ],
+      "sourceIds": ["mpv-thai-2021", "who-snake-2016"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-night-floor", "ifSee": "ตื่นมาปวดท้อง หนังตาตก หลังนอนบนพื้น ไม่มีแผลชัด", "think": "งูสามเหลี่ยม/ทับสมิงคลา → เซรุ่มเร็ว + เตรียมช่วยหายใจ", "strength": "rule" },
+    { "id": "x-rubber", "ifSee": "ถูกกัดในสวนยาง เท้าบวมพองมีตุ่มน้ำ", "think": "งูกะปะ → 20WBCT/INR/platelet ซ้ำ เฝ้า 48 ชม.", "strength": "heuristic", "exception": "ชนิดงูอาจผิด — ตัดสินเซรุ่มตาม syndrome และ lab ไม่ใช่ตามคำบอกเล่า" },
+    { "id": "x-ricefield-aki", "ifSee": "ถูกกัดในนา บวมไม่มาก แต่ปัสสาวะน้อย เลือดออก", "think": "งูแมวเซา → เซรุ่มเร็ว ติดตามไต", "strength": "rule" },
+    { "id": "x-ptosis-airway", "ifSee": "หนังตาตก + กลืนลำบาก/น้ำลายไหล", "think": "ใส่ท่อช่วยหายใจก่อนหายใจล้มเหลว", "strength": "rule" },
+    { "id": "x-av-ffp", "ifSee": "Venom-induced coagulopathy เลือดออก", "think": "เซรุ่มคือการรักษาหลัก ไม่ใช่ FFP/platelet", "strength": "heuristic", "exception": "เลือดออกรุนแรงที่คุกคามชีวิตหลังได้เซรุ่มแล้ว อาจให้ส่วนประกอบเลือดเสริม" },
+    { "id": "x-unknown-snake", "ifSee": "ไม่ทราบชนิดงูแต่มี coagulopathy", "think": "Polyvalent hematotoxic antivenom", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-skin-test", "pattern": "Skin test ก่อนให้เซรุ่ม", "kill": "WHO ไม่แนะนำ — ทำนายไม่ได้และเสียเวลา เตรียม adrenaline แทน" },
+    { "id": "d-av-all", "pattern": "ให้เซรุ่มทุกรายที่ถูกงูพิษกัด", "kill": "ให้เฉพาะมีข้อบ่งชี้ — ไม่มี → เฝ้าดูตรวจซ้ำ" },
+    { "id": "d-incise-suck", "pattern": "กรีดแผลดูดพิษ/ขันชะเนาะ", "kill": "ห้าม — ให้อวัยวะนิ่งแล้วส่งโรงพยาบาล" },
+    { "id": "d-prophylactic-abx", "pattern": "ให้ยาปฏิชีวนะป้องกันทุกราย", "kill": "ไม่จำเป็นเป็นประจำ ให้เมื่อแผลติดเชื้อ/ถูกกรีดมา" },
+    { "id": "d-early-fasciotomy", "pattern": "Fasciotomy เพราะบวมมากขณะ 20WBCT ยังไม่แข็ง", "kill": "แก้ coagulopathy ด้วยเซรุ่มก่อน และยืนยัน compartment pressure" }
+  ],
+  "trapPairs": [
+    { "id": "tp-cobra-krait", "a": "cobra", "b": "krait", "decider": "แผลปวดบวม = cobra · ไม่มีแผล กัดตอนนอน ปวดท้อง = krait" },
+    { "id": "tp-mpv-russell", "a": "mpv", "b": "russell", "decider": "บวม/ตุ่มน้ำ/เนื้อตาย = กะปะ · บวมน้อย + AKI + DIC = แมวเซา" },
+    { "id": "tp-mpv-gpv", "a": "mpv", "b": "gpv", "decider": "สวนยาง + ตุ่มน้ำเนื้อตาย = กะปะ · เมือง + บวมลามแต่เนื้อตายน้อย = เขียวหางไหม้" },
+    { "id": "tp-reaction-neuro", "a": "av-reaction", "b": "cobra", "decider": "หอบ + ลมพิษ + wheeze หลังเริ่มเซรุ่ม = reaction (adrenaline) · ptosis + กลืนลำบาก = neurotoxic (airway)" }
+  ],
+  "games": {
+    "deduction": [
+      {
+        "id": "dd-rubber-foot",
+        "targetSeconds": 180,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-av-hemato", "r-20wbct"] },
+        "title": "ถูกงูกัดในสวนยางตอนเช้ามืด",
+        "chiefComplaint": "ชาย 45 ปี กรีดยางตอนตี 4 ถูกงูกัดที่หลังเท้า 2 ชม.ก่อน ไม่เห็นตัวงูชัด",
+        "vitals": "BP 132/80 HR 96 RR 18",
+        "budget": 8,
+        "clues": [
+          { "id": "c-local", "kind": "pe", "cost": 1, "label": "ดูแผล", "reveals": "รอยเขี้ยว 2 จุด บวมถึงข้อเท้า มีตุ่มน้ำปนเลือด", "strength": "strong", "why": "บวม + ตุ่มน้ำ = viper เข้ากับกะปะ" },
+          { "id": "c-neuro", "kind": "pe", "cost": 1, "label": "ตรวจ ptosis/กลืน", "reveals": "ปกติ", "strength": "moderate", "why": "ตัด neurotoxic" },
+          { "id": "c-wbct", "kind": "bedside", "cost": 2, "label": "20WBCT", "reveals": "ไม่แข็งที่ 20 นาที", "strength": "strong", "why": "Systemic coagulopathy = ข้อบ่งชี้เซรุ่ม" },
+          { "id": "c-labs", "kind": "lab", "cost": 2, "label": "CBC, INR, Cr", "reveals": "Platelet 110,000 INR 2.4 Cr 0.9", "strength": "strong", "why": "INR > 1.2 ยืนยันข้อบ่งชี้" },
+          { "id": "c-xray", "kind": "imaging", "cost": 3, "label": "X-ray เท้า", "reveals": "ไม่มี fang ค้าง ไม่มีกระดูกหัก", "strength": "weak", "why": "ไม่เปลี่ยนการรักษา" }
+        ],
+        "diagnosisOptions": [
+          { "id": "dx-mpv", "label": "Malayan pit viper envenoming with coagulopathy" },
+          { "id": "dx-cobra", "label": "Cobra bite" },
+          { "id": "dx-dry", "label": "Dry bite" },
+          { "id": "dx-cellulitis", "label": "Cellulitis" }
+        ],
+        "nextStepOptions": [
+          { "id": "ns-av-mpv", "label": "เซรุ่มงูกะปะ IV พร้อม adrenaline ข้างเตียง ตรวจ 20WBCT ซ้ำราว 6 ชม." },
+          { "id": "ns-ffp", "label": "FFP + vitamin K" },
+          { "id": "ns-fasciotomy", "label": "Fasciotomy ทันที" },
+          { "id": "ns-observe", "label": "เฝ้าดูไม่ให้เซรุ่ม" }
+        ],
+        "answer": { "diagnosis": "dx-mpv", "nextStep": "ns-av-mpv" },
+        "optimalLine": ["c-local", "c-wbct", "c-labs"],
+        "explanation": "สวนยาง + บวมตุ่มน้ำ = กะปะ · 20WBCT ไม่แข็ง + INR > 1.2 = ข้อบ่งชี้เซรุ่ม · venom coagulopathy แก้ด้วยเซรุ่ม ไม่ใช่ FFP"
+      },
+      {
+        "id": "dd-night-floor",
+        "targetSeconds": 200,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-av-neuro", "r-syndrome"], "errata": ["e-krait-painless"], "trapPairs": ["tp-cobra-krait"] },
+        "title": "ตื่นมาปวดท้องตาปรือ",
+        "chiefComplaint": "หญิง 38 ปี นอนบนเสื่อในบ้านไม้ ตื่นตี 5 ปวดท้อง คลื่นไส้ ตอนเช้าลืมตาไม่ขึ้น พูดไม่ชัด",
+        "vitals": "BP 140/90 HR 104 RR 24 SpO₂ 95%",
+        "budget": 9,
+        "clues": [
+          { "id": "c-skin", "kind": "pe", "cost": 1, "label": "หาแผลทั่วตัว", "reveals": "จุดเล็ก 2 จุดที่ข้อมือ ไม่บวม ไม่เจ็บ", "strength": "strong", "why": "Krait กัดแทบไม่มี local sign" },
+          { "id": "c-bulbar", "kind": "pe", "cost": 1, "label": "ตรวจกลืน/น้ำลาย/การหายใจ", "reveals": "กลืนน้ำลายไม่ลง น้ำลายไหล ท้องยุบเมื่อหายใจเข้า", "strength": "strong", "why": "Bulbar + paradoxical breathing = ใกล้หายใจล้มเหลว" },
+          { "id": "c-wbct", "kind": "bedside", "cost": 2, "label": "20WBCT", "reveals": "แข็งตัวปกติ", "strength": "moderate", "why": "ไม่ใช่ hematotoxic" },
+          { "id": "c-gbs", "kind": "lab", "cost": 3, "label": "CSF", "reveals": "ปกติ", "strength": "weak", "why": "ไม่จำเป็นเมื่อภาพเข้า envenoming" },
+          { "id": "c-neostig", "kind": "bedside", "cost": 2, "label": "Neostigmine test (+ atropine)", "reveals": "ไม่ดีขึ้น", "strength": "moderate", "why": "Presynaptic toxin ไม่ตอบสนอง" }
+        ],
+        "diagnosisOptions": [
+          { "id": "dx-krait", "label": "Krait envenoming (neurotoxic, presynaptic)" },
+          { "id": "dx-cobra", "label": "Cobra envenoming" },
+          { "id": "dx-mg", "label": "Myasthenic crisis" },
+          { "id": "dx-stroke", "label": "Brainstem stroke" }
+        ],
+        "nextStepOptions": [
+          { "id": "ns-intubate-av", "label": "ใส่ท่อช่วยหายใจ + เซรุ่มงูสามเหลี่ยม/ทับสมิงคลา (หรือ polyvalent neurotoxic)" },
+          { "id": "ns-av-only", "label": "ให้เซรุ่มแล้วรอดูอาการโดยไม่ใส่ท่อ" },
+          { "id": "ns-ivig", "label": "IVIG" },
+          { "id": "ns-ct", "label": "CT brain ก่อน" }
+        ],
+        "answer": { "diagnosis": "dx-krait", "nextStep": "ns-intubate-av" },
+        "optimalLine": ["c-skin", "c-bulbar"],
+        "explanation": "นอนบนพื้นกลางคืน + ปวดท้อง + แผลไม่มีอาการ + descending paralysis = krait · bulbar + paradoxical breathing = ใส่ท่อทันที · เซรุ่มไม่ย้อนอัมพาตที่เกิดแล้ว อาจต้องช่วยหายใจนาน"
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-no-indication",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-av-hemato"] },
+        "case": "งูเขียวหางไหม้กัดนิ้ว 1 ชม. บวมเฉพาะนิ้ว 20WBCT แข็ง INR 1.0 platelet 230,000",
+        "question": "ให้เซรุ่มเลยไหม",
+        "options": [ { "id": "give", "label": "ให้" }, { "id": "observe", "label": "ยังไม่ให้ เฝ้าดูและตรวจซ้ำ" } ],
+        "answer": "observe",
+        "ruleIds": ["r-av-hemato"],
+        "why": "ยังไม่มี systemic envenoming หรือบวมรุนแรง · coagulopathy อาจเกิดภายหลังจึงต้องตรวจซ้ำ"
+      },
+      {
+        "id": "lg-skin-test",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-av-reaction"] },
+        "case": "ผู้ป่วยมีข้อบ่งชี้เซรุ่มงูกะปะ พยาบาลถามว่าจะทำ skin test ก่อนไหม",
+        "question": "ควรทำไหม",
+        "options": [ { "id": "do", "label": "ทำก่อน ถ้าลบค่อยให้" }, { "id": "skip", "label": "ไม่ทำ เตรียม adrenaline แล้วให้เลย" } ],
+        "answer": "skip",
+        "ruleIds": ["r-av-reaction"],
+        "why": "Skin test ทำนาย reaction ไม่ได้และทำให้ล่าช้า (WHO)"
+      },
+      {
+        "id": "lg-plt-48k",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-av-hemato"] },
+        "case": "งูกะปะกัด 8 ชม. ไม่มีเลือดออก 20WBCT แข็ง INR 1.1 platelet 45,000",
+        "question": "มีข้อบ่งชี้เซรุ่มไหม",
+        "options": [ { "id": "yes", "label": "มี" }, { "id": "no", "label": "ไม่มี" } ],
+        "answer": "yes",
+        "ruleIds": ["r-av-hemato"],
+        "why": "Platelet < 50,000/µL เป็นข้อบ่งชี้ตามเกณฑ์สภากาชาดไทยแม้ไม่มีเลือดออก"
+      },
+      {
+        "id": "lg-reaction-restart",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-av-reaction"] },
+        "case": "ให้เซรุ่มงูแมวเซา 20 นาที เกิดลมพิษ หอบ BP 84/50 ให้ adrenaline IM แล้วดีขึ้น 20WBCT ยังไม่แข็ง",
+        "question": "ทำอย่างไรกับเซรุ่มต่อ",
+        "options": [ { "id": "stop-forever", "label": "หยุดถาวร ให้ FFP แทน" }, { "id": "restart-slow", "label": "ให้ต่อในอัตราช้าลงพร้อมเฝ้าใกล้ชิด" } ],
+        "answer": "restart-slow",
+        "ruleIds": ["r-av-reaction"],
+        "why": "ยังมีข้อบ่งชี้ (DIC/AKI เสี่ยง) → หลังคุม reaction ได้ ให้ต่อช้าลง"
+      },
+      {
+        "id": "lg-fasciotomy",
+        "targetSeconds": 55,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-av-hemato"], "errata": ["e-fasciotomy-coag"], "trapPairs": ["tp-mpv-gpv"] },
+        "case": "งูกะปะกัดขา บวมตึงถึงเข่า ปวดมาก 20WBCT ยังไม่แข็ง ศัลยแพทย์ขอทำ fasciotomy",
+        "question": "ทำ fasciotomy ตอนนี้ได้ไหม",
+        "options": [ { "id": "now", "label": "ทำเลย" }, { "id": "wait", "label": "ให้เซรุ่มแก้ coagulopathy ก่อน และวัด compartment pressure" } ],
+        "answer": "wait",
+        "ruleIds": ["r-av-hemato"],
+        "why": "บวมมากส่วนใหญ่ไม่ใช่ compartment syndrome จริง · ผ่าขณะเลือดไม่แข็งเลือดออกรุนแรง"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-russell",
+        "targetSeconds": 75,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-av-hemato"], "trapPairs": ["tp-mpv-russell"] },
+        "stem": "A 52-year-old rice farmer in central Thailand was bitten on the ankle 90 minutes ago. Local swelling is mild, but he has gum bleeding, an unclotted 20WBCT, and dark scanty urine. Which management most improves his renal outcome?",
+        "options": [
+          { "key": "A", "text": "Fresh frozen plasma and vitamin K", "why": "Does not neutralize venom procoagulants" },
+          { "key": "B", "text": "Specific Russell's viper antivenom as early as possible" },
+          { "key": "C", "text": "Prophylactic antibiotics", "why": "Not routinely indicated" },
+          { "key": "D", "text": "Corticosteroids", "why": "No effect on envenoming" },
+          { "key": "E", "text": "Observe until creatinine rises", "why": "Delays antivenom past the window that reduces dialysis" }
+        ],
+        "answer": "B",
+        "tell": "นา + บวมน้อย + DIC + ปัสสาวะน้อย = งูแมวเซา",
+        "explanation": "ข้อมูลไทย: AKI ราวครึ่งหนึ่ง · เซรุ่มภายใน 2 ชม. สัมพันธ์กับการฟอกไตน้อยลง"
+      },
+      {
+        "id": "mcq-sea-snake",
+        "targetSeconds": 75,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-syndrome"] },
+        "stem": "A fisherman bitten while sorting a net develops generalized muscle pain and stiffness 2 hours later. Urine is dark; dipstick is positive for blood but microscopy shows no red cells. K 6.4 mmol/L. 20WBCT clots normally. Which drug should be avoided if he needs intubation?",
+        "options": [
+          { "key": "A", "text": "Rocuronium", "why": "Non-depolarizing agent is the safer choice" },
+          { "key": "B", "text": "Succinylcholine" },
+          { "key": "C", "text": "Ketamine", "why": "No potassium concern" },
+          { "key": "D", "text": "Etomidate", "why": "No potassium concern" },
+          { "key": "E", "text": "Fentanyl", "why": "No potassium concern" }
+        ],
+        "answer": "B",
+        "tell": "งูทะเล + rhabdomyolysis + K สูง",
+        "explanation": "Myotoxic envenoming → K สูง · succinylcholine ทำให้ K ขึ้นอีกเสี่ยงหัวใจหยุดเต้น"
+      },
+      {
+        "id": "mcq-late-coag",
+        "targetSeconds": 80,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-av-hemato"], "errata": ["e-late-coag"] },
+        "stem": "A man bitten by a Malayan pit viper 1 hour ago has mild swelling. 20WBCT clots, INR 1.0, platelets 210,000/µL. He wants to go home. What is the most appropriate plan?",
+        "options": [
+          { "key": "A", "text": "Discharge with analgesics because labs are normal", "why": "Coagulopathy often begins hours later" },
+          { "key": "B", "text": "Give antivenom now to prevent coagulopathy", "why": "No indication yet" },
+          { "key": "C", "text": "Admit and repeat 20WBCT/INR/platelets, observing for at least 48 hours" },
+          { "key": "D", "text": "Give FFP prophylactically", "why": "No role" },
+          { "key": "E", "text": "Start heparin to prevent DIC", "why": "Harmful" }
+        ],
+        "answer": "C",
+        "tell": "Lab แรกปกติหลังกะปะกัด ≠ ปลอดภัย",
+        "explanation": "Ramathibodi: bleeding disorder median onset ~6 ชม. · เฝ้า 48 ชม. จับได้ ~99%"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-wbct-tube", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-20wbct"] }, "prompt": "หลอดที่ใช้ทำ 20WBCT", "answer": "หลอดแก้วใหม่ สะอาด แห้ง (ไม่ใช้หลอดพลาสติก)", "sourceId": "who-snake-2016" },
+      { "id": "sr-eye", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-first-aid"] }, "prompt": "งูเห่าพ่นพิษเข้าตา", "answer": "ล้างตาด้วยน้ำสะอาดปริมาณมาก", "sourceId": "who-snake-2016" },
+      { "id": "sr-unknown", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-av-hemato"] }, "prompt": "ไม่ทราบชนิดงู มี coagulopathy", "answer": "Polyvalent antivenom (hematotoxic)", "sourceId": "who-snake-2016" },
+      { "id": "sr-indications", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-av-hemato"] }, "prompt": "ข้อบ่งชี้เซรุ่มงู hematotoxic (สภากาชาดไทย)", "answer": "เลือดออกในระบบ, 20WBCT/VCT ผิดปกติ, INR > 1.2, platelet < 50,000/µL", "sourceId": "mpv-thai-2021" },
+      { "id": "sr-wbct-acc", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-20wbct"] }, "prompt": "20WBCT ตรวจจับ INR > 1.4: sensitivity/specificity", "answer": "~0.84 / ~0.91 (จำเพาะสูง พลาด coagulopathy เล็กน้อยได้)", "sourceId": "wbct-meta-2021" },
+      { "id": "sr-tourniquet", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-first-aid"], "errata": ["e-tourniquet-release"] }, "prompt": "ญาติขันชะเนาะแน่นมา 3 ชม. งูเห่ากัด", "answer": "เตรียมเซรุ่มและอุปกรณ์ทางเดินหายใจก่อน แล้วค่อย ๆ คลาย", "sourceId": "who-snake-2016" }
+    ]
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "meta": {
+    "id": "heme-bleeding-disorders",
+    "title": "Bleeding disorders (adult): coag pattern, mixing test, hemophilia, vWD, ITP, HIT, DIC, anticoagulant reversal",
+    "subject": "heme",
+    "rotation": "med",
+    "tags": ["bleeding-disorders", "transfusion", "classification", "emergency", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-26",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "msd-hemophilia", "title": "Streiff MB. Hemophilia. MSD Manual Professional Version (full review Jul 2025)", "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/coagulation-disorders/hemophilia", "type": "textbook", "accessedAt": "2026-11-13" },
+      { "id": "wfh-2020", "title": "Srivastava A et al. WFH Guidelines for the Management of Hemophilia, 3rd edition. Haemophilia 2020;26 Suppl 6:1-158", "url": "https://pubmed.ncbi.nlm.nih.gov/32744769/", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "aha-tiede-2020", "title": "Tiede A et al. International recommendations on the diagnosis and treatment of acquired hemophilia A. Haematologica 2020;105(7):1791-1801", "url": "https://doi.org/10.3324/haematol.2019.230771", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "vwd-dx-2021", "title": "James PD et al. ASH ISTH NHF WFH 2021 guidelines on the diagnosis of von Willebrand disease. Blood Adv 2021;5(1):280-300", "url": "https://doi.org/10.1182/bloodadvances.2020003265", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "vwd-mgmt-2021", "title": "Connell NT et al. ASH ISTH NHF WFH 2021 guidelines on the management of von Willebrand disease. Blood Adv 2021;5(1):301-325", "url": "https://doi.org/10.1182/bloodadvances.2020003264", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "msd-vwd", "title": "Kuter DJ. Von Willebrand Disease. MSD Manual Professional Version (full review Jun 2026)", "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/thrombocytopenia-and-platelet-dysfunction/von-willebrand-disease", "type": "textbook", "accessedAt": "2026-11-13" },
+      { "id": "apde-psu-2018", "title": "Chotsampancharoen T, Sripornsawan P, Duangchu S, McNeil E. Clinical Course and Outcome of Childhood Acquired Platelet Dysfunction with Eosinophilia. Acta Haematol 2018;139(1):28-32", "url": "https://doi.org/10.1159/000485790", "type": "article", "accessedAt": "2026-11-13" },
+      { "id": "ash-itp-2019", "title": "Neunert C et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv 2019;3(23):3829-3866", "url": "https://doi.org/10.1182/bloodadvances.2019000966", "type": "guideline", "accessedAt": "2026-11-13" },
+      { "id": "msd-itp", "title": "Kuter DJ. Immune Thrombocytopenia (ITP). MSD Manual Professional Version (full review Jun 2026)", "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/thrombocytopenia-and-platelet-dysfunction/immune-thrombocytopenia-itp", "type": "textbook", "accessedAt": "2026-11-13" },
+      { "id": "ash-hit-2018", "title": "Cuker A et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv 2018;2(22):3360-3392", "url": "https://doi.org/10.1182/bloodadvances.2018024489", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "isth-dic-2001", "title": "Taylor FB Jr et al. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost 2001;86(5):1327-30", "url": "https://pubmed.ncbi.nlm.nih.gov/11816725/", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "aabb-plt-2025", "title": "Metcalf RA et al. Platelet Transfusion: 2025 AABB and ICTMG International Clinical Practice Guidelines. JAMA 2025;334(7):606-617", "url": "https://doi.org/10.1001/jama.2025.7529", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "eln-apl-2019", "title": "Sanz MA et al. Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet. Blood 2019;133(15):1630-1643", "url": "https://doi.org/10.1182/blood-2019-01-894980", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "accp-vka-2012", "title": "Holbrook A et al. Evidence-based management of anticoagulant therapy: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed (ACCP). Chest 2012;141(2 Suppl):e152S-e184S", "url": "https://pubmed.ncbi.nlm.nih.gov/22315259/", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "acc-bleed-2020", "title": "Tomaselli GF et al. 2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants. J Am Coll Cardiol 2020;76(5):594-622", "url": "https://pubmed.ncbi.nlm.nih.gov/32680646/", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "aasld-coag-2021", "title": "Northup PG et al. Vascular Liver Disorders, Portal Vein Thrombosis, and Procedural Bleeding in Patients With Liver Disease: 2020 Practice Guidance by AASLD. Hepatology 2021;73(1):366-413", "url": "https://pubmed.ncbi.nlm.nih.gov/33219529/", "type": "guideline", "accessedAt": "2026-12-26" }
+    ]
+  },
+  "rulebook": {
+    "board": "เลือดออกง่ายแบ่งก่อนว่าเป็น primary hemostasis (เกล็ดเลือด/vWF: จ้ำเล็ก จุดเลือด เลือดกำเดา ประจำเดือนมาก ออกทันทีหลังแผล) หรือ secondary (แฟกเตอร์: เลือดออกในข้อ กล้ามเนื้อ ออกช้าหลังผ่าตัด) แล้วอ่าน platelet + PT + aPTT + TT เป็นแพทเทิร์น · aPTT ยาวต้อง mixing test แยกขาดแฟกเตอร์กับ inhibitor · โรคที่ต้องตัดสินใจเร็ว: acquired hemophilia, TTP, HIT, DIC จาก APL, warfarin + major bleeding",
+    "pieces": [
+      { "id": "bleed-pattern", "name": "ลักษณะเลือดออก", "role": "Mucocutaneous = เกล็ดเลือด/vWF · ข้อ/กล้ามเนื้อลึก = แฟกเตอร์" },
+      { "id": "plt-smear", "name": "Platelet count + smear", "role": "ยืนยัน thrombocytopenia จริง (ตัด clump) หา schistocyte/blast" },
+      { "id": "pt-aptt", "name": "PT (extrinsic: VII) / aPTT (intrinsic: VIII, IX, XI, XII)", "role": "บอกตำแหน่งที่ขาด" },
+      { "id": "tt-fib", "name": "Thrombin time + fibrinogen", "role": "TT ยาว = fibrinogen ต่ำ/ผิดปกติ หรือ heparin" },
+      { "id": "mixing", "name": "Mixing test 1:1", "role": "Correct = ขาดแฟกเตอร์ · ไม่ correct = inhibitor (FVIII inhibitor ต้องบ่ม 1–2 ชม.)" },
+      { "id": "factor-assay", "name": "Factor assay / vWF panel / Bethesda", "role": "ยืนยันชนิดและความรุนแรง วัด titer ของ inhibitor" }
+    ],
+    "coreRules": [
+      {
+        "id": "r-pattern",
+        "rule": "Lab pattern: aPTT ยาวอย่างเดียว = FVIII/IX/XI/XII ขาด, vWD (FVIII ต่ำตาม), heparin, lupus anticoagulant (เลือดไม่ออก/ลิ่มเลือด), inhibitor · PT ยาวอย่างเดียว = FVII ขาด, warfarin/vit K deficiency ระยะแรก · PT + aPTT ยาว = warfarin/vit K deficiency, ตับ, DIC, ขาด X/V/II/fibrinogen · + TT ยาว + fibrinogen ต่ำ = DIC หรือ heparin",
+        "generates": [
+          "ชาย เลือดออกในข้อ aPTT ยาว PT ปกติ → hemophilia A/B",
+          "กิน warfarin INR 6 → PT ยาวเด่น (VII half-life สั้นสุด)",
+          "aPTT ยาวไม่มีเลือดออก มีประวัติแท้ง → lupus anticoagulant"
+        ],
+        "ruleOfThumb": true
+      },
+      {
+        "id": "r-mixing",
+        "rule": "aPTT ยาว → mixing 1:1 กับ plasma ปกติ: correct = ขาดแฟกเตอร์ (ไป factor assay) · ไม่ correct = inhibitor → แยก lupus anticoagulant (ไม่เลือดออก) กับ specific factor inhibitor เช่น acquired hemophilia A (เลือดออกรุนแรง, ผลไม่ correct ชัดขึ้นหลังบ่ม 1–2 ชม.)",
+        "generates": [
+          "หญิงหลังคลอด 3 เดือน จ้ำใหญ่ aPTT ยาว mixing ไม่ correct → acquired hemophilia A",
+          "aPTT ยาว mixing correct FVIII 2% → hemophilia A",
+          "Mixing ทันที correct แต่หลังบ่ม 2 ชม. ยาวขึ้น → FVIII inhibitor"
+        ],
+        "sourceIds": ["aha-tiede-2020"]
+      },
+      {
+        "id": "r-factor-replace",
+        "rule": "Hemophilia เลือดออก: ให้ factor ทันทีก่อนส่งตรวจภาพ · FVIII 1 IU/kg เพิ่มระดับ ~2% (dose = kg × ระดับที่ต้องการเพิ่ม ÷ 2 ทุก 8–12 ชม.) · FIX 1 IU/kg เพิ่ม ~1% (dose = kg × ระดับที่ต้องการ ทุก 24 ชม.) · ไม่มี factor: cryo มี FVIII (ไม่มี FIX) FFP มีทั้งคู่แต่ปริมาณน้อย · ห้าม IM, NSAIDs",
+        "generates": [
+          "Hemophilia A 60 kg ข้อเข่าบวม ต้องการเพิ่ม 50% → FVIII ~1,500 IU",
+          "ปวดศีรษะหลังหกล้มใน hemophilia → ให้ factor ก่อน CT",
+          "Hemophilia B ไม่มี FIX concentrate → FFP ไม่ใช่ cryo"
+        ],
+        "sourceIds": ["msd-hemophilia", "wfh-2020"]
+      },
+      {
+        "id": "r-platelet-low",
+        "rule": "Platelet ต่ำ: ยืนยันด้วย smear ก่อน (pseudothrombocytopenia จาก EDTA clump) แล้วถามว่าเป็น isolated (ITP, ยา, HIT) หรือมี MAHA (TTP/HUS/DIC) หรือ cell line อื่นผิด (ไขกระดูก) · ITP เป็น diagnosis of exclusion · ให้ platelet ตามเกณฑ์ restrictive และงดใน TTP/HIT ที่ไม่มีเลือดออกรุนแรง",
+        "generates": [
+          "Platelet 40,000 smear เห็น clump → เจาะ citrate ซ้ำ",
+          "Isolated thrombocytopenia ตรวจร่างกายปกติ → ITP",
+          "Platelet ลดลง 50% วันที่ 7 ของ heparin + DVT ใหม่ → HIT"
+        ],
+        "sourceIds": ["ash-itp-2019", "aabb-plt-2025"]
+      },
+      {
+        "id": "r-dic",
+        "rule": "DIC เกิดตามโรคต้นเหตุ (sepsis, trauma, มะเร็ง/APL, ภาวะทางสูติ, งูกัด) · วินิจฉัยด้วย ISTH score ≥ 5 = overt DIC · รักษาที่สาเหตุเป็นหลัก ให้ส่วนประกอบเลือดเมื่อมีเลือดออกหรือต้องทำหัตถการ · ใน DIC FVIII ต่ำ (ใช้แยกจากโรคตับที่ FVIII ปกติหรือสูง)",
+        "generates": [
+          "Septic shock PT ยาว platelet 40,000 D-dimer สูงมาก fibrinogen 0.8 → overt DIC",
+          "Cirrhosis PT ยาว FVIII สูง → coagulopathy จากตับ ไม่ใช่ DIC",
+          "DIC ไม่มีเลือดออก → ไม่ต้องให้ FFP เพื่อแก้ตัวเลข"
+        ],
+        "sourceIds": ["isth-dic-2001"]
+      },
+      {
+        "id": "r-reversal",
+        "rule": "เลือดออกจากยาต้านการแข็งตัว: warfarin + major bleeding → vitamin K IV + 4F-PCC (ไม่มี PCC ใช้ FFP) · INR สูงไม่มีเลือดออก → งด/ลดยา ให้ vit K กินเมื่อ INR > 10 · dabigatran → idarucizumab · anti-Xa (rivaroxaban, apixaban) → andexanet หรือ 4F-PCC · heparin → protamine",
+        "generates": [
+          "Warfarin INR 7 ไม่มีเลือดออก → งดยา 1–2 dose ไม่ต้องให้ vit K",
+          "Warfarin ICH INR 3.5 → vit K 10 mg IV + 4F-PCC",
+          "Dabigatran GI bleed รุนแรง → idarucizumab"
+        ],
+        "sourceIds": ["accp-vka-2012", "acc-bleed-2020"]
+      }
+    ],
+    "winConditions": [
+      "อ่าน PT/aPTT/TT/platelet แล้วบอกกลุ่มโรคได้",
+      "ใช้ mixing test แยก deficiency vs inhibitor",
+      "คำนวณ factor ใน hemophilia และให้ก่อนส่งตรวจภาพ",
+      "ใช้ 4Ts, ISTH DIC score และเลือก reversal agent ตรงยา"
+    ],
+    "loseConditions": [
+      "ให้ warfarin ทันทีใน HIT หรือให้ platelet ใน HIT/TTP ที่ไม่มีเลือดออกรุนแรง",
+      "ส่ง CT ก่อนให้ factor ใน hemophilia ที่สงสัย ICH",
+      "ให้ FFP ก่อน paracentesis เพื่อแก้ INR ใน cirrhosis",
+      "รอผลยืนยันก่อนให้ ATRA ใน APL"
+    ],
+    "errata": [
+      { "id": "e-vwd-normal-aptt", "text": "vWD ส่วนใหญ่ (type 1) aPTT และ platelet ปกติ — ประวัติ mucocutaneous bleeding ต้องส่ง vWF panel แม้ coag ปกติ · หมู่เลือด O มี vWF ต่ำกว่าคนอื่น", "breaksRule": "r-pattern", "sourceIds": ["vwd-dx-2021", "msd-vwd"] },
+      { "id": "e-fviii-incubation", "text": "FVIII inhibitor เป็น time-dependent: mixing ทันทีอาจ correct ลวง ต้องบ่ม 1–2 ชม. ที่ 37 °C แล้ววัดซ้ำ", "breaksRule": "r-mixing", "sourceIds": ["aha-tiede-2020"] },
+      { "id": "e-ddavp-2b", "text": "DDAVP ใช้ได้ใน vWD type 1 และ hemophilia A ชนิด mild แต่ไม่ได้ผลใน type 3 และอาจทำให้ platelet ต่ำลงใน type 2B · ระวัง hyponatremia (จำกัดน้ำ)", "breaksRule": "r-factor-replace", "sourceIds": ["msd-vwd", "vwd-mgmt-2021"] },
+      { "id": "e-apl-dic", "text": "DIC ใน APL ต้องให้ ATRA ทันทีที่สงสัยจาก smear (ไม่รอ PML-RARA) และประคอง platelet > 30–50 × 10⁹/L fibrinogen > 100–150 mg/dL ด้วยการให้เลือดเชิงรุก", "breaksRule": "r-dic", "sourceIds": ["eln-apl-2019"] },
+      { "id": "e-cirrhosis-inr", "text": "Cirrhosis: INR ยาวไม่ได้สะท้อนความเสี่ยงเลือดออก (สารต้านการแข็งตัวลดด้วย สมดุลใหม่) — ไม่ให้ FFP เพื่อแก้ INR ก่อนหัตถการเช่น paracentesis", "breaksRule": "r-pattern", "sourceIds": ["aasld-coag-2021"] },
+      { "id": "e-hit-no-warfarin", "text": "HIT เป็นภาวะลิ่มเลือดไม่ใช่เลือดออก: หยุด heparin ทุกชนิด ให้ non-heparin anticoagulant ทันที · ห้ามเริ่ม warfarin จนกว่า platelet ฟื้น (เสี่ยง venous limb gangrene) · ไม่ให้ platelet ตามปกติ", "breaksRule": "r-platelet-low", "sourceIds": ["ash-hit-2018"] }
+    ]
+  },
+  "cards": [
+    {
+      "id": "hemophilia-a",
+      "name": "Hemophilia A (FVIII deficiency)",
+      "who": "ชาย (X-linked recessive) · ราว 1/3 เป็น mutation ใหม่ไม่มีประวัติครอบครัว",
+      "trigger": { "ruleId": "r-factor-replace", "text": "ชาย เลือดออกในข้อ/กล้ามเนื้อ aPTT ยาว PT ปกติ mixing correct" },
+      "signature": "Hemarthrosis ซ้ำจน target joint · iliopsoas bleed (ปวดขาหนีบ งอสะโพก ชาต้นขา) · FVIII ต่ำ · ความรุนแรงตามระดับ FVIII",
+      "lookAlikes": ["hemophilia-b", "vwd", "acquired-hemophilia"],
+      "tells": [
+        { "vs": "hemophilia-b", "feature": "แยกด้วย factor assay เท่านั้น อาการเหมือนกัน · A ใช้ cryo ได้ B ใช้ไม่ได้" },
+        { "vs": "vwd", "feature": "Hemophilia: เลือดออกลึกในข้อ ชาย · vWD: mucocutaneous ทั้งสองเพศ vWF ต่ำ" },
+        { "vs": "acquired-hemophilia", "feature": "Hemophilia: เป็นแต่เด็ก mixing correct · acquired: ผู้ใหญ่/หลังคลอด ไม่เคยมีประวัติ mixing ไม่ correct" }
+      ],
+      "counter": "Factor VIII concentrate ทันที (คำนวณตามเป้า) · ไม่มี → cryo · mild → DDAVP ได้ · prophylaxis/emicizumab ในรายรุนแรง · TXA เสริมเลือดออกในปาก · ห้าม IM/NSAIDs",
+      "danger": "ICH, compartment syndrome, airway จากเลือดออกที่คอ · inhibitor ต่อ FVIII",
+      "memorize": [
+        { "id": "hemo-severity", "prompt": "WFH 2020: แบ่งความรุนแรง hemophilia ตามระดับแฟกเตอร์", "fact": "Severe < 1% · moderate 1–5% · mild > 5% ถึง < 40%", "sourceId": "wfh-2020" },
+        { "id": "fviii-dose", "prompt": "สูตรคำนวณ FVIII", "fact": "IU = น้ำหนัก (kg) × ระดับที่ต้องการเพิ่ม (%) × 0.5 · ให้ซ้ำทุก 8–12 ชม.", "sourceId": "msd-hemophilia" },
+        { "id": "hemo-targets", "prompt": "เป้าระดับ FVIII ในเลือดออกตำแหน่งต่าง ๆ", "fact": "ข้อ: ระดับปานกลาง · iliopsoas/คอ/GI และผ่าตัดใหญ่: สูง · สมอง: สูงสุด (เกือบ 100%)", "sourceId": "wfh-2020", "variants": [ { "region": "TH", "text": "Lecture: ข้อ 30–50% · iliopsoas, คอ, GI 50–80% · CNS และผ่าตัดใหญ่ 80–100%", "sourceId": "wfh-2020", "examLikely": true } ] }
+      ],
+      "sourceIds": ["wfh-2020", "msd-hemophilia"]
+    },
+    {
+      "id": "hemophilia-b",
+      "name": "Hemophilia B (FIX deficiency)",
+      "who": "ชาย X-linked พบน้อยกว่า A",
+      "trigger": { "ruleId": "r-factor-replace", "text": "เหมือน hemophilia A แต่ FIX ต่ำ" },
+      "signature": "อาการเหมือน hemophilia A · FIX ต่ำ · FIX half-life ยาวกว่า ให้วันละครั้ง",
+      "lookAlikes": ["hemophilia-a"],
+      "tells": [
+        { "vs": "hemophilia-a", "feature": "B: cryo ไม่มี FIX → ใช้ FIX concentrate หรือ FFP · dose = kg × % (ไม่หาร 2)" }
+      ],
+      "counter": "FIX concentrate (kg × ระดับที่ต้องการ ทุก 24 ชม.) · ไม่มี → FFP · ห้าม IM/NSAIDs",
+      "danger": "ให้ cryo ใน hemophilia B แล้วเลือดไม่หยุด",
+      "memorize": [
+        { "id": "fix-dose", "prompt": "สูตรคำนวณ FIX", "fact": "IU = น้ำหนัก (kg) × ระดับที่ต้องการเพิ่ม (%) · ให้ทุก 24 ชม. (1 IU/kg เพิ่ม ~1%)", "sourceId": "msd-hemophilia" }
+      ],
+      "sourceIds": ["msd-hemophilia"]
+    },
+    {
+      "id": "acquired-hemophilia",
+      "name": "Acquired hemophilia A (autoantibody ต่อ FVIII)",
+      "who": "ผู้สูงอายุ, หลังคลอด, autoimmune, มะเร็ง · ครึ่งหนึ่งไม่พบสาเหตุ",
+      "trigger": { "ruleId": "r-mixing", "text": "ผู้ใหญ่ไม่เคยเลือดออก จ้ำใหญ่ใต้ผิว/กล้ามเนื้อ aPTT ยาว mixing ไม่ correct" },
+      "signature": "จ้ำเลือดใหญ่ในผิวหนัง กล้ามเนื้อ ไม่ค่อยเข้าข้อ · aPTT ยาว ไม่ correct หลังบ่ม · FVIII ต่ำ · Bethesda titer บวก",
+      "lookAlikes": ["hemophilia-a", "lupus-anticoagulant-lookalike"],
+      "tells": [
+        { "vs": "hemophilia-a", "feature": "Acquired: เริ่มเป็นตอนโต mixing ไม่ correct · congenital: เป็นแต่เด็ก mixing correct" },
+        { "vs": "lupus-anticoagulant-lookalike", "feature": "AHA: เลือดออกรุนแรง FVIII ต่ำ · LA: ไม่เลือดออก มีลิ่มเลือด/แท้ง FVIII ปกติ" }
+      ],
+      "counter": "เลือดออก → bypassing agent (rFVIIa หรือ aPCC) หรือ recombinant porcine FVIII · เริ่มกดภูมิทันทีแม้ยังไม่เลือดออก (steroid ± cyclophosphamide หรือ rituximab) · เลี่ยงหัตถการ",
+      "danger": "เลือดออกถึงตาย · ให้ FVIII ธรรมดาแล้วไม่ได้ผล",
+      "memorize": [
+        { "id": "aha-bypass", "prompt": "Bypassing agent ใน acquired hemophilia A", "fact": "rFVIIa 90 µg/kg ทุก 2–3 ชม. หรือ aPCC 50–100 U/kg ทุก 8–12 ชม. (ไม่เกิน 200 U/kg/วัน)", "sourceId": "aha-tiede-2020" },
+        { "id": "aha-immuno", "prompt": "เมื่อไรเริ่ม immunosuppression ใน AHA", "fact": "ทันทีที่วินิจฉัย ทุกราย (prednisolone ± cyclophosphamide หรือ rituximab) เพื่อกำจัด inhibitor", "sourceId": "aha-tiede-2020" }
+      ],
+      "sourceIds": ["aha-tiede-2020"]
+    },
+    {
+      "id": "lupus-anticoagulant-lookalike",
+      "name": "Lupus anticoagulant (aPTT ยาวแต่ไม่เลือดออก)",
+      "who": "SLE, APS, ประวัติแท้งซ้ำหรือลิ่มเลือด",
+      "trigger": { "ruleId": "r-mixing", "text": "aPTT ยาว mixing ไม่ correct แต่ไม่มีเลือดออก" },
+      "signature": "In vitro aPTT ยาว แต่ in vivo เกิดลิ่มเลือด · dRVVT ยืนยัน · FVIII ปกติ",
+      "lookAlikes": ["acquired-hemophilia"],
+      "tells": [
+        { "vs": "acquired-hemophilia", "feature": "LA: ลิ่มเลือด ไม่ออกเลือด FVIII ปกติ · AHA: เลือดออก FVIII ต่ำ" }
+      ],
+      "counter": "ไม่ต้องให้ FFP/factor · ประเมิน APS (ตรวจซ้ำห่าง 12 สัปดาห์) · anticoagulate ถ้ามี thrombosis",
+      "danger": "ให้ FFP แก้ aPTT ทั้งที่เสี่ยงลิ่มเลือด",
+      "memorize": [
+        { "id": "la-paradox", "prompt": "ทำไม lupus anticoagulant ชื่อ anticoagulant แต่ทำให้ลิ่มเลือด", "fact": "Antibody รบกวน phospholipid ใน test ทำให้ aPTT ยาวในหลอด แต่ในร่างกายกระตุ้นการแข็งตัว", "sourceId": "aha-tiede-2020" }
+      ],
+      "sourceIds": ["aha-tiede-2020"]
+    },
+    {
+      "id": "vwd",
+      "name": "von Willebrand disease",
+      "who": "โรคเลือดออกง่ายแต่กำเนิดที่พบบ่อยที่สุด ส่วนใหญ่ autosomal dominant (type 1) ทั้งสองเพศ",
+      "trigger": { "ruleId": "r-pattern", "text": "Mucocutaneous bleeding (ประจำเดือนมาก เลือดกำเดา ถอนฟัน) ± aPTT ยาวเล็กน้อย" },
+      "signature": "vWF:Ag และ activity ต่ำ ± FVIII ต่ำ · type 1 ขาดเชิงปริมาณ type 2 ผิดคุณภาพ type 3 แทบไม่มีเลย (รุนแรง)",
+      "lookAlikes": ["hemophilia-a", "apde"],
+      "tells": [
+        { "vs": "hemophilia-a", "feature": "vWD: ผิวหนัง/เยื่อบุ ทั้งชายหญิง · hemophilia: ข้อ/กล้ามเนื้อ ชาย" },
+        { "vs": "apde", "feature": "vWD: เป็นตลอด ประวัติครอบครัว · APDE: เกิดเฉียบพลัน eosinophil สูง หายเอง" }
+      ],
+      "counter": "DDAVP (ทดสอบตอบสนองก่อน) · TXA สำหรับเลือดออกเยื่อบุ/ประจำเดือน · vWF-containing concentrate ใน type 3/ไม่ตอบ DDAVP/ผ่าตัดใหญ่",
+      "danger": "Postpartum hemorrhage, เลือดออกหลังผ่าตัด",
+      "memorize": [
+        { "id": "vwd-dx-cutoff", "prompt": "ASH/ISTH/NHF/WFH 2021: จุดตัด vWF วินิจฉัย type 1 vWD", "fact": "vWF < 0.30 IU/mL (ไม่ว่ามีอาการหรือไม่) หรือ < 0.50 IU/mL ร่วมกับมีอาการเลือดออกผิดปกติ", "sourceId": "vwd-dx-2021" },
+        { "id": "ddavp-dose", "prompt": "ขนาด DDAVP ใน vWD/mild hemophilia A และผลข้างเคียงที่ต้องเฝ้า", "fact": "0.3 µg/kg IV/SC · เฝ้า hyponatremia (จำกัดน้ำ) และ tachyphylaxis เมื่อให้ซ้ำ", "sourceId": "msd-vwd" }
+      ],
+      "sourceIds": ["vwd-dx-2021", "msd-vwd"]
+    },
+    {
+      "id": "apde",
+      "name": "Acquired platelet dysfunction with eosinophilia (APDE)",
+      "who": "เด็กและวัยรุ่นในไทย/เอเชียตะวันออกเฉียงใต้ ส่วนใหญ่เป็นช่วงต้นปีหรือหลังติดพยาธิ",
+      "trigger": { "ruleId": "r-platelet-low", "text": "จ้ำเลือดเฉียบพลัน platelet ปกติ eosinophil สูง" },
+      "signature": "Bruising/จุดเลือด platelet count ปกติ แต่ aggregation ผิด · eosinophilia · หายเองในหลายสัปดาห์",
+      "lookAlikes": ["vwd", "itp"],
+      "tells": [
+        { "vs": "vwd", "feature": "APDE: เฉียบพลัน eosinophil สูง หายเอง · vWD: เรื้อรัง vWF ต่ำ" },
+        { "vs": "itp", "feature": "APDE: platelet ปกติ · ITP: platelet ต่ำ" }
+      ],
+      "counter": "Self-limited · ให้ยาถ่ายพยาธิ · เลี่ยง aspirin/NSAIDs",
+      "danger": "เข้าใจผิดเป็นโรคร้ายแรงแล้วส่งตรวจเกินจำเป็น",
+      "memorize": [
+        { "id": "apde-course", "prompt": "การดำเนินโรค APDE", "fact": "หายเองได้ในหลายสัปดาห์ (ส่วนใหญ่ภายในราว 1–2 เดือน) eosinophilia ลดลงตาม", "sourceId": "apde-psu-2018" }
+      ],
+      "sourceIds": ["apde-psu-2018"]
+    },
+    {
+      "id": "itp",
+      "name": "Immune thrombocytopenia (ITP, adult)",
+      "who": "ผู้ใหญ่ หญิงวัยเจริญพันธุ์บ่อย มักเรื้อรัง · secondary: HIV, HCV, SLE, CLL, H. pylori",
+      "trigger": { "ruleId": "r-platelet-low", "text": "Isolated thrombocytopenia < 100,000 ตรวจร่างกายปกติ smear ไม่มีอย่างอื่น" },
+      "signature": "จุดเลือดออก จ้ำ เลือดออกเยื่อบุ · ไม่มีม้ามโต · smear เกล็ดเลือดใหญ่ ไม่มี schistocyte/blast · newly diagnosed < 3 เดือน persistent 3–12 เดือน chronic > 12 เดือน",
+      "lookAlikes": ["hit", "apde"],
+      "tells": [
+        { "vs": "hit", "feature": "ITP: ไม่สัมพันธ์ heparin เลือดออก · HIT: วันที่ 5–10 ของ heparin ลิ่มเลือด" },
+        { "vs": "apde", "feature": "ITP: platelet ต่ำ · APDE: platelet ปกติ" }
+      ],
+      "counter": "รักษาเมื่อ platelet < 30,000 หรือมีเลือดออก · first line corticosteroid ระยะสั้น (prednisolone ไม่เกิน 6 สัปดาห์ หรือ dexamethasone 40 mg × 4 วัน) · เลือดออกรุนแรง: IVIG + IV steroid + platelet · second line: TPO-RA, rituximab, splenectomy (รอ ≥ 12 เดือน) · ตรวจ HIV/HCV",
+      "danger": "ICH · ให้ steroid ก่อนดู smear แล้วพลาด APL/TTP",
+      "memorize": [
+        { "id": "itp-treat-threshold", "prompt": "ASH 2019: ผู้ใหญ่ ITP ใหม่ รักษาเมื่อไร และ steroid นานแค่ไหน", "fact": "Platelet < 30 × 10⁹/L (หรือมีเลือดออก) · prednisone ไม่เกิน 6 สัปดาห์ (รวมการลด) หรือ dexamethasone", "sourceId": "ash-itp-2019", "variants": [ { "region": "TH", "text": "Lecture: prednisolone 1 mg/kg/วัน แล้วลดช้า ๆ รวมนานราว 6 เดือน", "sourceId": "ash-itp-2019", "examLikely": true }, { "region": "US", "text": "ASH 2019: ไม่ควรให้ prednisone เกิน 6 สัปดาห์", "sourceId": "ash-itp-2019" } ] },
+        { "id": "itp-emergency", "prompt": "ITP เลือดออกรุนแรง (ICH/GI) ทำอะไร", "fact": "IVIG 1 g/kg (1–2 วัน) + IV corticosteroid + platelet transfusion (± TXA)", "sourceId": "msd-itp" },
+        { "id": "itp-splenectomy-delay", "prompt": "ASH 2019: splenectomy ควรรอนานแค่ไหนหลังวินิจฉัย", "fact": "รออย่างน้อย 12 เดือน (อาจหายเอง) · ใช้ TPO-RA หรือ rituximab ก่อน", "sourceId": "ash-itp-2019" }
+      ],
+      "sourceIds": ["ash-itp-2019", "msd-itp"]
+    },
+    {
+      "id": "hit",
+      "name": "Heparin-induced thrombocytopenia (HIT)",
+      "who": "ได้ UFH (มากกว่า LMWH) วันที่ 5–10 หรือเร็วกว่าถ้าเคยได้ใน 100 วัน · หลังผ่าตัดหัวใจ/กระดูก",
+      "trigger": { "ruleId": "r-platelet-low", "text": "Platelet ลด > 50% วันที่ 5–10 ของ heparin ± thrombosis ใหม่" },
+      "signature": "Anti-PF4/heparin IgG กระตุ้นเกล็ดเลือด → platelet ต่ำปานกลาง (ไม่ค่อยต่ำกว่า 20,000) + ลิ่มเลือดดำ/แดง · ผื่นที่ตำแหน่งฉีด",
+      "lookAlikes": ["itp", "dic"],
+      "tells": [
+        { "vs": "itp", "feature": "HIT: เวลาสัมพันธ์ heparin มีลิ่มเลือด · ITP: ไม่สัมพันธ์ยา" },
+        { "vs": "dic", "feature": "HIT: PT/fibrinogen ปกติ · DIC: PT ยาว fibrinogen ต่ำ มีโรคต้นเหตุ" }
+      ],
+      "counter": "4Ts: ต่ำ → ไม่ต้องตรวจ ให้ heparin ต่อ · ปานกลาง/สูง → หยุด heparin ทุกชนิด (รวม flush) เริ่ม non-heparin anticoagulant (argatroban, bivalirudin, fondaparinux, DOAC) แล้วส่ง anti-PF4 ± functional assay",
+      "danger": "Thrombosis, limb gangrene จาก warfarin เร็วเกิน",
+      "memorize": [
+        { "id": "hit-4ts", "prompt": "4Ts ประกอบด้วย และใช้อย่างไร", "fact": "Thrombocytopenia, Timing, Thrombosis, oTher causes · คะแนนต่ำ (≤ 3) ไม่ต้องตรวจ HIT antibody ให้ heparin ต่อได้ · ปานกลาง/สูง หยุด heparin + non-heparin anticoagulant + ตรวจ", "sourceId": "ash-hit-2018" },
+        { "id": "hit-warfarin", "prompt": "HIT: เริ่ม warfarin เมื่อไร", "fact": "หลัง platelet ฟื้น (≥ 150 × 10⁹/L) โดยเหลื่อมกับ non-heparin anticoagulant", "sourceId": "ash-hit-2018" }
+      ],
+      "sourceIds": ["ash-hit-2018"]
+    },
+    {
+      "id": "dic",
+      "name": "Disseminated intravascular coagulation",
+      "who": "Sepsis, trauma, มะเร็ง (APL, adenocarcinoma), ภาวะทางสูติ, งูแมวเซา",
+      "trigger": { "ruleId": "r-dic", "text": "โรคต้นเหตุ + platelet ต่ำ + PT/aPTT ยาว + fibrinogen ต่ำ + D-dimer สูง" },
+      "signature": "เลือดออกตามแผล/สายน้ำเกลือ ± ลิ่มเลือด · schistocyte บ้าง · FVIII ต่ำ · ISTH score ≥ 5",
+      "lookAlikes": ["cirrhosis-coag", "hit"],
+      "tells": [
+        { "vs": "cirrhosis-coag", "feature": "DIC: FVIII ต่ำ เกิดเฉียบพลัน · ตับ: FVIII ปกติ/สูง เรื้อรัง ม้ามโต" },
+        { "vs": "hit", "feature": "DIC: PT ยาว fibrinogen ต่ำ · HIT: coag ปกติ" }
+      ],
+      "counter": "รักษาสาเหตุ · ไม่มีเลือดออก: platelet เมื่อต่ำมาก · มีเลือดออก/หัตถการ: platelet (เป้า > 50,000), FFP, cryo เมื่อ fibrinogen ต่ำ · heparin เฉพาะ thrombosis เด่น · งูกัดใช้ antivenom ไม่ใช่ FFP",
+      "danger": "เลือดออกและ multiorgan failure",
+      "memorize": [
+        { "id": "isth-dic-score", "prompt": "ISTH overt DIC score มีอะไรบ้าง", "fact": "Platelet (≥ 100 = 0, 50–100 = 1, < 50 = 2) · fibrin marker/D-dimer (ไม่ขึ้น 0, ปานกลาง 2, มาก 3) · PT ยาว (< 3 วินาที 0, 3–6 = 1, > 6 = 2) · fibrinogen (≥ 1 g/L = 0, < 1 = 1) · ≥ 5 = overt", "sourceId": "isth-dic-2001" },
+        { "id": "dic-plt-nobleed", "prompt": "AABB 2025: consumptive thrombocytopenia ในผู้ใหญ่ที่ไม่มีเลือดออกรุนแรง ให้ platelet เมื่อไร", "fact": "Platelet < 10 × 10³/µL", "sourceId": "aabb-plt-2025" }
+      ],
+      "sourceIds": ["isth-dic-2001", "aabb-plt-2025"]
+    },
+    {
+      "id": "vka-vitk",
+      "name": "Warfarin over-anticoagulation / vitamin K deficiency",
+      "who": "กิน warfarin (ยาตีกัน, กินน้อย) · ขาด vit K: NPO นาน + ยาปฏิชีวนะ, malabsorption, cholestasis",
+      "trigger": { "ruleId": "r-reversal", "text": "PT/INR ยาวเด่น ± aPTT ยาว TT ปกติ mixing correct" },
+      "signature": "ขาด II, VII, IX, X (FVII half-life สั้นสุดจึง PT ยาวก่อน) · fibrinogen/TT ปกติ · vit K แก้ได้ใน 24 ชม.",
+      "lookAlikes": ["cirrhosis-coag"],
+      "tells": [
+        { "vs": "cirrhosis-coag", "feature": "Vit K deficiency: PT ดีขึ้นหลัง vit K FV ปกติ · ตับ: PT ไม่ค่อยดีขึ้น FV ต่ำ" }
+      ],
+      "counter": "INR สูงไม่มีเลือดออก: งด/ลดยา (INR > 10 ให้ vit K กิน) · major bleeding: vit K IV ช้า + 4F-PCC (ไม่มีใช้ FFP) · ขาด vit K: vit K IV/SC",
+      "danger": "ICH · ให้ vit K ขนาดสูงในคนที่ต้อง anticoagulate ต่อ → ดื้อ warfarin นาน",
+      "memorize": [
+        { "id": "vka-inr-nobleed", "prompt": "ACCP 2012: warfarin INR 4.5–10 กับ > 10 ไม่มีเลือดออก ทำอย่างไร", "fact": "4.5–10: งด/ลดยา ไม่แนะนำ vit K เป็นประจำ · > 10: งดยา + vit K ชนิดกิน", "sourceId": "accp-vka-2012" },
+        { "id": "vka-major-bleed", "prompt": "Warfarin + major bleeding", "fact": "4F-PCC (ดีกว่า FFP) + vitamin K 5–10 mg IV ช้า ๆ", "sourceId": "acc-bleed-2020" },
+        { "id": "doac-reversal", "prompt": "Reversal agent ของ DOAC", "fact": "Dabigatran → idarucizumab · rivaroxaban/apixaban → andexanet alfa (ไม่มีใช้ 4F-PCC)", "sourceId": "acc-bleed-2020" }
+      ],
+      "sourceIds": ["accp-vka-2012", "acc-bleed-2020"]
+    },
+    {
+      "id": "cirrhosis-coag",
+      "name": "Coagulopathy of liver disease",
+      "who": "Cirrhosis, acute liver failure",
+      "trigger": { "ruleId": "r-pattern", "text": "PT/INR ยาว + platelet ต่ำ (hypersplenism) + albumin ต่ำ" },
+      "signature": "แฟกเตอร์ที่สร้างจากตับต่ำ (ยกเว้น FVIII ที่ปกติ/สูง) · สารต้านการแข็งตัว (protein C, antithrombin) ต่ำด้วย → rebalanced hemostasis เสี่ยงทั้งเลือดออกและลิ่มเลือด",
+      "lookAlikes": ["dic", "vka-vitk"],
+      "tells": [
+        { "vs": "dic", "feature": "ตับ: FVIII ปกติ/สูง เรื้อรัง · DIC: FVIII ต่ำ เฉียบพลัน" },
+        { "vs": "vka-vitk", "feature": "ตับ: vit K แก้ไม่ได้ · vit K deficiency: แก้ได้" }
+      ],
+      "counter": "ไม่แก้ INR ด้วย FFP ก่อนหัตถการทั่วไป (paracentesis, thoracentesis) · เลือดออกจริงแก้ตามสาเหตุ (varices → band) · ให้ vit K ทดลองได้ถ้าสงสัยขาดร่วม",
+      "danger": "FFP ปริมาณมาก → volume overload, portal pressure เพิ่ม",
+      "memorize": [
+        { "id": "cirrhosis-ffp", "prompt": "AASLD 2020: ให้ FFP แก้ INR ก่อน paracentesis ในผู้ป่วย cirrhosis ไหม", "fact": "ไม่แนะนำ — INR ไม่ได้ทำนายความเสี่ยงเลือดออกจากหัตถการ", "sourceId": "aasld-coag-2021" }
+      ],
+      "sourceIds": ["aasld-coag-2021"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-joint-male", "ifSee": "ชาย เลือดออกในข้อ/กล้ามเนื้อ aPTT ยาว", "think": "Hemophilia → ให้ factor ก่อนส่งตรวจภาพ", "strength": "rule" },
+    { "id": "x-postpartum-aptt", "ifSee": "หญิงหลังคลอดหรือผู้สูงอายุ จ้ำใหญ่ใหม่ + aPTT ยาว", "think": "Acquired hemophilia A → mixing (บ่ม) + Bethesda", "strength": "rule" },
+    { "id": "x-aptt-no-bleed", "ifSee": "aPTT ยาวแต่ไม่เคยเลือดออก", "think": "Lupus anticoagulant หรือขาด FXII — ไม่ต้องให้ FFP", "strength": "heuristic", "exception": "Mild hemophilia/vWD อาจยังไม่เคยเจอการผ่าตัด → ถามประวัติถอนฟัน/ผ่าตัด" },
+    { "id": "x-heparin-day7", "ifSee": "Platelet ลดครึ่งหนึ่งวันที่ 5–10 ของ heparin", "think": "4Ts → หยุด heparin เริ่ม non-heparin anticoagulant", "strength": "rule" },
+    { "id": "x-smear-before-steroid", "ifSee": "Thrombocytopenia ที่กำลังจะให้ steroid", "think": "ดู smear ก่อน (blast/promyelocyte = APL, schistocyte = TTP)", "strength": "rule" },
+    { "id": "x-fviii-dic-liver", "ifSee": "PT ยาว platelet ต่ำ แยก DIC กับตับไม่ได้", "think": "FVIII: ต่ำ = DIC · ปกติ/สูง = ตับ", "strength": "heuristic", "exception": "DIC ระยะต้นอาจมี FVIII สูงจาก acute phase" },
+    { "id": "x-cryo-b", "ifSee": "Hemophilia B ไม่มี FIX concentrate", "think": "FFP (cryo ไม่มี FIX)", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-ffp-inr-liver", "pattern": "FFP ก่อน paracentesis ใน cirrhosis INR 2.0", "kill": "AASLD: ไม่แก้ INR ก่อนหัตถการทั่วไป" },
+    { "id": "d-warfarin-hit", "pattern": "เปลี่ยนเป็น warfarin ทันทีเมื่อสงสัย HIT", "kill": "ใช้ argatroban/fondaparinux/DOAC ก่อน warfarin หลัง platelet ฟื้น" },
+    { "id": "d-ct-before-factor", "pattern": "CT brain ก่อนให้ factor ใน hemophilia ที่ล้มหัวกระแทก", "kill": "ให้ factor ทันทีก่อนตรวจภาพ" },
+    { "id": "d-splenectomy-early", "pattern": "Splenectomy ใน ITP ที่เพิ่งวินิจฉัย 2 เดือนและไม่ตอบ steroid", "kill": "รอ ≥ 12 เดือน ใช้ TPO-RA/rituximab ก่อน" },
+    { "id": "d-vitk-only-ich", "pattern": "Vitamin K อย่างเดียวใน warfarin + ICH", "kill": "Vit K ออกฤทธิ์ช้า ต้อง 4F-PCC ร่วม" }
+  ],
+  "trapPairs": [
+    { "id": "tp-hemo-aha", "a": "hemophilia-a", "b": "acquired-hemophilia", "decider": "Mixing: correct = congenital deficiency · ไม่ correct (หลังบ่ม) + Bethesda บวก = acquired" },
+    { "id": "tp-aha-la", "a": "acquired-hemophilia", "b": "lupus-anticoagulant-lookalike", "decider": "เลือดออก + FVIII ต่ำ = AHA · ไม่เลือดออก/ลิ่มเลือด + FVIII ปกติ = LA" },
+    { "id": "tp-hemoa-hemob", "a": "hemophilia-a", "b": "hemophilia-b", "decider": "Factor assay · ไม่มี concentrate: A ใช้ cryo ได้ B ต้อง FFP" },
+    { "id": "tp-dic-liver", "a": "dic", "b": "cirrhosis-coag", "decider": "FVIII ต่ำ + โรคเฉียบพลัน = DIC · FVIII ปกติ/สูง + ตับเรื้อรัง = liver" },
+    { "id": "tp-itp-hit", "a": "itp", "b": "hit", "decider": "Timing กับ heparin + thrombosis = HIT · isolated ไม่เกี่ยวยา + เลือดออก = ITP" }
+  ],
+  "games": {
+    "deduction": [
+      {
+        "id": "dd-postpartum-bruise",
+        "targetSeconds": 200,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-pattern", "r-mixing"], "errata": ["e-fviii-incubation"] },
+        "title": "จ้ำเลือดใหญ่หลังคลอด",
+        "chiefComplaint": "หญิง 31 ปี คลอดเมื่อ 10 สัปดาห์ก่อน มีจ้ำเลือดใหญ่ที่ต้นขาและแขน ปวดน่องบวม ไม่เคยเลือดออกง่ายมาก่อน",
+        "vitals": "BP 108/66 HR 104",
+        "budget": 9,
+        "clues": [
+          { "id": "c-hx", "kind": "history", "cost": 1, "label": "ประวัติเลือดออกเดิมและครอบครัว", "reveals": "ผ่าตัดไส้ติ่งตอนเด็กเลือดไม่ออกผิดปกติ ไม่มีประวัติครอบครัว", "strength": "strong", "why": "ไม่เคยเลือดออก = acquired มากกว่า congenital" },
+          { "id": "c-coag", "kind": "lab", "cost": 1, "label": "CBC, PT, aPTT", "reveals": "Hb 8.4 platelet 260,000 PT ปกติ aPTT 78 s (ปกติ 25–35)", "strength": "strong", "why": "aPTT ยาวเดี่ยว" },
+          { "id": "c-mix", "kind": "lab", "cost": 2, "label": "Mixing test ทันทีและหลังบ่ม 2 ชม.", "reveals": "ทันทีสั้นลงบางส่วน · หลังบ่ม 2 ชม. ยาวกลับ 70 s", "strength": "strong", "why": "Time-dependent inhibitor แบบ FVIII inhibitor" },
+          { "id": "c-fviii", "kind": "lab", "cost": 2, "label": "FVIII + Bethesda assay", "reveals": "FVIII 2% · inhibitor 18 BU", "strength": "strong", "why": "ยืนยัน acquired hemophilia A" },
+          { "id": "c-ldra", "kind": "lab", "cost": 2, "label": "dRVVT (lupus anticoagulant)", "reveals": "ลบ", "strength": "moderate", "why": "ตัด LA" },
+          { "id": "c-us", "kind": "imaging", "cost": 3, "label": "Ultrasound น่อง", "reveals": "Intramuscular hematoma ไม่มี DVT", "strength": "weak", "why": "ยืนยันเลือดออกในกล้ามเนื้อ ไม่ช่วยหาสาเหตุ" }
+        ],
+        "diagnosisOptions": [
+          { "id": "dx-aha", "label": "Acquired hemophilia A (postpartum)" },
+          { "id": "dx-vwd", "label": "von Willebrand disease" },
+          { "id": "dx-la", "label": "Lupus anticoagulant" },
+          { "id": "dx-hemo-carrier", "label": "Hemophilia A carrier" }
+        ],
+        "nextStepOptions": [
+          { "id": "ns-bypass-immuno", "label": "Bypassing agent (rFVIIa/aPCC) + prednisolone ± cyclophosphamide/rituximab" },
+          { "id": "ns-fviii", "label": "FVIII concentrate ขนาดมาตรฐาน" },
+          { "id": "ns-ddavp", "label": "DDAVP" },
+          { "id": "ns-ffp", "label": "FFP 15 mL/kg" }
+        ],
+        "answer": { "diagnosis": "dx-aha", "nextStep": "ns-bypass-immuno" },
+        "optimalLine": ["c-hx", "c-coag", "c-mix", "c-fviii"],
+        "explanation": "ไม่เคยเลือดออก + aPTT ยาวเดี่ยว + mixing ไม่ correct หลังบ่ม + FVIII ต่ำ + Bethesda บวก = acquired hemophilia A หลังคลอด · เลือดออก → bypassing agent และเริ่มกดภูมิทันที"
+      }
+    ],
+    "legality": [
+      {
+        "id": "lg-factor-first",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-factor-replace"] },
+        "case": "ชาย 22 ปี severe hemophilia A ล้มหัวกระแทก ปวดศีรษะ GCS 15",
+        "question": "ทำอะไรก่อน",
+        "options": [ { "id": "ct-first", "label": "CT brain ก่อน แล้วค่อยให้ FVIII ถ้ามีเลือดออก" }, { "id": "factor-first", "label": "ให้ FVIII (เป้าเกือบ 100%) ทันที แล้วส่ง CT" } ],
+        "answer": "factor-first",
+        "ruleIds": ["r-factor-replace"],
+        "why": "Hemophilia + head trauma → factor ก่อนตรวจภาพเสมอ"
+      },
+      {
+        "id": "lg-itp-observe",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-platelet-low"] },
+        "case": "หญิง 35 ปี ITP ใหม่ platelet 48,000 ไม่มีเลือดออก",
+        "question": "เริ่ม prednisolone ไหม",
+        "options": [ { "id": "treat", "label": "เริ่ม" }, { "id": "observe", "label": "ติดตามโดยยังไม่รักษา" } ],
+        "answer": "observe",
+        "ruleIds": ["r-platelet-low"],
+        "why": "ASH 2019: ผู้ใหญ่รักษาเมื่อ platelet < 30 × 10⁹/L หรือมีเลือดออก"
+      },
+      {
+        "id": "lg-inr8",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-reversal"] },
+        "case": "AF กิน warfarin INR 8.2 ไม่มีเลือดออก",
+        "question": "ให้ vitamin K ไหม",
+        "options": [ { "id": "vitk", "label": "ให้ vitamin K กิน" }, { "id": "hold", "label": "งด warfarin 1–2 dose ไม่ต้องให้ vit K" }, { "id": "pcc", "label": "4F-PCC" } ],
+        "answer": "hold",
+        "ruleIds": ["r-reversal"],
+        "why": "ACCP 2012: INR 4.5–10 ไม่มีเลือดออก ไม่แนะนำ vit K เป็นประจำ · > 10 จึงให้ vit K กิน"
+      },
+      {
+        "id": "lg-hit-low4ts",
+        "targetSeconds": 50,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-platelet-low"], "errata": ["e-hit-no-warfarin"] },
+        "case": "Septic shock ได้ enoxaparin ป้องกัน DVT วันที่ 2 platelet ลดจาก 180,000 เป็น 110,000 ไม่มีลิ่มเลือด 4Ts = 2",
+        "question": "หยุด heparin และส่ง anti-PF4 ไหม",
+        "options": [ { "id": "stop", "label": "หยุดและส่งตรวจ" }, { "id": "continue", "label": "ไม่ต้อง ให้ต่อและหาสาเหตุอื่น" } ],
+        "answer": "continue",
+        "ruleIds": ["r-platelet-low"],
+        "why": "4Ts ต่ำ → HIT ไม่น่าเป็น ไม่ต้องตรวจ (ASH 2018) · platelet ลดจาก sepsis"
+      },
+      {
+        "id": "lg-paracentesis",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-pattern"], "errata": ["e-cirrhosis-inr"], "trapPairs": ["tp-dic-liver"] },
+        "case": "Cirrhosis Child C INR 2.3 platelet 62,000 จะเจาะ paracentesis เพื่อวินิจฉัย SBP",
+        "question": "ให้ FFP ก่อนเจาะไหม",
+        "options": [ { "id": "ffp", "label": "ให้ FFP ให้ INR < 1.5 ก่อน" }, { "id": "no-ffp", "label": "เจาะได้เลยไม่ต้องให้ FFP" } ],
+        "answer": "no-ffp",
+        "ruleIds": ["r-pattern"],
+        "why": "AASLD: INR ไม่สะท้อนความเสี่ยงเลือดออก ไม่แก้ด้วย FFP ก่อน paracentesis"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-vwd",
+        "targetSeconds": 75,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-pattern"], "errata": ["e-vwd-normal-aptt"] },
+        "stem": "A 24-year-old woman has heavy menstrual bleeding since menarche, frequent nosebleeds, and prolonged bleeding after tooth extraction. Her mother has similar symptoms. Platelet count, PT and aPTT are normal. What is the most appropriate next test?",
+        "options": [
+          { "key": "A", "text": "Factor IX level", "why": "Hemophilia B causes deep tissue bleeding in males and prolongs aPTT" },
+          { "key": "B", "text": "VWF antigen, VWF activity and factor VIII" },
+          { "key": "C", "text": "Bone marrow biopsy", "why": "Platelet count is normal" },
+          { "key": "D", "text": "Mixing study", "why": "Coagulation times are normal; no prolonged test to mix" },
+          { "key": "E", "text": "Reassure; normal aPTT excludes a bleeding disorder", "why": "Type 1 vWD often has a normal aPTT" }
+        ],
+        "answer": "B",
+        "tell": "Mucocutaneous bleeding + ประวัติแม่ + coag ปกติ = vWD",
+        "explanation": "vWD เป็นโรคเลือดออกง่ายแต่กำเนิดที่พบบ่อยที่สุด · aPTT ปกติไม่ตัด vWD → ส่ง vWF:Ag, activity, FVIII"
+      },
+      {
+        "id": "mcq-hit",
+        "targetSeconds": 80,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-platelet-low"], "errata": ["e-hit-no-warfarin"] },
+        "stem": "A 66-year-old man on unfractionated heparin after hip surgery has a platelet count fall from 240,000 to 85,000/µL on day 7 and a new left femoral DVT. There is no other cause. What is the most appropriate management?",
+        "options": [
+          { "key": "A", "text": "Switch to enoxaparin", "why": "LMWH cross-reacts with HIT antibodies" },
+          { "key": "B", "text": "Stop heparin and start warfarin", "why": "Warfarin alone in acute HIT can cause venous limb gangrene" },
+          { "key": "C", "text": "Stop heparin and start argatroban (or fondaparinux/DOAC), then test anti-PF4" },
+          { "key": "D", "text": "Transfuse platelets", "why": "Not routine in HIT; may fuel thrombosis" },
+          { "key": "E", "text": "Continue heparin and wait for the antibody result", "why": "High 4Ts score needs heparin stopped now" }
+        ],
+        "answer": "C",
+        "tell": "Platelet ลด > 50% วันที่ 7 + DVT ใหม่ = 4Ts สูง",
+        "explanation": "ASH 2018: 4Ts ปานกลาง/สูง → หยุด heparin ทุกชนิด เริ่ม non-heparin anticoagulant แล้วส่ง anti-PF4 · warfarin หลัง platelet ฟื้น"
+      },
+      {
+        "id": "mcq-dabigatran",
+        "targetSeconds": 70,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-reversal"] },
+        "stem": "A 79-year-old woman taking dabigatran for atrial fibrillation presents with massive melena and BP 82/50 mmHg. Which agent best reverses her anticoagulant?",
+        "options": [
+          { "key": "A", "text": "Vitamin K", "why": "Dabigatran is not a vitamin K antagonist" },
+          { "key": "B", "text": "Protamine", "why": "Reverses heparin, not direct thrombin inhibitors" },
+          { "key": "C", "text": "Idarucizumab" },
+          { "key": "D", "text": "Andexanet alfa", "why": "Reverses factor Xa inhibitors" },
+          { "key": "E", "text": "Fresh frozen plasma", "why": "Does not reliably reverse dabigatran" }
+        ],
+        "answer": "C",
+        "tell": "Dabigatran = direct thrombin inhibitor → idarucizumab",
+        "explanation": "ACC 2020: dabigatran → idarucizumab · anti-Xa → andexanet หรือ 4F-PCC · warfarin → 4F-PCC + vit K"
+      },
+      {
+        "id": "mcq-apl-dic",
+        "targetSeconds": 85,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-dic"], "errata": ["e-apl-dic"] },
+        "stem": "A 38-year-old man has gum bleeding and ecchymoses. WBC 2,100/µL, platelets 18,000/µL, fibrinogen 80 mg/dL, D-dimer markedly raised. The smear shows abnormal promyelocytes with multiple Auer rods. Genetic testing has been sent. What is the most appropriate next step?",
+        "options": [
+          { "key": "A", "text": "Wait for PML-RARA confirmation before any specific therapy", "why": "Early death from bleeding happens while waiting" },
+          { "key": "B", "text": "Start all-trans retinoic acid now and give cryoprecipitate and platelets" },
+          { "key": "C", "text": "Start heparin for DIC", "why": "Bleeding-dominant DIC; heparin is not standard in APL" },
+          { "key": "D", "text": "Leukapheresis", "why": "Avoid in APL; worsens coagulopathy" },
+          { "key": "E", "text": "Give tranexamic acid alone", "why": "Not recommended routinely and does not treat the disease" }
+        ],
+        "answer": "B",
+        "tell": "Promyelocyte + Auer rod เป็นกำ + DIC = APL",
+        "explanation": "ELN 2019: ให้ ATRA ทันทีที่สงสัย · ประคอง platelet > 30–50 × 10⁹/L และ fibrinogen > 100–150 mg/dL ด้วย platelet/cryo"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-pt-only", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-pattern"] }, "prompt": "PT ยาวอย่างเดียว aPTT ปกติ", "answer": "FVII deficiency หรือ warfarin/vit K deficiency ระยะแรก" },
+      { "id": "sr-tt-long", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-pattern"] }, "prompt": "TT ยาวมาก แต่ reptilase time ปกติ", "answer": "Heparin (ปนเปื้อนสาย/ได้ยา)" },
+      { "id": "sr-cryo", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-factor-replace"] }, "prompt": "Cryoprecipitate มีอะไร", "answer": "Fibrinogen, FVIII, vWF, FXIII (ไม่มี FIX)", "sourceId": "msd-hemophilia" },
+      { "id": "sr-protamine", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-reversal"] }, "prompt": "Reverse unfractionated heparin", "answer": "Protamine (ราว 1 mg ต่อ heparin 100 units ที่ให้ในช่วง 2–3 ชม.)", "sourceId": "accp-vka-2012" },
+      { "id": "sr-bethesda", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-mixing"] }, "prompt": "Bethesda assay ใช้วัดอะไร", "answer": "Titer ของ factor inhibitor (เช่น FVIII inhibitor)", "sourceId": "aha-tiede-2020" },
+      { "id": "sr-2b", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-factor-replace"], "errata": ["e-ddavp-2b"] }, "prompt": "vWD ชนิดใดที่ DDAVP อาจทำให้ platelet ต่ำลง", "answer": "Type 2B", "sourceId": "msd-vwd" }
+    ]
+  }
+}

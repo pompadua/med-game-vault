@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "id": "heme-thalassemia-transfusion",
+    "title": "Thalassemia (adult) & transfusion medicine: Hb typing, TDT/NTDT, iron chelation, transfusion reactions",
+    "subject": "heme",
+    "rotation": "med",
+    "tags": ["thalassemia", "transfusion", "anemia", "classification", "nle"],
+    "status": "draft",
+    "schemaVersion": 3,
+    "createdAt": "2026-12-26",
+    "verifiedAt": null,
+    "sources": [
+      { "id": "merck-thalassemias", "title": "Gerber GF. Thalassemias. Merck Manual Professional Version (full review Apr 2026)", "url": "https://www.merckmanuals.com/en-ca/professional/hematology-and-oncology/anemias-caused-by-hemolysis/thalassemias", "type": "textbook", "accessedAt": "2026-11-13" },
+      { "id": "seasia-hb-2011", "title": "Fucharoen S, Winichagoon P. Haemoglobinopathies in southeast Asia. Indian J Med Res 2011;134(4):498-506", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3237250/", "type": "review", "accessedAt": "2026-11-13" },
+      { "id": "hbe-thal-2012", "title": "Fucharoen S, Weatherall DJ. The hemoglobin E thalassemias. Cold Spring Harb Perspect Med 2012;2(8):a011734", "url": "https://doi.org/10.1101/cshperspect.a011734", "type": "review", "accessedAt": "2026-11-13" },
+      { "id": "hbe-hplc-2012", "title": "Moiz B et al. Hemoglobin E syndromes in Pakistani population (HPLC phenotypes). BMC Blood Disord 2012;12:3", "url": "https://doi.org/10.1186/1471-2326-12-3", "type": "article", "accessedAt": "2026-11-13" },
+      { "id": "of-dcip-2004", "title": "Fucharoen G et al. A simplified screening strategy for thalassaemia and haemoglobin E in rural communities in south-east Asia (OF + DCIP). Bull World Health Organ 2004;82(5):364-72", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2622836/", "type": "article", "accessedAt": "2026-11-13" },
+      { "id": "hcs-nejm-2011", "title": "Lal A et al. Heterogeneity of hemoglobin H disease in childhood. N Engl J Med 2011;364(8):710-8", "url": "https://doi.org/10.1056/NEJMoa1010174", "type": "article", "accessedAt": "2026-11-13" },
+      { "id": "tif-tdt-2021", "title": "Thalassaemia International Federation. 2021 TIF Guidelines for the Management of Transfusion-dependent Thalassemia (summary). HemaSphere 2022;6(8):e732", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9345633/", "type": "guideline", "accessedAt": "2026-11-13" },
+      { "id": "aabb-rbc-2023", "title": "Carson JL et al. Red Blood Cell Transfusion: 2023 AABB International Guidelines. JAMA 2023;330(19):1892-1902", "url": "https://doi.org/10.1001/jama.2023.12914", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "aabb-plt-2025", "title": "Metcalf RA et al. Platelet Transfusion: 2025 AABB and ICTMG International Clinical Practice Guidelines. JAMA 2025;334(7):606-617", "url": "https://doi.org/10.1001/jama.2025.7529", "type": "guideline", "accessedAt": "2026-12-26" },
+      { "id": "delaney-txrx-2016", "title": "Delaney M et al. Transfusion reactions: prevention, diagnosis, and treatment. Lancet 2016;388(10061):2825-2836", "url": "https://pubmed.ncbi.nlm.nih.gov/27083327/", "type": "review", "accessedAt": "2026-12-26" },
+      { "id": "crash2-2010", "title": "CRASH-2 trial collaborators (Shakur H et al). Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage. Lancet 2010;376(9734):23-32", "url": "https://pubmed.ncbi.nlm.nih.gov/20554319/", "type": "article", "accessedAt": "2026-12-26" }
+    ]
+  },
+  "rulebook": {
+    "board": "Thalassemia = สร้าง globin chain ไม่สมดุล · α มี 4 ยีน (chr 16) β มี 2 ยีน (chr 11) · อ่าน Hb typing เป็นรูปแบบแถบ (A2A, EA, EE, EF, A2F, A2AH, A2ABartH) แล้วโยงไป genotype · ผู้ใหญ่แบ่งตามการให้เลือดเป็น TDT vs NTDT → ปัญหาที่ฆ่าผู้ป่วยคือเหล็กเกิน (หัวใจ) · ฝั่ง transfusion: ให้เท่าที่จำเป็น และจับ reaction ให้ได้ใน 15 นาทีแรก",
+    "pieces": [
+      { "id": "screen", "name": "OF + DCIP (คัดกรอง)", "role": "OF ผิด = สงสัย thal/α-thal 1/β-trait · DCIP บวก = HbE" },
+      { "id": "hb-typing", "name": "Hb typing (HPLC/CE)", "role": "รูปแบบ Hb + % (A2, E, F, H, Bart's)" },
+      { "id": "dna", "name": "PCR α-thal 1 (SEA) / β mutation", "role": "ยืนยัน α-thal 1 trait ที่ Hb typing ปกติ" },
+      { "id": "ferritin-mri", "name": "Ferritin, LIC (MRI R2/T2*), cardiac T2*", "role": "วัดเหล็กเกิน ตัดสินเริ่ม/ปรับ chelation" },
+      { "id": "components", "name": "PRC / platelet / FFP / cryoprecipitate", "role": "เลือกส่วนประกอบเลือดตามสิ่งที่ขาด" },
+      { "id": "reaction-check", "name": "หยุดเลือด + clerical check + DAT/culture/CXR", "role": "แยกชนิด transfusion reaction" }
+    ],
+    "coreRules": [
+      {
+        "id": "r-genes",
+        "rule": "α-thal: เสีย 1 ยีน = silent (α-thal 2 trait), 2 ยีนฝั่งเดียว (--/αα) = α-thal 1 trait, 3 ยีน = HbH disease, 4 ยีน = Hb Bart's hydrops (ตายในครรภ์) · β: 1 ยีน = β-trait (HbA2 สูง), 2 ยีน = β-thal major/intermedia · HbE เป็น β-variant ที่สร้างน้อย: β/E = β-thal/HbE disease",
+        "generates": [
+          "--/αα × --/αα → ลูก 25% Bart's hydrops",
+          "β-trait × HbE trait → ลูก 25% β-thal/HbE",
+          "--/-α → HbH disease"
+        ],
+        "sourceIds": ["seasia-hb-2011", "merck-thalassemias"]
+      },
+      {
+        "id": "r-typing",
+        "rule": "อ่าน Hb typing: A2A ปกติหรือ α-thal 1 trait (ต้อง PCR) · A2A + HbA2 สูง = β-trait · EA = HbE trait · EE = homozygous E (ไม่ค่อยซีด) · EF = β0/E · EFA = β+/E · A2F (F สูงมาก) = β-thal major · A2A(Bart's)H / มี HbH = HbH disease · HbE ออกตำแหน่งเดียวกับ A2 → แถบ 'A2' ที่สูงเกิน ~10% คือ E",
+        "generates": [
+          "MCV 66 Hb typing A2A ปกติ → ส่ง PCR α-thal 1",
+          "EF → β0-thal/HbE",
+          "A2 แถบสูง 28% → จริง ๆ คือ HbE trait"
+        ],
+        "sourceIds": ["hbe-thal-2012", "hbe-hplc-2012"]
+      },
+      {
+        "id": "r-screen-couple",
+        "rule": "คัดกรองคู่สมรส/หญิงตั้งครรภ์: OF (หรือ MCV/MCH) + DCIP → ผลบวกส่ง Hb typing ± DNA · คู่เสี่ยงลูกโรครุนแรง 3 คู่: α-thal 1 × α-thal 1 (Bart's), β-trait × β-trait (β-major), β-trait × HbE (β/E) → โอกาส 25% ทุกครรภ์ → เสนอ prenatal diagnosis",
+        "generates": [
+          "สามี HbE trait ภรรยา β-trait → คู่เสี่ยง",
+          "สามีภรรยาเป็น HbE trait ทั้งคู่ → ลูก EE ไม่รุนแรง ไม่ใช่คู่เสี่ยง",
+          "OF บวก DCIP ลบ → สงสัย α-thal 1/β-trait ส่ง typing + PCR"
+        ],
+        "sourceIds": ["of-dcip-2004", "seasia-hb-2011"]
+      },
+      {
+        "id": "r-tdt",
+        "rule": "TDT (ต้องให้เลือดสม่ำเสมอ) ตั้งเป้า pre-transfusion Hb ประมาณ 9.5–10.5 g/dL เพื่อกด extramedullary hematopoiesis · ทุกถุงที่ให้คือเหล็กเพิ่ม → ติดตาม ferritin/LIC/cardiac T2* และเริ่ม chelation ตามเกณฑ์ · NTDT ให้เลือดเป็นครั้งคราวแต่ยังเหล็กเกินได้จากการดูดซึมเพิ่ม",
+        "generates": [
+          "TDT Hb ก่อนให้ 8 กระดูกหน้าโหนก ม้ามโต → ให้เลือดไม่พอ",
+          "ได้เลือดมา 15 ครั้ง ferritin 1,800 → เริ่ม chelation",
+          "NTDT ไม่เคยให้เลือดแต่ LIC สูง → ยังต้อง chelate"
+        ],
+        "sourceIds": ["tif-tdt-2021"]
+      },
+      {
+        "id": "r-restrict",
+        "rule": "ให้ส่วนประกอบเลือดตามสิ่งที่ขาดและเกณฑ์ restrictive: PRC Hb < 7 ในผู้ป่วยในที่ stable · platelet ป้องกันเมื่อ < 10,000/µL ใน hypoproliferative, LP < 20,000, ผ่าตัดใหญ่ < 50,000 · dengue ที่ไม่มีเลือดออกรุนแรงไม่ให้ platelet · FFP สำหรับเลือดออกจากขาดหลายแฟกเตอร์ ไม่ใช่เพื่อแก้ตัวเลข INR · cryo สำหรับ fibrinogen ต่ำ",
+        "generates": [
+          "AML ได้ chemo platelet 8,000 ไม่มีเลือดออก → ให้ platelet",
+          "Dengue platelet 15,000 ไม่มีเลือดออก → ไม่ให้",
+          "INR 1.8 ไม่มีเลือดออก ไม่ทำหัตถการ → ไม่ให้ FFP"
+        ],
+        "sourceIds": ["aabb-rbc-2023", "aabb-plt-2025"]
+      },
+      {
+        "id": "r-reaction",
+        "rule": "สงสัย transfusion reaction ทุกชนิด: หยุดเลือดทันที เปิดเส้นด้วย NSS ตรวจ vital signs ตรวจป้ายถุง/ตัวผู้ป่วย (clerical check) ส่งถุงและเลือดผู้ป่วยไปธนาคารเลือด แล้วแยกตาม timing และอาการ: ไข้ (FNHTR vs AHTR vs bacterial), หอบ (TACO vs TRALI vs anaphylaxis), ผื่น (allergic), หลังหลายวัน (DHTR)",
+        "generates": [
+          "ไข้ หนาวสั่น ปวดเอว ปัสสาวะแดงใน 15 นาที → AHTR (ABO) หยุดทันที",
+          "ลมพิษอย่างเดียว vital ปกติ → mild allergic ให้ antihistamine แล้วให้ต่อได้",
+          "หอบ BP สูง JVP โป่ง หลังให้เร็ว → TACO"
+        ],
+        "sourceIds": ["delaney-txrx-2016"]
+      }
+    ],
+    "winConditions": [
+      "อ่าน Hb typing แล้วบอก genotype ได้ รวมถึงกับดัก HbE ออกที่ตำแหน่ง A2",
+      "บอกคู่เสี่ยง 3 คู่และโอกาส 25%",
+      "เริ่ม/เลือก chelator ถูกตัวและติดตามพิษได้",
+      "แยก TACO vs TRALI และ reaction อื่นได้จาก timing + อาการ"
+    ],
+    "loseConditions": [
+      "ส่ง Hb typing หลังเพิ่งให้เลือดแล้วอ่านผลเป็นของผู้ป่วย",
+      "ให้ furosemide ใน TRALI ที่ BP ตก",
+      "ให้ deferiprone ต่อทั้งที่ผู้ป่วยมีไข้โดยไม่ตรวจ CBC",
+      "บอกคู่ HbE trait × HbE trait ว่าเป็นคู่เสี่ยงโรครุนแรง"
+    ],
+    "errata": [
+      { "id": "e-recent-transfusion", "text": "เพิ่งให้เลือดภายในราว 3 เดือน Hb typing ปนของผู้บริจาค (EF กลายเป็น EFA) → รอหรือส่ง DNA แทน", "breaksRule": "r-typing", "sourceIds": ["hbe-thal-2012"] },
+      { "id": "e-alpha1-normal-typing", "text": "α-thal 1 trait มี Hb typing เป็น A2A ปกติ — microcytosis ที่ ferritin ปกติและ typing ปกติต้องส่ง PCR (SEA deletion)", "breaksRule": "r-typing", "sourceIds": ["seasia-hb-2011"] },
+      { "id": "e-iron-masks-a2", "text": "ขาดเหล็กร่วมทำให้ HbA2 ต่ำลงจน β-trait ดูเป็น A2A ปกติ — เติมเหล็กก่อนแล้วตรวจซ้ำ", "breaksRule": "r-typing", "sourceIds": ["merck-thalassemias"] },
+      { "id": "e-hbh-crisis-slow", "text": "HbH หรือ thal ที่ซีดเรื้อรังมาก ห้ามให้เลือดเร็วหรือหลายถุงต่อเนื่อง — เสี่ยง volume overload/ความดันสูง ชัก เลือดออกในสมองหลังให้เลือดซ้ำ ให้ช้า ทีละน้อย", "breaksRule": "r-tdt", "ruleOfThumb": true, "sourceIds": ["hcs-nejm-2011"] },
+      { "id": "e-allergic-restart", "text": "Mild allergic (ลมพิษอย่างเดียว vital ปกติ) เป็น reaction เดียวที่ให้ยาแก้แพ้แล้วให้ถุงเดิมต่อได้ — อย่างอื่นห้ามให้ถุงเดิมต่อ", "breaksRule": "r-reaction", "sourceIds": ["delaney-txrx-2016"] }
+    ]
+  },
+  "cards": [
+    {
+      "id": "alpha1-trait",
+      "name": "α-thalassemia 1 trait (--SEA/αα)",
+      "who": "คนไทยพบบ่อย ไม่ซีดหรือซีดน้อย MCV ต่ำ",
+      "trigger": { "ruleId": "r-genes", "text": "Microcytosis + ferritin ปกติ + Hb typing A2A ปกติ" },
+      "signature": "MCV/MCH ต่ำ · OF ผิด DCIP ลบ · Hb typing ปกติ · ยืนยันด้วย PCR SEA deletion",
+      "lookAlikes": ["beta-trait", "hbh"],
+      "tells": [
+        { "vs": "beta-trait", "feature": "α-thal 1: HbA2 ปกติ ต้อง PCR · β-trait: HbA2 สูง" },
+        { "vs": "hbh", "feature": "α-thal 1 trait ไม่ซีดไม่มี HbH · HbH disease ซีด ม้ามโต มี HbH/Bart's และ inclusion body" }
+      ],
+      "counter": "ไม่ต้องรักษา · ตรวจคู่สมรส ถ้าคู่เป็น α-thal 1 ด้วย → เสี่ยง Bart's hydrops 25% ให้คำปรึกษา prenatal diagnosis",
+      "danger": "พลาดคู่เสี่ยง Bart's hydrops (ทารกบวมน้ำตาย แม่เสี่ยง preeclampsia)",
+      "memorize": [
+        { "id": "a1-bart-risk", "prompt": "α-thal 1 trait × α-thal 1 trait ลูกมีโอกาสเป็นอะไร", "fact": "25% Hb Bart's hydrops fetalis · 50% α-thal 1 trait · 25% ปกติ (ทุกครรภ์)", "sourceId": "seasia-hb-2011" }
+      ],
+      "sourceIds": ["seasia-hb-2011"]
+    },
+    {
+      "id": "beta-trait",
+      "name": "β-thalassemia trait",
+      "who": "ไม่ซีดหรือซีดน้อย microcytosis",
+      "trigger": { "ruleId": "r-typing", "text": "A2A + HbA2 สูง" },
+      "signature": "MCV ต่ำ RBC count สูง · HbA2 > 3.5% · ferritin ปกติ",
+      "lookAlikes": ["alpha1-trait", "hbe-trait"],
+      "tells": [
+        { "vs": "alpha1-trait", "feature": "β-trait HbA2 สูง · α-thal 1 HbA2 ปกติ" },
+        { "vs": "hbe-trait", "feature": "β-trait: แถบ A2 ไม่เกิน ~8% DCIP ลบ · HbE trait: แถบ 'A2/E' 25–30% DCIP บวก" }
+      ],
+      "counter": "ไม่ต้องรักษา ไม่ให้เหล็กถ้า ferritin ปกติ · ตรวจคู่สมรส (β × β หรือ β × E = คู่เสี่ยง)",
+      "danger": "ขาดเหล็กร่วมกด HbA2 จนพลาดวินิจฉัย",
+      "memorize": [
+        { "id": "beta-trait-a2", "prompt": "HbA2 ปกติและใน β-trait", "fact": "ปกติ ~2.5–3.5% · β-trait > 3.5% (มัก 4–8%)", "sourceId": "merck-thalassemias" }
+      ],
+      "sourceIds": ["merck-thalassemias"]
+    },
+    {
+      "id": "hbe-trait",
+      "name": "HbE trait / homozygous HbE",
+      "who": "พบมากในภาคอีสาน",
+      "trigger": { "ruleId": "r-typing", "text": "Hb typing EA หรือ EE + DCIP บวก" },
+      "signature": "EA: E ราว 25–30% ไม่ซีด · EE: E > 85% MCV ต่ำ target cell ไม่ค่อยซีด · DCIP บวก",
+      "lookAlikes": ["beta-trait", "beta-e"],
+      "tells": [
+        { "vs": "beta-trait", "feature": "HbE: DCIP บวก แถบ E สูง · β-trait: DCIP ลบ A2 สูงไม่มาก" },
+        { "vs": "beta-e", "feature": "EE: มี E ล้วนแทบไม่มี F ไม่ซีด · β0/E: EF (F สูง) ซีด ม้ามโต" }
+      ],
+      "counter": "ไม่ต้องรักษา · คู่ E × E ไม่ใช่คู่เสี่ยงโรครุนแรง · คู่ E × β-trait = คู่เสี่ยง",
+      "danger": "เข้าใจผิดว่า EE คือ β-thal/E แล้วให้เลือดโดยไม่จำเป็น",
+      "memorize": [
+        { "id": "hbe-percent", "prompt": "% HbE ใน EA, EE และ EA ร่วม α-thal", "fact": "EA ราว 25–30% · EA ร่วม α-thal ต่ำลง (ราวไม่ถึง 20%) · EE > 85%", "sourceId": "hbe-hplc-2012" }
+      ],
+      "sourceIds": ["hbe-hplc-2012", "hbe-thal-2012"]
+    },
+    {
+      "id": "beta-e",
+      "name": "β-thalassemia/HbE disease",
+      "who": "β-thal ที่พบมากที่สุดในไทย อาการตั้งแต่ NTDT ถึง TDT",
+      "trigger": { "ruleId": "r-genes", "text": "Hb typing EF (β0/E) หรือ EFA (β+/E) + ซีด ม้ามโต" },
+      "signature": "ซีดปานกลางถึงมาก หน้า thalassemic facies ม้ามตับโต ดีซ่าน นิ่วถุงน้ำดี · ความรุนแรงแปรผันมาก",
+      "lookAlikes": ["hbe-trait", "beta-major"],
+      "tells": [
+        { "vs": "hbe-trait", "feature": "β/E: มี HbF เด่น ซีด · EE/EA: ไม่มี F เด่น ไม่ซีด" },
+        { "vs": "beta-major", "feature": "β/E: มีแถบ E · β-major: ไม่มี E, A2F (F สูงมาก)" }
+      ],
+      "counter": "จัดเป็น TDT หรือ NTDT ตามความต้องการเลือด · folic acid · ติดตามเหล็กเกิน · splenectomy เมื่อเลือดที่ต้องให้ต่อปีสูงมาก",
+      "danger": "เหล็กเกินที่หัวใจ, infection หลังตัดม้าม, thrombosis",
+      "memorize": [
+        { "id": "beta-e-patterns", "prompt": "β0/E กับ β+/E Hb typing ต่างกันอย่างไร", "fact": "β0/E = EF (ไม่มี HbA) · β+/E = EFA (มี HbA บ้าง)", "sourceId": "hbe-thal-2012" }
+      ],
+      "sourceIds": ["hbe-thal-2012"]
+    },
+    {
+      "id": "beta-major",
+      "name": "Homozygous β-thalassemia (β-major)",
+      "who": "ซีดมากตั้งแต่ขวบปีแรก ต้องให้เลือดตลอดชีวิต (TDT)",
+      "trigger": { "ruleId": "r-tdt", "text": "Hb typing A2F โดย HbF สูงมาก ไม่มี E" },
+      "signature": "ซีดรุนแรง ม้ามตับโตมาก กระดูกหน้าเปลี่ยน · smear target cell nucleated RBC มาก",
+      "lookAlikes": ["beta-e"],
+      "tells": [
+        { "vs": "beta-e", "feature": "β-major: ไม่มีแถบ E · β/E: มีแถบ E" }
+      ],
+      "counter": "Regular transfusion ตามเป้า TIF + chelation · HSCT เป็นทางหายขาด · luspatercept ลดความต้องการเลือดใน TDT ผู้ใหญ่",
+      "danger": "Iron cardiomyopathy เป็นสาเหตุตายหลัก",
+      "memorize": [
+        { "id": "tdt-target", "prompt": "TIF 2021: pre-transfusion Hb เป้าหมายใน TDT", "fact": "9.5–10.5 g/dL (มีโรคหัวใจตั้งเป้าสูงขึ้น 11–12)", "sourceId": "tif-tdt-2021" },
+        { "id": "tdt-chelation-start", "prompt": "เมื่อไรเริ่ม chelation ใน TDT", "fact": "Ferritin > 1,000 ng/mL หรือหลังได้เลือดราว 10–20 ครั้ง (หรือ LIC สูง)", "sourceId": "tif-tdt-2021" },
+        { "id": "cardiac-t2star", "prompt": "Cardiac T2* แปลผลอย่างไร", "fact": "> 20 ms ไม่มีเหล็กสะสมที่หัวใจ · 10–20 ms ปานกลาง · < 10 ms รุนแรง (เสี่ยงหัวใจวาย) — ยิ่งต่ำยิ่งแย่", "sourceId": "tif-tdt-2021" }
+      ],
+      "sourceIds": ["tif-tdt-2021"]
+    },
+    {
+      "id": "hbh",
+      "name": "HbH disease (--/-α) และ HbH-Constant Spring",
+      "who": "α-thal ที่มีอาการซึ่งพบมากในไทย ส่วนใหญ่เป็น NTDT",
+      "trigger": { "ruleId": "r-genes", "text": "ซีดปานกลาง ม้ามโต + HbH/Bart's + inclusion body (golf ball)" },
+      "signature": "Hb typing A2A + H (± Bart's) · MCV ต่ำมาก · brilliant cresyl blue เห็น HbH inclusion · ซีดลงเฉียบพลันตอนไข้/ยา oxidant (hemolytic crisis) · HbH-CS รุนแรงกว่า",
+      "lookAlikes": ["alpha1-trait"],
+      "tells": [
+        { "vs": "alpha1-trait", "feature": "HbH: มี HbH และซีด · α-thal 1 trait: ไม่มี HbH ไม่ซีด" }
+      ],
+      "counter": "Folic acid · ช่วงไข้ซีดลงเร็ว (HbH crisis) ให้เลือดช้า ๆ ทีละน้อย หาและรักษาการติดเชื้อ · เลี่ยงยา oxidant",
+      "danger": "HbH crisis ตอนติดเชื้อ · ให้เลือดเร็ว/หลายถุงติดกันในคนซีดเรื้อรัง",
+      "memorize": [
+        { "id": "hbh-cs-severe", "prompt": "HbH-Constant Spring ต่างจาก deletional HbH อย่างไร", "fact": "รุนแรงกว่า: ซีดมากกว่า ม้ามโตกว่า ต้องให้เลือดบ่อยกว่า", "sourceId": "hcs-nejm-2011" }
+      ],
+      "sourceIds": ["hcs-nejm-2011", "seasia-hb-2011"]
+    },
+    {
+      "id": "deferoxamine",
+      "name": "Deferoxamine (DFO)",
+      "who": "Iron chelator แบบฉีด ใช้นานที่สุด เลือกเมื่อหัวใจวายจากเหล็กร่วม DFP",
+      "trigger": { "ruleId": "r-tdt", "text": "ต้อง chelate และกินยาไม่ได้ หรือ cardiac iron รุนแรง (IV ต่อเนื่อง)" },
+      "signature": "SC infusion 8–12 ชม. 5–7 วัน/สัปดาห์ หรือ IV 24 ชม. ในหัวใจวาย · พิษ: หูตึง ตาเสื่อม การเจริญเติบโต, ติดเชื้อ Yersinia",
+      "lookAlikes": ["deferiprone", "deferasirox"],
+      "tells": [
+        { "vs": "deferiprone", "feature": "DFO: ฉีด พิษหู/ตา · DFP: กิน พิษ agranulocytosis" },
+        { "vs": "deferasirox", "feature": "DFO: ฉีด · DFX: กินวันละครั้ง พิษไต/ตับ" }
+      ],
+      "counter": "ตรวจการได้ยินและตาเป็นระยะ · ไข้ ปวดท้อง ท้องเสีย → หยุดยาคิดถึง Yersinia",
+      "danger": "Yersinia sepsis",
+      "memorize": [
+        { "id": "dfo-toxicity", "prompt": "พิษสำคัญของ deferoxamine", "fact": "Ototoxicity, retinal toxicity, growth retardation, Yersinia infection", "sourceId": "tif-tdt-2021" }
+      ],
+      "sourceIds": ["tif-tdt-2021"]
+    },
+    {
+      "id": "deferiprone",
+      "name": "Deferiprone (DFP)",
+      "who": "Chelator ชนิดกิน วันละ 3 ครั้ง เด่นเรื่องดึงเหล็กออกจากหัวใจ",
+      "trigger": { "ruleId": "r-tdt", "text": "Cardiac iron สูง หรือใช้ร่วม DFO" },
+      "signature": "กิน TID · พิษ agranulocytosis/neutropenia, ปวดข้อ, คลื่นไส้, ALT สูง",
+      "lookAlikes": ["deferoxamine", "deferasirox"],
+      "tells": [
+        { "vs": "deferoxamine", "feature": "DFP กินได้ ต้องเฝ้า ANC · DFO ฉีด" },
+        { "vs": "deferasirox", "feature": "DFP: agranulocytosis · DFX: ไต/ตับ" }
+      ],
+      "counter": "CBC/ANC ทุกสัปดาห์ · มีไข้ → หยุดยาทันทีแล้วตรวจ CBC",
+      "danger": "Agranulocytosis + ไข้ = sepsis",
+      "memorize": [
+        { "id": "dfp-monitor", "prompt": "การเฝ้าระวังขณะใช้ deferiprone", "fact": "นับ ANC ทุกสัปดาห์ · ไข้หรือเจ็บคอ → หยุดยาและตรวจ CBC ทันที", "sourceId": "tif-tdt-2021" }
+      ],
+      "sourceIds": ["tif-tdt-2021"]
+    },
+    {
+      "id": "deferasirox",
+      "name": "Deferasirox (DFX)",
+      "who": "Chelator ชนิดกินวันละครั้ง",
+      "trigger": { "ruleId": "r-tdt", "text": "Chelation ระยะยาวในผู้ที่ไตและตับปกติ" },
+      "signature": "กินวันละครั้ง (dispersible หรือ film-coated) · พิษ Cr สูง proteinuria ALT สูง GI bleed ผื่น",
+      "lookAlikes": ["deferiprone", "deferoxamine"],
+      "tells": [
+        { "vs": "deferiprone", "feature": "DFX: ตรวจ Cr/LFT · DFP: ตรวจ ANC" },
+        { "vs": "deferoxamine", "feature": "DFX: กิน · DFO: ฉีด" }
+      ],
+      "counter": "ตรวจ Cr, urine protein, LFT ก่อนเริ่มและทุกเดือน · ลดขนาด/หยุดเมื่อไตหรือตับแย่",
+      "danger": "AKI, hepatic failure, GI bleed",
+      "memorize": [
+        { "id": "dfx-monitor", "prompt": "การเฝ้าระวังขณะใช้ deferasirox", "fact": "Creatinine, urine protein และ LFT สม่ำเสมอ (ช่วงแรกถี่, ต่อมาทุกเดือน)", "sourceId": "tif-tdt-2021" }
+      ],
+      "sourceIds": ["tif-tdt-2021"]
+    },
+    {
+      "id": "ahtr",
+      "name": "Acute hemolytic transfusion reaction",
+      "who": "ให้เลือดผิดหมู่ ABO (มักเป็นความผิดพลาดในการระบุตัว)",
+      "trigger": { "ruleId": "r-reaction", "text": "ไข้ หนาวสั่น ปวดหลัง/เอว ปัสสาวะแดง BP ตก ภายในไม่กี่นาทีแรก" },
+      "signature": "เกิดเร็ว (ปริมาณน้อยก็เกิด) · hemoglobinuria · DIC, AKI · DAT บวก ตรวจซ้ำหมู่เลือดพบไม่ตรง",
+      "lookAlikes": ["fnhtr", "bacterial-contam"],
+      "tells": [
+        { "vs": "fnhtr", "feature": "AHTR: BP ตก ปัสสาวะแดง DAT บวก · FNHTR: ไข้/หนาวสั่นอย่างเดียว vital อื่นปกติ" },
+        { "vs": "bacterial-contam", "feature": "AHTR: clerical error DAT บวก · bacterial: ไข้สูงช็อก มักจาก platelet culture ถุงขึ้นเชื้อ" }
+      ],
+      "counter": "หยุดทันที · NSS ให้ปัสสาวะออกดี · ตรวจ clerical และส่งถุง · รักษา DIC/shock · แจ้งธนาคารเลือด (อาจมีผู้ป่วยอีกคนได้ถุงสลับ)",
+      "danger": "DIC, AKI, ตาย",
+      "memorize": [
+        { "id": "ahtr-cause", "prompt": "สาเหตุหลักของ AHTR", "fact": "ABO incompatibility จากความผิดพลาดในการระบุตัวผู้ป่วย/ตัวอย่างเลือด", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "fnhtr",
+      "name": "Febrile non-hemolytic transfusion reaction",
+      "who": "พบบ่อยที่สุด โดยเฉพาะผู้ที่ได้เลือดบ่อย",
+      "trigger": { "ruleId": "r-reaction", "text": "ไข้/หนาวสั่นระหว่างให้เลือด vital อื่นปกติ" },
+      "signature": "Cytokine ในถุงหรือ antibody ต่อ WBC ผู้บริจาค · leukoreduction ลดการเกิด · วินิจฉัยโดยตัด AHTR และ bacterial ออก",
+      "lookAlikes": ["ahtr", "bacterial-contam"],
+      "tells": [
+        { "vs": "ahtr", "feature": "FNHTR: ไม่มี hemolysis DAT ลบ" },
+        { "vs": "bacterial-contam", "feature": "FNHTR: ไข้ไม่สูงมาก ไม่ช็อก · bacterial: ไข้สูง ช็อก" }
+      ],
+      "counter": "หยุดเลือด ตัด AHTR/bacterial · ให้ paracetamol · ครั้งต่อไปใช้ leukoreduced component",
+      "danger": "เหมาว่าเป็น FNHTR แล้วพลาด AHTR หรือ sepsis",
+      "memorize": [
+        { "id": "fnhtr-prevent", "prompt": "ป้องกัน FNHTR ซ้ำอย่างไร", "fact": "ใช้ leukoreduced blood component", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "bacterial-contam",
+      "name": "Bacterial contamination (septic transfusion reaction)",
+      "who": "พบบ่อยกับ platelet เพราะเก็บที่อุณหภูมิห้อง",
+      "trigger": { "ruleId": "r-reaction", "text": "ไข้สูง หนาวสั่น BP ตก ระหว่างหรือหลังให้ไม่นาน" },
+      "signature": "Septic shock เฉียบพลัน · gram stain/culture จากถุงและผู้ป่วยพบเชื้อเดียวกัน",
+      "lookAlikes": ["ahtr", "fnhtr"],
+      "tells": [
+        { "vs": "ahtr", "feature": "Bacterial: DAT ลบ clerical ถูก culture ขึ้น" },
+        { "vs": "fnhtr", "feature": "Bacterial: ช็อก ไข้สูง" }
+      ],
+      "counter": "หยุดเลือด · hemoculture ผู้ป่วย + culture ถุง · broad-spectrum antibiotic · ประคับประคอง shock",
+      "danger": "Septic shock",
+      "memorize": [
+        { "id": "bact-platelet", "prompt": "ส่วนประกอบเลือดใดเสี่ยงปนเปื้อนแบคทีเรียมากที่สุด เพราะอะไร", "fact": "Platelet — เก็บที่อุณหภูมิห้อง (20–24 °C)", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "taco",
+      "name": "Transfusion-associated circulatory overload (TACO)",
+      "who": "ผู้สูงอายุ โรคหัวใจ ไตวาย ซีดเรื้อรัง ได้เลือดเร็ว/มาก",
+      "trigger": { "ruleId": "r-reaction", "text": "หอบ + BP สูง + JVP โป่ง ระหว่าง/หลังให้เลือด" },
+      "signature": "Hydrostatic pulmonary edema · BP สูง JVP สูง BNP สูง · ตอบสนองต่อ diuretic",
+      "lookAlikes": ["trali"],
+      "tells": [
+        { "vs": "trali", "feature": "TACO: BP สูง JVP สูง ไม่มีไข้ ตอบ furosemide · TRALI: BP ต่ำ ไข้ได้ JVP ปกติ ไม่ตอบ diuretic" }
+      ],
+      "counter": "หยุดเลือด นั่ง O2 · furosemide · ครั้งต่อไปให้ช้าลง ทีละ unit",
+      "danger": "Respiratory failure",
+      "memorize": [
+        { "id": "taco-signs", "prompt": "ลักษณะที่ชี้ TACO", "fact": "BP สูง, JVP/CVP สูง, BNP สูง, ดีขึ้นเมื่อให้ diuretic", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "trali",
+      "name": "Transfusion-related acute lung injury (TRALI)",
+      "who": "ได้ plasma-rich component (FFP, platelet) จากผู้บริจาคที่มี anti-HLA/HNA (เช่น หญิงที่เคยตั้งครรภ์หลายครั้ง)",
+      "trigger": { "ruleId": "r-reaction", "text": "หอบ hypoxemia ภายใน 6 ชม. + BP ต่ำ + JVP ปกติ" },
+      "signature": "Non-cardiogenic pulmonary edema ภายใน 6 ชั่วโมง · ไข้ได้ BP ต่ำ · CXR bilateral infiltrate · หัวใจปกติ",
+      "lookAlikes": ["taco"],
+      "tells": [
+        { "vs": "taco", "feature": "TRALI: BP ต่ำ JVP ปกติ ห้าม diuretic · TACO: BP สูง JVP สูง" }
+      ],
+      "counter": "หยุดเลือด · O2/ventilation แบบ lung protective · ไม่ให้ diuretic · แจ้งธนาคารเลือดเพื่อคัดผู้บริจาคออก",
+      "danger": "ให้ furosemide ทั้งที่ BP ต่ำ",
+      "memorize": [
+        { "id": "trali-window", "prompt": "TRALI เกิดภายในกี่ชั่วโมงหลังให้เลือด", "fact": "ภายใน 6 ชั่วโมง", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "anaphylaxis-tx",
+      "name": "Anaphylactic / allergic transfusion reaction",
+      "who": "Mild allergic พบบ่อย · anaphylaxis พบน้อย (เช่น IgA deficiency ที่มี anti-IgA)",
+      "trigger": { "ruleId": "r-reaction", "text": "ลมพิษ ± หอบ wheeze BP ตก ไม่นานหลังเริ่มให้" },
+      "signature": "Mild: ลมพิษ คัน vital ปกติ · anaphylaxis: angioedema bronchospasm hypotension ไม่มีไข้",
+      "lookAlikes": ["trali"],
+      "tells": [
+        { "vs": "trali", "feature": "Anaphylaxis: ลมพิษ wheeze ไม่มีไข้ ตอบ adrenaline · TRALI: ไม่มีลมพิษ infiltrate ทั้งปอด" }
+      ],
+      "counter": "Mild: หยุดชั่วคราว antihistamine แล้วให้ต่อช้า ๆ ได้ · anaphylaxis: หยุด adrenaline IM · ครั้งต่อไปใช้ washed component/IgA-deficient product",
+      "danger": "Airway compromise",
+      "memorize": [
+        { "id": "anaph-iga", "prompt": "Anaphylactic transfusion reaction สัมพันธ์กับภาวะใด และป้องกันอย่างไร", "fact": "IgA deficiency ที่มี anti-IgA (เป็นส่วนน้อยของกรณี) · ใช้ washed RBC/platelet หรือผลิตภัณฑ์จากผู้บริจาค IgA-deficient", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    },
+    {
+      "id": "dhtr",
+      "name": "Delayed hemolytic transfusion reaction / TA-GVHD",
+      "who": "ผู้ที่เคยได้เลือดหรือตั้งครรภ์ (มี alloantibody เดิม) · TA-GVHD ในผู้ที่ภูมิต่ำหรือได้เลือดจากญาติ",
+      "trigger": { "ruleId": "r-reaction", "text": "Hb ตกลง ดีซ่าน 3–14 วันหลังให้เลือด" },
+      "signature": "DHTR: anamnestic alloantibody (เช่น Kidd) DAT บวก antibody screen ใหม่บวก · TA-GVHD: ไข้ ผื่น ท้องเสีย ตับอักเสบ pancytopenia 1–2 สัปดาห์หลังได้เลือด ตายสูงมาก",
+      "lookAlikes": ["ahtr"],
+      "tells": [
+        { "vs": "ahtr", "feature": "DHTR: หลายวันหลังให้ มักไม่รุนแรง · AHTR: ไม่กี่นาที รุนแรง" }
+      ],
+      "counter": "DHTR: หา antibody ให้เลือดที่ไม่มี antigen นั้นครั้งต่อไป · ป้องกัน TA-GVHD ด้วย irradiated blood ในกลุ่มเสี่ยง",
+      "danger": "TA-GVHD แทบทุกรายตาย — ป้องกันเท่านั้น",
+      "memorize": [
+        { "id": "tagvhd-prevent", "prompt": "ป้องกัน TA-GVHD อย่างไร", "fact": "Irradiated cellular components ในกลุ่มเสี่ยง (ภูมิคุ้มกันต่ำมาก, ได้เลือดจากญาติ, HLA-matched platelet) — leukoreduction อย่างเดียวไม่พอ", "sourceId": "delaney-txrx-2016" }
+      ],
+      "sourceIds": ["delaney-txrx-2016"]
+    }
+  ],
+  "exploits": [
+    { "id": "x-big-a2", "ifSee": "แถบ A2 สูงเกิน ~10% ในผล Hb typing", "think": "นั่นคือ HbE (ออกตำแหน่งเดียวกับ A2) ไม่ใช่ β-trait", "strength": "rule" },
+    { "id": "x-micro-normal-typing", "ifSee": "MCV ต่ำ ferritin ปกติ Hb typing A2A ปกติ", "think": "α-thal 1 trait → PCR SEA", "strength": "heuristic", "exception": "ขาดเหล็กร่วมจนกด HbA2 ของ β-trait" },
+    { "id": "x-couple", "ifSee": "คู่สมรส α1×α1, β×β หรือ β×E", "think": "คู่เสี่ยง 25% ทุกครรภ์ → prenatal diagnosis", "strength": "rule" },
+    { "id": "x-dfp-fever", "ifSee": "ผู้ป่วยกิน deferiprone มีไข้/เจ็บคอ", "think": "หยุดยา ตรวจ CBC ทันที (agranulocytosis)", "strength": "rule" },
+    { "id": "x-dyspnea-bp", "ifSee": "หอบระหว่างให้เลือด", "think": "ดู BP/JVP: สูง = TACO (furosemide) · ต่ำ + JVP ปกติ = TRALI (ห้าม diuretic)", "strength": "heuristic", "exception": "Anaphylaxis: ลมพิษ wheeze BP ต่ำ → adrenaline" },
+    { "id": "x-fever-tx", "ifSee": "ไข้ระหว่างให้เลือด", "think": "หยุดเลือด ตัด AHTR (clerical, DAT, ปัสสาวะแดง) และ bacterial ก่อนสรุปว่า FNHTR", "strength": "rule" },
+    { "id": "x-dengue-plt", "ifSee": "Dengue platelet ต่ำไม่มีเลือดออกรุนแรง", "think": "ไม่ให้ platelet", "strength": "rule" }
+  ],
+  "distractorPatterns": [
+    { "id": "d-ee-risk", "pattern": "คู่สมรส HbE trait ทั้งคู่ถูกเรียกว่าคู่เสี่ยงโรครุนแรง", "kill": "E × E ได้ลูก EE ที่ไม่รุนแรง · คู่เสี่ยงคือ β × E" },
+    { "id": "d-furosemide-trali", "pattern": "Furosemide ในหอบหลังให้ FFP ที่ BP ตก", "kill": "นั่นคือ TRALI — ประคับประคองการหายใจ ไม่ใช่ diuretic" },
+    { "id": "d-ffp-inr", "pattern": "FFP เพื่อแก้ INR ที่ยาวเล็กน้อยก่อนหัตถการเล็กหรือไม่มีเลือดออก", "kill": "FFP ใช้เมื่อมีเลือดออกจากขาดหลายแฟกเตอร์" },
+    { "id": "d-typing-post-tx", "pattern": "ส่ง Hb typing ทันทีหลังให้เลือดแล้วแปลผลตามนั้น", "kill": "รอราว 3 เดือนหรือส่ง DNA" },
+    { "id": "d-restart-bag", "pattern": "ให้ถุงเดิมต่อหลังไข้/หอบดีขึ้น", "kill": "เฉพาะ mild allergic (ลมพิษอย่างเดียว) ที่ให้ต่อได้" }
+  ],
+  "trapPairs": [
+    { "id": "tp-taco-trali", "a": "taco", "b": "trali", "decider": "BP + JVP + diuretic response: สูง/โป่ง/ดีขึ้น = TACO · ต่ำ/ปกติ/ไม่ดีขึ้น = TRALI" },
+    { "id": "tp-ahtr-fnhtr", "a": "ahtr", "b": "fnhtr", "decider": "BP ตก ปัสสาวะแดง DAT บวก clerical ผิด = AHTR · ไข้อย่างเดียว = FNHTR (หลังตัดอย่างอื่น)" },
+    { "id": "tp-a1-beta", "a": "alpha1-trait", "b": "beta-trait", "decider": "HbA2: สูง = β-trait · ปกติ = α-thal 1 (PCR)" },
+    { "id": "tp-ee-betae", "a": "hbe-trait", "b": "beta-e", "decider": "มี HbF เด่น + ซีด = β/E · E ล้วนไม่ซีด = EE" },
+    { "id": "tp-dfp-dfx", "a": "deferiprone", "b": "deferasirox", "decider": "เฝ้า ANC ทุกสัปดาห์ = DFP · เฝ้า Cr/LFT = DFX" }
+  ],
+  "games": {
+    "legality": [
+      {
+        "id": "lg-couple-ee",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-screen-couple"] },
+        "case": "สามี Hb typing EA ภรรยา Hb typing EA ทั้งคู่ไม่ซีด",
+        "question": "เป็นคู่เสี่ยงลูก thalassemia รุนแรงไหม",
+        "options": [ { "id": "risk", "label": "เป็นคู่เสี่ยง" }, { "id": "no-risk", "label": "ไม่ใช่คู่เสี่ยงโรครุนแรง" } ],
+        "answer": "no-risk",
+        "ruleIds": ["r-screen-couple"],
+        "why": "ลูกเป็นได้ EE ซึ่งไม่ค่อยมีอาการ (ยกเว้นทั้งคู่มี α-thal 1 แฝง ซึ่งต้องตรวจเพิ่ม)"
+      },
+      {
+        "id": "lg-plt-chemo",
+        "targetSeconds": 40,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-restrict"] },
+        "case": "AML ระหว่าง induction platelet 8,000/µL ไม่มีเลือดออก ไม่มีไข้",
+        "question": "ให้ platelet ป้องกันไหม",
+        "options": [ { "id": "give", "label": "ให้" }, { "id": "hold", "label": "ไม่ให้" } ],
+        "answer": "give",
+        "ruleIds": ["r-restrict"],
+        "why": "AABB 2025: hypoproliferative ได้ chemo ให้เมื่อ < 10,000/µL"
+      },
+      {
+        "id": "lg-plt-dengue",
+        "targetSeconds": 40,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-restrict"] },
+        "case": "Dengue วันที่ 5 platelet 12,000/µL มีจุดเลือดออกเล็กน้อย ไม่มีเลือดออกรุนแรง",
+        "question": "ให้ platelet ไหม",
+        "options": [ { "id": "give", "label": "ให้" }, { "id": "hold", "label": "ไม่ให้" } ],
+        "answer": "hold",
+        "ruleIds": ["r-restrict"],
+        "why": "AABB 2025: consumptive thrombocytopenia จาก dengue ที่ไม่มี major bleeding ไม่แนะนำให้ platelet"
+      },
+      {
+        "id": "lg-chelation-start",
+        "targetSeconds": 45,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-tdt"] },
+        "case": "β/E TDT ได้เลือดมาแล้ว 14 ครั้ง ferritin 1,650 ng/mL สองครั้ง",
+        "question": "เริ่ม iron chelation ไหม",
+        "options": [ { "id": "start", "label": "เริ่ม" }, { "id": "wait", "label": "รอให้ ferritin > 2,500" } ],
+        "answer": "start",
+        "ruleIds": ["r-tdt"],
+        "why": "TIF 2021: เริ่มเมื่อ ferritin > 1,000 หรือหลังได้เลือดราว 10–20 ครั้ง"
+      },
+      {
+        "id": "lg-typing-recent",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-typing"], "errata": ["e-recent-transfusion"], "trapPairs": ["tp-ee-betae"] },
+        "case": "ผู้ป่วยซีด ม้ามโต ได้เลือดเมื่อ 3 สัปดาห์ก่อน Hb typing ออกเป็น EFA",
+        "question": "สรุปว่าเป็น β+/E ได้ไหม",
+        "options": [ { "id": "yes", "label": "ได้" }, { "id": "no", "label": "ยังไม่ได้ HbA อาจมาจากเลือดที่ให้" } ],
+        "answer": "no",
+        "ruleIds": ["r-typing"],
+        "why": "HbA จากผู้บริจาคทำให้ EF ดูเป็น EFA → ตรวจซ้ำหลังพ้นราว 3 เดือนหรือส่ง DNA"
+      },
+      {
+        "id": "lg-allergic-restart",
+        "targetSeconds": 50,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-reaction"], "errata": ["e-allergic-restart"] },
+        "case": "ระหว่างให้ PRC มีลมพิษที่แขน คัน BP 124/76 HR 88 ไม่หอบ ไม่มีไข้ หลังให้ chlorpheniramine ผื่นยุบ",
+        "question": "ให้ถุงเดิมต่อได้ไหม",
+        "options": [ { "id": "continue", "label": "ให้ต่อช้า ๆ ได้" }, { "id": "discard", "label": "ห้าม ทิ้งถุง" } ],
+        "answer": "continue",
+        "ruleIds": ["r-reaction"],
+        "why": "Mild allergic ที่ vital ปกติเป็น reaction เดียวที่ให้ถุงเดิมต่อได้หลังยาแก้แพ้"
+      }
+    ],
+    "mcq": [
+      {
+        "id": "mcq-hbe-a2",
+        "targetSeconds": 75,
+        "difficulty": 1,
+        "basedOn": { "rules": ["r-typing"] },
+        "stem": "A 26-year-old Thai woman at antenatal screening has Hb 11.8 g/dL, MCV 74 fL, and a positive DCIP test. HPLC reports an 'A2' peak of 27% with the rest HbA. What is the most likely diagnosis?",
+        "options": [
+          { "key": "A", "text": "β-thalassemia trait", "why": "HbA2 in β-trait is usually 4–8%, never near 27%, and DCIP is negative" },
+          { "key": "B", "text": "HbE trait" },
+          { "key": "C", "text": "Homozygous HbE", "why": "EE would show almost all HbE (>85%) with little HbA" },
+          { "key": "D", "text": "HbH disease", "why": "HbH would appear as a fast-moving peak and she would be anemic" },
+          { "key": "E", "text": "Iron deficiency anemia", "why": "Does not raise the A2 window or turn DCIP positive" }
+        ],
+        "answer": "B",
+        "tell": "DCIP บวก + แถบ A2 ~25–30% = HbE trait",
+        "explanation": "HbE ออกที่ตำแหน่งเดียวกับ HbA2 บน HPLC · แถบที่สูงเกิน ~10% คือ E · ต่อไปต้องตรวจสามีหา β-trait"
+      },
+      {
+        "id": "mcq-dfp-fever",
+        "targetSeconds": 75,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-tdt"] },
+        "stem": "A 22-year-old with transfusion-dependent β-thalassemia started an oral iron chelator taken three times daily for cardiac iron loading. Five weeks later he has a sore throat and fever 38.9 °C. What should be done first?",
+        "options": [
+          { "key": "A", "text": "Continue the chelator and give amoxicillin", "why": "Ignores possible drug-induced agranulocytosis" },
+          { "key": "B", "text": "Stop the chelator and check a CBC with differential now" },
+          { "key": "C", "text": "Switch to double dose to clear iron faster", "why": "Makes toxicity worse" },
+          { "key": "D", "text": "Check serum ferritin", "why": "Does not address the emergency" },
+          { "key": "E", "text": "Order an audiogram", "why": "Ototoxicity is a deferoxamine problem" }
+        ],
+        "answer": "B",
+        "tell": "Chelator กิน TID + ไข้ = deferiprone agranulocytosis",
+        "explanation": "Deferiprone ทำให้ agranulocytosis · ไข้ → หยุดยาและตรวจ ANC ทันที ถ้า neutropenia → รักษาแบบ febrile neutropenia"
+      },
+      {
+        "id": "mcq-taco-trali",
+        "targetSeconds": 85,
+        "difficulty": 3,
+        "basedOn": { "rules": ["r-reaction"], "trapPairs": ["tp-taco-trali"] },
+        "stem": "A 58-year-old man receives FFP before a procedure. Two hours later he becomes acutely dyspneic, SpO2 84%, temperature 38.2 °C, BP 86/50 mmHg, JVP not raised. Chest X-ray shows new bilateral infiltrates; echocardiogram shows normal LV function. Which is the most appropriate management?",
+        "options": [
+          { "key": "A", "text": "IV furosemide", "why": "Hypotension with normal filling pressure means this is not volume overload" },
+          { "key": "B", "text": "Stop transfusion, give oxygen and respiratory support, and notify the blood bank" },
+          { "key": "C", "text": "IM adrenaline and restart the same unit", "why": "No urticaria or bronchospasm, and the unit should not be restarted" },
+          { "key": "D", "text": "Start broad-spectrum antibiotics only", "why": "Lung picture and timing fit TRALI; culture if sepsis is suspected but support breathing first" },
+          { "key": "E", "text": "High-dose corticosteroids as the main therapy", "why": "No proven benefit" }
+        ],
+        "answer": "B",
+        "tell": "Plasma-rich product + hypoxemia ใน 6 ชม. + BP ต่ำ + JVP ปกติ = TRALI",
+        "explanation": "TRALI เป็น non-cardiogenic pulmonary edema · ประคับประคองการหายใจ ห้าม diuretic · แจ้งธนาคารเลือดเพื่อตรวจ anti-HLA/HNA ของผู้บริจาค"
+      }
+    ],
+    "speedrun": [
+      { "id": "sr-ef", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-typing"] }, "prompt": "Hb typing EF", "answer": "β0-thalassemia/HbE disease", "sourceId": "hbe-thal-2012" },
+      { "id": "sr-a2f", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-typing"] }, "prompt": "Hb typing A2F (HbF สูงมาก ไม่มี E)", "answer": "Homozygous β-thalassemia (β-major)", "sourceId": "merck-thalassemias" },
+      { "id": "sr-golfball", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-genes"] }, "prompt": "Inclusion body ลูกกอล์ฟ (brilliant cresyl blue)", "answer": "HbH disease", "sourceId": "seasia-hb-2011" },
+      { "id": "sr-dcip", "targetSeconds": 15, "difficulty": 1, "basedOn": { "rules": ["r-screen-couple"] }, "prompt": "DCIP บวกหมายถึงอะไร", "answer": "มี HbE (หรือ unstable Hb)", "sourceId": "of-dcip-2004" },
+      { "id": "sr-t2star", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-tdt"] }, "prompt": "Cardiac T2* 8 ms", "answer": "Cardiac iron รุนแรง → intensify chelation (DFO IV ต่อเนื่อง ± DFP)", "sourceId": "tif-tdt-2021" },
+      { "id": "sr-trali-time", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-reaction"] }, "prompt": "TRALI เกิดภายในกี่ชั่วโมง", "answer": "6 ชั่วโมง", "sourceId": "delaney-txrx-2016" },
+      { "id": "sr-txa", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-restrict"] }, "prompt": "CRASH-2: ขนาด tranexamic acid ใน trauma ที่เลือดออกมาก", "answer": "1 g IV ใน 10 นาที แล้ว 1 g drip ใน 8 ชม. (เริ่มภายใน 8 ชม.หลังบาดเจ็บ ยิ่งเร็วยิ่งดี)", "sourceId": "crash2-2010" },
+      { "id": "sr-tagvhd", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-reaction"], "errata": ["e-allergic-restart"] }, "prompt": "ไข้ ผื่น ท้องเสีย pancytopenia 10 วันหลังได้เลือดจากญาติ", "answer": "TA-GVHD — ป้องกันด้วย irradiated blood", "sourceId": "delaney-txrx-2016" }
+    ]
+  }
+}
