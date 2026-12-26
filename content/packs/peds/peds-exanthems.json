@@ -33,6 +33,275 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "fever-rash-approach",
+        "title": "ไข้ออกผื่น: ป่วยไหม → ชนิดผื่น → timing → clue",
+        "ruleIds": [
+          "sick-first",
+          "fever-rash-timing",
+          "one-line-clue",
+          "mucosa-drug-decider",
+          "vesicle-mouth-pattern",
+          "ring-duration"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "เด็กไข้ + ผื่น",
+            "tone": "start"
+          },
+          {
+            "id": "sick",
+            "label": "ดูป่วย / petechiae ลามเร็ว?",
+            "tone": "decision"
+          },
+          {
+            "id": "men",
+            "label": "Meningococcemia จนกว่าพิสูจน์ → H/C + IV ATB ทันที",
+            "tone": "danger",
+            "cardId": "meningococcemia"
+          },
+          {
+            "id": "type",
+            "label": "ชนิดผื่น?",
+            "tone": "decision"
+          },
+          {
+            "id": "mp",
+            "label": "MP rash",
+            "tone": "step"
+          },
+          {
+            "id": "hot",
+            "label": "ผื่นตอนไข้สูง: measles / scarlet / Kawasaki",
+            "tone": "step",
+            "cardId": "measles"
+          },
+          {
+            "id": "cool",
+            "label": "ผื่นหลังไข้ลง = roseola",
+            "tone": "step",
+            "cardId": "roseola"
+          },
+          {
+            "id": "low",
+            "label": "ไข้ต่ำ/ไม่มี: rubella / parvo / drug",
+            "tone": "step",
+            "cardId": "rubella"
+          },
+          {
+            "id": "bul",
+            "label": "ผิวพอง/ลอก: mucosa ≥ 2 + ยาใหม่?",
+            "tone": "decision"
+          },
+          {
+            "id": "sjs",
+            "label": "SJS/TEN",
+            "tone": "danger",
+            "cardId": "sjs-ten"
+          },
+          {
+            "id": "ssss",
+            "label": "SSSS (mucosa ปกติ ไม่มียา)",
+            "tone": "step",
+            "cardId": "ssss"
+          },
+          {
+            "id": "ves",
+            "label": "Vesicle / แผลในปาก → ดู pattern",
+            "tone": "step",
+            "cardId": "varicella"
+          },
+          {
+            "id": "ring",
+            "label": "วงแหวน → แต่ละวงอยู่นานแค่ไหน",
+            "tone": "step",
+            "cardId": "erythema-multiforme"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "sick"
+          },
+          {
+            "from": "sick",
+            "to": "men",
+            "label": "ใช่"
+          },
+          {
+            "from": "sick",
+            "to": "type",
+            "label": "ไม่"
+          },
+          {
+            "from": "type",
+            "to": "mp"
+          },
+          {
+            "from": "type",
+            "to": "bul"
+          },
+          {
+            "from": "type",
+            "to": "ves"
+          },
+          {
+            "from": "type",
+            "to": "ring"
+          },
+          {
+            "from": "mp",
+            "to": "hot"
+          },
+          {
+            "from": "mp",
+            "to": "cool"
+          },
+          {
+            "from": "mp",
+            "to": "low"
+          },
+          {
+            "from": "bul",
+            "to": "sjs",
+            "label": "ใช่"
+          },
+          {
+            "from": "bul",
+            "to": "ssss",
+            "label": "ไม่"
+          }
+        ]
+      },
+      {
+        "id": "rash-mechanism",
+        "title": "กลไกผื่น → เพาะเชื้อจากไหน",
+        "ruleIds": [
+          "rash-mechanism",
+          "vesicle-mouth-pattern",
+          "ring-duration"
+        ],
+        "direction": "right",
+        "nodes": [
+          {
+            "id": "s",
+            "label": "กลไกผื่น",
+            "tone": "start"
+          },
+          {
+            "id": "loc",
+            "label": "Local replication: virus ในตุ่ม ติดต่อได้",
+            "tone": "step",
+            "cardId": "varicella"
+          },
+          {
+            "id": "tox",
+            "label": "Circulating exotoxin: เพาะจากผื่นไม่ขึ้น → เพาะต้นตอ",
+            "tone": "step",
+            "cardId": "ssss"
+          },
+          {
+            "id": "imm",
+            "label": "Immunologic: ยา, EBV + ampicillin",
+            "tone": "step",
+            "cardId": "infectious-mono"
+          },
+          {
+            "id": "dic",
+            "label": "DIC/endothelial: purpura",
+            "tone": "danger",
+            "cardId": "meningococcemia"
+          },
+          {
+            "id": "ves",
+            "label": "ตุ่มน้ำ pattern?",
+            "tone": "decision"
+          },
+          {
+            "id": "var",
+            "label": "หลายระยะ เริ่มลำตัว = varicella",
+            "tone": "ok"
+          },
+          {
+            "id": "sp",
+            "label": "ระยะเดียวกัน หน้า/แขนขา = smallpox",
+            "tone": "note",
+            "cardId": "smallpox"
+          },
+          {
+            "id": "zos",
+            "label": "ตาม dermatome = zoster",
+            "tone": "ok",
+            "cardId": "herpes-zoster"
+          },
+          {
+            "id": "rg",
+            "label": "วงแหวนแต่ละวง?",
+            "tone": "decision"
+          },
+          {
+            "id": "urt",
+            "label": "< 24 ชม. ย้ายที่ = urticaria",
+            "tone": "ok",
+            "cardId": "urticaria"
+          },
+          {
+            "id": "em",
+            "label": "อยู่กับที่หลายวัน = EM / FDE",
+            "tone": "ok",
+            "cardId": "fixed-drug-eruption"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "loc"
+          },
+          {
+            "from": "s",
+            "to": "tox"
+          },
+          {
+            "from": "s",
+            "to": "imm"
+          },
+          {
+            "from": "s",
+            "to": "dic"
+          },
+          {
+            "from": "loc",
+            "to": "ves"
+          },
+          {
+            "from": "ves",
+            "to": "var"
+          },
+          {
+            "from": "ves",
+            "to": "sp"
+          },
+          {
+            "from": "ves",
+            "to": "zos"
+          },
+          {
+            "from": "imm",
+            "to": "rg"
+          },
+          {
+            "from": "rg",
+            "to": "urt"
+          },
+          {
+            "from": "rg",
+            "to": "em"
+          }
+        ]
+      }
+    ],
     "board": "เด็กมีไข้ + ผื่น: ดูป่วยไหม → หน้าตาผื่น (MP / vesicle / ผิวลอก / petechiae / วงแหวน) → ผื่นสัมพันธ์กับไข้ยังไง → clue ข้างเคียง (enanthem, LN, ม้าม, ข้อ, อายุ, วัคซีน, ยาใหม่) → ตอบโรค → สั่ง Mx",
     "pieces": [
       { "id": "p-sick", "name": "ดูป่วย / perfusion", "role": "ตัวตัดสินแรกสุด: เด็กซึม perfusion แย่ + ผื่นกดไม่จาง = sepsis ก่อน viral exanthem" },
@@ -711,6 +980,123 @@
     "guessWho": [
       {
         "id": "gw-mp-rash",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "ผื่นขึ้นตอนไข้ยังสูงอยู่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "มี 3C (cough, coryza, conjunctivitis) + Koplik ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-measles",
+              "label": "Measles",
+              "tone": "ok",
+              "cardId": "measles"
+            },
+            {
+              "id": "q3",
+              "label": "เจ็บคอนำมาก่อนผื่น 1–2 วันไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-scarlet",
+              "label": "Scarlet fever",
+              "tone": "ok",
+              "cardId": "scarlet-fever"
+            },
+            {
+              "id": "leaf-c-kawasaki",
+              "label": "Kawasaki disease",
+              "tone": "ok",
+              "cardId": "kawasaki"
+            },
+            {
+              "id": "q4",
+              "label": "มี LN หลังหู/ท้ายทอยโตไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-rubella",
+              "label": "Rubella",
+              "tone": "ok",
+              "cardId": "rubella"
+            },
+            {
+              "id": "q5",
+              "label": "มี slapped cheek ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-fifth",
+              "label": "Erythema infectiosum",
+              "tone": "ok",
+              "cardId": "fifth-disease"
+            },
+            {
+              "id": "leaf-c-roseola",
+              "label": "Roseola infantum",
+              "tone": "ok",
+              "cardId": "roseola"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-c-measles",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-scarlet",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-kawasaki",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-rubella",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-c-fifth",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-c-roseola",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "MP rash 6 โรค",
         "targetSeconds": 60,
         "difficulty": 1,
@@ -751,6 +1137,123 @@
       },
       {
         "id": "gw-mouth-throat",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "มี exudate/membrane คลุม tonsil ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ม้ามโต + posterior cervical LN ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-ebv",
+              "label": "Infectious mononucleosis",
+              "tone": "ok",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "q3",
+              "label": "ไม่ได้วัคซีน + ลอกแล้วเลือดออก + bull neck ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-diph",
+              "label": "Diphtheria",
+              "tone": "ok",
+              "cardId": "diphtheria"
+            },
+            {
+              "id": "leaf-c-strep",
+              "label": "Strep pharyngitis",
+              "tone": "ok",
+              "cardId": "strep-pharyngitis"
+            },
+            {
+              "id": "q4",
+              "label": "มีตุ่มที่ฝ่ามือฝ่าเท้า/ก้นไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-hfmd",
+              "label": "HFMD",
+              "tone": "ok",
+              "cardId": "hfmd"
+            },
+            {
+              "id": "q5",
+              "label": "เหงือกบวมแดงเลือดออก + แผลด้านหน้าของปากไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-c-hsv",
+              "label": "Herpetic gingivostomatitis",
+              "tone": "ok",
+              "cardId": "hsv-stomatitis"
+            },
+            {
+              "id": "leaf-c-herpangina",
+              "label": "Herpangina",
+              "tone": "ok",
+              "cardId": "herpangina"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-c-ebv",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-diph",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-c-strep",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-c-hfmd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-c-hsv",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-c-herpangina",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "แผลในปาก / exudate ที่ tonsil",
         "targetSeconds": 75,
         "difficulty": 3,
@@ -792,6 +1295,59 @@
     "deduction": [
       {
         "id": "d-roseola",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ทารก 10 เดือน ไข้สูง 3 วัน แล้วมีผื่น · เล่นดี",
+              "tone": "start"
+            },
+            {
+              "id": "tl",
+              "label": "ผื่นขึ้นตอนไหน?",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "ไข้ลงแล้วผื่นขึ้น = roseola (HHV-6)",
+              "tone": "ok",
+              "cardId": "roseola"
+            },
+            {
+              "id": "c3",
+              "label": "ไม่มี 3C → ตัด measles",
+              "tone": "step"
+            },
+            {
+              "id": "tx",
+              "label": "Supportive + สอนเรื่อง febrile seizure",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tl"
+            },
+            {
+              "from": "tl",
+              "to": "dx",
+              "label": "หลังไข้ลง"
+            },
+            {
+              "from": "s",
+              "to": "c3"
+            },
+            {
+              "from": "c3",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "title": "ไข้ลงแล้วผื่นขึ้น",
         "targetSeconds": 90,
         "difficulty": 1,
@@ -825,6 +1381,56 @@
       },
       {
         "id": "d-meningococcemia",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ + ผื่น + ซึม · BP 80/40 CRT 4 วิ",
+              "tone": "start"
+            },
+            {
+              "id": "bl",
+              "label": "กดผื่นไม่จาง?",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "Petechiae/purpura ลามเร็ว = meningococcemia / septic shock",
+              "tone": "danger",
+              "cardId": "meningococcemia"
+            },
+            {
+              "id": "tx",
+              "label": "H/C → IV ATB + fluid ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "ns1",
+              "label": "รอ NS1 / dengue = กับดัก",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "bl"
+            },
+            {
+              "from": "bl",
+              "to": "dx",
+              "label": "ไม่จาง"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "ns1",
+              "label": "ห้ามรอ"
+            }
+          ]
+        },
         "title": "Petechiae ในเด็กที่ดูป่วย",
         "targetSeconds": 60,
         "difficulty": 2,
@@ -856,6 +1462,63 @@
       },
       {
         "id": "d-ebv-amox",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "วัยรุ่น ไข้ เจ็บคอ 5 วัน · amoxicillin → ผื่นทั่วตัว",
+              "tone": "start"
+            },
+            {
+              "id": "ln",
+              "label": "Posterior LN โตทั่ว + ม้ามโต",
+              "tone": "step"
+            },
+            {
+              "id": "vac",
+              "label": "วัคซีนครบ → ตัด diphtheria",
+              "tone": "step"
+            },
+            {
+              "id": "cbc",
+              "label": "Atypical lymphocyte 18%",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Infectious mono + aminopenicillin rash",
+              "tone": "ok",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "tx",
+              "label": "หยุด amoxicillin · งด contact sport · ไม่บันทึกแพ้ penicillin",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ln"
+            },
+            {
+              "from": "ln",
+              "to": "vac"
+            },
+            {
+              "from": "vac",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "title": "เจ็บคอแล้วผื่นขึ้นหลัง amoxicillin",
         "targetSeconds": 120,
         "difficulty": 3,
@@ -889,6 +1552,64 @@
       },
       {
         "id": "d-ssss",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ทารก 3 สัปดาห์ ผิวแดง ตุ่มพองบาง ร้องเมื่อถูกอุ้ม",
+              "tone": "start"
+            },
+            {
+              "id": "mu",
+              "label": "Mucosa + ประวัติยา?",
+              "tone": "decision"
+            },
+            {
+              "id": "src",
+              "label": "สะดือแดงมีหนอง = ต้นตอ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Mucosa ปกติ + ไม่มียา = SSSS",
+              "tone": "ok",
+              "cardId": "ssss"
+            },
+            {
+              "id": "tx",
+              "label": "Admit · culture ต้นตอ · cloxacillin IV + fluid",
+              "tone": "ok"
+            },
+            {
+              "id": "nik",
+              "label": "Nikolsky บวกทั้งคู่ · bulla เพาะไม่ขึ้น",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "mu"
+            },
+            {
+              "from": "mu",
+              "to": "dx",
+              "label": "ปกติ"
+            },
+            {
+              "from": "dx",
+              "to": "src"
+            },
+            {
+              "from": "src",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "nik"
+            }
+          ]
+        },
         "title": "ทารกผิวลอกทั้งตัว",
         "targetSeconds": 120,
         "difficulty": 3,
@@ -923,6 +1644,47 @@
     "legality": [
       {
         "id": "l-kd-complete",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ไข้ 6 วัน · ตาแดง · ปากแดงแตก · LN คอ · มือเท้าบวม · ไม่มีผื่น",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ไข้ ≥ 5 วัน + ≥ 4/5?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Complete KD → IVIG + aspirin ทันที",
+              "tone": "ok",
+              "cardId": "kawasaki"
+            },
+            {
+              "id": "echo",
+              "label": "รอ echo ก่อนให้ IVIG: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่ (4/5)"
+            },
+            {
+              "from": "ans",
+              "to": "echo",
+              "label": "ไม่ต้องรอ"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["one-line-clue"] },
@@ -940,6 +1702,64 @@
       },
       {
         "id": "l-sjs-5",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Carbamazepine 2 สัปดาห์ · mucosa 3 ที่ · dusky macule · BSA 5%",
+              "tone": "start"
+            },
+            {
+              "id": "mu",
+              "label": "Mucosa ≥ 2 + ยาเสี่ยง?",
+              "tone": "decision"
+            },
+            {
+              "id": "bsa",
+              "label": "BSA?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "< 10% = SJS",
+              "tone": "ok",
+              "cardId": "sjs-ten"
+            },
+            {
+              "id": "ov",
+              "label": "10–30% = overlap",
+              "tone": "step"
+            },
+            {
+              "id": "ten",
+              "label": "> 30% = TEN",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "mu"
+            },
+            {
+              "from": "mu",
+              "to": "bsa",
+              "label": "ใช่"
+            },
+            {
+              "from": "bsa",
+              "to": "ans"
+            },
+            {
+              "from": "bsa",
+              "to": "ov"
+            },
+            {
+              "from": "bsa",
+              "to": "ten"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["mucosa-drug-decider"] },
@@ -957,6 +1777,54 @@
       },
       {
         "id": "l-sjs-20",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Co-trimoxazole 10 วัน · แผลปาก ตา genitalia · BSA 20%",
+              "tone": "start"
+            },
+            {
+              "id": "bsa",
+              "label": "BSA?",
+              "tone": "decision"
+            },
+            {
+              "id": "sjs",
+              "label": "< 10% = SJS",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "10–30% = SJS–TEN overlap",
+              "tone": "ok",
+              "cardId": "sjs-ten"
+            },
+            {
+              "id": "ten",
+              "label": "> 30% = TEN",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "bsa"
+            },
+            {
+              "from": "bsa",
+              "to": "sjs"
+            },
+            {
+              "from": "bsa",
+              "to": "ans"
+            },
+            {
+              "from": "bsa",
+              "to": "ten"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["mucosa-drug-decider"] },
@@ -974,6 +1842,63 @@
       },
       {
         "id": "l-vita-8mo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Measles admit · อายุ 8 เดือน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ?",
+              "tone": "decision"
+            },
+            {
+              "id": "lt6",
+              "label": "< 6 เดือน: 50,000 IU",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "6–11 เดือน: 100,000 IU × 2 วัน",
+              "tone": "ok",
+              "cardId": "measles"
+            },
+            {
+              "id": "ge12",
+              "label": "≥ 12 เดือน: 200,000 IU",
+              "tone": "step"
+            },
+            {
+              "id": "one",
+              "label": "ครั้งเดียวไม่ลด mortality",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "lt6"
+            },
+            {
+              "from": "q",
+              "to": "ans"
+            },
+            {
+              "from": "q",
+              "to": "ge12"
+            },
+            {
+              "from": "ans",
+              "to": "one"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["one-line-clue"] },
@@ -991,6 +1916,57 @@
       },
       {
         "id": "l-varicella-13",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "อายุ 13 ปี แข็งแรง · ผื่นอีสุกอีใส 12 ชม.",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "กลุ่มเสี่ยง (> 12 ปี)?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Acyclovir PO 20 mg/kg QID × 5 วัน",
+              "tone": "ok",
+              "cardId": "varicella"
+            },
+            {
+              "id": "iv",
+              "label": "Immunocompromised/newborn/severe → IV",
+              "tone": "step"
+            },
+            {
+              "id": "asp",
+              "label": "Aspirin: Reye",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "iv",
+              "label": "รุนแรง"
+            },
+            {
+              "from": "case",
+              "to": "asp",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["vesicle-mouth-pattern"], "errata": ["e-varicella-over12"] },
@@ -1008,6 +1984,47 @@
       },
       {
         "id": "l-hfmd-red-flag",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HFMD · ไข้ 3 วัน · สะดุ้งผวาตอนหลับ · อาเจียน 3 ครั้ง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Red flag EV71?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Admit เฝ้าระวัง brainstem encephalitis",
+              "tone": "ok",
+              "cardId": "hfmd"
+            },
+            {
+              "id": "home",
+              "label": "ไม่มี red flag → ดูแลที่บ้าน",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "มี"
+            },
+            {
+              "from": "q",
+              "to": "home",
+              "label": "ไม่มี"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["vesicle-mouth-pattern"], "errata": ["e-hfmd-red-flag"] },
@@ -1025,6 +2042,56 @@
       },
       {
         "id": "l-ssss-not-ten",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ผิวลอก 40% BSA · Nikolsky บวก · mucosa ปกติ · ไม่มียา",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Mucosa + ยา ก่อน BSA",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "SSSS — เกณฑ์ BSA ใช้กับ SJS/TEN เท่านั้น",
+              "tone": "ok",
+              "cardId": "ssss"
+            },
+            {
+              "id": "ten",
+              "label": "TEN เพราะ BSA > 30%: ผิด",
+              "tone": "danger"
+            },
+            {
+              "id": "nik",
+              "label": "Nikolsky บวกได้ทั้งคู่",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ปกติ + ไม่มียา"
+            },
+            {
+              "from": "q",
+              "to": "ten",
+              "label": "กับดัก"
+            },
+            {
+              "from": "case",
+              "to": "nik"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["mucosa-drug-decider"], "errata": ["e-nikolsky-both"], "trapPairs": ["tp-ssss-sjs"] },
@@ -1044,6 +2111,47 @@
     "mcq": [
       {
         "id": "m-measles-name",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไม่ได้วัคซีน · ไข้สูง 4 วัน + 3C",
+              "tone": "start"
+            },
+            {
+              "id": "kop",
+              "label": "Koplik spot + ผื่น confluent ตอนไข้สูง",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Rubeola (measles)",
+              "tone": "ok",
+              "cardId": "measles"
+            },
+            {
+              "id": "rub",
+              "label": "Rubella: ไข้ต่ำ LN หลังหู ผื่น discrete",
+              "tone": "danger",
+              "cardId": "rubella"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "kop"
+            },
+            {
+              "from": "kop",
+              "to": "ans"
+            },
+            {
+              "from": "kop",
+              "to": "rub",
+              "label": "ชื่อคล้าย"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["one-line-clue"] },
@@ -1061,6 +2169,37 @@
       },
       {
         "id": "m-roseola-seizure",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ 40 °C 3 วัน → ไข้ลงแล้วผื่น",
+              "tone": "start",
+              "cardId": "roseola"
+            },
+            {
+              "id": "ans",
+              "label": "Complication: febrile seizure",
+              "tone": "ok"
+            },
+            {
+              "id": "aom",
+              "label": "AOM = measles · aneurysm = Kawasaki · ม้ามแตก = EBV",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "aom",
+              "label": "ตัวหลอก"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["fever-rash-timing"] },
@@ -1078,6 +2217,46 @@
       },
       {
         "id": "m-parvo-thal",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "β-thal/HbE · slapped cheek สัปดาห์ก่อน",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "Hb 4 · retic 0.2%",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Parvovirus B19 → transient aplastic crisis",
+              "tone": "ok",
+              "cardId": "fifth-disease"
+            },
+            {
+              "id": "ebv",
+              "label": "EBV hemolysis: retic จะสูง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "ans"
+            },
+            {
+              "from": "lab",
+              "to": "ebv",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["one-line-clue"] },
@@ -1095,6 +2274,47 @@
       },
       {
         "id": "m-rubella-pregnancy",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ตั้งครรภ์ 8 สัปดาห์ · ลูกคนโตมีผื่น",
+              "tone": "start"
+            },
+            {
+              "id": "cl",
+              "label": "ไข้ต่ำ + ผื่นชมพูลามใน 1 วัน + LN หลังหู = rubella",
+              "tone": "step",
+              "cardId": "rubella"
+            },
+            {
+              "id": "ans",
+              "label": "CRS: SNHL + cataract (+ PDA)",
+              "tone": "ok"
+            },
+            {
+              "id": "hyd",
+              "label": "Hydrops = parvovirus",
+              "tone": "danger",
+              "cardId": "fifth-disease"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cl"
+            },
+            {
+              "from": "cl",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "hyd",
+              "label": "ตัวหลอก"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["one-line-clue"], "trapPairs": ["tp-rubella-parvo"] },
@@ -1112,6 +2332,46 @@
       },
       {
         "id": "m-gas-arf",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เจ็บคอ + ผื่น sandpaper + strawberry tongue",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Scarlet fever (GAS)",
+              "tone": "step",
+              "cardId": "scarlet-fever"
+            },
+            {
+              "id": "ans",
+              "label": "ATB ใน 9 วัน ป้องกัน ARF",
+              "tone": "ok"
+            },
+            {
+              "id": "psgn",
+              "label": "PSGN: ป้องกันไม่ได้",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "psgn",
+              "label": "ไม่ได้"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["one-line-clue"] },
@@ -1129,6 +2389,46 @@
       },
       {
         "id": "m-kd-vaccine",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หลัง IVIG 2 g/kg + aspirin",
+              "tone": "start",
+              "cardId": "kawasaki"
+            },
+            {
+              "id": "ans",
+              "label": "เลื่อน MMR ราว 11 เดือนหลัง IVIG",
+              "tone": "ok"
+            },
+            {
+              "id": "flu",
+              "label": "ระหว่าง aspirin: ให้ influenza vaccine",
+              "tone": "ok"
+            },
+            {
+              "id": "asp",
+              "label": "หยุด aspirin แล้วให้ MMR: ผิดเหตุ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans",
+              "label": "live vaccine"
+            },
+            {
+              "from": "s",
+              "to": "flu"
+            },
+            {
+              "from": "ans",
+              "to": "asp"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["one-line-clue"], "trapPairs": ["tp-scarlet-kawasaki"] },
@@ -1146,6 +2446,56 @@
       },
       {
         "id": "m-herpangina-hsv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ 39 °C · กินไม่ได้ · ฝ่ามือฝ่าเท้าปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ตำแหน่งแผล?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ด้านหน้า + เหงือกบวมเลือดออก = HSV",
+              "tone": "ok",
+              "cardId": "hsv-stomatitis"
+            },
+            {
+              "id": "hp",
+              "label": "ด้านหลังอย่างเดียว = herpangina",
+              "tone": "step",
+              "cardId": "herpangina"
+            },
+            {
+              "id": "hf",
+              "label": "ทั่วปาก + มือเท้าก้น = HFMD",
+              "tone": "step",
+              "cardId": "hfmd"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans"
+            },
+            {
+              "from": "q",
+              "to": "hp"
+            },
+            {
+              "from": "q",
+              "to": "hf"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["vesicle-mouth-pattern"], "trapPairs": ["tp-herpangina-hsv"] },
@@ -1163,6 +2513,47 @@
       },
       {
         "id": "m-ebv-diphtheria-th",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "วัคซีน EPI ครบ · tonsil โต white-gray patch",
+              "tone": "start"
+            },
+            {
+              "id": "cl",
+              "label": "ม้ามโต + posterior LN",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Infectious mononucleosis",
+              "tone": "ok",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "dip",
+              "label": "Diphtheria: ต้องไม่ได้วัคซีน + bull neck",
+              "tone": "danger",
+              "cardId": "diphtheria"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cl"
+            },
+            {
+              "from": "cl",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "dip",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["one-line-clue"], "errata": ["e-thai-dtp-ebv"], "trapPairs": ["tp-ebv-diphtheria"] },
@@ -1180,6 +2571,48 @@
       },
       {
         "id": "m-ssss-mechanism",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ผื่นจาก circulating exotoxin?",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "SSSS: เชื้ออยู่ต้นตอ bulla เพาะไม่ขึ้น",
+              "tone": "ok",
+              "cardId": "ssss"
+            },
+            {
+              "id": "loc",
+              "label": "Varicella / HSV = local replication",
+              "tone": "step"
+            },
+            {
+              "id": "imm",
+              "label": "EBV + ampicillin = immunologic",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "loc",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "s",
+              "to": "imm",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["rash-mechanism"], "trapPairs": ["tp-ssss-sjs"] },

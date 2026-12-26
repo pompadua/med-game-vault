@@ -209,6 +209,397 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "anemia-sort",
+        "title": "ซีด: retic ก่อน → MCV → DCT",
+        "ruleIds": [
+          "retic-sort",
+          "iron-order",
+          "globin-balance",
+          "hemolysis-triage"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "เด็กซีด",
+            "tone": "start"
+          },
+          {
+            "id": "ret",
+            "label": "Retic?",
+            "tone": "decision"
+          },
+          {
+            "id": "hi",
+            "label": "สูง = hemolysis / เสียเลือด",
+            "tone": "step"
+          },
+          {
+            "id": "dct",
+            "label": "DCT?",
+            "tone": "decision"
+          },
+          {
+            "id": "aiha",
+            "label": "บวก = AIHA",
+            "tone": "danger",
+            "cardId": "aiha"
+          },
+          {
+            "id": "hs",
+            "label": "ลบ + spherocyte + MCHC สูง + FH = HS",
+            "tone": "ok",
+            "cardId": "hs"
+          },
+          {
+            "id": "g6",
+            "label": "ลบ + bite cell + ตัวกระตุ้น = G6PD",
+            "tone": "ok",
+            "cardId": "g6pd"
+          },
+          {
+            "id": "lo",
+            "label": "ต่ำ = ปัญหาการสร้าง",
+            "tone": "step"
+          },
+          {
+            "id": "mcv",
+            "label": "MCV?",
+            "tone": "decision"
+          },
+          {
+            "id": "ida",
+            "label": "Micro + RDW สูง + ferritin ต่ำ = IDA",
+            "tone": "ok",
+            "cardId": "ida"
+          },
+          {
+            "id": "tr",
+            "label": "Micro + RDW ปกติ + RBC สูง = thal trait",
+            "tone": "ok",
+            "cardId": "thal-trait"
+          },
+          {
+            "id": "mf",
+            "label": "ต่ำหลาย series = marrow failure",
+            "tone": "danger",
+            "cardId": "marrow-failure"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "ret"
+          },
+          {
+            "from": "ret",
+            "to": "hi",
+            "label": "สูง"
+          },
+          {
+            "from": "hi",
+            "to": "dct"
+          },
+          {
+            "from": "dct",
+            "to": "aiha"
+          },
+          {
+            "from": "dct",
+            "to": "hs"
+          },
+          {
+            "from": "dct",
+            "to": "g6"
+          },
+          {
+            "from": "ret",
+            "to": "lo",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "lo",
+            "to": "mcv"
+          },
+          {
+            "from": "mcv",
+            "to": "ida"
+          },
+          {
+            "from": "mcv",
+            "to": "tr"
+          },
+          {
+            "from": "lo",
+            "to": "mf"
+          }
+        ]
+      },
+      {
+        "id": "bleed-map",
+        "title": "เลือดออก: pattern → coag map → เติมสิ่งที่ขาด",
+        "ruleIds": [
+          "bleed-pattern",
+          "coag-map",
+          "replace-missing"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "เลือดออกง่าย",
+            "tone": "start"
+          },
+          {
+            "id": "pat",
+            "label": "Pattern?",
+            "tone": "decision"
+          },
+          {
+            "id": "pri",
+            "label": "Primary: petechiae, mucosa",
+            "tone": "step"
+          },
+          {
+            "id": "plt",
+            "label": "Platelet?",
+            "tone": "decision"
+          },
+          {
+            "id": "itp",
+            "label": "ต่ำอย่างเดียว = ITP → แก้ภูมิคุ้มกัน",
+            "tone": "ok",
+            "cardId": "itp"
+          },
+          {
+            "id": "vwd",
+            "label": "ปกติ: vWD / APDE / vascular",
+            "tone": "ok",
+            "cardId": "vwd"
+          },
+          {
+            "id": "sec",
+            "label": "Secondary: hemarthrosis, จ้ำลึก",
+            "tone": "step"
+          },
+          {
+            "id": "co",
+            "label": "APTT / PT / TT?",
+            "tone": "decision"
+          },
+          {
+            "id": "hem",
+            "label": "APTT ยาวอย่างเดียว = hemophilia A/B",
+            "tone": "ok",
+            "cardId": "hemophilia-a"
+          },
+          {
+            "id": "vk",
+            "label": "PT + APTT ยาว TT ปกติ = VKDB",
+            "tone": "ok",
+            "cardId": "vkdb-late"
+          },
+          {
+            "id": "dic",
+            "label": "ทุกตัวยาว + platelet ต่ำ = DIC",
+            "tone": "danger",
+            "cardId": "dic"
+          },
+          {
+            "id": "f13",
+            "label": "ปกติหมด + secondary → factor XIII",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "pat"
+          },
+          {
+            "from": "pat",
+            "to": "pri"
+          },
+          {
+            "from": "pat",
+            "to": "sec"
+          },
+          {
+            "from": "pri",
+            "to": "plt"
+          },
+          {
+            "from": "plt",
+            "to": "itp"
+          },
+          {
+            "from": "plt",
+            "to": "vwd"
+          },
+          {
+            "from": "sec",
+            "to": "co"
+          },
+          {
+            "from": "co",
+            "to": "hem"
+          },
+          {
+            "from": "co",
+            "to": "vk"
+          },
+          {
+            "from": "co",
+            "to": "dic"
+          },
+          {
+            "from": "co",
+            "to": "f13"
+          }
+        ]
+      },
+      {
+        "id": "hb-typing",
+        "title": "อ่าน Hb typing ทีละคำถาม",
+        "ruleIds": [
+          "hb-typing-read",
+          "globin-balance"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "Hb typing",
+            "tone": "start"
+          },
+          {
+            "id": "a",
+            "label": "มี HbA?",
+            "tone": "decision"
+          },
+          {
+            "id": "noa",
+            "label": "ไม่มี: β ทั้งสองข้างผิด (β0/β0, β0/βE, EE)",
+            "tone": "danger",
+            "cardId": "beta-thal-major"
+          },
+          {
+            "id": "e",
+            "label": "มี E?",
+            "tone": "decision"
+          },
+          {
+            "id": "f",
+            "label": "F สูงชัด?",
+            "tone": "decision"
+          },
+          {
+            "id": "ef",
+            "label": "β0-thal/HbE",
+            "tone": "danger",
+            "cardId": "beta-thal-major"
+          },
+          {
+            "id": "ee",
+            "label": "EE (F ต่ำ ไม่ซีดมาก)",
+            "tone": "step",
+            "cardId": "hb-ee"
+          },
+          {
+            "id": "et",
+            "label": "EA = HbE trait (A2 วิเคราะห์ไม่ได้)",
+            "tone": "ok",
+            "cardId": "hbe-trait"
+          },
+          {
+            "id": "a2",
+            "label": "A2 > 3.5%?",
+            "tone": "decision"
+          },
+          {
+            "id": "bt",
+            "label": "β-thal trait",
+            "tone": "ok",
+            "cardId": "thal-trait"
+          },
+          {
+            "id": "bart",
+            "label": "มี Bart's / H / CS?",
+            "tone": "decision"
+          },
+          {
+            "id": "hbh",
+            "label": "HbH / AE Bart's",
+            "tone": "step",
+            "cardId": "hbh-disease"
+          },
+          {
+            "id": "at",
+            "label": "ปกติหมด + micro + OF บวก = α-thal trait → PCR",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "noa",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "noa",
+            "to": "f"
+          },
+          {
+            "from": "f",
+            "to": "ef",
+            "label": "สูง"
+          },
+          {
+            "from": "f",
+            "to": "ee",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "a",
+            "to": "e",
+            "label": "มี"
+          },
+          {
+            "from": "e",
+            "to": "et",
+            "label": "มี"
+          },
+          {
+            "from": "e",
+            "to": "a2",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "a2",
+            "to": "bt",
+            "label": "ใช่"
+          },
+          {
+            "from": "a2",
+            "to": "bart",
+            "label": "ไม่"
+          },
+          {
+            "from": "bart",
+            "to": "hbh",
+            "label": "มี"
+          },
+          {
+            "from": "bart",
+            "to": "at",
+            "label": "ไม่มี"
+          }
+        ]
+      }
+    ],
     "board": "กระดานมี 2 ฝั่ง: ฝั่งซีด (RBC) กับฝั่งเลือดออก (platelet + coagulation factor) · ฝั่งซีดเปิดด้วย retic แล้ว MCV แล้ว DCT/smear · ฝั่งเลือดออกเปิดด้วย pattern การออก (primary vs secondary) แล้ว platelet count แล้ว APTT/PT/TT · ทุกเคสจบที่คำถามเดียว: ขาดอะไร → เติมสิ่งนั้น (หรือหยุดสิ่งที่ทำลาย) · ธาลัสฯ คิดจากหลักเดียว: Hb ปกติทุกตัว (A = α2β2, A2 = α2δ2, F = α2γ2) ต้องมี α สองสาย — ขาด α แล้ว chain ที่เหลือจับกันเองเป็น Hb แปลก (γ4 = Bart's, β4 = H) · ขาด β แล้ว α ที่เหลือจับกันเองไม่ได้ ตกตะกอนในไขกระดูก และร่างกายชดเชยด้วย γ/δ (HbF, HbA2 สูง)",
     "pieces": [
       {
@@ -1880,6 +2271,101 @@
     "guessWho": [
       {
         "id": "gw-microcytic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "มีตับม้ามโต + jaundice ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "Inclusion body (supravital) จำนวนมากใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hbh",
+              "label": "HbH disease",
+              "tone": "ok",
+              "cardId": "hbh-disease"
+            },
+            {
+              "id": "leaf-tdt",
+              "label": "β-thal/HbE disease (TDT)",
+              "tone": "ok",
+              "cardId": "beta-thal-major"
+            },
+            {
+              "id": "q3",
+              "label": "Ferritin ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ida",
+              "label": "IDA",
+              "tone": "ok",
+              "cardId": "ida"
+            },
+            {
+              "id": "q4",
+              "label": "RBC count สูง (Mentzer < 13) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-trait",
+              "label": "Thal/HbE trait",
+              "tone": "ok",
+              "cardId": "thal-trait"
+            },
+            {
+              "id": "leaf-aci",
+              "label": "Anemia of chronic inflammation",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-hbh",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-tdt",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-ida",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-trait",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-aci",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": {
@@ -1994,6 +2480,123 @@
       },
       {
         "id": "gw-hemolysis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Smear มี spherocyte ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "DCT บวกใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-aiha",
+              "label": "AIHA",
+              "tone": "ok",
+              "cardId": "aiha"
+            },
+            {
+              "id": "q3",
+              "label": "Retic ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-crisis",
+              "label": "Aplastic crisis ใน HS",
+              "tone": "ok",
+              "cardId": "aplastic-crisis"
+            },
+            {
+              "id": "leaf-hs",
+              "label": "Hereditary spherocytosis",
+              "tone": "ok",
+              "cardId": "hs"
+            },
+            {
+              "id": "q4",
+              "label": "Inclusion body จำนวนมากใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hbh",
+              "label": "HbH disease",
+              "tone": "ok",
+              "cardId": "hbh-disease"
+            },
+            {
+              "id": "q5",
+              "label": "มี bite cell / Heinz body ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-g6pd",
+              "label": "G6PD deficiency",
+              "tone": "ok",
+              "cardId": "g6pd"
+            },
+            {
+              "id": "leaf-tdt",
+              "label": "β-thal/HbE disease",
+              "tone": "ok",
+              "cardId": "beta-thal-major"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-aiha",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-crisis",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-hs",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-hbh",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-g6pd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-tdt",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": {
@@ -2123,6 +2726,165 @@
       },
       {
         "id": "gw-hb-typing",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Hb typing มี HbE ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "เป็นโรค (ซีดชัด/ตับม้ามโต/hemolysis) ไม่ใช่พาหะ ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "มี Hb Bart's / HbH หรือ inclusion body ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-aebart",
+              "label": "AE Bart's disease (EA Bart's)",
+              "tone": "ok",
+              "cardId": "ae-bart-disease"
+            },
+            {
+              "id": "leaf-be",
+              "label": "β0-thal/HbE (EF)",
+              "tone": "ok",
+              "cardId": "beta-thal-major"
+            },
+            {
+              "id": "q4",
+              "label": "มี HbA ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-etrait",
+              "label": "HbE trait (EA)",
+              "tone": "ok",
+              "cardId": "hbe-trait"
+            },
+            {
+              "id": "leaf-ee",
+              "label": "Homozygous HbE (EE)",
+              "tone": "ok",
+              "cardId": "hb-ee"
+            },
+            {
+              "id": "q5",
+              "label": "เป็นโรค (ซีดชัด/ตับม้ามโต/hemolysis) ไม่ใช่พาหะ ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q6",
+              "label": "มี Hb Bart's / HbH หรือ inclusion body ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hbh",
+              "label": "HbH disease (A2A + H)",
+              "tone": "ok",
+              "cardId": "hbh-disease"
+            },
+            {
+              "id": "leaf-bmaj",
+              "label": "Homozygous β0-thal (A2F)",
+              "tone": "ok",
+              "cardId": "beta-thal-major"
+            },
+            {
+              "id": "q7",
+              "label": "ผลเป็น A2A แต่ HbA2 > 3.5% ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-btrait",
+              "label": "β-thal trait (A2A, A2 > 3.5%)",
+              "tone": "ok",
+              "cardId": "thal-trait"
+            },
+            {
+              "id": "leaf-atrait",
+              "label": "α-thal1 trait (A2A, A2 ปกติ, OF บวก)",
+              "tone": "ok",
+              "cardId": "thal-trait"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-aebart",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-be",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-etrait",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-ee",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-hbh",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-bmaj",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q6",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-btrait",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-atrait",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q7",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": {
@@ -2288,6 +3050,165 @@
       },
       {
         "id": "gw-bleeding",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เลือดออกแบบ primary (petechiae/mucosa/ผิวหนัง) เด่นใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ปัญหาอยู่ที่ตัว platelet เอง (จำนวนหรือหน้าที่) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "Platelet count ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-itp",
+              "label": "ITP",
+              "tone": "ok",
+              "cardId": "itp"
+            },
+            {
+              "id": "leaf-apde",
+              "label": "APDE",
+              "tone": "ok",
+              "cardId": "apde"
+            },
+            {
+              "id": "q4",
+              "label": "Palpable purpura ที่ขา/ก้นใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hsp",
+              "label": "IgA vasculitis (HSP)",
+              "tone": "ok",
+              "cardId": "hsp"
+            },
+            {
+              "id": "leaf-vwd",
+              "label": "vWD type 1",
+              "tone": "ok",
+              "cardId": "vwd"
+            },
+            {
+              "id": "q5",
+              "label": "PT ยาวใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q6",
+              "label": "Platelet count ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-dic",
+              "label": "DIC",
+              "tone": "ok",
+              "cardId": "dic"
+            },
+            {
+              "id": "leaf-vkdb",
+              "label": "Late VKDB",
+              "tone": "ok",
+              "cardId": "vkdb-late"
+            },
+            {
+              "id": "q7",
+              "label": "FIX activity ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hemb",
+              "label": "Hemophilia B",
+              "tone": "ok",
+              "cardId": "hemophilia-b"
+            },
+            {
+              "id": "leaf-hema",
+              "label": "Hemophilia A",
+              "tone": "ok",
+              "cardId": "hemophilia-a"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-itp",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-apde",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-hsp",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-vwd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-dic",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-vkdb",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q6",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-hemb",
+              "label": "ใช่"
+            },
+            {
+              "from": "q7",
+              "to": "leaf-hema",
+              "label": "ไม่"
+            },
+            {
+              "from": "q5",
+              "to": "q7",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": {
@@ -2453,6 +3374,63 @@
     "deduction": [
       {
         "id": "dd-toddler-pale",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "15 เดือน ซีดลง 2 เดือน · กินข้าวน้อย",
+              "tone": "start"
+            },
+            {
+              "id": "di",
+              "label": "นมวัว ~1,200 mL/วัน",
+              "tone": "step"
+            },
+            {
+              "id": "cbc",
+              "label": "Hb 7.8 · MCV 60 · RDW 19% · platelet 520,000",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "IDA",
+              "tone": "ok",
+              "cardId": "ida"
+            },
+            {
+              "id": "tx",
+              "label": "Ferrous sulfate + ลดนมวัว → retic ~1 สัปดาห์",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "ไม่ให้เลือด (ไม่มี HF)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "di"
+            },
+            {
+              "from": "di",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "no"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": {
@@ -2570,6 +3548,73 @@
       },
       {
         "id": "dd-petechiae",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 ปี petechiae หลังหวัด 2 สัปดาห์ · เล่นได้",
+              "tone": "start"
+            },
+            {
+              "id": "mu",
+              "label": "ไม่มี mucosal bleeding",
+              "tone": "step"
+            },
+            {
+              "id": "pe",
+              "label": "PE: ไม่มี LN ตับม้าม กดเจ็บกระดูก",
+              "tone": "step"
+            },
+            {
+              "id": "cbc",
+              "label": "Platelet 12,000 อย่างเดียว · ไม่มี blast",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "ITP",
+              "tone": "ok",
+              "cardId": "itp"
+            },
+            {
+              "id": "tx",
+              "label": "Observe + สอนอาการเตือน",
+              "tone": "ok"
+            },
+            {
+              "id": "pt",
+              "label": "Platelet transfusion: ถูกทำลาย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "mu"
+            },
+            {
+              "from": "mu",
+              "to": "pe"
+            },
+            {
+              "from": "pe",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "pt",
+              "label": "ไม่ช่วย"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": {
@@ -2682,6 +3727,72 @@
       },
       {
         "id": "dd-dark-urine",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "5 ปี ซีดเหลือง ปัสสาวะสีน้ำปลา",
+              "tone": "start"
+            },
+            {
+              "id": "tr",
+              "label": "Co-trimoxazole + ลูกเหม็น",
+              "tone": "step"
+            },
+            {
+              "id": "ua",
+              "label": "Dipstick blood 3+ แต่ RBC 0–1",
+              "tone": "step"
+            },
+            {
+              "id": "sm",
+              "label": "Bite/blister cell · DCT ลบ · retic 6%",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "G6PD deficiency + acute hemolysis",
+              "tone": "ok",
+              "cardId": "g6pd"
+            },
+            {
+              "id": "tx",
+              "label": "หยุดตัวกระตุ้น + IV hydration ± PRC",
+              "tone": "ok"
+            },
+            {
+              "id": "lv",
+              "label": "G6PD level ปกติได้ → ตรวจซ้ำหลังหาย",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tr"
+            },
+            {
+              "from": "tr",
+              "to": "ua"
+            },
+            {
+              "from": "ua",
+              "to": "sm"
+            },
+            {
+              "from": "sm",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "lv"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": {
@@ -2793,6 +3904,74 @@
       },
       {
         "id": "dd-boy-knee",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาย 18 เดือน เข่าบวมหลังล้ม",
+              "tone": "start"
+            },
+            {
+              "id": "fh",
+              "label": "น้าชายฝั่งแม่ข้อพิการ",
+              "tone": "step"
+            },
+            {
+              "id": "co",
+              "label": "APTT 78 · PT, TT, platelet ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "fa",
+              "label": "Factor assay",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "FVIII < 1% = severe hemophilia A",
+              "tone": "ok",
+              "cardId": "hemophilia-a"
+            },
+            {
+              "id": "tx",
+              "label": "FVIII concentrate (target × 0.5 × BW)",
+              "tone": "ok"
+            },
+            {
+              "id": "dd",
+              "label": "DDAVP: severe คลังว่าง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "fh"
+            },
+            {
+              "from": "fh",
+              "to": "co"
+            },
+            {
+              "from": "co",
+              "to": "fa"
+            },
+            {
+              "from": "fa",
+              "to": "dx",
+              "label": "VIII ต่ำ"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "dd",
+              "label": "ไม่ได้ผล"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": {
@@ -2906,6 +4085,64 @@
       },
       {
         "id": "dd-hs-crisis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HS · Hb ปกติ 9 · ซีดลงชัด 3 วัน หลังผื่นแก้ม",
+              "tone": "start"
+            },
+            {
+              "id": "ja",
+              "label": "เหลืองไม่มากขึ้น",
+              "tone": "step"
+            },
+            {
+              "id": "cbc",
+              "label": "Hb 4.5 · retic 0.2%",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Aplastic crisis (parvovirus B19)",
+              "tone": "danger",
+              "cardId": "aplastic-crisis"
+            },
+            {
+              "id": "tx",
+              "label": "Admit + PRC ช้า ๆ",
+              "tone": "ok"
+            },
+            {
+              "id": "hc",
+              "label": "Hemolytic crisis: retic จะสูง",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ja"
+            },
+            {
+              "from": "ja",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "hc",
+              "label": "แยก"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -3017,6 +4254,63 @@
       },
       {
         "id": "dd-infant-seizure",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "6 สัปดาห์ ซึม อาเจียน ชัก",
+              "tone": "start"
+            },
+            {
+              "id": "bh",
+              "label": "คลอดที่บ้าน ไม่ได้ vitamin K · นมแม่",
+              "tone": "step"
+            },
+            {
+              "id": "af",
+              "label": "กระหม่อมโป่งตึง ซีดมาก",
+              "tone": "step"
+            },
+            {
+              "id": "co",
+              "label": "PT + APTT ยาวมาก · TT, platelet ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Late VKDB (IVKDI) + ICH",
+              "tone": "danger",
+              "cardId": "vkdb-late"
+            },
+            {
+              "id": "tx",
+              "label": "Vitamin K1 IV + FFP 10 mL/kg ทันที → CT",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "bh"
+            },
+            {
+              "from": "bh",
+              "to": "af"
+            },
+            {
+              "from": "af",
+              "to": "co"
+            },
+            {
+              "from": "co",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -3131,6 +4425,125 @@
     "matchups": [
       {
         "id": "mx-bleeding-rx",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ยา × โรคเลือดออก",
+              "tone": "start"
+            },
+            {
+              "id": "ha",
+              "label": "Severe hemophilia A",
+              "tone": "decision"
+            },
+            {
+              "id": "ha1",
+              "label": "FVIII concentrate (cryo ถ้าไม่มี)",
+              "tone": "ok"
+            },
+            {
+              "id": "hb",
+              "label": "Hemophilia B",
+              "tone": "decision"
+            },
+            {
+              "id": "hb1",
+              "label": "FIX concentrate (cryo ไม่มี IX)",
+              "tone": "ok"
+            },
+            {
+              "id": "v1",
+              "label": "vWD type 1",
+              "tone": "decision"
+            },
+            {
+              "id": "v11",
+              "label": "DDAVP",
+              "tone": "ok"
+            },
+            {
+              "id": "v2",
+              "label": "vWD type 2B",
+              "tone": "decision"
+            },
+            {
+              "id": "v21",
+              "label": "DDAVP: platelet ต่ำลง → ใช้ cryo",
+              "tone": "danger"
+            },
+            {
+              "id": "vk",
+              "label": "VKDB",
+              "tone": "decision"
+            },
+            {
+              "id": "vk1",
+              "label": "Vitamin K1 IV + FFP",
+              "tone": "ok"
+            },
+            {
+              "id": "it",
+              "label": "ITP",
+              "tone": "decision"
+            },
+            {
+              "id": "it1",
+              "label": "IVIG · platelet เฉพาะคุกคามชีวิต",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ha"
+            },
+            {
+              "from": "s",
+              "to": "hb"
+            },
+            {
+              "from": "s",
+              "to": "v1"
+            },
+            {
+              "from": "s",
+              "to": "v2"
+            },
+            {
+              "from": "s",
+              "to": "vk"
+            },
+            {
+              "from": "s",
+              "to": "it"
+            },
+            {
+              "from": "ha",
+              "to": "ha1"
+            },
+            {
+              "from": "hb",
+              "to": "hb1"
+            },
+            {
+              "from": "v1",
+              "to": "v11"
+            },
+            {
+              "from": "v2",
+              "to": "v21"
+            },
+            {
+              "from": "vk",
+              "to": "vk1"
+            },
+            {
+              "from": "it",
+              "to": "it1"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 1,
         "basedOn": {
@@ -3438,6 +4851,125 @@
       },
       {
         "id": "mx-anemia-rx",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "การรักษา × โรคซีด",
+              "tone": "start"
+            },
+            {
+              "id": "ida",
+              "label": "IDA (ไม่มี HF)",
+              "tone": "decision"
+            },
+            {
+              "id": "i1",
+              "label": "Ferrous sulfate · ไม่ให้เลือด",
+              "tone": "ok"
+            },
+            {
+              "id": "tr",
+              "label": "Thal trait",
+              "tone": "decision"
+            },
+            {
+              "id": "t1",
+              "label": "ห้ามให้เหล็ก",
+              "tone": "danger"
+            },
+            {
+              "id": "tdt",
+              "label": "β-thal/HbE (TDT)",
+              "tone": "decision"
+            },
+            {
+              "id": "d1",
+              "label": "PRC ประจำ Hb 9–10.5 + chelation เมื่อ ferritin > 1,000",
+              "tone": "ok"
+            },
+            {
+              "id": "hs",
+              "label": "HS ปานกลาง–รุนแรง",
+              "tone": "decision"
+            },
+            {
+              "id": "h1",
+              "label": "Splenectomy (หลัง vaccine)",
+              "tone": "ok"
+            },
+            {
+              "id": "ai",
+              "label": "Warm AIHA",
+              "tone": "decision"
+            },
+            {
+              "id": "a1",
+              "label": "Prednisolone",
+              "tone": "ok"
+            },
+            {
+              "id": "g6",
+              "label": "G6PD acute",
+              "tone": "decision"
+            },
+            {
+              "id": "g1",
+              "label": "หยุดตัวกระตุ้น · steroid ไม่ช่วย",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ida"
+            },
+            {
+              "from": "s",
+              "to": "tr"
+            },
+            {
+              "from": "s",
+              "to": "tdt"
+            },
+            {
+              "from": "s",
+              "to": "hs"
+            },
+            {
+              "from": "s",
+              "to": "ai"
+            },
+            {
+              "from": "s",
+              "to": "g6"
+            },
+            {
+              "from": "ida",
+              "to": "i1"
+            },
+            {
+              "from": "tr",
+              "to": "t1"
+            },
+            {
+              "from": "tdt",
+              "to": "d1"
+            },
+            {
+              "from": "hs",
+              "to": "h1"
+            },
+            {
+              "from": "ai",
+              "to": "a1"
+            },
+            {
+              "from": "g6",
+              "to": "g1"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -3675,6 +5207,45 @@
     "mcq": [
       {
         "id": "mcq-ida-next-step",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "15 เดือน นมวัวมาก · MCV 60 RDW 19% platelet 520,000",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Pattern IDA ครบ",
+              "tone": "step",
+              "cardId": "ida"
+            },
+            {
+              "id": "ans",
+              "label": "Ferrous sulfate + ลดนมวัว → retic 1 สัปดาห์",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "PRC / BMA / Hb typing: ไม่จำเป็น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 1,
         "basedOn": {
@@ -3715,6 +5286,59 @@
       },
       {
         "id": "mcq-thal-trait",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Hb 11.2 · MCV 64 · RDW 13% · RBC 6.1",
+              "tone": "start"
+            },
+            {
+              "id": "mz",
+              "label": "Mentzer 64 ÷ 6.1 ≈ 10.5 (< 13)",
+              "tone": "step"
+            },
+            {
+              "id": "fe",
+              "label": "Ferritin ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Thalassemia trait",
+              "tone": "ok",
+              "cardId": "thal-trait"
+            },
+            {
+              "id": "ida",
+              "label": "IDA: RDW สูง RBC ต่ำ ferritin ต่ำ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "mz"
+            },
+            {
+              "from": "mz",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "fe"
+            },
+            {
+              "from": "fe",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "ida",
+              "label": "แยก"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 1,
         "basedOn": {
@@ -3758,6 +5382,45 @@
       },
       {
         "id": "mcq-hs-test",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เหลืองเรื้อรัง + ม้ามโต · พ่อตัดม้าม",
+              "tone": "start"
+            },
+            {
+              "id": "sm",
+              "label": "Spherocyte + MCHC 37 · DAT ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "HS",
+              "tone": "step",
+              "cardId": "hs"
+            },
+            {
+              "id": "ans",
+              "label": "EMA binding test ยืนยัน",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sm"
+            },
+            {
+              "from": "sm",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -3801,6 +5464,47 @@
       },
       {
         "id": "mcq-g6pd-avoid",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Co-trimoxazole → ปัสสาวะสีโคล่า · bite cell · DAT ลบ",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "G6PD deficiency",
+              "tone": "step",
+              "cardId": "g6pd"
+            },
+            {
+              "id": "ans",
+              "label": "Methylene blue: ไม่ได้ผล + กระตุ้น hemolysis",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "X-linked · hydration · บัตรยาที่ต้องเลี่ยง",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ข้อผิด"
+            },
+            {
+              "from": "dx",
+              "to": "ok",
+              "label": "ถูก"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -3844,6 +5548,47 @@
       },
       {
         "id": "mcq-itp-observe",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Petechiae หลังหวัด · PE ปกติ · platelet 12,000",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มี mucosal bleeding?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → observe + F/U",
+              "tone": "ok",
+              "cardId": "itp"
+            },
+            {
+              "id": "sv",
+              "label": "รุนแรง/คุกคามชีวิต → IVIG / IV steroid",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "sv",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -3888,6 +5633,47 @@
       },
       {
         "id": "mcq-fviii-dose",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "20 kg · severe hemophilia A · target 80%",
+              "tone": "start"
+            },
+            {
+              "id": "fm",
+              "label": "FVIII: Δ% × 0.5 × BW",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "80 × 0.5 × 20 = 800 IU",
+              "tone": "ok",
+              "cardId": "hemophilia-a"
+            },
+            {
+              "id": "fix",
+              "label": "FIX: × 1 → 1,600 IU (ตัวหลอก)",
+              "tone": "danger",
+              "cardId": "hemophilia-b"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "fm"
+            },
+            {
+              "from": "fm",
+              "to": "ans"
+            },
+            {
+              "from": "fm",
+              "to": "fix",
+              "label": "อย่าสับสน"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": {
@@ -3931,6 +5717,55 @@
       },
       {
         "id": "mcq-apde",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาย 7 ปี จ้ำเลือด · platelet 280,000",
+              "tone": "start"
+            },
+            {
+              "id": "cl",
+              "label": "Eosinophil 1,200 · BT ยาว · coag ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "APDE",
+              "tone": "ok",
+              "cardId": "apde"
+            },
+            {
+              "id": "ans",
+              "label": "Reassure + ตรวจพยาธิ + F/U",
+              "tone": "ok"
+            },
+            {
+              "id": "itp",
+              "label": "Prednisolone: ไม่ใช่ ITP",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cl"
+            },
+            {
+              "from": "cl",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "itp",
+              "label": "platelet ปกติ"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -3974,6 +5809,47 @@
       },
       {
         "id": "mcq-vwd-2b",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ประจำเดือนมาก + epistaxis · พ่อเลือดออกง่าย",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "vWD type 2B · platelet 95,000",
+              "tone": "step",
+              "cardId": "vwd"
+            },
+            {
+              "id": "ans",
+              "label": "หลีกเลี่ยง DDAVP: platelet ต่ำลง",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "VWF-containing FVIII · TXA · OCP",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ห้าม"
+            },
+            {
+              "from": "dx",
+              "to": "ok",
+              "label": "ใช้ได้"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -4018,6 +5894,56 @@
       },
       {
         "id": "mcq-aplastic-crisis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HS · slapped cheek สัปดาห์ก่อน",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "Hb 4.5 · retic 0.2% · ม้ามไม่โตขึ้น",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Aplastic crisis (parvovirus B19)",
+              "tone": "danger",
+              "cardId": "aplastic-crisis"
+            },
+            {
+              "id": "hc",
+              "label": "Hemolytic crisis: retic/เหลืองเพิ่ม",
+              "tone": "note"
+            },
+            {
+              "id": "sq",
+              "label": "Sequestration: ม้ามโตเฉียบพลัน",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "hc",
+              "label": "แยก"
+            },
+            {
+              "from": "ans",
+              "to": "sq",
+              "label": "แยก"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -4064,6 +5990,47 @@
       },
       {
         "id": "mcq-hb-typing-ef",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 ปี ซีด + HSM · Hb 6.2",
+              "tone": "start"
+            },
+            {
+              "id": "ty",
+              "label": "HbE 55% · HbF 45% · ไม่มี HbA",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "β0-thal/HbE (EF)",
+              "tone": "danger",
+              "cardId": "beta-thal-major"
+            },
+            {
+              "id": "ee",
+              "label": "EE: F < 3% ไม่ซีดมาก",
+              "tone": "note",
+              "cardId": "hb-ee"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ty"
+            },
+            {
+              "from": "ty",
+              "to": "ans"
+            },
+            {
+              "from": "ty",
+              "to": "ee",
+              "label": "แยก"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -4108,6 +6075,64 @@
       },
       {
         "id": "mcq-hbe-a2-trap",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "คู่ตั้งครรภ์ตรวจคัดกรอง",
+              "tone": "start"
+            },
+            {
+              "id": "w",
+              "label": "ภรรยา: DCIP บวก · A 72% · E + A2 26%",
+              "tone": "step"
+            },
+            {
+              "id": "wd",
+              "label": "HbE trait (HbE ออกช่องเดียวกับ A2)",
+              "tone": "ok",
+              "cardId": "hbe-trait"
+            },
+            {
+              "id": "h",
+              "label": "สามี: OF บวก · DCIP ลบ · A2 2.4%",
+              "tone": "step"
+            },
+            {
+              "id": "hd",
+              "label": "อาจเป็น α-thal1 trait → PCR",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "β-thal trait เพราะ A2 > 3.5%: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "w"
+            },
+            {
+              "from": "w",
+              "to": "wd"
+            },
+            {
+              "from": "s",
+              "to": "h"
+            },
+            {
+              "from": "h",
+              "to": "hd"
+            },
+            {
+              "from": "w",
+              "to": "x",
+              "label": "กับดัก"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -4152,6 +6177,45 @@
       },
       {
         "id": "mcq-late-vkdb",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "6 สัปดาห์ · นมแม่ · คลอดที่บ้าน · ชัก กระหม่อมโป่ง",
+              "tone": "start"
+            },
+            {
+              "id": "co",
+              "label": "PT + APTT ยาว · TT, platelet ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Vitamin K1 IV + FFP ทันที",
+              "tone": "ok",
+              "cardId": "vkdb-late"
+            },
+            {
+              "id": "x",
+              "label": "Platelet / cryo / FVIII: ไม่ตรงสิ่งที่ขาด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "co"
+            },
+            {
+              "from": "co",
+              "to": "ans"
+            },
+            {
+              "from": "co",
+              "to": "x"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {

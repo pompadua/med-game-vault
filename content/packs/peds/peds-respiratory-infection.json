@@ -125,6 +125,246 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "airway-level",
+        "title": "เสียงบอกระดับ → toxic ไหม → ยาเป็น test",
+        "ruleIds": [
+          "sound-level",
+          "radius-four",
+          "toxic-airway-first",
+          "drug-as-test"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "เด็กหายใจลำบาก",
+            "tone": "start"
+          },
+          {
+            "id": "snd",
+            "label": "เสียง?",
+            "tone": "decision"
+          },
+          {
+            "id": "ins",
+            "label": "Inspiratory stridor = นอกทรวงอก (subglottis ↑ แรงต้าน)",
+            "tone": "step"
+          },
+          {
+            "id": "tox",
+            "label": "Toxic / ไข้สูงเร็ว?",
+            "tone": "decision"
+          },
+          {
+            "id": "air",
+            "label": "เตรียม airway ก่อนส่งตรวจ (epiglottitis, tracheitis)",
+            "tone": "danger",
+            "cardId": "epiglottitis"
+          },
+          {
+            "id": "cr",
+            "label": "ไม่ toxic + หวัดนำ = croup → dexamethasone",
+            "tone": "ok",
+            "cardId": "croup"
+          },
+          {
+            "id": "epi",
+            "label": "Neb epinephrine ไม่ได้ผล?",
+            "tone": "decision"
+          },
+          {
+            "id": "tr",
+            "label": "คิดผิดโรค → bacterial tracheitis",
+            "tone": "danger",
+            "cardId": "bacterial-tracheitis"
+          },
+          {
+            "id": "exp",
+            "label": "Expiratory wheeze = ในทรวงอก",
+            "tone": "step"
+          },
+          {
+            "id": "age",
+            "label": "อายุ < 2 ปี ครั้งแรก + หวัดนำ?",
+            "tone": "decision"
+          },
+          {
+            "id": "br",
+            "label": "Bronchiolitis (supportive)",
+            "tone": "ok",
+            "cardId": "bronchiolitis"
+          },
+          {
+            "id": "as",
+            "label": "ซ้ำ + พ่นดีชัด = asthma",
+            "tone": "step",
+            "cardId": "asthma-mimic"
+          },
+          {
+            "id": "fb",
+            "label": "ทันทีหลังสำลัก ข้างเดียว = FB",
+            "tone": "danger",
+            "cardId": "fb-aspiration"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "snd"
+          },
+          {
+            "from": "snd",
+            "to": "ins",
+            "label": "เข้า"
+          },
+          {
+            "from": "ins",
+            "to": "tox"
+          },
+          {
+            "from": "tox",
+            "to": "air",
+            "label": "ใช่"
+          },
+          {
+            "from": "tox",
+            "to": "cr",
+            "label": "ไม่"
+          },
+          {
+            "from": "cr",
+            "to": "epi"
+          },
+          {
+            "from": "epi",
+            "to": "tr",
+            "label": "ใช่"
+          },
+          {
+            "from": "snd",
+            "to": "exp",
+            "label": "ออก"
+          },
+          {
+            "from": "exp",
+            "to": "age"
+          },
+          {
+            "from": "age",
+            "to": "br",
+            "label": "ใช่"
+          },
+          {
+            "from": "age",
+            "to": "as",
+            "label": "ไม่"
+          },
+          {
+            "from": "exp",
+            "to": "fb",
+            "label": "สำลัก"
+          }
+        ]
+      },
+      {
+        "id": "bug-time",
+        "title": "เชื้อทีมเดียวกัน ยาชุดเดียวกัน · เวลาบอกแบคทีเรีย",
+        "ruleIds": [
+          "bug-team-drug-team",
+          "time-marker",
+          "age-clock"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "URTI",
+            "tone": "start"
+          },
+          {
+            "id": "cold",
+            "label": "หวัดไวรัส: ดีขึ้นเองใน 7–10 วัน",
+            "tone": "step",
+            "cardId": "common-cold"
+          },
+          {
+            "id": "snot",
+            "label": "สีน้ำมูกไม่ใช่เกณฑ์",
+            "tone": "note"
+          },
+          {
+            "id": "abrs",
+            "label": "> 10 วัน / severe onset / double sickening?",
+            "tone": "decision"
+          },
+          {
+            "id": "sin",
+            "label": "Bacterial sinusitis → amoxicillin",
+            "tone": "ok",
+            "cardId": "abrs"
+          },
+          {
+            "id": "aom",
+            "label": "AOM (TM bulging) → amoxicillin (< 2 ปี/day care: high dose)",
+            "tone": "ok",
+            "cardId": "aom"
+          },
+          {
+            "id": "team",
+            "label": "ทีม S. pneumoniae + NTHi + M. catarrhalis",
+            "tone": "step"
+          },
+          {
+            "id": "gas",
+            "label": "GAS pharyngitis → amoxicillin 10 วัน (กัน ARF)",
+            "tone": "ok",
+            "cardId": "gas-pharyngitis"
+          },
+          {
+            "id": "mono",
+            "label": "ผื่นหลัง amoxicillin + ม้ามโต = EBV ไม่ใช่แพ้",
+            "tone": "danger",
+            "cardId": "infectious-mono"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "cold"
+          },
+          {
+            "from": "cold",
+            "to": "snot"
+          },
+          {
+            "from": "cold",
+            "to": "abrs"
+          },
+          {
+            "from": "abrs",
+            "to": "sin",
+            "label": "ใช่"
+          },
+          {
+            "from": "team",
+            "to": "sin"
+          },
+          {
+            "from": "team",
+            "to": "aom"
+          },
+          {
+            "from": "s",
+            "to": "gas"
+          },
+          {
+            "from": "gas",
+            "to": "mono",
+            "label": "ระวัง"
+          }
+        ]
+      }
+    ],
     "board": "ทางลมเด็กวางเป็นรางแนวตั้งจากจมูกถึงถุงลม 9 ชั้น (nose → ear/sinus → oropharynx → supraglottis/retropharynx → glottis/subglottis → trachea → bronchi → bronchioles → alveoli/pleura) แต่ละโรคเป็นการ์ดที่ยืนอยู่บนชั้นของมัน ผู้เล่นใช้เสียงหายใจ อายุ ความ toxic เวลา และการตอบสนองต่อยาตัวแรก เพื่อหาว่าการ์ดใบไหนอยู่บนกระดาน",
     "pieces": [
       { "id": "level-upper", "name": "ชั้นบน (nose, ear, sinus, pharynx)", "role": "URTI: ส่วนใหญ่เป็นไวรัส ตัดสินด้วยเวลาและ otoscopy" },
@@ -1013,6 +1253,63 @@
     "deduction": [
       {
         "id": "dd-croup",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "2 ปี ไอก้อง เสียงแหบ ตีสอง",
+              "tone": "start"
+            },
+            {
+              "id": "pr",
+              "label": "หวัดนำ 2 วัน",
+              "tone": "step"
+            },
+            {
+              "id": "re",
+              "label": "ไม่มี stridor ขณะพัก",
+              "tone": "step"
+            },
+            {
+              "id": "tx",
+              "label": "ไม่ retraction ไม่ drooling ไม่ toxic",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Viral croup (mild)",
+              "tone": "ok",
+              "cardId": "croup"
+            },
+            {
+              "id": "rx",
+              "label": "Dexamethasone ครั้งเดียว → กลับบ้าน",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pr"
+            },
+            {
+              "from": "pr",
+              "to": "re"
+            },
+            {
+              "from": "re",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["sound-level", "toxic-airway-first"] },
@@ -1051,6 +1348,72 @@
       },
       {
         "id": "dd-gas",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "8 ปี ไข้ เจ็บคอมาก",
+              "tone": "start"
+            },
+            {
+              "id": "vi",
+              "label": "ไม่ไอ ไม่มีน้ำมูก ตาไม่แดง",
+              "tone": "step"
+            },
+            {
+              "id": "to",
+              "label": "ทอนซิลมีหนอง",
+              "tone": "step"
+            },
+            {
+              "id": "ln",
+              "label": "Anterior LN โตกดเจ็บ",
+              "tone": "step"
+            },
+            {
+              "id": "mc",
+              "label": "McIsaac = 5",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "GAS pharyngitis",
+              "tone": "ok",
+              "cardId": "gas-pharyngitis"
+            },
+            {
+              "id": "rx",
+              "label": "Amoxicillin 50 mg/kg OD × 10 วัน",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "vi"
+            },
+            {
+              "from": "vi",
+              "to": "to"
+            },
+            {
+              "from": "to",
+              "to": "ln"
+            },
+            {
+              "from": "ln",
+              "to": "mc"
+            },
+            {
+              "from": "mc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["bug-team-drug-team", "age-clock"] },
@@ -1088,6 +1451,58 @@
       },
       {
         "id": "dd-aom",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "18 เดือน · day care · หวัด → ไข้ ดึงหู",
+              "tone": "start"
+            },
+            {
+              "id": "ot",
+              "label": "Otoscopy: TM bulging มาก",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "AOM",
+              "tone": "ok",
+              "cardId": "aom"
+            },
+            {
+              "id": "rk",
+              "label": "< 2 ปี + day care = DRSP risk",
+              "tone": "step"
+            },
+            {
+              "id": "rx",
+              "label": "Amoxicillin 80–90 mg/kg/day",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ot"
+            },
+            {
+              "from": "ot",
+              "to": "dx"
+            },
+            {
+              "from": "s",
+              "to": "rk"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            },
+            {
+              "from": "rk",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": { "rules": ["bug-team-drug-team", "age-clock"] },
@@ -1122,6 +1537,64 @@
       },
       {
         "id": "dd-pneumonia",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 ปี ไข้ 39 ไอ · RR 44",
+              "tone": "start"
+            },
+            {
+              "id": "tp",
+              "label": "RR ≥ 40 (1–5 ปี) = tachypnea",
+              "tone": "step"
+            },
+            {
+              "id": "lu",
+              "label": "Crackles + bronchial ขวาล่าง",
+              "tone": "step"
+            },
+            {
+              "id": "sv",
+              "label": "Severity: retraction / SpO2 / กิน?",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "Bacterial pneumonia ไม่รุนแรง",
+              "tone": "ok",
+              "cardId": "bacterial-pneumonia"
+            },
+            {
+              "id": "rx",
+              "label": "Amoxicillin PO + นัด 48 ชม.",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tp"
+            },
+            {
+              "from": "tp",
+              "to": "lu"
+            },
+            {
+              "from": "lu",
+              "to": "sv"
+            },
+            {
+              "from": "sv",
+              "to": "dx",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": { "rules": ["sound-level", "bug-team-drug-team"] },
@@ -1159,6 +1632,63 @@
       },
       {
         "id": "dd-bronchiolitis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "4 เดือน หวัด 3 วัน · RR 62",
+              "tone": "start"
+            },
+            {
+              "id": "fi",
+              "label": "Wheeze ครั้งแรก",
+              "tone": "step"
+            },
+            {
+              "id": "lu",
+              "label": "Wheeze + crackles สองข้าง",
+              "tone": "step"
+            },
+            {
+              "id": "sp",
+              "label": "SpO2 93% · กินได้ครึ่งเดียว",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Bronchiolitis",
+              "tone": "ok",
+              "cardId": "bronchiolitis"
+            },
+            {
+              "id": "rx",
+              "label": "Admit: O2 + suction + NG/IV fluid",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "fi"
+            },
+            {
+              "from": "fi",
+              "to": "lu"
+            },
+            {
+              "from": "lu",
+              "to": "sp"
+            },
+            {
+              "from": "sp",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": { "rules": ["radius-four", "drug-as-test"], "trapPairs": ["bronchiolitis-vs-asthma"] },
@@ -1197,6 +1727,63 @@
       },
       {
         "id": "dd-epiglottitis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไม่ได้วัคซีน · ไข้สูง 6 ชม. · toxic",
+              "tone": "start"
+            },
+            {
+              "id": "vo",
+              "label": "เสียงอู้อี้ (muffled)",
+              "tone": "step"
+            },
+            {
+              "id": "po",
+              "label": "Tripod (ดูไม่แตะตัว)",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Epiglottitis",
+              "tone": "danger",
+              "cardId": "epiglottitis"
+            },
+            {
+              "id": "rx",
+              "label": "Secure airway ใน OR → ceftriaxone IV",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "ห้ามทำให้ร้อง/ขย้อน/นอนราบ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "vo"
+            },
+            {
+              "from": "vo",
+              "to": "po"
+            },
+            {
+              "from": "po",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            },
+            {
+              "from": "dx",
+              "to": "no"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["toxic-airway-first"], "errata": ["epiglottitis-no-bark"] },
@@ -1235,6 +1822,54 @@
       },
       {
         "id": "dd-rpa",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 ปี เจ็บคอ 4 วัน → น้ำลายไหล",
+              "tone": "start"
+            },
+            {
+              "id": "ne",
+              "label": "Torticollis · LN โตกดเจ็บ",
+              "tone": "step"
+            },
+            {
+              "id": "ph",
+              "label": "ผนังหลังคอหอยโป่ง",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Retropharyngeal abscess",
+              "tone": "danger",
+              "cardId": "retropharyngeal-abscess"
+            },
+            {
+              "id": "rx",
+              "label": "CT neck contrast + IV ATB ± drainage",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ne"
+            },
+            {
+              "from": "ne",
+              "to": "ph"
+            },
+            {
+              "from": "ph",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": { "rules": ["age-clock", "toxic-airway-first"], "trapPairs": ["epiglottitis-vs-rpa"] },
@@ -1271,6 +1906,54 @@
       },
       {
         "id": "dd-fb",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 ปี สำลักถั่ว → wheeze",
+              "tone": "start"
+            },
+            {
+              "id": "fe",
+              "label": "ไม่มีไข้/หวัดนำ",
+              "tone": "step"
+            },
+            {
+              "id": "lu",
+              "label": "Wheeze + เสียงลดลงปอดขวา",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Foreign body aspiration",
+              "tone": "danger",
+              "cardId": "fb-aspiration"
+            },
+            {
+              "id": "rx",
+              "label": "Rigid bronchoscopy (แม้ CXR ปกติ)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "fe"
+            },
+            {
+              "from": "fe",
+              "to": "lu"
+            },
+            {
+              "from": "lu",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["sound-level", "drug-as-test"] },
@@ -1305,6 +1988,54 @@
       },
       {
         "id": "dd-ebv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "15 ปี ทอนซิลฝ้าขาว · amoxicillin → ผื่น",
+              "tone": "start"
+            },
+            {
+              "id": "sp",
+              "label": "ม้ามโต",
+              "tone": "step"
+            },
+            {
+              "id": "cb",
+              "label": "Atypical lymph 15% · ไม่มี blast",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Infectious mononucleosis",
+              "tone": "ok",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "rx",
+              "label": "หยุด amoxicillin · งดกีฬาปะทะ",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sp"
+            },
+            {
+              "from": "sp",
+              "to": "cb"
+            },
+            {
+              "from": "cb",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["drug-as-test"], "errata": ["amox-rash-mono"], "trapPairs": ["gas-vs-mono"] },
@@ -1341,6 +2072,55 @@
       },
       {
         "id": "dd-tracheitis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Croup 3 วัน → ไข้ 40 หอบ",
+              "tone": "start"
+            },
+            {
+              "id": "po",
+              "label": "Toxic แต่นอนราบได้ ไม่ drooling",
+              "tone": "step"
+            },
+            {
+              "id": "ne",
+              "label": "Neb epinephrine 2 ครั้ง?",
+              "tone": "decision"
+            },
+            {
+              "id": "dx",
+              "label": "Bacterial tracheitis",
+              "tone": "danger",
+              "cardId": "bacterial-tracheitis"
+            },
+            {
+              "id": "rx",
+              "label": "Intubate + suction + IV ATB (S. aureus)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "po"
+            },
+            {
+              "from": "po",
+              "to": "ne"
+            },
+            {
+              "from": "ne",
+              "to": "dx",
+              "label": "ไม่ดีขึ้น"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["drug-as-test", "toxic-airway-first"], "errata": ["tracheitis-looks-like-croup"], "trapPairs": ["croup-vs-tracheitis", "epiglottitis-vs-tracheitis"] },
@@ -1378,6 +2158,54 @@
       },
       {
         "id": "dd-chlamydia",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "7 สัปดาห์ ไอ 1 สัปดาห์ · ไม่มีไข้ · RR 64",
+              "tone": "start"
+            },
+            {
+              "id": "co",
+              "label": "ไอ staccato ไม่มี whoop",
+              "tone": "step"
+            },
+            {
+              "id": "ey",
+              "label": "ตาแฉะตอน 2 สัปดาห์",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "C. trachomatis pneumonia",
+              "tone": "ok",
+              "cardId": "chlamydia-pneumonia"
+            },
+            {
+              "id": "rx",
+              "label": "Macrolide + เฝ้าระวัง IHPS",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "co"
+            },
+            {
+              "from": "co",
+              "to": "ey"
+            },
+            {
+              "from": "ey",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "rx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["age-clock"], "errata": ["chlamydia-afebrile"], "trapPairs": ["chlamydia-vs-pertussis"] },
@@ -1416,6 +2244,123 @@
     "guessWho": [
       {
         "id": "gw-stridor-six",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "ไอเสียงก้อง (barking) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ตอบสนองต่อ neb epinephrine ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "มีไข้ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-croup",
+              "label": "Viral croup",
+              "tone": "ok",
+              "cardId": "croup"
+            },
+            {
+              "id": "leaf-spasm",
+              "label": "Spasmodic croup",
+              "tone": "ok",
+              "cardId": "spasmodic-croup"
+            },
+            {
+              "id": "leaf-trach",
+              "label": "Bacterial tracheitis",
+              "tone": "ok",
+              "cardId": "bacterial-tracheitis"
+            },
+            {
+              "id": "q4",
+              "label": "มี drooling ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q5",
+              "label": "มี torticollis หรือเงยคอไม่ได้ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-rpa",
+              "label": "Retropharyngeal abscess",
+              "tone": "ok",
+              "cardId": "retropharyngeal-abscess"
+            },
+            {
+              "id": "leaf-epi",
+              "label": "Epiglottitis",
+              "tone": "ok",
+              "cardId": "epiglottitis"
+            },
+            {
+              "id": "leaf-fb",
+              "label": "Foreign body",
+              "tone": "ok",
+              "cardId": "fb-aspiration"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-croup",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-spasm",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-trach",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-rpa",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-epi",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-fb",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": { "rules": ["sound-level", "toxic-airway-first", "drug-as-test"] },
@@ -1458,6 +2403,123 @@
       },
       {
         "id": "gw-infant-wheeze",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "ได้ยิน wheeze ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "Wheeze เป็นซ้ำ + atopy ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-asthma",
+              "label": "Asthma",
+              "tone": "ok",
+              "cardId": "asthma-mimic"
+            },
+            {
+              "id": "q3",
+              "label": "สำลักทันทีใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-fb",
+              "label": "Foreign body",
+              "tone": "ok",
+              "cardId": "fb-aspiration"
+            },
+            {
+              "id": "leaf-bronchiolitis",
+              "label": "Bronchiolitis",
+              "tone": "ok",
+              "cardId": "bronchiolitis"
+            },
+            {
+              "id": "q4",
+              "label": "ได้ยิน fine crackles ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q5",
+              "label": "มีไข้จากตัวโรคเองใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-bactpn",
+              "label": "Bacterial pneumonia",
+              "tone": "ok",
+              "cardId": "bacterial-pneumonia"
+            },
+            {
+              "id": "leaf-chlam",
+              "label": "C. trachomatis pneumonia",
+              "tone": "ok",
+              "cardId": "chlamydia-pneumonia"
+            },
+            {
+              "id": "leaf-pertussis",
+              "label": "Pertussis",
+              "tone": "ok",
+              "cardId": "pertussis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-asthma",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-fb",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-bronchiolitis",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-bactpn",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-chlam",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-pertussis",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["sound-level", "age-clock", "drug-as-test"] },
@@ -1499,6 +2561,123 @@
       },
       {
         "id": "gw-runny-nose",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เริ่มแบบหวัด แล้วเกิน 10 วันไม่ดีขึ้นหรือแย่ซ้ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ไอเป็นชุด + whoop ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pertussis",
+              "label": "Pertussis",
+              "tone": "ok",
+              "cardId": "pertussis"
+            },
+            {
+              "id": "leaf-abrs",
+              "label": "Bacterial sinusitis",
+              "tone": "ok",
+              "cardId": "abrs"
+            },
+            {
+              "id": "q3",
+              "label": "คัน จาม ไม่มีไข้ เป็นตามฤดูใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ar",
+              "label": "Allergic rhinitis",
+              "tone": "ok",
+              "cardId": "allergic-rhinitis"
+            },
+            {
+              "id": "q4",
+              "label": "น้ำมูกเหม็นข้างเดียวใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-nfb",
+              "label": "Nasal foreign body",
+              "tone": "ok",
+              "cardId": "nasal-foreign-body"
+            },
+            {
+              "id": "q5",
+              "label": "กรน หายใจทางปาก เสียงอู้อี้เรื้อรังใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-adenoid",
+              "label": "Adenoid hypertrophy",
+              "tone": "ok",
+              "cardId": "adenoid-hypertrophy"
+            },
+            {
+              "id": "leaf-cold",
+              "label": "Common cold",
+              "tone": "ok",
+              "cardId": "common-cold"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-pertussis",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-abrs",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-ar",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-nfb",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-adenoid",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-cold",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": { "rules": ["time-marker"], "trapPairs": ["abrs-vs-cold"] },
@@ -1537,6 +2716,123 @@
       },
       {
         "id": "gw-white-tonsil",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "ตับหรือม้ามโตใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ซีด + จ้ำเลือดใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-leuk",
+              "label": "Leukemia",
+              "tone": "ok",
+              "cardId": "leukemia-mimic"
+            },
+            {
+              "id": "leaf-ebv",
+              "label": "Infectious mononucleosis",
+              "tone": "ok",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "q3",
+              "label": "มีตาแดง (conjunctivitis) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-viral",
+              "label": "Viral pharyngitis",
+              "tone": "ok",
+              "cardId": "viral-pharyngitis"
+            },
+            {
+              "id": "q4",
+              "label": "เยื่อสีเทา ลอกแล้วเลือดออกใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-diph",
+              "label": "Diphtheria",
+              "tone": "ok",
+              "cardId": "diphtheria"
+            },
+            {
+              "id": "q5",
+              "label": "Trismus + uvula เบี้ยวใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pta",
+              "label": "Peritonsillar abscess",
+              "tone": "ok",
+              "cardId": "peritonsillar-abscess"
+            },
+            {
+              "id": "leaf-gas",
+              "label": "GAS pharyngitis",
+              "tone": "ok",
+              "cardId": "gas-pharyngitis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-leuk",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-ebv",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-viral",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-diph",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-pta",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-gas",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["drug-as-test"], "trapPairs": ["gas-vs-mono"] },
@@ -1612,6 +2908,48 @@
     "mcq": [
       {
         "id": "mcq-sinus-day3",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "น้ำมูกเขียว 3 วันหลังหวัด · กินเล่นได้",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "เข้ารูปแบบ bacterial? (> 10 วัน / severe / worsening)",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → saline irrigation + reassure",
+              "tone": "ok",
+              "cardId": "common-cold"
+            },
+            {
+              "id": "ab",
+              "label": "ใช่ → amoxicillin",
+              "tone": "step",
+              "cardId": "abrs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "ab",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["time-marker"] },
@@ -1629,6 +2967,56 @@
       },
       {
         "id": "mcq-aom-daycare",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "18 เดือน · day care · TM bulging มาก",
+              "tone": "start",
+              "cardId": "aom"
+            },
+            {
+              "id": "q",
+              "label": "อายุ < 2 ปี?",
+              "tone": "decision"
+            },
+            {
+              "id": "rk",
+              "label": "DRSP risk (< 2 ปี, day care)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Amoxicillin 80–90 mg/kg/day",
+              "tone": "ok"
+            },
+            {
+              "id": "ob",
+              "label": "> 2 ปี ไม่รุนแรง → observe ได้",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "rk",
+              "label": "ใช่"
+            },
+            {
+              "from": "rk",
+              "to": "ans"
+            },
+            {
+              "from": "q",
+              "to": "ob",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["bug-team-drug-team"] },
@@ -1646,6 +3034,38 @@
       },
       {
         "id": "mcq-epiglottitis-step",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไม่ได้วัคซีน · tripod drooling muffled ไม่ไอ",
+              "tone": "start",
+              "cardId": "epiglottitis"
+            },
+            {
+              "id": "ans",
+              "label": "Secure airway ใน OR (วิสัญญี + ENT)",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "X-ray / tongue depressor / เจาะเลือดก่อน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans",
+              "label": "ก่อนทุกอย่าง"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "กับดัก"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["toxic-airway-first"] },
@@ -1663,6 +3083,46 @@
       },
       {
         "id": "mcq-chlamydia-treatment",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "7 สัปดาห์ · ไม่มีไข้ · staccato · ตาแฉะ · eosinophil 12%",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "C. trachomatis pneumonia",
+              "tone": "step",
+              "cardId": "chlamydia-pneumonia"
+            },
+            {
+              "id": "ans",
+              "label": "Erythromycin 14 วัน / azithromycin 3 วัน",
+              "tone": "ok"
+            },
+            {
+              "id": "am",
+              "label": "Amoxicillin: ไม่ครอบคลุม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "am",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["age-clock"], "errata": ["chlamydia-afebrile"] },
@@ -1680,6 +3140,45 @@
       },
       {
         "id": "mcq-mono-test",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ทอนซิลฝ้า · amoxicillin → ผื่น · ม้ามโต",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Infectious mononucleosis",
+              "tone": "step",
+              "cardId": "infectious-mono"
+            },
+            {
+              "id": "ans",
+              "label": "CBC หา atypical lymph (แยก blast)",
+              "tone": "ok"
+            },
+            {
+              "id": "sk",
+              "label": "Penicillin skin test: ตอบผิดคำถาม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "sk"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["drug-as-test"], "errata": ["amox-rash-mono"], "trapPairs": ["gas-vs-mono"] },
@@ -1697,6 +3196,55 @@
       },
       {
         "id": "mcq-tracheitis-organism",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไอก้อง 3 วัน → ไข้ 40 toxic · นอนราบได้",
+              "tone": "start"
+            },
+            {
+              "id": "ne",
+              "label": "Neb epinephrine ไม่ได้ผล",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Bacterial tracheitis",
+              "tone": "danger",
+              "cardId": "bacterial-tracheitis"
+            },
+            {
+              "id": "ans",
+              "label": "S. aureus",
+              "tone": "ok"
+            },
+            {
+              "id": "hib",
+              "label": "Hib = epiglottitis (drooling, tripod)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ne"
+            },
+            {
+              "from": "ne",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "hib",
+              "label": "แยก"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["drug-as-test", "toxic-airway-first"], "errata": ["tracheitis-looks-like-croup"], "trapPairs": ["croup-vs-tracheitis"] },

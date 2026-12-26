@@ -125,6 +125,300 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "pbf-map",
+        "title": "2 คำถาม: เขียวไหม × PBF (CXR)",
+        "ruleIds": [
+          "pbf-map",
+          "load-chamber",
+          "ductal-dependence"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "สงสัย CHD",
+            "tone": "start"
+          },
+          {
+            "id": "cy",
+            "label": "เขียว? (ใช้ SpO2 ไม่ใช่ตา)",
+            "tone": "decision"
+          },
+          {
+            "id": "a",
+            "label": "Acyanotic: PBF?",
+            "tone": "decision"
+          },
+          {
+            "id": "a1",
+            "label": "↑PBF = L→R shunt (ASD, VSD, PDA, AVSD)",
+            "tone": "ok",
+            "cardId": "vsd-large"
+          },
+          {
+            "id": "a2",
+            "label": "PBF ปกติ = ทางออกตีบ (PS, COA)",
+            "tone": "ok",
+            "cardId": "coa-older-child"
+          },
+          {
+            "id": "c",
+            "label": "Cyanotic: PBF?",
+            "tone": "decision"
+          },
+          {
+            "id": "c1",
+            "label": "↓PBF = right-sided obstruction (TOF, TA, PA-IVS)",
+            "tone": "danger",
+            "cardId": "tof"
+          },
+          {
+            "id": "c2",
+            "label": "↑PBF = mixing / ขนาน (TGA, TAPVR, truncus)",
+            "tone": "danger",
+            "cardId": "d-tga"
+          },
+          {
+            "id": "c3",
+            "label": "R→L เพราะ PVR สูง (PPHN, Eisenmenger)",
+            "tone": "step",
+            "cardId": "pphn"
+          },
+          {
+            "id": "oth",
+            "label": "ไม่ใช่ shunt/ตีบ: rhythm, กล้ามเนื้อ, innocent",
+            "tone": "note",
+            "cardId": "svt"
+          },
+          {
+            "id": "duct",
+            "label": "Ductal-dependent → PGE1 ทันที ไม่รอ echo",
+            "tone": "danger"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "cy"
+          },
+          {
+            "from": "cy",
+            "to": "a",
+            "label": "ไม่"
+          },
+          {
+            "from": "a",
+            "to": "a1"
+          },
+          {
+            "from": "a",
+            "to": "a2"
+          },
+          {
+            "from": "cy",
+            "to": "c",
+            "label": "ใช่"
+          },
+          {
+            "from": "c",
+            "to": "c1"
+          },
+          {
+            "from": "c",
+            "to": "c2"
+          },
+          {
+            "from": "c",
+            "to": "c3"
+          },
+          {
+            "from": "s",
+            "to": "oth"
+          },
+          {
+            "from": "a2",
+            "to": "duct",
+            "label": "critical COA"
+          },
+          {
+            "from": "c1",
+            "to": "duct"
+          },
+          {
+            "from": "c2",
+            "to": "duct"
+          }
+        ]
+      },
+      {
+        "id": "age-clock",
+        "title": "อายุที่เริ่มอาการ = clue ของสาเหตุ",
+        "ruleIds": [
+          "pvr-clock",
+          "ductal-dependence",
+          "hf-syndrome"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "อายุเริ่มอาการ",
+            "tone": "start"
+          },
+          {
+            "id": "b0",
+            "label": "แรกเกิด–ไม่กี่วัน: เขียว (TGA, PA-IVS, TA, TAPVR, PPHN)",
+            "tone": "danger",
+            "cardId": "d-tga"
+          },
+          {
+            "id": "w1",
+            "label": "สัปดาห์ 1–2: PDA ปิด → shock (critical COA)",
+            "tone": "danger",
+            "cardId": "coa-critical-neonate"
+          },
+          {
+            "id": "pv",
+            "label": "หลายสัปดาห์: PVR ลด → HF (VSD, PDA, AVSD)",
+            "tone": "step",
+            "cardId": "vsd-large"
+          },
+          {
+            "id": "m2",
+            "label": "~2 เดือน: PA pressure ตก → LV ischemia (ALCAPA)",
+            "tone": "step",
+            "cardId": "alcapa"
+          },
+          {
+            "id": "inf",
+            "label": "ขวบปีแรก: RVOT หนาขึ้น → TOF เขียว/spell",
+            "tone": "step",
+            "cardId": "tof"
+          },
+          {
+            "id": "ck",
+            "label": "ตรวจสุขภาพ: ASD, small VSD, PS, COA เด็กโต",
+            "tone": "ok",
+            "cardId": "asd-secundum"
+          },
+          {
+            "id": "lt",
+            "label": "วัยรุ่น: shunt ที่ปล่อยไว้ → Eisenmenger",
+            "tone": "danger",
+            "cardId": "eisenmenger"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "b0"
+          },
+          {
+            "from": "b0",
+            "to": "w1"
+          },
+          {
+            "from": "w1",
+            "to": "pv"
+          },
+          {
+            "from": "pv",
+            "to": "m2"
+          },
+          {
+            "from": "m2",
+            "to": "inf"
+          },
+          {
+            "from": "inf",
+            "to": "ck"
+          },
+          {
+            "from": "ck",
+            "to": "lt"
+          }
+        ]
+      },
+      {
+        "id": "tof-hf",
+        "title": "TOF balance และยา HF ในทารก",
+        "ruleIds": [
+          "tof-balance",
+          "hf-syndrome",
+          "ekg-age"
+        ],
+        "direction": "right",
+        "nodes": [
+          {
+            "id": "s",
+            "label": "TOF: RV = LV ผ่าน VSD ใหญ่",
+            "tone": "start"
+          },
+          {
+            "id": "sp",
+            "label": "↑RVOT ต้าน หรือ ↓SVR → spell",
+            "tone": "danger",
+            "cardId": "hypercyanotic-spell"
+          },
+          {
+            "id": "tx",
+            "label": "Knee-chest + O2 → morphine → fluid → β-blocker → phenylephrine",
+            "tone": "ok"
+          },
+          {
+            "id": "no",
+            "label": "ห้าม inotrope",
+            "tone": "danger"
+          },
+          {
+            "id": "hf",
+            "label": "HF ทารก: ดูการดูดนมและการโต",
+            "tone": "step"
+          },
+          {
+            "id": "hx",
+            "label": "Diuretic + afterload ↓ + caloric density ↑",
+            "tone": "ok"
+          },
+          {
+            "id": "hn",
+            "label": "ห้ามจำกัดน้ำในทารก · O2 สูงเพิ่ม shunt",
+            "tone": "danger"
+          },
+          {
+            "id": "ek",
+            "label": "EKG อ่านเทียบอายุ: RAD ในทารกแรกเกิดปกติ",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "sp"
+          },
+          {
+            "from": "sp",
+            "to": "tx"
+          },
+          {
+            "from": "tx",
+            "to": "no"
+          },
+          {
+            "from": "hf",
+            "to": "hx"
+          },
+          {
+            "from": "hx",
+            "to": "hn"
+          },
+          {
+            "from": "hf",
+            "to": "ek"
+          }
+        ]
+      }
+    ],
     "board": "กระดานหัวใจเด็กมี 2 แกน: แกนนอนคือคำถาม 2 ข้อ 'เขียวไหม' × 'pulmonary blood flow (PBF) มาก ปกติ หรือน้อย' (ดูจาก CXR) ซึ่งแบ่งโรคเป็น 4 ช่อง และแกนตั้งคือนาฬิกาอายุหลังคลอด: PDA ปิดในวันแรก ๆ → PVR ค่อย ๆ ลดลงในหลายสัปดาห์แรก → RV นิ่มลงในวัยเด็กเล็ก โรคแต่ละใบ 'โผล่' ตอนที่ circulation เปลี่ยนใต้มัน ผู้เล่นมีเครื่องมือ: S2 + murmur, SpO2/BP 4 แขนขา, CXR, EKG (axis + hypertrophy) และ echo เป็น gold standard",
     "pieces": [
       { "id": "two-questions", "name": "คำถาม 2 ข้อ", "role": "เขียวไหม × PBF มาก/ปกติ/น้อย บน CXR → เหลือกลุ่มโรคไม่กี่ตัว" },
@@ -1311,6 +1605,47 @@
     "legality": [
       {
         "id": "lg-murmur-4yo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "4 ปี ไม่มีอาการ · SpO2 98% · CXR ปอดขาว",
+              "tone": "start"
+            },
+            {
+              "id": "cy",
+              "label": "เขียว?",
+              "tone": "decision"
+            },
+            {
+              "id": "pb",
+              "label": "PBF?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Acyanotic ↑PBF = L→R shunt (เช่น ASD)",
+              "tone": "ok",
+              "cardId": "asd-secundum"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cy"
+            },
+            {
+              "from": "cy",
+              "to": "pb",
+              "label": "ไม่"
+            },
+            {
+              "from": "pb",
+              "to": "ans",
+              "label": "↑"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": { "rules": ["pbf-map", "load-chamber"] },
@@ -1330,6 +1665,47 @@
       },
       {
         "id": "lg-ht-arm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "9 ปี · BP แขน > ขา · femoral delay · CXR ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "cy",
+              "label": "เขียว?",
+              "tone": "decision"
+            },
+            {
+              "id": "pb",
+              "label": "PBF?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Acyanotic PBF ปกติ = ทางออกตีบ (COA)",
+              "tone": "ok",
+              "cardId": "coa-older-child"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cy"
+            },
+            {
+              "from": "cy",
+              "to": "pb",
+              "label": "ไม่"
+            },
+            {
+              "from": "pb",
+              "to": "ans",
+              "label": "ปกติ"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": { "rules": ["pbf-map", "load-chamber"] },
@@ -1349,6 +1725,47 @@
       },
       {
         "id": "lg-newborn-egg",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "1 วัน เขียวตั้งแต่เกิด · O2 ไม่ช่วย · egg-on-a-string",
+              "tone": "start"
+            },
+            {
+              "id": "cy",
+              "label": "เขียว?",
+              "tone": "decision"
+            },
+            {
+              "id": "pb",
+              "label": "PBF?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Cyanotic ↑PBF (mixing) = D-TGA",
+              "tone": "ok",
+              "cardId": "d-tga"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cy"
+            },
+            {
+              "from": "cy",
+              "to": "pb",
+              "label": "ใช่"
+            },
+            {
+              "from": "pb",
+              "to": "ans",
+              "label": "↑"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": { "rules": ["pbf-map"] },
@@ -1368,6 +1785,56 @@
       },
       {
         "id": "lg-squatting",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "2 ปี เขียวมากขึ้น · นั่งยอง · boot-shaped ปอดดำ",
+              "tone": "start"
+            },
+            {
+              "id": "cy",
+              "label": "เขียว?",
+              "tone": "decision"
+            },
+            {
+              "id": "pb",
+              "label": "PBF?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Cyanotic ↓PBF = TOF",
+              "tone": "ok",
+              "cardId": "tof"
+            },
+            {
+              "id": "sq",
+              "label": "Squatting = ↑SVR",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cy"
+            },
+            {
+              "from": "cy",
+              "to": "pb",
+              "label": "ใช่"
+            },
+            {
+              "from": "pb",
+              "to": "ans",
+              "label": "↓"
+            },
+            {
+              "from": "ans",
+              "to": "sq"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": { "rules": ["pbf-map", "tof-balance"] },
@@ -1387,6 +1854,37 @@
       },
       {
         "id": "lg-hf-normal-echo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "3 เดือน HF · HR 270 คงที่ ไม่มี P · echo โครงสร้างปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Echo โครงสร้างปกติ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Other: SVT (tachycardia-induced HF)",
+              "tone": "ok",
+              "cardId": "svt"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["hf-syndrome", "ekg-age"] },
@@ -1406,6 +1904,46 @@
       },
       {
         "id": "lg-pink-tof",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "6 สัปดาห์ SpO2 96% · VSD ใหญ่ + overriding + infundibular stenosis น้อย",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "RVOT ต้าน < SVR?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Pink TOF ทำตัวเหมือน L→R shunt (HF)",
+              "tone": "ok",
+              "cardId": "tof"
+            },
+            {
+              "id": "lt",
+              "label": "RVOT หนาขึ้น → เขียว/spell ภายหลัง",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "lt"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["tof-balance", "pbf-map"], "errata": ["e-pink-tof"] },
@@ -1425,6 +1963,45 @@
       },
       {
         "id": "lg-eisenmenger",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "19 ปี · murmur ตอนเด็ก · เขียว clubbing · murmur หาย P2 ดัง",
+              "tone": "start"
+            },
+            {
+              "id": "pv",
+              "label": "L→R ปล่อยไว้ → PVR สูงถาวร",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "R→L เพราะ PVR สูง = Eisenmenger",
+              "tone": "danger",
+              "cardId": "eisenmenger"
+            },
+            {
+              "id": "no",
+              "label": "ห้ามปิดรู",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "pv"
+            },
+            {
+              "from": "pv",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "no"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["pvr-clock"], "errata": ["e-eisenmenger", "e-small-vsd-loud"] },
@@ -1444,6 +2021,37 @@
       },
       {
         "id": "lg-anemic-desat",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Hb 8 · ดูไม่เขียว · SpO2 78% ไม่ตอบ O2 · ปอดดำ",
+              "tone": "start"
+            },
+            {
+              "id": "an",
+              "label": "ซีด: deoxy-Hb ไม่ถึง ~5 g/dL จึงไม่เห็นเขียว",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "Cyanotic ↓PBF (เช่น PA-IVS)",
+              "tone": "ok",
+              "cardId": "pa-ivs-critical-ps"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "an"
+            },
+            {
+              "from": "case",
+              "to": "ans",
+              "label": "SpO2"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["pbf-map"], "errata": ["e-anemia-cyanosis"] },
@@ -1465,6 +2073,123 @@
     "guessWho": [
       {
         "id": "gw-acyanotic-murmur",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "EKG เป็น RAD/RVH หรือ rSR' (ฝั่งขวาโต) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "S2 แยกแบบ fixed ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-asd",
+              "label": "ASD secundum",
+              "tone": "ok",
+              "cardId": "asd-secundum"
+            },
+            {
+              "id": "leaf-ps",
+              "label": "Pulmonary stenosis",
+              "tone": "ok",
+              "cardId": "pulmonary-stenosis"
+            },
+            {
+              "id": "q3",
+              "label": "เป็น pansystolic murmur ที่ LLSB ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q4",
+              "label": "มีอาการ HF/โตช้าใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-large-vsd",
+              "label": "Large VSD",
+              "tone": "ok",
+              "cardId": "vsd-large"
+            },
+            {
+              "id": "leaf-small-vsd",
+              "label": "Small VSD",
+              "tone": "ok",
+              "cardId": "vsd-small"
+            },
+            {
+              "id": "q5",
+              "label": "Murmur ข้าม S2 (continuous) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pda",
+              "label": "PDA",
+              "tone": "ok",
+              "cardId": "pda"
+            },
+            {
+              "id": "leaf-coa",
+              "label": "COA (เด็กโต)",
+              "tone": "ok",
+              "cardId": "coa-older-child"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-asd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-ps",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-large-vsd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-small-vsd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-pda",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-coa",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": { "rules": ["load-chamber", "murmur-gradient"] },
@@ -1512,6 +2237,123 @@
       },
       {
         "id": "gw-cyanotic-newborn",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "CXR ปอดดำ (↓PBF) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "EKG left superior axis ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ta",
+              "label": "Tricuspid atresia",
+              "tone": "ok",
+              "cardId": "tricuspid-atresia"
+            },
+            {
+              "id": "q3",
+              "label": "EKG RVH เด่นใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-tof",
+              "label": "TOF",
+              "tone": "ok",
+              "cardId": "tof"
+            },
+            {
+              "id": "leaf-pa-ivs",
+              "label": "PA-IVS / critical PS",
+              "tone": "ok",
+              "cardId": "pa-ivs-critical-ps"
+            },
+            {
+              "id": "q4",
+              "label": "CXR egg-on-a-string ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-tga",
+              "label": "D-TGA",
+              "tone": "ok",
+              "cardId": "d-tga"
+            },
+            {
+              "id": "q5",
+              "label": "Echo โครงสร้างหัวใจปกติใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pphn",
+              "label": "PPHN",
+              "tone": "ok",
+              "cardId": "pphn"
+            },
+            {
+              "id": "leaf-tapvr",
+              "label": "TAPVR",
+              "tone": "ok",
+              "cardId": "tapvr"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-ta",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-tof",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-pa-ivs",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-tga",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-pphn",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-tapvr",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": { "rules": ["pbf-map", "ekg-age", "ductal-dependence"] },
@@ -1559,6 +2401,123 @@
       },
       {
         "id": "gw-infant-hf-cause",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Echo มี structural/coronary lesion ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "เริ่มสัปดาห์แรกด้วย shock + femoral pulse เบาใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-coa",
+              "label": "Critical COA",
+              "tone": "ok",
+              "cardId": "coa-critical-neonate"
+            },
+            {
+              "id": "q3",
+              "label": "มี PSM + apical rumble ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-vsd",
+              "label": "Large VSD",
+              "tone": "ok",
+              "cardId": "vsd-large"
+            },
+            {
+              "id": "leaf-alcapa",
+              "label": "ALCAPA",
+              "tone": "ok",
+              "cardId": "alcapa"
+            },
+            {
+              "id": "q4",
+              "label": "HR เร็วคงที่ไม่มี P บน EKG ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-svt",
+              "label": "SVT",
+              "tone": "ok",
+              "cardId": "svt"
+            },
+            {
+              "id": "q5",
+              "label": "Hb ต่ำมากใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-anemia",
+              "label": "Severe anemia (high output)",
+              "tone": "ok",
+              "cardId": "high-output-anemia"
+            },
+            {
+              "id": "leaf-myo",
+              "label": "Myocarditis",
+              "tone": "ok",
+              "cardId": "myocarditis-dcm"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-coa",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-vsd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-alcapa",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-svt",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-anemia",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-myo",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["hf-syndrome", "pvr-clock", "ductal-dependence"], "errata": ["e-asd-compliance"] },
@@ -1608,6 +2567,54 @@
     "deduction": [
       {
         "id": "dd-well-child-murmur",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "4 ปี ไม่มีอาการ · murmur ตอนฉีดวัคซีน",
+              "tone": "start"
+            },
+            {
+              "id": "s2",
+              "label": "S2 แยกกว้าง fixed",
+              "tone": "step"
+            },
+            {
+              "id": "ek",
+              "label": "EKG RAD + rSR' V1",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "ASD secundum",
+              "tone": "ok",
+              "cardId": "asd-secundum"
+            },
+            {
+              "id": "tx",
+              "label": "ส่ง cardio พิจารณา device closure",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "s2"
+            },
+            {
+              "from": "s2",
+              "to": "ek"
+            },
+            {
+              "from": "ek",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["load-chamber", "murmur-gradient"] },
@@ -1644,6 +2651,55 @@
       },
       {
         "id": "dd-week1-shock",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "6 วัน ซึม ตัวเย็นลาย · BP แขน 75/45",
+              "tone": "start"
+            },
+            {
+              "id": "pu",
+              "label": "Femoral คลำไม่ได้ · BP ขา 45/25",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Critical COA (ductal-dependent systemic)",
+              "tone": "danger",
+              "cardId": "coa-critical-neonate"
+            },
+            {
+              "id": "tx",
+              "label": "PGE1 ทันที + เตรียม airway → echo",
+              "tone": "ok"
+            },
+            {
+              "id": "ibu",
+              "label": "Ibuprofen ปิด PDA: ฆ่าคนไข้",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pu"
+            },
+            {
+              "from": "pu",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "ibu",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": { "rules": ["ductal-dependence"] },
@@ -1679,6 +2735,63 @@
       },
       {
         "id": "dd-hf-7wk",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "7 สัปดาห์ ดูดนมเหนื่อย เหงื่อออก น้ำหนักตก",
+              "tone": "start"
+            },
+            {
+              "id": "on",
+              "label": "เริ่มอายุ 4–5 สัปดาห์ (PVR ลด)",
+              "tone": "step"
+            },
+            {
+              "id": "li",
+              "label": "ตับโต 3 cm",
+              "tone": "step"
+            },
+            {
+              "id": "au",
+              "label": "PSM LLSB + apical rumble + S3",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Large VSD with HF",
+              "tone": "ok",
+              "cardId": "vsd-large"
+            },
+            {
+              "id": "tx",
+              "label": "Furosemide + ACEI + caloric density · ไม่ดีขึ้น → ปิดรู",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "on"
+            },
+            {
+              "from": "on",
+              "to": "li"
+            },
+            {
+              "from": "li",
+              "to": "au"
+            },
+            {
+              "from": "au",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": { "rules": ["pvr-clock", "hf-syndrome", "murmur-gradient"] },
@@ -1714,6 +2827,54 @@
       },
       {
         "id": "dd-blue-day1",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "12 ชม. เขียวทั้งตัว · quiet tachypnea · SpO2 68%",
+              "tone": "start"
+            },
+            {
+              "id": "hy",
+              "label": "Hyperoxia: SpO2/PaO2 ไม่ขึ้น",
+              "tone": "step"
+            },
+            {
+              "id": "cx",
+              "label": "CXR egg-on-a-string ปอดขาว",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "D-TGA intact septum",
+              "tone": "danger",
+              "cardId": "d-tga"
+            },
+            {
+              "id": "tx",
+              "label": "PGE1 + BAS → arterial switch",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hy"
+            },
+            {
+              "from": "hy",
+              "to": "cx"
+            },
+            {
+              "from": "cx",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": { "rules": ["pbf-map", "ductal-dependence"] },
@@ -1749,6 +2910,54 @@
       },
       {
         "id": "dd-tet-spell",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "TOF 4 เดือน · ร้องไม่หยุด หายใจลึก · SpO2 55%",
+              "tone": "start"
+            },
+            {
+              "id": "mu",
+              "label": "Murmur เบาลงจากเดิม",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Hypercyanotic spell",
+              "tone": "danger",
+              "cardId": "hypercyanotic-spell"
+            },
+            {
+              "id": "tx",
+              "label": "ปลอบ + knee-chest + O2 → morphine",
+              "tone": "ok"
+            },
+            {
+              "id": "ino",
+              "label": "Inotrope: ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "mu"
+            },
+            {
+              "from": "mu",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "ino"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["tof-balance"], "errata": ["e-spell-murmur-softer"] },
@@ -1782,6 +2991,63 @@
       },
       {
         "id": "dd-hf-2mo-no-murmur",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "10 สัปดาห์ ร้อง ซีด เหงื่อออกขณะดูดนม",
+              "tone": "start"
+            },
+            {
+              "id": "au",
+              "label": "Gallop ไม่มี shunt murmur",
+              "tone": "step"
+            },
+            {
+              "id": "ek",
+              "label": "Q ลึก I, aVL, V5–V6",
+              "tone": "step"
+            },
+            {
+              "id": "ec",
+              "label": "Echo: LCA ออกจาก PA",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "ALCAPA",
+              "tone": "danger",
+              "cardId": "alcapa"
+            },
+            {
+              "id": "tx",
+              "label": "Admit + ผ่าตัด reimplant LCA",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "au"
+            },
+            {
+              "from": "au",
+              "to": "ek"
+            },
+            {
+              "from": "ek",
+              "to": "ec"
+            },
+            {
+              "from": "ec",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": { "rules": ["pvr-clock", "hf-syndrome"], "trapPairs": ["tp-alcapa-myocarditis"] },
@@ -1817,6 +3083,75 @@
       },
       {
         "id": "dd-reverse-cyanosis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "18 ชม. เขียว · ไม่มีโรคปอด",
+              "tone": "start"
+            },
+            {
+              "id": "sp",
+              "label": "SpO2 เท้า vs มือขวา?",
+              "tone": "decision"
+            },
+            {
+              "id": "rev",
+              "label": "เท้าสูงกว่า = reverse differential",
+              "tone": "step"
+            },
+            {
+              "id": "cx",
+              "label": "CXR egg-on-a-string",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "D-TGA + PDA + PVR สูง",
+              "tone": "danger",
+              "cardId": "d-tga"
+            },
+            {
+              "id": "tx",
+              "label": "PGE1 + BAS → arterial switch",
+              "tone": "ok"
+            },
+            {
+              "id": "nor",
+              "label": "เท้าต่ำกว่า = PPHN / critical COA",
+              "tone": "note",
+              "cardId": "pphn"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sp"
+            },
+            {
+              "from": "sp",
+              "to": "rev",
+              "label": "เท้าสูง"
+            },
+            {
+              "from": "rev",
+              "to": "cx"
+            },
+            {
+              "from": "cx",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "sp",
+              "to": "nor",
+              "label": "เท้าต่ำ"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": { "rules": ["ductal-dependence", "pbf-map"], "errata": ["e-reverse-differential"] },
@@ -1854,6 +3189,59 @@
     "mcq": [
       {
         "id": "mcq-asd-fixed",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Well child · SEM LUSB",
+              "tone": "start"
+            },
+            {
+              "id": "s2",
+              "label": "S2 split?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Fixed + rSR' V1 = ASD",
+              "tone": "ok",
+              "cardId": "asd-secundum"
+            },
+            {
+              "id": "ps",
+              "label": "ขยับตามหายใจ + click = PS",
+              "tone": "step",
+              "cardId": "pulmonary-stenosis"
+            },
+            {
+              "id": "inn",
+              "label": "S2 ปกติ = innocent ได้",
+              "tone": "note",
+              "cardId": "innocent-murmur"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "s2"
+            },
+            {
+              "from": "s2",
+              "to": "ans",
+              "label": "fixed"
+            },
+            {
+              "from": "s2",
+              "to": "ps",
+              "label": "ขยับ"
+            },
+            {
+              "from": "s2",
+              "to": "inn",
+              "label": "ปกติ"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["load-chamber", "murmur-gradient"] },
@@ -1871,6 +3259,48 @@
       },
       {
         "id": "mcq-vsd-timing",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "7 สัปดาห์ HF · PSM LLSB + apical rumble",
+              "tone": "start",
+              "cardId": "vsd-large"
+            },
+            {
+              "id": "ans",
+              "label": "PVR ลดลงในหลายสัปดาห์แรก → shunt ↑",
+              "tone": "ok"
+            },
+            {
+              "id": "asd",
+              "label": "RV compliance = กลไกของ ASD",
+              "tone": "note"
+            },
+            {
+              "id": "pda",
+              "label": "PDA ปิด = วันแรก ๆ ไม่ใช่กลไก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans",
+              "label": "ทำไมตอนนี้"
+            },
+            {
+              "from": "s",
+              "to": "asd",
+              "label": "ตัวหลอก"
+            },
+            {
+              "from": "s",
+              "to": "pda",
+              "label": "ตัวหลอก"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["pvr-clock"] },
@@ -1888,6 +3318,46 @@
       },
       {
         "id": "mcq-coa-pge1",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "5 วัน shock · femoral หาย · BP แขน > ขา",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Critical COA",
+              "tone": "danger",
+              "cardId": "coa-critical-neonate"
+            },
+            {
+              "id": "ans",
+              "label": "PGE1 infusion ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Ibuprofen / รอ echo / furosemide",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["ductal-dependence"] },
@@ -1905,6 +3375,46 @@
       },
       {
         "id": "mcq-tet-spell",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "TOF · ร้องไม่หยุด หายใจลึก · murmur เบาลง",
+              "tone": "start",
+              "cardId": "hypercyanotic-spell"
+            },
+            {
+              "id": "ans",
+              "label": "Knee-chest + O2 ก่อน",
+              "tone": "ok"
+            },
+            {
+              "id": "nx",
+              "label": "แล้ว morphine, fluid, β-blocker, phenylephrine",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "Dobutamine / furosemide / digoxin",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "nx"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["tof-balance"] },
@@ -1922,6 +3432,47 @@
       },
       {
         "id": "mcq-tga-bas",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "D-TGA · PGE1 แล้ว SpO2 ยัง 60%",
+              "tone": "start",
+              "cardId": "d-tga"
+            },
+            {
+              "id": "q",
+              "label": "ปัญหาคือ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Mixing ไม่พอ → balloon atrial septostomy",
+              "tone": "ok"
+            },
+            {
+              "id": "bt",
+              "label": "BT shunt: ใช้ใน ↓PBF",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "mixing"
+            },
+            {
+              "from": "q",
+              "to": "bt",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["pbf-map", "ductal-dependence"] },
@@ -1939,6 +3490,56 @@
       },
       {
         "id": "mcq-ross-class",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "2 เดือน ดูดนม 40 นาที หอบ เหงื่อ · น้ำหนัก < P3",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีอาการขณะพัก?",
+              "tone": "decision"
+            },
+            {
+              "id": "c3",
+              "label": "ไม่ → Ross III (feeding + growth failure)",
+              "tone": "ok"
+            },
+            {
+              "id": "c4",
+              "label": "ใช่ → Ross IV",
+              "tone": "danger"
+            },
+            {
+              "id": "c2",
+              "label": "Feeding อย่างเดียว ไม่มี growth failure → II",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "c3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "c4",
+              "label": "ใช่"
+            },
+            {
+              "from": "c3",
+              "to": "c2",
+              "label": "เทียบ"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["hf-syndrome"] },
@@ -1956,6 +3557,56 @@
       },
       {
         "id": "mcq-svt-adenosine",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 สัปดาห์ HR 280 narrow QRS ไม่มี P",
+              "tone": "start",
+              "cardId": "svt"
+            },
+            {
+              "id": "st",
+              "label": "Stable?",
+              "tone": "decision"
+            },
+            {
+              "id": "vg",
+              "label": "Vagal (ice to face) ไม่ได้ผล",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Adenosine 0.1 mg/kg rapid push + flush",
+              "tone": "ok"
+            },
+            {
+              "id": "cv",
+              "label": "Unstable → synchronized cardioversion 0.5–1 J/kg",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "st"
+            },
+            {
+              "from": "st",
+              "to": "vg",
+              "label": "stable"
+            },
+            {
+              "from": "vg",
+              "to": "ans"
+            },
+            {
+              "from": "st",
+              "to": "cv",
+              "label": "unstable"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["ekg-age"] },
@@ -1973,6 +3624,57 @@
       },
       {
         "id": "mcq-digoxin-hypok",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "VSD · furosemide + digoxin",
+              "tone": "start"
+            },
+            {
+              "id": "k",
+              "label": "K 2.8 (จาก loop diuretic)",
+              "tone": "step"
+            },
+            {
+              "id": "sx",
+              "label": "อาเจียน + HR 70",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Digoxin toxicity จาก hypokalemia",
+              "tone": "danger"
+            },
+            {
+              "id": "td",
+              "label": "TDD ≠ ขนาดต่อวัน (maintenance ≈ 25%)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "k"
+            },
+            {
+              "from": "k",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "sx"
+            },
+            {
+              "from": "sx",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "td"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["hf-syndrome"], "errata": ["e-digoxin-tdd"] },

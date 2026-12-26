@@ -181,6 +181,208 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "peds-seizure-gate",
+        "title": "ชักในเด็ก: mimic → provoked → epilepsy → type → ยา",
+        "ruleIds": [
+          "mimic-test",
+          "provoked-gate",
+          "fs-exclusion",
+          "onset-first",
+          "na-paradox",
+          "avoid-filter"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "Event คล้ายชัก",
+            "tone": "start"
+          },
+          {
+            "id": "mim",
+            "label": "Stereotyped + ไม่หยุดเมื่อจับ + ไม่มี trigger?",
+            "tone": "decision"
+          },
+          {
+            "id": "mi",
+            "label": "Mimic: jitteriness, breath-holding, syncope, PNES",
+            "tone": "note",
+            "cardId": "jitteriness"
+          },
+          {
+            "id": "pv",
+            "label": "ตัวกระตุ้น ณ ขณะนั้น?",
+            "tone": "decision"
+          },
+          {
+            "id": "fs",
+            "label": "ไข้ 6–60 เดือน ไม่มี CNS infection = febrile seizure",
+            "tone": "step",
+            "cardId": "simple-fs"
+          },
+          {
+            "id": "ac",
+            "label": "Metabolic / trauma / ยา = acute symptomatic → แก้สาเหตุ",
+            "tone": "step",
+            "cardId": "acute-symptomatic"
+          },
+          {
+            "id": "ep",
+            "label": "≥ 2 ครั้ง หรือ 1 ครั้ง + risk สูง / syndrome?",
+            "tone": "decision"
+          },
+          {
+            "id": "epi",
+            "label": "Epilepsy",
+            "tone": "ok"
+          },
+          {
+            "id": "on",
+            "label": "Onset?",
+            "tone": "decision"
+          },
+          {
+            "id": "foc",
+            "label": "Focal → Na⁺ blocker ได้ (CBZ หลัง HLA-B*15:02)",
+            "tone": "step",
+            "cardId": "focal-aware-motor"
+          },
+          {
+            "id": "gen",
+            "label": "Absence / myoclonic → ห้าม Na⁺ blocker → VPA/ESM/LEV",
+            "tone": "danger",
+            "cardId": "cae"
+          },
+          {
+            "id": "flt",
+            "label": "ตัดยาที่ห้ามในเด็กคนนั้น (avoid filter)",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "mim"
+          },
+          {
+            "from": "mim",
+            "to": "mi",
+            "label": "ไม่"
+          },
+          {
+            "from": "mim",
+            "to": "pv",
+            "label": "ใช่"
+          },
+          {
+            "from": "pv",
+            "to": "fs",
+            "label": "ไข้"
+          },
+          {
+            "from": "pv",
+            "to": "ac",
+            "label": "อื่น"
+          },
+          {
+            "from": "pv",
+            "to": "ep",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "ep",
+            "to": "epi",
+            "label": "ใช่"
+          },
+          {
+            "from": "epi",
+            "to": "on"
+          },
+          {
+            "from": "on",
+            "to": "foc"
+          },
+          {
+            "from": "on",
+            "to": "gen"
+          },
+          {
+            "from": "foc",
+            "to": "flt"
+          },
+          {
+            "from": "gen",
+            "to": "flt"
+          }
+        ]
+      },
+      {
+        "id": "peds-se-clock",
+        "title": "SE clock ในเด็ก",
+        "ruleIds": [
+          "se-clock",
+          "fs-exclusion"
+        ],
+        "direction": "right",
+        "nodes": [
+          {
+            "id": "t0",
+            "label": "0–5 นาที: ABC, ตะแคง, O₂, DTX, IV/IO",
+            "tone": "start"
+          },
+          {
+            "id": "t5",
+            "label": "5–20 นาที: BZD (IM midazolam ถ้าไม่มีเส้น) ซ้ำได้ 1 ครั้ง",
+            "tone": "ok"
+          },
+          {
+            "id": "t20",
+            "label": "20–40 นาที: fosPHT 20 / VPA 40 / LEV 60 mg/kg (ไม่มี → PB)",
+            "tone": "ok"
+          },
+          {
+            "id": "t40",
+            "label": "40–60 นาที: refractory → anesthetic + cEEG + ICU",
+            "tone": "danger"
+          },
+          {
+            "id": "x3",
+            "label": "BZD dose ที่ 3: กดการหายใจ",
+            "tone": "danger"
+          },
+          {
+            "id": "nc",
+            "label": "หยุดกระตุกแต่ไม่ตื่น → EEG (NCSE)",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "t0",
+            "to": "t5"
+          },
+          {
+            "from": "t5",
+            "to": "t20"
+          },
+          {
+            "from": "t20",
+            "to": "t40"
+          },
+          {
+            "from": "t5",
+            "to": "x3",
+            "label": "ห้าม"
+          },
+          {
+            "from": "t20",
+            "to": "nc",
+            "label": "ไม่ตื่น"
+          }
+        ]
+      }
+    ],
     "board": "เด็กมาด้วย \"ชัก\" — ถามตามลำดับ: ใช่ชักไหม → ยังชักอยู่ไหม (นาฬิกา SE) → มีไข้ไหม → มีตัวกระตุ้นไหม → ถ้าไม่มีเลยค่อย classify (onset → awareness → อาการแรก) → epilepsy/syndrome → เลือก ASM แล้วตัดตัวที่ห้ามในเด็กคนนั้นออก",
     "pieces": [
       { "id": "seizure", "name": "Seizure", "role": "เหตุการณ์ (event) จาก neuron ปล่อยไฟฟ้า excessive + hypersynchronous ชั่วคราว" },
@@ -1120,6 +1322,47 @@
     "legality": [
       {
         "id": "lg-clonic-aware",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "กระตุกมุมปาก+มือซ้าย · ตอบได้ จำได้",
+              "tone": "start"
+            },
+            {
+              "id": "o",
+              "label": "Onset?",
+              "tone": "decision"
+            },
+            {
+              "id": "a",
+              "label": "Awareness?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Focal aware motor (clonic)",
+              "tone": "ok",
+              "cardId": "focal-aware-motor"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "o"
+            },
+            {
+              "from": "o",
+              "to": "a",
+              "label": "ซีกเดียว"
+            },
+            {
+              "from": "a",
+              "to": "ans",
+              "label": "รู้ตัว"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": { "rules": ["onset-first"] },
@@ -1138,6 +1381,36 @@
       },
       {
         "id": "lg-two-unprovoked",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ชัก GTC 2 ครั้งห่าง 3 เดือน · ไม่มีไข้ · lab ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Unprovoked ≥ 2 ครั้งห่าง > 24 ชม.?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Epilepsy",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": { "rules": ["provoked-gate"] },
@@ -1155,6 +1428,49 @@
       },
       {
         "id": "lg-complex-partial",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "\"Complex partial, secondarily generalized\"",
+              "tone": "start"
+            },
+            {
+              "id": "cp",
+              "label": "Complex partial = focal impaired awareness",
+              "tone": "step",
+              "cardId": "fias-temporal"
+            },
+            {
+              "id": "sg",
+              "label": "Secondarily generalized = focal to bilateral TC",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "FIAS → focal to bilateral tonic-clonic",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cp"
+            },
+            {
+              "from": "cp",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "sg"
+            },
+            {
+              "from": "sg",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 25,
         "difficulty": 1,
         "basedOn": { "rules": ["onset-first"] },
@@ -1172,6 +1488,37 @@
       },
       {
         "id": "lg-hyponatremia",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "7 เดือน นมผงผสมน้ำเกิน · Na 112 · ชัก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ตัวกระตุ้น ณ ขณะนั้น?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Acute symptomatic → แก้ Na ไม่ต้อง ASM",
+              "tone": "ok",
+              "cardId": "acute-symptomatic"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "Na < 115"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 2,
         "basedOn": { "rules": ["provoked-gate"] },
@@ -1189,6 +1536,44 @@
       },
       {
         "id": "lg-single-epileptiform",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Unprovoked ครั้งแรก · dev ช้า · EEG epileptiform · MRI infarct เก่า",
+              "tone": "start"
+            },
+            {
+              "id": "rk",
+              "label": "Risk ซ้ำ ≥ 60%",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Epilepsy ตั้งแต่ครั้งแรก",
+              "tone": "ok"
+            },
+            {
+              "id": "old",
+              "label": "Infarct เก่า ≠ acute",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "rk"
+            },
+            {
+              "from": "rk",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "old"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["provoked-gate"], "errata": ["e-single-high-risk"] },
@@ -1206,6 +1591,47 @@
       },
       {
         "id": "lg-post-meningitis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เคย meningitis ตอน 1 ขวบ (หายแล้ว) · ชักไม่มีไข้ · CSF ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Insult ยัง active?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ = remote symptomatic (unprovoked)",
+              "tone": "ok",
+              "cardId": "first-unprovoked"
+            },
+            {
+              "id": "ac",
+              "label": "Acute symptomatic ต้องเป็น infection ที่ active",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "ac",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": { "rules": ["provoked-gate"], "errata": ["e-remote-symptomatic"] },
@@ -1223,6 +1649,47 @@
       },
       {
         "id": "lg-fever-4mo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "4 เดือน ไข้ + ชัก 2 นาที",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ 6–60 เดือน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ไม่ใช่ FS → workup CNS infection/metabolic",
+              "tone": "danger",
+              "cardId": "cns-infection"
+            },
+            {
+              "id": "fs",
+              "label": "ใช่ → พิจารณา FS",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "fs",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 2,
         "basedOn": { "rules": ["fs-exclusion"], "errata": ["e-fs-age-window"] },
@@ -1240,6 +1707,36 @@
       },
       {
         "id": "lg-focal-spasms",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "14 เดือน spasms เป็นชุด · ไม่เห็นตอนเริ่ม",
+              "tone": "start"
+            },
+            {
+              "id": "ev",
+              "label": "EEG + MRI ชี้ focus (cortical dysplasia)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Focal epileptic spasms",
+              "tone": "ok",
+              "cardId": "infantile-spasms"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ev"
+            },
+            {
+              "from": "ev",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["onset-first"], "errata": ["e-focal-spasms"] },
@@ -1257,6 +1754,46 @@
       },
       {
         "id": "lg-jme-mtc",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "JME · กระตุกแขนสองข้าง → เกร็ง → กระตุกทั้งตัว",
+              "tone": "start"
+            },
+            {
+              "id": "g",
+              "label": "JME = generalized genetic",
+              "tone": "step",
+              "cardId": "jme"
+            },
+            {
+              "id": "ans",
+              "label": "Generalized myoclonic-tonic-clonic",
+              "tone": "ok"
+            },
+            {
+              "id": "foc",
+              "label": "Focal to bilateral TC: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "g"
+            },
+            {
+              "from": "g",
+              "to": "ans"
+            },
+            {
+              "from": "g",
+              "to": "foc",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["onset-first"], "errata": ["e-jme-mtc"] },
@@ -1274,6 +1811,48 @@
       },
       {
         "id": "lg-fs-twice",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "2 ปี ไข้ · GTC 3 นาที · 6 ชม. ชักอีก 2 นาที",
+              "tone": "start"
+            },
+            {
+              "id": "ck",
+              "label": "Generalized + < 15 นาที + ไม่ซ้ำใน 24 ชม.?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ซ้ำใน 24 ชม. = complex FS",
+              "tone": "ok",
+              "cardId": "complex-fs"
+            },
+            {
+              "id": "sim",
+              "label": "ครบทุกข้อ = simple",
+              "tone": "step",
+              "cardId": "simple-fs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ck"
+            },
+            {
+              "from": "ck",
+              "to": "ans",
+              "label": "ผิด 1 ข้อ"
+            },
+            {
+              "from": "ck",
+              "to": "sim",
+              "label": "ครบ"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": { "rules": ["fs-exclusion"], "trapPairs": ["tp-simple-complex"] },
@@ -1293,6 +1872,116 @@
     "matchups": [
       {
         "id": "mu-seizure-type",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ยา × seizure type",
+              "tone": "start"
+            },
+            {
+              "id": "ab",
+              "label": "Absence (CAE)",
+              "tone": "decision"
+            },
+            {
+              "id": "ab1",
+              "label": "ESM / VPA",
+              "tone": "ok"
+            },
+            {
+              "id": "ab2",
+              "label": "CBZ, PHT, VGB: แย่ลง",
+              "tone": "danger"
+            },
+            {
+              "id": "jm",
+              "label": "JME",
+              "tone": "decision"
+            },
+            {
+              "id": "jm1",
+              "label": "VPA / LEV (ESM ไม่ครอบคลุม)",
+              "tone": "ok"
+            },
+            {
+              "id": "fo",
+              "label": "Focal ± bilateral TC",
+              "tone": "decision"
+            },
+            {
+              "id": "fo1",
+              "label": "CBZ / PHT / LEV / VPA",
+              "tone": "ok"
+            },
+            {
+              "id": "sp",
+              "label": "Infantile spasms",
+              "tone": "decision"
+            },
+            {
+              "id": "sp1",
+              "label": "Vigabatrin (ตรวจลานสายตา)",
+              "tone": "ok"
+            },
+            {
+              "id": "se",
+              "label": "SE second-line IV",
+              "tone": "decision"
+            },
+            {
+              "id": "se1",
+              "label": "LEV 60 / fosPHT 20 / VPA 40 mg/kg",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ab"
+            },
+            {
+              "from": "s",
+              "to": "jm"
+            },
+            {
+              "from": "s",
+              "to": "fo"
+            },
+            {
+              "from": "s",
+              "to": "sp"
+            },
+            {
+              "from": "s",
+              "to": "se"
+            },
+            {
+              "from": "ab",
+              "to": "ab1"
+            },
+            {
+              "from": "ab",
+              "to": "ab2"
+            },
+            {
+              "from": "jm",
+              "to": "jm1"
+            },
+            {
+              "from": "fo",
+              "to": "fo1"
+            },
+            {
+              "from": "sp",
+              "to": "sp1"
+            },
+            {
+              "from": "se",
+              "to": "se1"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": { "rules": ["na-paradox", "se-clock"] },
@@ -1386,6 +2075,116 @@
       },
       {
         "id": "mu-patient",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Avoid filter ตามเด็กคนนี้",
+              "tone": "start"
+            },
+            {
+              "id": "u2",
+              "label": "ทารก < 2 ปี",
+              "tone": "decision"
+            },
+            {
+              "id": "u21",
+              "label": "VPA: fatal hepatotoxicity",
+              "tone": "danger"
+            },
+            {
+              "id": "tg",
+              "label": "วัยรุ่นหญิง",
+              "tone": "decision"
+            },
+            {
+              "id": "tg1",
+              "label": "LEV แทน VPA (teratogen)",
+              "tone": "ok"
+            },
+            {
+              "id": "ad",
+              "label": "วัยเรียน + ADHD",
+              "tone": "decision"
+            },
+            {
+              "id": "ad1",
+              "label": "PB: hyperactivity แย่ลง",
+              "tone": "danger"
+            },
+            {
+              "id": "hl",
+              "label": "HLA-B*15:02 positive",
+              "tone": "decision"
+            },
+            {
+              "id": "hl1",
+              "label": "CBZ / PHT: SJS",
+              "tone": "danger"
+            },
+            {
+              "id": "sj",
+              "label": "เคย SJS จาก CBZ",
+              "tone": "decision"
+            },
+            {
+              "id": "sj1",
+              "label": "VPA / LEV (ไม่ aromatic)",
+              "tone": "ok"
+            },
+            {
+              "id": "sj2",
+              "label": "PHT / PB: cross-react",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "u2"
+            },
+            {
+              "from": "s",
+              "to": "tg"
+            },
+            {
+              "from": "s",
+              "to": "ad"
+            },
+            {
+              "from": "s",
+              "to": "hl"
+            },
+            {
+              "from": "s",
+              "to": "sj"
+            },
+            {
+              "from": "u2",
+              "to": "u21"
+            },
+            {
+              "from": "tg",
+              "to": "tg1"
+            },
+            {
+              "from": "ad",
+              "to": "ad1"
+            },
+            {
+              "from": "hl",
+              "to": "hl1"
+            },
+            {
+              "from": "sj",
+              "to": "sj1"
+            },
+            {
+              "from": "sj",
+              "to": "sj2"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["avoid-filter"], "errata": ["e-sjs-cross"] },
@@ -1459,6 +2258,75 @@
     "campaign": [
       {
         "id": "cp-fs-er",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "18 เดือน ไข้ · GTC 3 นาที หยุดเอง · ฟื้นดี วัคซีนครบ",
+              "tone": "start"
+            },
+            {
+              "id": "f1",
+              "label": "หา source ไข้ + counsel → D/C",
+              "tone": "ok",
+              "cardId": "simple-fs"
+            },
+            {
+              "id": "x1",
+              "label": "EEG/CT · phenobarbital prophylaxis",
+              "tone": "danger"
+            },
+            {
+              "id": "f2",
+              "label": "ท่าตะแคง ไม่ใส่อะไรในปาก · ชัก 5 นาที → 1669",
+              "tone": "ok"
+            },
+            {
+              "id": "x2",
+              "label": "ช้อนงัดปาก · paracetamol กันชัก",
+              "tone": "danger"
+            },
+            {
+              "id": "f3",
+              "label": "ซ้ำ ~30% · epilepsy ~1% · ไม่ทำลายสมอง",
+              "tone": "ok"
+            },
+            {
+              "id": "x3",
+              "label": "ซ้ำ = ลมชัก / จะไม่ชักอีก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "f1"
+            },
+            {
+              "from": "f1",
+              "to": "f2"
+            },
+            {
+              "from": "f2",
+              "to": "f3"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "f1",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "f2",
+              "to": "x3",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 1,
         "basedOn": { "rules": ["fs-exclusion"] },
@@ -1505,6 +2373,94 @@
       },
       {
         "id": "cp-se-er",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "4 ปี 16 kg · GTC 6 นาที · ยังไม่มีเส้น",
+              "tone": "start"
+            },
+            {
+              "id": "s1",
+              "label": "Midazolam 5 mg IM ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "รอเปิด IV / PHT ก่อน / ไม้กดลิ้น",
+              "tone": "danger"
+            },
+            {
+              "id": "s2",
+              "label": "BZD ซ้ำ 1 ครั้ง",
+              "tone": "ok"
+            },
+            {
+              "id": "x2",
+              "label": "Propofol ทันที: ข้ามขั้น",
+              "tone": "danger"
+            },
+            {
+              "id": "s3",
+              "label": "LEV 60 mg/kg หรือ fosPHT 20 mg PE/kg",
+              "tone": "ok"
+            },
+            {
+              "id": "x3",
+              "label": "Diazepam dose ที่ 3 → หยุดหายใจ",
+              "tone": "danger"
+            },
+            {
+              "id": "s4",
+              "label": "ไม่ตื่น 45 นาที → EEG (NCSE) + PICU",
+              "tone": "ok",
+              "cardId": "convulsive-se"
+            },
+            {
+              "id": "x4",
+              "label": "ถือเป็น postictal แล้ว D/C",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "s1"
+            },
+            {
+              "from": "s1",
+              "to": "s2"
+            },
+            {
+              "from": "s2",
+              "to": "s3"
+            },
+            {
+              "from": "s3",
+              "to": "s4"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "harmful"
+            },
+            {
+              "from": "s2",
+              "to": "x2",
+              "label": "harmful"
+            },
+            {
+              "from": "s3",
+              "to": "x3",
+              "label": "harmful"
+            },
+            {
+              "from": "s4",
+              "to": "x4",
+              "label": "harmful"
+            }
+          ]
+        },
         "targetSeconds": 240,
         "difficulty": 3,
         "basedOn": { "rules": ["se-clock"], "errata": ["e-max-two-bzd", "e-ncse"] },
@@ -1576,6 +2532,38 @@
     "mcq": [
       {
         "id": "mcq-focal-aware",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "กระตุกมุมปาก+มือซ้าย 1 นาที · ตอบได้ จำได้",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "Focal aware motor (clonic)",
+              "tone": "ok",
+              "cardId": "focal-aware-motor"
+            },
+            {
+              "id": "bec",
+              "label": "ตอนหลับ + dev ปกติ → คิด BECTS",
+              "tone": "note",
+              "cardId": "bects"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "bec",
+              "label": "ถ้าตอนหลับ"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["onset-first"] },
@@ -1593,6 +2581,47 @@
       },
       {
         "id": "mcq-absence-avoid",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เหม่อไม่กี่วินาที หลายครั้ง/วัน · HV กระตุ้นได้",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Childhood absence epilepsy",
+              "tone": "step",
+              "cardId": "cae"
+            },
+            {
+              "id": "ans",
+              "label": "หลีกเลี่ยง carbamazepine (Na⁺ blocker)",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "ESM / VPA",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ห้าม"
+            },
+            {
+              "from": "dx",
+              "to": "ok",
+              "label": "ใช้"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["na-paradox"] },
@@ -1610,6 +2639,48 @@
       },
       {
         "id": "mcq-jitteriness",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ทารก 2 วัน สั่นถี่เมื่อถูกจับ/เสียงดัง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "หยุดเมื่อจับงอแขนขา?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = jitteriness → เช็ค glucose/Ca แล้ว reassure",
+              "tone": "ok",
+              "cardId": "jitteriness"
+            },
+            {
+              "id": "sz",
+              "label": "ไม่หยุด + eye deviation = ชัก",
+              "tone": "danger",
+              "cardId": "neonatal-subtle"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "sz",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["mimic-test"] },
@@ -1627,6 +2698,46 @@
       },
       {
         "id": "mcq-se-im",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "16 kg · GTC 6 นาที · ไม่มีเส้น",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "≥ 5 นาที?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "IM midazolam 5 mg (13–40 kg)",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "รอ / PHT / VPA ทางปาก / CT ก่อน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["se-clock"] },
@@ -1644,6 +2755,56 @@
       },
       {
         "id": "mcq-glucose-infant",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "18 เดือน ชักอยู่ · DTX 40",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "< 2 ปี: D12.5W 4 mL/kg",
+              "tone": "ok"
+            },
+            {
+              "id": "d25",
+              "label": "≥ 2 ปี: D25W 2 mL/kg",
+              "tone": "step"
+            },
+            {
+              "id": "ad",
+              "label": "ผู้ใหญ่: thiamine 100 mg → D50W 50 mL",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "< 2 ปี"
+            },
+            {
+              "from": "q",
+              "to": "d25",
+              "label": "≥ 2 ปี"
+            },
+            {
+              "from": "q",
+              "to": "ad",
+              "label": "ผู้ใหญ่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["se-clock"] },
@@ -1661,6 +2822,56 @@
       },
       {
         "id": "mcq-jme-girl",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หญิง 15 ปี กระตุกแขนตอนเช้า + GTC หลังอดนอน",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "JME",
+              "tone": "step",
+              "cardId": "jme"
+            },
+            {
+              "id": "ans",
+              "label": "Levetiracetam",
+              "tone": "ok"
+            },
+            {
+              "id": "vpa",
+              "label": "VPA: teratogen/PCOS",
+              "tone": "danger"
+            },
+            {
+              "id": "na",
+              "label": "CBZ / PHT: myoclonic แย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "vpa",
+              "label": "เลี่ยง"
+            },
+            {
+              "from": "dx",
+              "to": "na",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["na-paradox", "avoid-filter"] },
@@ -1678,6 +2889,46 @@
       },
       {
         "id": "mcq-infantile-spasms",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "6 เดือน spasms เป็นชุด + regression + ash-leaf",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "West syndrome จาก TSC",
+              "tone": "step",
+              "cardId": "infantile-spasms"
+            },
+            {
+              "id": "ans",
+              "label": "Vigabatrin + ตรวจลานสายตา",
+              "tone": "ok"
+            },
+            {
+              "id": "vpa",
+              "label": "VPA: < 2 ปี hepatotoxicity",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "vpa",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["na-paradox"] },
@@ -1695,6 +2946,46 @@
       },
       {
         "id": "mcq-breakthrough",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "คุมด้วย VPA 1 ปี · ชักหลังอาเจียน 2 วัน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีสาเหตุชัด?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "เช็ค adherence / absorption / ระดับยา ก่อนปรับ",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "เพิ่มยา / เปลี่ยนยา / MRI",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "x",
+              "label": "ยังไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["avoid-filter"] },
@@ -1712,6 +3003,37 @@
       },
       {
         "id": "mcq-ncse",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "SE · BZD 2 dose + LEV · หยุดกระตุก 50 นาทีแต่ไม่ตื่น",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "EEG หา NCSE",
+              "tone": "ok",
+              "cardId": "convulsive-se"
+            },
+            {
+              "id": "x",
+              "label": "BZD dose ที่ 3 / ถือเป็น postictal / D/C",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["se-clock"], "errata": ["e-ncse"] },
@@ -1729,6 +3051,45 @@
       },
       {
         "id": "mcq-sjs-switch",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "CBZ 3 สัปดาห์ → ไข้ ผื่นพอง แผลปาก/ตา",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "SJS",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "หยุด CBZ + admit + ยาไม่ aromatic (LEV / VPA)",
+              "tone": "ok"
+            },
+            {
+              "id": "cr",
+              "label": "PHT / PB: cross-reactivity",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "cr",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 3,
         "basedOn": { "rules": ["avoid-filter"], "errata": ["e-sjs-cross"] },
@@ -1746,6 +3107,47 @@
       },
       {
         "id": "mcq-fs-lp",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "9 เดือน FS 4 นาที · ฟื้นดี · วัคซีน Hib/pneumo ไม่ทราบ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "6–12 เดือน + วัคซีนไม่ครบ/ไม่ทราบ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "LP เป็น option (AAP 2011)",
+              "tone": "ok",
+              "cardId": "simple-fs"
+            },
+            {
+              "id": "x",
+              "label": "EEG / CT / diazepam ทุกครั้งที่ไข้",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["fs-exclusion"], "errata": ["e-fs-lp-option"], "trapPairs": ["tp-fs-cns"] },
