@@ -18,6 +18,231 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "chronic-path",
+        "title": "สงสัย HF → แยกชนิดตาม EF → ยา → device",
+        "ruleIds": [
+          "np-gate",
+          "ef-split",
+          "four-pillars",
+          "hfpef-rule",
+          "device-3mo"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "สงสัย HF (หอบ บวม)",
+            "tone": "start"
+          },
+          {
+            "id": "np",
+            "label": "NT-proBNP + EKG",
+            "tone": "decision"
+          },
+          {
+            "id": "unlikely",
+            "label": "NT-proBNP < 125 (OPD) / < 300 (acute) → HF ไม่น่าเป็น",
+            "tone": "note"
+          },
+          {
+            "id": "echo",
+            "label": "Echo",
+            "tone": "step"
+          },
+          {
+            "id": "ef",
+            "label": "EF < 50%? (ESC 2026)",
+            "tone": "decision"
+          },
+          {
+            "id": "hfref",
+            "label": "HFrEF",
+            "tone": "step",
+            "cardId": "hfref"
+          },
+          {
+            "id": "hfpef",
+            "label": "HFpEF (+ หลักฐาน filling pressure สูง)",
+            "tone": "step",
+            "cardId": "hfpef"
+          },
+          {
+            "id": "fmt",
+            "label": "ยา 4 กลุ่มเริ่มครบเร็ว: BB + ARNI/ACEi + MRA + SGLT2i",
+            "tone": "ok"
+          },
+          {
+            "id": "pef-tx",
+            "label": "SGLT2i + MRA + diuretic เมื่อบวม + คุมโรคร่วม",
+            "tone": "ok"
+          },
+          {
+            "id": "recheck",
+            "label": "ยาครบ ≥ 3 เดือน → echo ซ้ำ",
+            "tone": "step"
+          },
+          {
+            "id": "device",
+            "label": "EF ≤ 35% NYHA II–III: ICD · + sinus LBBB QRS ≥ 150 ms → CRT",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "np"
+          },
+          {
+            "from": "np",
+            "to": "unlikely",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "np",
+            "to": "echo",
+            "label": "สูง"
+          },
+          {
+            "from": "echo",
+            "to": "ef"
+          },
+          {
+            "from": "ef",
+            "to": "hfref",
+            "label": "ใช่"
+          },
+          {
+            "from": "ef",
+            "to": "hfpef",
+            "label": "ไม่"
+          },
+          {
+            "from": "hfref",
+            "to": "fmt"
+          },
+          {
+            "from": "hfpef",
+            "to": "pef-tx"
+          },
+          {
+            "from": "fmt",
+            "to": "recheck"
+          },
+          {
+            "from": "recheck",
+            "to": "device"
+          }
+        ]
+      },
+      {
+        "id": "acute-path",
+        "title": "Acute HF: หา trigger → แยก profile → ประเมินผลยาขับปัสสาวะ",
+        "ruleIds": [
+          "acute-profile"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Acute / decompensated HF",
+            "tone": "start"
+          },
+          {
+            "id": "trigger",
+            "label": "หา trigger: ischemia, arrhythmia, ติดเชื้อ, BP สูง, ขาดยา/กินเค็ม, NSAID",
+            "tone": "note"
+          },
+          {
+            "id": "profile",
+            "label": "ปลายมือ (perfusion) + ปอด (congestion)",
+            "tone": "decision"
+          },
+          {
+            "id": "warm",
+            "label": "Warm-wet (พบบ่อย)",
+            "tone": "step",
+            "cardId": "warm-wet"
+          },
+          {
+            "id": "cold",
+            "label": "Cold-wet (แย่สุด)",
+            "tone": "danger",
+            "cardId": "cold-wet"
+          },
+          {
+            "id": "loop",
+            "label": "IV loop diuretic 1–2 เท่าของ oral เดิม ± vasodilator ถ้า BP สูง",
+            "tone": "ok"
+          },
+          {
+            "id": "ino",
+            "label": "Inotrope ± vasopressor",
+            "tone": "ok"
+          },
+          {
+            "id": "assess",
+            "label": "urine Na < 50–70 ที่ 2 ชม. หรือปัสสาวะ < 100–150 mL/ชม. ใน 6 ชม.?",
+            "tone": "decision"
+          },
+          {
+            "id": "double",
+            "label": "เพิ่มขนาด diuretic เท่าตัว",
+            "tone": "step"
+          },
+          {
+            "id": "fmt",
+            "label": "เริ่ม FMT ก่อนกลับบ้าน",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "trigger"
+          },
+          {
+            "from": "start",
+            "to": "profile"
+          },
+          {
+            "from": "profile",
+            "to": "warm",
+            "label": "อุ่น + ชื้น"
+          },
+          {
+            "from": "profile",
+            "to": "cold",
+            "label": "เย็น + ชื้น"
+          },
+          {
+            "from": "warm",
+            "to": "loop"
+          },
+          {
+            "from": "cold",
+            "to": "ino"
+          },
+          {
+            "from": "loop",
+            "to": "assess"
+          },
+          {
+            "from": "assess",
+            "to": "double",
+            "label": "ใช่ (ตอบสนองน้อย)"
+          },
+          {
+            "from": "assess",
+            "to": "fmt",
+            "label": "ไม่"
+          },
+          {
+            "from": "double",
+            "to": "fmt"
+          }
+        ]
+      }
+    ],
     "board": "หอบ + บวม: ดู JVP → NT-proBNP + EKG (ปกติทั้งคู่ = HF ไม่น่าเป็น) → echo แยก EF · HF ต้องมีอาการหรือ sign ร่วม ไม่ใช่ EF อย่างเดียว · HFrEF ให้ยาลดตาย 4 กลุ่มให้ครบเร็ว · HFpEF ให้ SGLT2i + MRA · diuretic แค่ลดอาการ · acute HF แยก wet/dry warm/cold",
     "pieces": [
       { "id": "jvp", "name": "JVP", "role": "แยกบวมจากความดันดำสูง (หัวใจ/ปอด) กับ albumin ต่ำ/ยา" },
@@ -296,6 +521,63 @@
     "legality": [
       {
         "id": "lg-start-fmt",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HFrEF EF 30% ยุบบวมแล้ว BP/HR/Cr/K ดี",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยาที่ลดตาย?",
+              "tone": "decision"
+            },
+            {
+              "id": "fmt",
+              "label": "Bisoprolol + sacubitril/valsartan + spironolactone + dapagliflozin เริ่มครบเร็ว",
+              "tone": "ok"
+            },
+            {
+              "id": "slow",
+              "label": "ทีละตัวทีละ 3 เดือน: ไม่ต้องรอ titrate ทีละตัว",
+              "tone": "note"
+            },
+            {
+              "id": "furo",
+              "label": "Furosemide: ลดบวม ไม่ลดตาย",
+              "tone": "danger"
+            },
+            {
+              "id": "dil",
+              "label": "Diltiazem (non-DHP CCB): ห้ามใน HFrEF",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "fmt",
+              "label": "ถูก"
+            },
+            {
+              "from": "q",
+              "to": "slow"
+            },
+            {
+              "from": "q",
+              "to": "furo"
+            },
+            {
+              "from": "q",
+              "to": "dil"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["four-pillars"] },
@@ -313,6 +595,65 @@
       },
       {
         "id": "lg-np",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ข้อเท้าบวม 2 ข้าง ไม่หอบ",
+              "tone": "start"
+            },
+            {
+              "id": "jvp",
+              "label": "JVP?",
+              "tone": "decision"
+            },
+            {
+              "id": "np",
+              "label": "NT-proBNP 60 (ต่ำ) · Cr/albumin/TSH ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "drug",
+              "label": "เพิ่งเริ่ม amlodipine (DHP CCB) 1 เดือน",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Drug-induced edema → ลด/เปลี่ยน amlodipine",
+              "tone": "ok",
+              "cardId": "ccb-edema"
+            },
+            {
+              "id": "furo",
+              "label": "Furosemide: ไม่ช่วย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "jvp"
+            },
+            {
+              "from": "jvp",
+              "to": "np",
+              "label": "ปกติ"
+            },
+            {
+              "from": "np",
+              "to": "drug"
+            },
+            {
+              "from": "drug",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "furo",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["np-gate"] },
@@ -330,6 +671,65 @@
       },
       {
         "id": "lg-cr-rise",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "2 สัปดาห์หลัง FMT: Cr 1.2 → 1.5 · K 5.1",
+              "tone": "start"
+            },
+            {
+              "id": "cr",
+              "label": "Cr ขึ้นไม่เกิน 50% (และ ≤ 3.5)?",
+              "tone": "decision"
+            },
+            {
+              "id": "k",
+              "label": "K > 5.5?",
+              "tone": "decision"
+            },
+            {
+              "id": "go",
+              "label": "ให้ยาต่อ + ตรวจ Cr/K ซ้ำ",
+              "tone": "ok"
+            },
+            {
+              "id": "mra",
+              "label": "ลด/หยุด MRA ชั่วคราว แล้วเริ่มใหม่เมื่อ K ลง",
+              "tone": "note"
+            },
+            {
+              "id": "stop",
+              "label": "ห้ามหยุดยาลดตายเพราะ Cr ขึ้นเล็กน้อย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "cr"
+            },
+            {
+              "from": "cr",
+              "to": "k",
+              "label": "ใช่ (ขึ้น 25%)"
+            },
+            {
+              "from": "k",
+              "to": "go",
+              "label": "ไม่ (5.1)"
+            },
+            {
+              "from": "k",
+              "to": "mra",
+              "label": "ใช่"
+            },
+            {
+              "from": "cr",
+              "to": "stop"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["four-pillars"], "errata": ["e-cr-rise", "e-k-mra"] },
@@ -347,6 +747,56 @@
       },
       {
         "id": "lg-crt",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "omt",
+              "label": "ยาครบขนาดที่ทนได้ ≥ 3 เดือน → echo ซ้ำ",
+              "tone": "start"
+            },
+            {
+              "id": "ef",
+              "label": "EF ≤ 35%?",
+              "tone": "decision"
+            },
+            {
+              "id": "qrs",
+              "label": "sinus + LBBB QRS ≥ 150 ms?",
+              "tone": "decision"
+            },
+            {
+              "id": "crt",
+              "label": "CRT (± defibrillator)",
+              "tone": "ok"
+            },
+            {
+              "id": "icd",
+              "label": "NYHA II–III → ICD",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "omt",
+              "to": "ef"
+            },
+            {
+              "from": "ef",
+              "to": "qrs",
+              "label": "ใช่ (30%)"
+            },
+            {
+              "from": "qrs",
+              "to": "crt",
+              "label": "ใช่ (QRS 160)"
+            },
+            {
+              "from": "qrs",
+              "to": "icd",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["device-3mo"] },
@@ -364,6 +814,76 @@
       },
       {
         "id": "lg-cold-wet",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Acute HF",
+              "tone": "start"
+            },
+            {
+              "id": "perf",
+              "label": "ปลายมือ / BP?",
+              "tone": "decision"
+            },
+            {
+              "id": "cold",
+              "label": "เย็น: BP 82/56 ซึม ปัสสาวะน้อย lactate 4",
+              "tone": "danger"
+            },
+            {
+              "id": "warm",
+              "label": "อุ่น + ชื้น = warm-wet → IV furosemide",
+              "tone": "step",
+              "cardId": "warm-wet"
+            },
+            {
+              "id": "wet",
+              "label": "+ crepitation 2 ข้าง = cold-wet",
+              "tone": "step",
+              "cardId": "cold-wet"
+            },
+            {
+              "id": "tx",
+              "label": "Dobutamine ± norepinephrine แล้วจึง diuretic",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "Nitrate / เพิ่ม beta-blocker → BP ตก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "perf"
+            },
+            {
+              "from": "perf",
+              "to": "cold",
+              "label": "เย็น"
+            },
+            {
+              "from": "perf",
+              "to": "warm",
+              "label": "อุ่น"
+            },
+            {
+              "from": "cold",
+              "to": "wet"
+            },
+            {
+              "from": "wet",
+              "to": "tx"
+            },
+            {
+              "from": "wet",
+              "to": "no",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["acute-profile"], "trapPairs": ["tp-warm-cold"] },
@@ -381,6 +901,67 @@
       },
       {
         "id": "lg-ef44",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "อาการ HF + NT-proBNP 1,450",
+              "tone": "start"
+            },
+            {
+              "id": "echo",
+              "label": "Echo: EF 44%",
+              "tone": "step"
+            },
+            {
+              "id": "ef",
+              "label": "ESC 2026: EF < 50%?",
+              "tone": "decision"
+            },
+            {
+              "id": "ref",
+              "label": "HFrEF → FMT 4 กลุ่ม",
+              "tone": "ok",
+              "cardId": "hfref"
+            },
+            {
+              "id": "pef",
+              "label": "HFpEF",
+              "tone": "step",
+              "cardId": "hfpef"
+            },
+            {
+              "id": "aha",
+              "label": "AHA/ACC 2022 ยังเรียก 41–49% ว่า HFmrEF (ESC 2026 ยกเลิกแล้ว)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "echo"
+            },
+            {
+              "from": "echo",
+              "to": "ef"
+            },
+            {
+              "from": "ef",
+              "to": "ref",
+              "label": "ใช่"
+            },
+            {
+              "from": "ef",
+              "to": "pef",
+              "label": "ไม่"
+            },
+            {
+              "from": "ef",
+              "to": "aha",
+              "label": "แนวทางอื่น"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["ef-split"], "errata": ["e-hfmref-variant"], "trapPairs": ["tp-hfref-hfpef"] },
@@ -400,6 +981,61 @@
     "mcq": [
       {
         "id": "mcq-np-opd",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "start",
+              "label": "สงสัย HF → NT-proBNP",
+              "tone": "start"
+            },
+            {
+              "id": "setting",
+              "label": "เรื้อรัง (OPD) หรือเฉียบพลัน?",
+              "tone": "decision"
+            },
+            {
+              "id": "opd",
+              "label": "< 125 pg/mL → HF ไม่น่าเป็น",
+              "tone": "ok"
+            },
+            {
+              "id": "acute",
+              "label": "< 300 pg/mL → HF ไม่น่าเป็น",
+              "tone": "step"
+            },
+            {
+              "id": "echo",
+              "label": "สูงกว่านี้ → echo",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "start",
+              "to": "setting"
+            },
+            {
+              "from": "setting",
+              "to": "opd",
+              "label": "OPD"
+            },
+            {
+              "from": "setting",
+              "to": "acute",
+              "label": "acute"
+            },
+            {
+              "from": "opd",
+              "to": "echo",
+              "label": "ถ้าสูง"
+            },
+            {
+              "from": "acute",
+              "to": "echo",
+              "label": "ถ้าสูง"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["np-gate"] },
@@ -417,6 +1053,35 @@
       },
       {
         "id": "mcq-no-mortality",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "start",
+              "label": "ยาใน HFrEF",
+              "tone": "start"
+            },
+            {
+              "id": "fmt",
+              "label": "ลดตาย: bisoprolol · sacubitril/valsartan · spironolactone · dapagliflozin",
+              "tone": "ok"
+            },
+            {
+              "id": "furo",
+              "label": "Furosemide: ลดอาการ congestion เท่านั้น",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "start",
+              "to": "fmt"
+            },
+            {
+              "from": "start",
+              "to": "furo"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["four-pillars"] },
@@ -434,6 +1099,44 @@
       },
       {
         "id": "mcq-np-obese",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "start",
+              "label": "NT-proBNP",
+              "tone": "start"
+            },
+            {
+              "id": "high",
+              "label": "สูงหลอก: อายุมาก · ไตเสื่อม · AF · PE",
+              "tone": "step"
+            },
+            {
+              "id": "low",
+              "label": "ต่ำหลอก: อ้วน · ได้ยา HF แล้ว",
+              "tone": "ok"
+            },
+            {
+              "id": "note",
+              "label": "ค่าต่ำไม่ตัด HF ถ้าอาการและ sign ชัด",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "start",
+              "to": "high"
+            },
+            {
+              "from": "start",
+              "to": "low"
+            },
+            {
+              "from": "low",
+              "to": "note"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["np-gate"], "errata": ["e-np-obese"] },
@@ -451,6 +1154,54 @@
       },
       {
         "id": "mcq-hfimpef",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "start",
+              "label": "HFrEF EF 28%",
+              "tone": "start"
+            },
+            {
+              "id": "fmt",
+              "label": "ยาพื้นฐาน 12 เดือน",
+              "tone": "step"
+            },
+            {
+              "id": "imp",
+              "label": "EF 52% = HFimpEF",
+              "tone": "step"
+            },
+            {
+              "id": "go",
+              "label": "ให้ยาเดิมต่อ",
+              "tone": "ok"
+            },
+            {
+              "id": "stop",
+              "label": "หยุดยา → EF ตกซ้ำ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "start",
+              "to": "fmt"
+            },
+            {
+              "from": "fmt",
+              "to": "imp"
+            },
+            {
+              "from": "imp",
+              "to": "go"
+            },
+            {
+              "from": "imp",
+              "to": "stop",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 55,
         "difficulty": 3,
         "basedOn": { "rules": ["four-pillars"], "errata": ["e-improved-ef"] },

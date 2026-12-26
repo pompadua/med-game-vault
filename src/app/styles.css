@@ -2104,13 +2104,13 @@ li.q-ok {
 }
 .diagram-scroll {
   overflow-x: auto;
-  display: flex;
-  justify-content: center;
+  -webkit-overflow-scrolling: touch;
 }
 .diagram svg {
   font-family: var(--font);
   font-size: 13px;
   display: block;
+  margin: 0 auto;
 }
 .diagram-edge {
   fill: none;
@@ -2186,4 +2186,10 @@ li.q-ok {
 }
 .analysis .diagram {
   background: var(--bg);
+}
+/* กล่องแผนภาพที่กว้างกว่าจอต้องเลื่อนอยู่ในกล่อง ไม่ดันทั้งหน้าให้กว้างตาม (grid item ค่าเริ่มต้น min-width: auto) */
+.diagram,
+.diagram-block {
+  min-width: 0;
+  max-width: 100%;
 }

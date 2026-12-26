@@ -69,6 +69,310 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "function-map",
+        "title": "ส่ง FT4 + TSH คู่กัน → แยกฝั่ง → หาชั้นที่พัง",
+        "ruleIds": [
+          "function-split",
+          "axis-feedback",
+          "uptake-production"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "ส่ง FT4 + TSH คู่กัน",
+            "tone": "start"
+          },
+          {
+            "id": "ft4",
+            "label": "FT4?",
+            "tone": "decision"
+          },
+          {
+            "id": "low-tsh",
+            "label": "TSH?",
+            "tone": "decision"
+          },
+          {
+            "id": "primary",
+            "label": "Primary hypothyroidism (ต่อมพัง TSH พุ่ง)",
+            "tone": "ok"
+          },
+          {
+            "id": "central",
+            "label": "Central (TSH ไม่ขึ้นตาม)",
+            "tone": "step",
+            "cardId": "central-hypothyroidism"
+          },
+          {
+            "id": "sick",
+            "label": "ป่วยหนัก = sick euthyroid → ตรวจซ้ำเมื่อหาย",
+            "tone": "note",
+            "cardId": "sick-euthyroid"
+          },
+          {
+            "id": "sub",
+            "label": "Subclinical hypothyroidism",
+            "tone": "step"
+          },
+          {
+            "id": "high-tsh",
+            "label": "TSH ถูกกด?",
+            "tone": "decision"
+          },
+          {
+            "id": "uptake",
+            "label": "Uptake?",
+            "tone": "decision"
+          },
+          {
+            "id": "prod",
+            "label": "สร้างเพิ่ม (เช่น Graves) → ATD ช่วยได้",
+            "tone": "ok"
+          },
+          {
+            "id": "leak",
+            "label": "รั่ว/นอกต่อม → β-blocker แล้วรอ (ATD ไม่ช่วย)",
+            "tone": "step"
+          },
+          {
+            "id": "tshdep",
+            "label": "TSH-dependent (ไม่ฟัง feedback)",
+            "tone": "step",
+            "cardId": "tsh-dependent-thyrotoxicosis"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "ft4"
+          },
+          {
+            "from": "ft4",
+            "to": "low-tsh",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "ft4",
+            "to": "sub",
+            "label": "ปกติ + TSH สูง"
+          },
+          {
+            "from": "ft4",
+            "to": "high-tsh",
+            "label": "สูง"
+          },
+          {
+            "from": "low-tsh",
+            "to": "primary",
+            "label": "สูง"
+          },
+          {
+            "from": "low-tsh",
+            "to": "central",
+            "label": "ไม่สูง"
+          },
+          {
+            "from": "central",
+            "to": "sick",
+            "label": "ระวัง"
+          },
+          {
+            "from": "high-tsh",
+            "to": "uptake",
+            "label": "ใช่"
+          },
+          {
+            "from": "high-tsh",
+            "to": "tshdep",
+            "label": "ไม่"
+          },
+          {
+            "from": "uptake",
+            "to": "prod",
+            "label": "สูง"
+          },
+          {
+            "from": "uptake",
+            "to": "leak",
+            "label": "ต่ำ"
+          }
+        ]
+      },
+      {
+        "id": "newborn-screen",
+        "title": "Newborn screening → CH (นาฬิกาสมอง 2–3 ปีแรก)",
+        "ruleIds": [
+          "tsh-screen",
+          "brain-clock"
+        ],
+        "nodes": [
+          {
+            "id": "dbs",
+            "label": "DBS TSH ที่ 48–72 ชม.",
+            "tone": "start"
+          },
+          {
+            "id": "early",
+            "label": "เจาะก่อน 48 ชม. → false positive (TSH surge)",
+            "tone": "note",
+            "cardId": "screen-false-positive"
+          },
+          {
+            "id": "pos",
+            "label": "Positive?",
+            "tone": "decision"
+          },
+          {
+            "id": "recall",
+            "label": "ตามกลับทันที: ซักประวัติ ตรวจร่างกาย serum FT4 + TSH",
+            "tone": "step"
+          },
+          {
+            "id": "ch",
+            "label": "FT4 ต่ำ + TSH สูง = primary CH → LT4",
+            "tone": "ok"
+          },
+          {
+            "id": "clock",
+            "label": "ยอมรักษาเกินดีกว่าเสียสมอง · แยก transient เมื่อพ้นช่วงนี้",
+            "tone": "note"
+          },
+          {
+            "id": "risk",
+            "label": "Preterm / LBW / ป่วย / แฝด → second TSH ราว 2 สัปดาห์",
+            "tone": "note"
+          },
+          {
+            "id": "central",
+            "label": "Micropenis, hypoglycemia, jaundice นาน, midline defect → ส่ง FT4",
+            "tone": "danger",
+            "cardId": "central-hypothyroidism"
+          }
+        ],
+        "edges": [
+          {
+            "from": "dbs",
+            "to": "early",
+            "label": "ระวัง"
+          },
+          {
+            "from": "dbs",
+            "to": "pos"
+          },
+          {
+            "from": "pos",
+            "to": "recall",
+            "label": "ใช่"
+          },
+          {
+            "from": "recall",
+            "to": "ch"
+          },
+          {
+            "from": "ch",
+            "to": "clock"
+          },
+          {
+            "from": "pos",
+            "to": "risk",
+            "label": "ไม่ แต่…"
+          },
+          {
+            "from": "pos",
+            "to": "central",
+            "label": "ไม่ แต่…"
+          }
+        ]
+      },
+      {
+        "id": "graves-ladder",
+        "title": "Graves ในเด็ก: บันไดการรักษา",
+        "ruleIds": [
+          "drug-ladder",
+          "uptake-production"
+        ],
+        "nodes": [
+          {
+            "id": "graves",
+            "label": "Graves (uptake สูง, TRAb บวก)",
+            "tone": "start",
+            "cardId": "graves"
+          },
+          {
+            "id": "mmi",
+            "label": "MMI อย่างน้อย 3 ปี + β-blocker ช่วงแรก",
+            "tone": "ok"
+          },
+          {
+            "id": "ptu",
+            "label": "PTU ไม่ใช้ในเด็ก (hepatic failure)",
+            "tone": "danger"
+          },
+          {
+            "id": "agran",
+            "label": "ไข้ + เจ็บคอระหว่าง ATD → หยุดยา + CBC",
+            "tone": "danger",
+            "cardId": "atd-agranulocytosis"
+          },
+          {
+            "id": "rash",
+            "label": "Rash = minor side effect → รักษาตามอาการ",
+            "tone": "note"
+          },
+          {
+            "id": "fail",
+            "label": "Relapse / ไม่ remission / major side effect / goiter ใหญ่?",
+            "tone": "decision"
+          },
+          {
+            "id": "def",
+            "label": "Definitive: RAI หรือ total thyroidectomy",
+            "tone": "step"
+          },
+          {
+            "id": "post",
+            "label": "หลัง ablation FT4 ต่ำ → LT4 ปรับตาม FT4 (TSH ถูกกดค้าง)",
+            "tone": "ok",
+            "cardId": "post-ablative-hypothyroidism"
+          }
+        ],
+        "edges": [
+          {
+            "from": "graves",
+            "to": "mmi"
+          },
+          {
+            "from": "graves",
+            "to": "ptu",
+            "label": "ไม่ใช่"
+          },
+          {
+            "from": "mmi",
+            "to": "agran",
+            "label": "ระวัง"
+          },
+          {
+            "from": "mmi",
+            "to": "rash"
+          },
+          {
+            "from": "mmi",
+            "to": "fail"
+          },
+          {
+            "from": "fail",
+            "to": "def",
+            "label": "ใช่"
+          },
+          {
+            "from": "def",
+            "to": "post"
+          }
+        ]
+      }
+    ],
     "board": "แกน hypothalamus → pituitary → TSH receptor → สายการผลิตในเซลล์ → ตัวต่อม → เนื้อต่อมที่ถูกทำลาย → นอกต่อม วางเป็นรางแนวตั้ง 6 ชั้น โรคแต่ละใบยืนอยู่บนชั้นที่พัง ผู้เล่นมีเครื่องมือ 3 ชิ้นหลัก: คู่ FT4 + TSH (บอกว่าพังเหนือหรือใต้ pituitary), goiter และ uptake (บอกว่าต่อม 'สร้าง' หรือ 'รั่ว'), และนาฬิกาอายุ (สมองต้องการฮอร์โมนช่วง 2–3 ปีแรก)",
     "pieces": [
       {
@@ -1645,6 +1949,63 @@
     "deduction": [
       {
         "id": "dd-heel-tsh",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Screening TSH > 100",
+              "tone": "start"
+            },
+            {
+              "id": "tft",
+              "label": "Serum: FT4 0.3 · TSH > 100",
+              "tone": "step"
+            },
+            {
+              "id": "ch",
+              "label": "Primary CH (FT4 < 0.4)",
+              "tone": "step"
+            },
+            {
+              "id": "scan",
+              "label": "Scan: ต่อมตำแหน่งปกติ uptake เพิ่ม",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Dyshormonogenesis",
+              "tone": "ok",
+              "cardId": "dyshormonogenesis"
+            },
+            {
+              "id": "tx",
+              "label": "LT4 10–15 mcg/kg/day ทันที + hearing test (Pendred)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "ch"
+            },
+            {
+              "from": "ch",
+              "to": "scan"
+            },
+            {
+              "from": "scan",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": {
@@ -1771,6 +2132,73 @@
       },
       {
         "id": "dd-heavy-short",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Weight ขึ้น แต่ height ตก",
+              "tone": "start"
+            },
+            {
+              "id": "endo",
+              "label": "คิด endocrine cause",
+              "tone": "step"
+            },
+            {
+              "id": "goiter",
+              "label": "Goiter firm ไม่เจ็บ",
+              "tone": "step"
+            },
+            {
+              "id": "tft",
+              "label": "FT4 ต่ำ + TSH 72",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Hashimoto + overt hypothyroidism",
+              "tone": "ok",
+              "cardId": "hashimoto"
+            },
+            {
+              "id": "tx",
+              "label": "LT4 3–5 mcg/kg/day (วัย 3–10 ปี) · ติดตาม FT4/TSH + growth",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "Dose CH 10–15 = overdose ในเด็กวัยเรียน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "endo"
+            },
+            {
+              "from": "endo",
+              "to": "goiter"
+            },
+            {
+              "from": "goiter",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "no",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": {
@@ -1896,6 +2324,82 @@
       },
       {
         "id": "dd-school-drop",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "\"ADHD\" + น้ำหนักลด + ใจสั่น",
+              "tone": "start"
+            },
+            {
+              "id": "toxic",
+              "label": "Thyrotoxic",
+              "tone": "step"
+            },
+            {
+              "id": "neck",
+              "label": "Goiter soft + bruit + ตา",
+              "tone": "step"
+            },
+            {
+              "id": "tft",
+              "label": "FT4 สูง · TSH < 0.01",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Graves",
+              "tone": "ok",
+              "cardId": "graves"
+            },
+            {
+              "id": "asthma",
+              "label": "ไม่มี asthma → ให้ β-blocker ได้",
+              "tone": "step"
+            },
+            {
+              "id": "tx",
+              "label": "MMI + propranolol + CBC/LFT baseline + สอนอาการ side effect",
+              "tone": "ok"
+            },
+            {
+              "id": "ptu",
+              "label": "PTU: ไม่ใช้ในเด็ก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "toxic"
+            },
+            {
+              "from": "toxic",
+              "to": "neck"
+            },
+            {
+              "from": "neck",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "asthma"
+            },
+            {
+              "from": "asthma",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "ptu",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 1,
         "basedOn": {
@@ -2014,6 +2518,73 @@
       },
       {
         "id": "dd-floppy-boy",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Jaundice นาน + hypoglycemia · screening ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "miss",
+              "label": "TSH screening พลาด central เสมอ",
+              "tone": "note"
+            },
+            {
+              "id": "pe",
+              "label": "Micropenis + undescended testes",
+              "tone": "step"
+            },
+            {
+              "id": "tft",
+              "label": "FT4 ต่ำ + TSH 2.1 (\"ปกติ\")",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Central hypothyroidism (MPHD)",
+              "tone": "ok",
+              "cardId": "central-hypothyroidism"
+            },
+            {
+              "id": "cort",
+              "label": "Cortisol ต่ำ",
+              "tone": "danger"
+            },
+            {
+              "id": "tx",
+              "label": "Hydrocortisone ก่อน → LT4 · ติดตามด้วย FT4",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "miss"
+            },
+            {
+              "from": "miss",
+              "to": "pe"
+            },
+            {
+              "from": "pe",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "cort"
+            },
+            {
+              "from": "cort",
+              "to": "tx",
+              "label": "LT4 เร่ง cortisol clearance"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": {
@@ -2134,6 +2705,64 @@
       },
       {
         "id": "dd-sore-neck",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หลังหวัด: ไข้ + ปวดคอร้าวหู + thyrotoxic",
+              "tone": "start"
+            },
+            {
+              "id": "palp",
+              "label": "ต่อมแข็ง กดเจ็บมาก",
+              "tone": "step"
+            },
+            {
+              "id": "up",
+              "label": "Uptake ต่ำมาก = ฮอร์โมนรั่ว",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Subacute thyroiditis",
+              "tone": "ok",
+              "cardId": "subacute-thyroiditis"
+            },
+            {
+              "id": "tx",
+              "label": "NSAID + β-blocker",
+              "tone": "ok"
+            },
+            {
+              "id": "atd",
+              "label": "ATD: ไม่ช่วย (ไม่ได้สร้างเพิ่ม)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "palp"
+            },
+            {
+              "from": "palp",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "atd",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 2,
         "basedOn": {
@@ -2252,6 +2881,64 @@
       },
       {
         "id": "dd-fever-mmi",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ + เจ็บคอ ระหว่าง MMI สัปดาห์ที่ 6",
+              "tone": "start"
+            },
+            {
+              "id": "think",
+              "label": "Agranulocytosis จนกว่าจะพิสูจน์ว่าไม่ใช่",
+              "tone": "danger"
+            },
+            {
+              "id": "cbc",
+              "label": "CBC: ANC 0.2 × 10⁹/L (< 0.5)",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "MMI-induced agranulocytosis",
+              "tone": "ok",
+              "cardId": "atd-agranulocytosis"
+            },
+            {
+              "id": "tx",
+              "label": "หยุด MMI ถาวร + รักษา febrile neutropenia → RAI/thyroidectomy",
+              "tone": "ok"
+            },
+            {
+              "id": "ptu",
+              "label": "สลับไป PTU: ไม่ทำ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "think"
+            },
+            {
+              "from": "think",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "ptu",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": {
@@ -2357,6 +3044,62 @@
       },
       {
         "id": "dd-preterm-second",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "GA 30 สัปดาห์ · screening แรกปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "risk",
+              "label": "กลุ่มเสี่ยง delayed TSH rise: preterm < 32 สัปดาห์ + LBW + เคยป่วยหนัก",
+              "tone": "note"
+            },
+            {
+              "id": "second",
+              "label": "Second TSH (อายุ 2 สัปดาห์): 45",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "CH แบบ delayed TSH elevation",
+              "tone": "ok"
+            },
+            {
+              "id": "tx",
+              "label": "TSH > 20 → เริ่ม LT4 ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "trial",
+              "label": "เริ่มยาตอน preterm/ป่วย → ทบทวนการหยุดยาหลังอายุ 3 ปี",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "risk"
+            },
+            {
+              "from": "risk",
+              "to": "second"
+            },
+            {
+              "from": "second",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "tx",
+              "to": "trial"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -2467,6 +3210,72 @@
       },
       {
         "id": "dd-graves-baby",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ทารกร้องกวน น้ำหนักไม่ขึ้น หายใจเร็ว",
+              "tone": "start"
+            },
+            {
+              "id": "mom",
+              "label": "แม่เคย Graves ทำ RAI · TRAb ไม่ทราบ = at risk",
+              "tone": "step"
+            },
+            {
+              "id": "day4",
+              "label": "TFT วันที่ 4 ปกติ ไม่ตัดโรค → ตรวจซ้ำ day 10–14",
+              "tone": "note"
+            },
+            {
+              "id": "pe",
+              "label": "Goiter ตาโปน ตับม้ามโต",
+              "tone": "step"
+            },
+            {
+              "id": "tft",
+              "label": "FT4 สูงมาก · TSH < 0.01",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Neonatal Graves (ชั่วคราวจน TRAb แม่หมด)",
+              "tone": "ok",
+              "cardId": "neonatal-graves"
+            },
+            {
+              "id": "tx",
+              "label": "Admit + MMI + propranolol (± potassium iodide ถ้ารุนแรง)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "mom"
+            },
+            {
+              "from": "mom",
+              "to": "day4"
+            },
+            {
+              "from": "day4",
+              "to": "pe"
+            },
+            {
+              "from": "pe",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -2589,6 +3398,74 @@
       },
       {
         "id": "dd-not-graves",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Thyrotoxic + goiter firm + แม่เป็น Hashimoto",
+              "tone": "start"
+            },
+            {
+              "id": "tpo",
+              "label": "Anti-TPO บวกได้ทั้ง Graves และ Hashimoto",
+              "tone": "note"
+            },
+            {
+              "id": "trab",
+              "label": "TRAb ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "up",
+              "label": "Uptake ต่ำ (ไม่ได้สร้างเพิ่ม)",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Hashitoxicosis",
+              "tone": "ok",
+              "cardId": "hashitoxicosis"
+            },
+            {
+              "id": "tx",
+              "label": "β-blocker ตามอาการ + ติดตาม TFT (มักลงเป็น hypo)",
+              "tone": "ok"
+            },
+            {
+              "id": "atd",
+              "label": "ATD: ไม่ช่วย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tpo"
+            },
+            {
+              "from": "tpo",
+              "to": "trab",
+              "label": "ตัวแยกจริง"
+            },
+            {
+              "from": "trab",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "atd",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 3,
         "basedOn": {
@@ -2712,6 +3589,123 @@
     "guessWho": [
       {
         "id": "gw-ch-cause",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Ultrasound เห็นต่อมที่ตำแหน่งปกติบนคอใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "หายเองได้เมื่อสิ่งกระตุ้นหมดไปใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "แม่มีโรคไทรอยด์ autoimmune ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-blocking",
+              "label": "Maternal blocking Ab",
+              "tone": "ok",
+              "cardId": "transient-ch-blocking-ab"
+            },
+            {
+              "id": "leaf-iodine",
+              "label": "Iodine excess",
+              "tone": "ok",
+              "cardId": "transient-ch-iodine"
+            },
+            {
+              "id": "q4",
+              "label": "TSH สูงใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-dyshormono",
+              "label": "Dyshormonogenesis",
+              "tone": "ok",
+              "cardId": "dyshormonogenesis"
+            },
+            {
+              "id": "leaf-central",
+              "label": "Central CH",
+              "tone": "ok",
+              "cardId": "central-hypothyroidism"
+            },
+            {
+              "id": "q5",
+              "label": "Scan เห็น uptake ที่โคนลิ้นใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ectopic",
+              "label": "Ectopic (lingual) thyroid",
+              "tone": "ok",
+              "cardId": "thyroid-dysgenesis"
+            },
+            {
+              "id": "leaf-agenesis",
+              "label": "Agenesis",
+              "tone": "ok",
+              "cardId": "thyroid-dysgenesis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-blocking",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-iodine",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-dyshormono",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-central",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-ectopic",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-agenesis",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": {
@@ -2858,6 +3852,123 @@
       },
       {
         "id": "gw-thyrotoxic-six",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Uptake สูง (ต่อมสร้างเพิ่ม) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "TRAb บวกใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-graves",
+              "label": "Graves",
+              "tone": "ok",
+              "cardId": "graves"
+            },
+            {
+              "id": "q3",
+              "label": "Uptake เฉพาะจุด (hot nodule) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-toxic",
+              "label": "Toxic adenoma",
+              "tone": "ok",
+              "cardId": "toxic-nodule"
+            },
+            {
+              "id": "leaf-tshdep",
+              "label": "TSH-secreting adenoma",
+              "tone": "ok",
+              "cardId": "tsh-dependent-thyrotoxicosis"
+            },
+            {
+              "id": "q4",
+              "label": "ต่อมกดเจ็บ + ไข้ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-subacute",
+              "label": "Subacute thyroiditis",
+              "tone": "ok",
+              "cardId": "subacute-thyroiditis"
+            },
+            {
+              "id": "q5",
+              "label": "Serum Tg ต่ำและไม่มี goiter ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-exo",
+              "label": "Exogenous TH",
+              "tone": "ok",
+              "cardId": "exogenous-thyrotoxicosis"
+            },
+            {
+              "id": "leaf-hashitox",
+              "label": "Hashitoxicosis",
+              "tone": "ok",
+              "cardId": "hashitoxicosis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-graves",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-toxic",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-tshdep",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-subacute",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-exo",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-hashitox",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": {
@@ -2995,6 +4106,123 @@
       },
       {
         "id": "gw-acquired-hypo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "TSH สูงใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "เริ่มหลังได้ยาหรือหลังรักษาต่อม thyroid/คอใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q3",
+              "label": "กลับปกติเองเมื่อสิ่งกระตุ้นหมดไป (หยุดยา/หายป่วย) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-drug",
+              "label": "Lithium / amiodarone",
+              "tone": "ok",
+              "cardId": "drug-induced-hypothyroidism"
+            },
+            {
+              "id": "leaf-post-ablative",
+              "label": "หลัง RAI / thyroidectomy",
+              "tone": "ok",
+              "cardId": "post-ablative-hypothyroidism"
+            },
+            {
+              "id": "q4",
+              "label": "Anti-TPO/anti-Tg บวกใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-hashimoto",
+              "label": "Hashimoto",
+              "tone": "ok",
+              "cardId": "hashimoto"
+            },
+            {
+              "id": "leaf-iodine-def",
+              "label": "Iodine deficiency",
+              "tone": "ok",
+              "cardId": "iodine-deficiency-goiter"
+            },
+            {
+              "id": "q5",
+              "label": "กลับปกติเองเมื่อสิ่งกระตุ้นหมดไป (หยุดยา/หายป่วย) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-sick",
+              "label": "Nonthyroidal illness",
+              "tone": "ok",
+              "cardId": "sick-euthyroid"
+            },
+            {
+              "id": "leaf-central",
+              "label": "Central (รอยโรค pituitary)",
+              "tone": "ok",
+              "cardId": "central-hypothyroidism"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q3",
+              "to": "leaf-drug",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-post-ablative",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-hashimoto",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-iodine-def",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q4",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-sick",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-central",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q5",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": {
@@ -3126,6 +4354,123 @@
       },
       {
         "id": "gw-goiter-six",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เป็นโรคอักเสบหรือ autoimmune ของต่อม (thyroiditis/antibody) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ต่อมกดเจ็บใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-subacute",
+              "label": "Subacute thyroiditis",
+              "tone": "ok",
+              "cardId": "subacute-thyroiditis"
+            },
+            {
+              "id": "q3",
+              "label": "Soft smooth + bruit ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-graves",
+              "label": "Graves",
+              "tone": "ok",
+              "cardId": "graves"
+            },
+            {
+              "id": "leaf-hashimoto",
+              "label": "Hashimoto",
+              "tone": "ok",
+              "cardId": "hashimoto"
+            },
+            {
+              "id": "q4",
+              "label": "ก้อนเดี่ยวคลำแยกได้ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-nodule",
+              "label": "Thyroid nodule",
+              "tone": "ok",
+              "cardId": "thyroid-nodule"
+            },
+            {
+              "id": "q5",
+              "label": "คนในพื้นที่เป็นหลายคน + urine iodine ต่ำใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-iodine",
+              "label": "Iodine deficiency",
+              "tone": "ok",
+              "cardId": "iodine-deficiency-goiter"
+            },
+            {
+              "id": "leaf-dyshormono",
+              "label": "Dyshormonogenesis",
+              "tone": "ok",
+              "cardId": "dyshormonogenesis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-subacute",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-graves",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-hashimoto",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-nodule",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-iodine",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-dyshormono",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 3,
         "basedOn": {
@@ -3663,6 +5008,55 @@
     "mcq": [
       {
         "id": "mcq-late-confirm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Screening positive → เจาะ serum FT4 + TSH",
+              "tone": "start"
+            },
+            {
+              "id": "late",
+              "label": "ผลยืนยันช้ากว่า 1 วัน?",
+              "tone": "decision"
+            },
+            {
+              "id": "now",
+              "label": "เริ่ม LT4 ทันทีหลังเจาะ แล้วปรับ/หยุดตามผล",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอผล / ซ้ำ screening: รอไม่ได้ (นาฬิกาสมอง)",
+              "tone": "danger"
+            },
+            {
+              "id": "scan",
+              "label": "Imaging ห้ามทำให้การรักษาช้า",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "late"
+            },
+            {
+              "from": "late",
+              "to": "now",
+              "label": "ใช่"
+            },
+            {
+              "from": "late",
+              "to": "wait",
+              "label": "ห้าม"
+            },
+            {
+              "from": "now",
+              "to": "scan"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": {
@@ -3704,6 +5098,46 @@
       },
       {
         "id": "mcq-euthyroid-hashimoto",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Goiter firm + anti-TPO บวก",
+              "tone": "start",
+              "cardId": "hashimoto"
+            },
+            {
+              "id": "tft",
+              "label": "FT4 + TSH ปกติ (euthyroid)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ให้ยา · ติดตาม TFT + growth เป็นระยะ",
+              "tone": "ok"
+            },
+            {
+              "id": "later",
+              "label": "TSH > 10 / มีอาการ / overt → LT4",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "tft"
+            },
+            {
+              "from": "tft",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "later",
+              "label": "ถ้าลงเป็น"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": {
@@ -3745,6 +5179,56 @@
       },
       {
         "id": "mcq-graves-first",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Graves เด็ก (TRAb บวก) · ไม่มี asthma",
+              "tone": "start",
+              "cardId": "graves"
+            },
+            {
+              "id": "first",
+              "label": "First-line: MMI ≥ 3 ปี + propranolol",
+              "tone": "ok"
+            },
+            {
+              "id": "second",
+              "label": "Second-line: RAI / total thyroidectomy",
+              "tone": "step"
+            },
+            {
+              "id": "ptu",
+              "label": "PTU: หลีกเลี่ยงในเด็ก (hepatotoxicity)",
+              "tone": "danger"
+            },
+            {
+              "id": "beta",
+              "label": "β-blocker อย่างเดียวไม่พอ: ต่อมสร้างเพิ่มต้องได้ ATD",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "first"
+            },
+            {
+              "from": "first",
+              "to": "second",
+              "label": "ถ้าล้มเหลว"
+            },
+            {
+              "from": "s",
+              "to": "ptu",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "first",
+              "to": "beta"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": {
@@ -3786,6 +5270,46 @@
       },
       {
         "id": "mcq-central-cortisol",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หลังผ่าตัด craniopharyngioma: FT4 ต่ำ TSH 1.2",
+              "tone": "start"
+            },
+            {
+              "id": "c",
+              "label": "TSH ปกติขณะ FT4 ต่ำ = central (MPHD)",
+              "tone": "step",
+              "cardId": "central-hypothyroidism"
+            },
+            {
+              "id": "cort",
+              "label": "ประเมิน cortisol + hydrocortisone ก่อน",
+              "tone": "danger"
+            },
+            {
+              "id": "lt4",
+              "label": "จึงเริ่ม LT4 · ปรับด้วย FT4 (ไม่ใช่ TSH)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "to": "cort",
+              "label": "LT4 เร่ง cortisol clearance"
+            },
+            {
+              "from": "cort",
+              "to": "lt4"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -3830,6 +5354,55 @@
       },
       {
         "id": "mcq-fever-mmi",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ไข้ 39.4 + เจ็บคอ + แผลในปาก ระหว่าง MMI",
+              "tone": "start"
+            },
+            {
+              "id": "stop",
+              "label": "หยุด MMI + CBC with diff ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "anc",
+              "label": "Neutrophil < 0.5 × 10⁹/L?",
+              "tone": "decision"
+            },
+            {
+              "id": "def",
+              "label": "หยุดถาวร → definitive treatment",
+              "tone": "step"
+            },
+            {
+              "id": "ptu",
+              "label": "สลับไป PTU / ให้ยาต่อ: ไม่ทำ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "stop"
+            },
+            {
+              "from": "stop",
+              "to": "anc"
+            },
+            {
+              "from": "anc",
+              "to": "def",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "ptu",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": {
@@ -3870,6 +5443,55 @@
       },
       {
         "id": "mcq-trial-off",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "CH อายุ 3 ปี",
+              "tone": "start"
+            },
+            {
+              "id": "clue",
+              "label": "Clue ของ transient: ต่อมอยู่ที่เดิม · ขนาดยาเท่าเดิมตลอด",
+              "tone": "decision"
+            },
+            {
+              "id": "off",
+              "label": "หยุด LT4 2–4 สัปดาห์ แล้ววัด TSH + FT4",
+              "tone": "ok"
+            },
+            {
+              "id": "perm",
+              "label": "TSH ≥ 5 = permanent",
+              "tone": "note"
+            },
+            {
+              "id": "scan",
+              "label": "Scan ขณะยังกินยา: TSH ถูกกด ผลลบปลอม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "clue"
+            },
+            {
+              "from": "clue",
+              "to": "off",
+              "label": "มี"
+            },
+            {
+              "from": "off",
+              "to": "perm"
+            },
+            {
+              "from": "clue",
+              "to": "scan",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": {
@@ -3910,6 +5532,44 @@
       },
       {
         "id": "mcq-subacute",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ต่อมกดเจ็บ + ไข้ + thyrotoxic หลังหวัด",
+              "tone": "start"
+            },
+            {
+              "id": "up",
+              "label": "Uptake ต่ำมาก = ฮอร์โมนรั่ว (destructive)",
+              "tone": "step"
+            },
+            {
+              "id": "atd",
+              "label": "ATD หยุดได้แค่การสร้าง → ไม่ช่วย",
+              "tone": "danger"
+            },
+            {
+              "id": "tx",
+              "label": "NSAID + β-blocker",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "atd"
+            },
+            {
+              "from": "atd",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -3953,6 +5613,53 @@
       },
       {
         "id": "mcq-post-rai",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Graves หลัง RAI 8 สัปดาห์ · อาการ hypo",
+              "tone": "start"
+            },
+            {
+              "id": "ft4",
+              "label": "FT4 ต่ำ = ablation ได้ผล (ฝั่ง hypo)",
+              "tone": "step"
+            },
+            {
+              "id": "tsh",
+              "label": "TSH ยังต่ำ = TSH lag ไม่ใช่ central",
+              "tone": "note"
+            },
+            {
+              "id": "tx",
+              "label": "เริ่ม LT4 และปรับตาม FT4 (ตลอดชีวิต)",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "MMI / RAI ซ้ำ / รอ 6 เดือน: ไม่ใช่",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ft4"
+            },
+            {
+              "from": "s",
+              "to": "tsh"
+            },
+            {
+              "from": "ft4",
+              "to": "tx"
+            },
+            {
+              "from": "ft4",
+              "to": "no"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -4000,6 +5707,55 @@
       },
       {
         "id": "mcq-preterm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "GA 30 สัปดาห์ · screening แรกปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "risk",
+              "label": "Preterm / LBW / ป่วย / แฝด → second TSH ราว 2 สัปดาห์",
+              "tone": "step"
+            },
+            {
+              "id": "lt32",
+              "label": "เกิด < 32 สัปดาห์?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ตรวจ TSH ทุก 2 สัปดาห์จน corrected GA 37 สัปดาห์",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "ไม่ตรวจต่อ / รอให้มีอาการ: ทารกส่วนใหญ่ไม่มีอาการ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "risk"
+            },
+            {
+              "from": "risk",
+              "to": "lt32"
+            },
+            {
+              "from": "lt32",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "no",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": {
@@ -4045,6 +5801,54 @@
     "legality": [
       {
         "id": "lg-low-high",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "side",
+              "label": "ฝั่ง hypo",
+              "tone": "step"
+            },
+            {
+              "id": "tsh",
+              "label": "TSH สูงตาม feedback = ต่อมพังเอง",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Primary hypothyroidism",
+              "tone": "ok"
+            },
+            {
+              "id": "hint",
+              "label": "Goiter firm ในเด็กหญิง → คิด Hashimoto",
+              "tone": "note",
+              "cardId": "hashimoto"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "side"
+            },
+            {
+              "from": "side",
+              "to": "tsh"
+            },
+            {
+              "from": "tsh",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "hint"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": {
@@ -4094,6 +5898,54 @@
       },
       {
         "id": "lg-high-suppressed",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 สูง",
+              "tone": "start"
+            },
+            {
+              "id": "side",
+              "label": "ฝั่ง thyrotoxicosis",
+              "tone": "step"
+            },
+            {
+              "id": "up",
+              "label": "Uptake สูงทั่วต่อม = สร้างเพิ่ม",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Thyrotoxicosis แบบสร้างเพิ่ม",
+              "tone": "ok"
+            },
+            {
+              "id": "hint",
+              "label": "ภาพนี้คือ Graves → ATD ช่วยได้",
+              "tone": "note",
+              "cardId": "graves"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "side"
+            },
+            {
+              "from": "side",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "hint"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": {
@@ -4143,6 +5995,35 @@
       },
       {
         "id": "lg-normal-ft4",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 ปกติ + TSH สูง",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "Subclinical hypothyroidism (ฝั่ง hypo ระยะต้น)",
+              "tone": "ok"
+            },
+            {
+              "id": "tx",
+              "label": "LT4 เมื่อ TSH > 10 หรือมีอาการ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": {
@@ -4190,6 +6071,54 @@
       },
       {
         "id": "lg-low-normal-tsh",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "side",
+              "label": "ฝั่ง hypo",
+              "tone": "step"
+            },
+            {
+              "id": "tsh",
+              "label": "TSH \"ปกติ\" ขณะ FT4 ต่ำ = ไม่เหมาะสม",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Central hypothyroidism",
+              "tone": "ok",
+              "cardId": "central-hypothyroidism"
+            },
+            {
+              "id": "cort",
+              "label": "ประเมิน cortisol ก่อนให้ LT4",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "side"
+            },
+            {
+              "from": "side",
+              "to": "tsh"
+            },
+            {
+              "from": "tsh",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "cort"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": {
@@ -4242,6 +6171,45 @@
       },
       {
         "id": "lg-tender-low-uptake",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 สูง + TSH ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "up",
+              "label": "Uptake ต่ำมาก = ฮอร์โมนรั่วจากต่อมอักเสบ",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Thyrotoxicosis แบบรั่ว (subacute thyroiditis)",
+              "tone": "ok",
+              "cardId": "subacute-thyroiditis"
+            },
+            {
+              "id": "atd",
+              "label": "ไม่ให้ ATD",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "atd"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 2,
         "basedOn": {
@@ -4291,6 +6259,56 @@
       },
       {
         "id": "lg-high-tsh-normal",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "ft4",
+              "label": "FT4 สูง",
+              "tone": "start"
+            },
+            {
+              "id": "tsh",
+              "label": "TSH ไม่ถูกกด (ตรวจซ้ำเหมือนเดิม)",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "TSH-dependent thyrotoxicosis",
+              "tone": "ok",
+              "cardId": "tsh-dependent-thyrotoxicosis"
+            },
+            {
+              "id": "fam",
+              "label": "พ่อเป็นแบบเดียวกัน → คิด thyroid hormone resistance",
+              "tone": "note"
+            },
+            {
+              "id": "pair",
+              "label": "คู่กับ central: TSH ไม่สมกับ FT4 เหมือนกัน แต่ FT4 ต่ำ",
+              "tone": "note",
+              "cardId": "central-hypothyroidism"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ft4",
+              "to": "tsh"
+            },
+            {
+              "from": "tsh",
+              "to": "ans",
+              "label": "ไม่ฟัง feedback"
+            },
+            {
+              "from": "ans",
+              "to": "fam"
+            },
+            {
+              "from": "ans",
+              "to": "pair"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": {
@@ -4343,6 +6361,55 @@
       },
       {
         "id": "lg-hashitoxic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "dz",
+              "label": "โรค: Hashimoto (goiter firm, anti-TPO บวก)",
+              "tone": "start",
+              "cardId": "hashimoto"
+            },
+            {
+              "id": "now",
+              "label": "ตอนนี้ FT4 สูง TSH ต่ำ · TRAb ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "up",
+              "label": "Uptake ต่ำ = เซลล์แตกปล่อยฮอร์โมน",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Thyrotoxicosis แบบรั่ว (hashitoxicosis)",
+              "tone": "ok",
+              "cardId": "hashitoxicosis"
+            },
+            {
+              "id": "tx",
+              "label": "β-blocker แล้วรอ → มักลงเป็น hypo",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "dz",
+              "to": "now"
+            },
+            {
+              "from": "now",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": {
@@ -4398,6 +6465,46 @@
       },
       {
         "id": "lg-sick",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "PICU septic shock: T3 ต่ำ FT4 ต่ำเล็กน้อย TSH ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "look",
+              "label": "ดูคล้าย central",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ใช่โรคต่อม (nonthyroidal illness)",
+              "tone": "ok",
+              "cardId": "sick-euthyroid"
+            },
+            {
+              "id": "tx",
+              "label": "ตรวจซ้ำเมื่อหายป่วย",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "look"
+            },
+            {
+              "from": "look",
+              "to": "ans",
+              "label": "แต่…"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 3,
         "basedOn": {
@@ -4453,6 +6560,63 @@
       },
       {
         "id": "lg-post-rai",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Graves หลัง RAI 8 สัปดาห์",
+              "tone": "start"
+            },
+            {
+              "id": "ft4",
+              "label": "FT4 ต่ำ = ย้ายมาฝั่ง hypo แล้ว",
+              "tone": "step"
+            },
+            {
+              "id": "tsh",
+              "label": "TSH ยังต่ำ = ถูกกดค้างหลายเดือน",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "Primary (post-ablative) hypothyroidism",
+              "tone": "ok",
+              "cardId": "post-ablative-hypothyroidism"
+            },
+            {
+              "id": "tx",
+              "label": "เริ่ม LT4 ปรับตาม FT4",
+              "tone": "ok"
+            },
+            {
+              "id": "central",
+              "label": "ไม่ใช่ central",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ft4"
+            },
+            {
+              "from": "ft4",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "tsh"
+            },
+            {
+              "from": "tsh",
+              "to": "central"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": {

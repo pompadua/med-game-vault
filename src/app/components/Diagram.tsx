@@ -1,4 +1,4 @@
-import { useId, useMemo } from 'react';
+import { useEffect, useId, useMemo, useRef } from 'react';
 import { layoutDiagram } from '../../core/diagram';
 import type { Diagram } from '../../core/schema/pack';
 
@@ -29,14 +29,20 @@ export function DiagramView({ diagram, onOpenCard, title }: { diagram: Diagram; 
   const tone = new Map(diagram.nodes.map((n) => [n.id, n.tone ?? 'step']));
   const cardOf = new Map(diagram.nodes.map((n) => [n.id, n.cardId]));
   const heading = title ?? diagram.title;
+  // แผนภาพกว้างกว่าจอ: เปิดมาให้อยู่กึ่งกลาง (กล่องเริ่มต้นมักอยู่ตรงกลางบนสุด)
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scroller.current;
+    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+  }, [layout]);
   return (
     <figure className="diagram">
       {heading && <figcaption className="diagram-title">{heading}</figcaption>}
-      <div className="diagram-scroll">
+      <div className="diagram-scroll" ref={scroller}>
         <svg
           viewBox={`0 0 ${layout.width} ${layout.height}`}
-          width={layout.width}
-          style={{ maxWidth: '100%', height: 'auto' }}
+          // จอแคบ: ย่อได้ถึงราว 70% แล้วเลื่อนดูด้านข้างแทน (ตัวหนังสือจะได้ไม่เล็กจนอ่านไม่ออก)
+          style={{ width: layout.width, maxWidth: '100%', minWidth: Math.round(layout.width * 0.7), height: 'auto' }}
           role="img"
           aria-label={heading ?? 'แผนภาพ'}
         >

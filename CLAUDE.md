@@ -32,7 +32,8 @@ src/core/                  TypeScript ล้วน ใช้ร่วมกั�
   games/                   guessWho (min depth), score (ตรวจคำตอบแต่ละโหมด), lookup
   srs/                     settings, day (04:00 Asia/Bangkok), scheduler (ts-fsrs 5.x), grading,
                            queue (R ต่ำก่อน + interleave + sibling + limits), backup (export/import merge),
-                           practice (ฝึกนอกตาราง/boss), progress, stats
+                           practice (ฝึกนอกตาราง/boss), progress, stats, paused (ชุดที่ค้างไว้)
+  diagram.ts               ตรวจ + จัด layout แผนภาพ (dagre)
   search.ts, vaultIndex.ts, vaultFilter.ts
 src/app/                   Vite + React 19 PWA (hash router, Dexie/IndexedDB)
   db.ts (Dexie schema, เพิ่ม version ใหม่เมื่อเปลี่ยน — ห้ามแก้ version เก่า), repo.ts (อ่าน/เขียน DB)
@@ -73,7 +74,9 @@ tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุ�
 
 ## สถานะ (2026-11-02)
 - Phase 1–5 เสร็จ (คลัง, ระบบทวน, เกม 8 โหมด, Claude Code commands, stats/PWA/deploy script)
-- pack schema v3 (`rulebook.classification` = แผนที่จัดกลุ่มหลายฝั่ง) · `peds-thyroid-disorders` ใช้แยก Hypothyroidism / Thyrotoxicosis / ตัวเลขหลอก (2026-11-04)
+- pack schema v4: `diagram` (กล่อง + ลูกศร) ในทุกเกม + `rulebook.diagrams` — ไม่รวมใน contentHash, วาดด้วย `src/core/diagram.ts` (dagre) + `components/Diagram.tsx` · มีแผนภาพแล้ว: `peds-thyroid-disorders`, `cardio-heart-failure-adult` (อีก 25 pack ยังไม่มี) (2026-12-26)
+- v3 `rulebook.classification` = แผนที่จัดกลุ่มหลายฝั่ง · `peds-thyroid-disorders` ใช้แยก Hypothyroidism / Thyrotoxicosis / ตัวเลขหลอก (2026-11-04)
+- UX (2026-12-26): ธีมพาสเทล (`src/app/theme.ts`), คลังมีแถบกรองข้าง/ชิปติดจอ, เล่นจากหน้า pack นับ FSRS (`fsrs=1`) + ปุ่มเล่นทั้งหมวด, pause/เล่นต่อเก็บใน kv `paused:<sessionKey>` (`src/core/srs/paused.ts`)
 - pack (verified ทั้งหมด): `cardio-cvs-basic-science`, `peds-respiratory-infection`, `peds-thyroid-disorders` — สอง pack แรกตั้ง verified ตามที่ผู้ใช้สั่งโดยยังไม่ได้ /audit-pack จริง · `cardio-heart-failure` ถูกถอดออกจากคลัง (ไฟล์อยู่ที่ `tests/fixtures/` ใช้เป็น sample pack ของ test)
 - remote: `origin` = https://github.com/pompadua/med-game-vault (public) · เว็บ: https://pompadua.github.io/med-game-vault/ (GitHub Pages จาก branch `gh-pages`)
 - deploy ใหม่หลังแก้: `npm run deploy -- --yes` (ถามผู้ใช้ก่อนทุกครั้ง) · push `main` ก็ต้องถามก่อนเช่นกัน
