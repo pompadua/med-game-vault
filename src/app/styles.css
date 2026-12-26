@@ -1923,3 +1923,95 @@ li.q-ok {
   flex-shrink: 0;
   border: 1px solid rgb(0 0 0 / 0.12);
 }
+
+/* ---------- คลัง: แถบข้าง (จอกว้าง) / แถบชิปติดบนจอ (จอแคบ) ---------- */
+.vault-side {
+  display: none;
+}
+.vault-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 8px var(--gutter) 6px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.vault-bar .search {
+  padding: 10px 14px;
+}
+.chip-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 2px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chip-scroll::-webkit-scrollbar {
+  display: none;
+}
+.chip-scroll > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.chip-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  max-width: 220px;
+}
+.chip-select.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.filter-group h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 14px 0 4px;
+}
+.filter-group .chips {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .main:has(.vault-layout) {
+    max-width: 1120px;
+  }
+  .vault-layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .vault-bar {
+    display: none;
+  }
+  .vault-side {
+    display: block;
+    position: sticky;
+    top: var(--gutter);
+    max-height: calc(100dvh - var(--tabbar-h) - 2 * var(--gutter) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .vault-side .search {
+    padding: 10px 12px;
+  }
+  .vault-main .pack-list {
+    margin-top: 0;
+  }
+}

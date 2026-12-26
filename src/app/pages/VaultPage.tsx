@@ -64,90 +64,123 @@ export function VaultPage({ query }: { query: URLSearchParams }) {
   const usedTags = [...new Set(vaultIndex.packs.flatMap((p) => p.tags))].sort();
   const anyFilter = [...query.keys()].length > 0;
 
+  const subjects = taxonomy.subjects.filter((s) => usedSubjects.includes(s.id)).map((s) => ({ id: s.id, label: s.th }));
+  const rotations = taxonomy.rotations.filter((r) => usedRotations.includes(r.id)).map((r) => ({ id: r.id, label: r.th }));
+  const tags = usedTags.map((t) => ({ id: t, label: `#${t}` }));
+  const statuses = Object.entries(STATUS_LABEL).map(([id, label]) => ({ id, label }));
+  const reviewOpts = [
+    { id: 'on', label: 'เปิดทวนอยู่' },
+    { id: 'off', label: 'พักไว้' },
+  ];
+  const groups: FilterGroup[] = [
+    { key: 'subject', label: 'Subject', all: 'ทุก subject', options: subjects, value: filters.subject },
+    { key: 'rotation', label: 'Rotation', all: 'ทุก rotation', options: rotations, value: filters.rotation },
+    { key: 'status', label: 'สถานะ', all: 'ทุกสถานะ', options: statuses, value: filters.status },
+    { key: 'review', label: 'การทวน', all: 'ทวน: ทั้งหมด', options: reviewOpts, value: filters.review },
+    { key: 'tag', label: 'Tag', all: 'ทุก tag', options: tags, value: filters.tag },
+  ];
+  const toggles = (
+    <>
+      <button type="button" className="chip" aria-pressed={!!filters.due} onClick={() => update({ due: filters.due ? undefined : '1' })}>
+        ⏰ ครบกำหนด
+      </button>
+      <button type="button" className="chip" aria-pressed={weak} onClick={() => update({ weak: weak ? undefined : '1' })}>
+        🎯 จุดอ่อน &lt; {Math.round((data?.settings.weakThreshold ?? 0.8) * 100)}%
+      </button>
+    </>
+  );
+  const search = (
+    <input
+      className="search"
+      type="search"
+      inputMode="search"
+      placeholder="ค้นหา เช่น หัวใจ, HFrEF, ARNI…"
+      value={filters.q ?? ''}
+      onChange={(e) => update({ q: e.target.value || undefined })}
+      aria-label="ค้นหา pack"
+    />
+  );
+
   return (
-    <div className="page">
+    <div className="page vault">
       <header className="page-head">
         <h1>คลัง</h1>
-        <p className="muted">{vaultIndex.packs.length} pack</p>
+        <p className="muted">
+          {packs.length === vaultIndex.packs.length ? `${vaultIndex.packs.length} pack` : `แสดง ${packs.length} จาก ${vaultIndex.packs.length} pack`}
+        </p>
       </header>
 
-      <input
-        className="search"
-        type="search"
-        inputMode="search"
-        placeholder="ค้นหา เช่น หัวใจ, HFrEF, ARNI…"
-        value={filters.q ?? ''}
-        onChange={(e) => update({ q: e.target.value || undefined })}
-        aria-label="ค้นหา pack"
-      />
-
-      <div className="filters">
-        <select value={filters.subject ?? ''} onChange={(e) => update({ subject: e.target.value || undefined })} aria-label="subject">
-          <option value="">ทุก subject</option>
-          {taxonomy.subjects
-            .filter((s) => usedSubjects.includes(s.id))
-            .map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.th}
-              </option>
-            ))}
-        </select>
-        <select value={filters.rotation ?? ''} onChange={(e) => update({ rotation: e.target.value || undefined })} aria-label="rotation">
-          <option value="">ทุก rotation</option>
-          {taxonomy.rotations
-            .filter((r) => usedRotations.includes(r.id))
-            .map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.th}
-              </option>
-            ))}
-        </select>
-        <select value={filters.tag ?? ''} onChange={(e) => update({ tag: e.target.value || undefined })} aria-label="tag">
-          <option value="">ทุก tag</option>
-          {usedTags.map((t) => (
-            <option key={t} value={t}>
-              #{t}
-            </option>
+      <div className="vault-layout">
+        {/* จอกว้าง: แถบข้างที่ตามลงมาตอนเลื่อน */}
+        <aside className="vault-side" aria-label="ตัวกรอง">
+          {search}
+          <div className="chips">{toggles}</div>
+          {groups.map((g) => (
+            <section key={g.key} className="filter-group">
+              <h2>{g.label}</h2>
+              <div className="chips">
+                <button type="button" className="chip" aria-pressed={!g.value} onClick={() => update({ [g.key]: undefined })}>
+                  ทั้งหมด
+                </button>
+                {g.options.map((o) => (
+                  <button key={o.id} type="button" className="chip" aria-pressed={g.value === o.id} onClick={() => update({ [g.key]: g.value === o.id ? undefined : o.id })}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </section>
           ))}
-        </select>
-        <select value={filters.status ?? ''} onChange={(e) => update({ status: e.target.value || undefined })} aria-label="สถานะ">
-          <option value="">ทุกสถานะ</option>
-          {Object.entries(STATUS_LABEL).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </select>
-        <select value={filters.review ?? ''} onChange={(e) => update({ review: e.target.value || undefined })} aria-label="การทวน">
-          <option value="">ทวน: ทั้งหมด</option>
-          <option value="on">เปิดทวนอยู่</option>
-          <option value="off">พักไว้</option>
-        </select>
-      </div>
-      <div className="chips">
-        <button type="button" className={filters.due ? 'chip active' : 'chip'} aria-pressed={!!filters.due} onClick={() => update({ due: filters.due ? undefined : '1' })}>
-          มี item ครบกำหนด
-        </button>
-        <button type="button" className={weak ? 'chip active' : 'chip'} aria-pressed={weak} onClick={() => update({ weak: weak ? undefined : '1' })}>
-          จุดอ่อน (แม่น &lt; {Math.round((data?.settings.weakThreshold ?? 0.8) * 100)}%)
-        </button>
-        {anyFilter && (
-          <button type="button" className="link-button" onClick={() => navigate('/vault', {}, true)}>
-            ล้างตัวกรอง
-          </button>
-        )}
-      </div>
+          {anyFilter && (
+            <button type="button" className="link-button" onClick={() => navigate('/vault', {}, true)}>
+              ล้างตัวกรอง
+            </button>
+          )}
+        </aside>
 
-      <ul className="pack-list">
-        {packs.map((p) => (
-          <li key={p.id}>
-            <PackCard entry={p} enabled={prefs.get(p.id) ?? false} progress={progress?.get(p.id)} />
-          </li>
-        ))}
-      </ul>
-      {packs.length === 0 && <p className="empty">ไม่พบ pack ที่ตรงกับเงื่อนไข</p>}
+        {/* จอแคบ: ช่องค้นหา + ชิปตัวกรองติดบนจอ */}
+        <div className="vault-bar">
+          {search}
+          <div className="chip-scroll" role="group" aria-label="ตัวกรอง">
+            {toggles}
+            {groups.map((g) => (
+              <select key={g.key} className={g.value ? 'chip chip-select active' : 'chip chip-select'} value={g.value ?? ''} onChange={(e) => update({ [g.key]: e.target.value || undefined })} aria-label={g.label}>
+                <option value="">{g.all}</option>
+                {g.options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            ))}
+            {anyFilter && (
+              <button type="button" className="chip" onClick={() => navigate('/vault', {}, true)}>
+                ✕ ล้าง
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="vault-main">
+          <ul className="pack-list">
+            {packs.map((p) => (
+              <li key={p.id}>
+                <PackCard entry={p} enabled={prefs.get(p.id) ?? false} progress={progress?.get(p.id)} />
+              </li>
+            ))}
+          </ul>
+          {packs.length === 0 && <p className="empty">ไม่พบ pack ที่ตรงกับเงื่อนไข</p>}
+        </div>
+      </div>
     </div>
   );
+}
+
+interface FilterGroup {
+  key: string;
+  label: string;
+  all: string;
+  options: { id: string; label: string }[];
+  value: string | undefined;
 }
 
 const pct = (v: number | undefined) => (v === undefined ? '—' : `${Math.round(v * 100)}%`);
