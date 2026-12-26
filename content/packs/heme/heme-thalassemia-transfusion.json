@@ -24,6 +24,256 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "couple-screen",
+        "title": "คัดกรองคู่: OF/MCV + DCIP → Hb typing → คู่เสี่ยง",
+        "ruleIds": [
+          "r-genes",
+          "r-typing",
+          "r-screen-couple"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "OF (MCV/MCH) + DCIP",
+            "tone": "start"
+          },
+          {
+            "id": "ty",
+            "label": "ผลบวก → Hb typing",
+            "tone": "decision"
+          },
+          {
+            "id": "a1",
+            "label": "A2A ปกติ + MCV ต่ำ → PCR = α-thal 1 trait",
+            "tone": "step",
+            "cardId": "alpha1-trait"
+          },
+          {
+            "id": "bt",
+            "label": "A2A + HbA2 > 3.5% = β-trait",
+            "tone": "step",
+            "cardId": "beta-trait"
+          },
+          {
+            "id": "ea",
+            "label": "EA = HbE trait",
+            "tone": "step",
+            "cardId": "hbe-trait"
+          },
+          {
+            "id": "iron",
+            "label": "ขาดเหล็กกด HbA2 / เพิ่งให้เลือดปน typing",
+            "tone": "note"
+          },
+          {
+            "id": "risk",
+            "label": "คู่เสี่ยงโรครุนแรง (25% ทุกครรภ์)",
+            "tone": "danger"
+          },
+          {
+            "id": "bart",
+            "label": "α-thal 1 × α-thal 1 → Bart's hydrops",
+            "tone": "danger"
+          },
+          {
+            "id": "maj",
+            "label": "β-trait × β-trait → β-major",
+            "tone": "danger",
+            "cardId": "beta-major"
+          },
+          {
+            "id": "be",
+            "label": "β-trait × HbE → β/E",
+            "tone": "danger",
+            "cardId": "beta-e"
+          },
+          {
+            "id": "pnd",
+            "label": "เสนอ prenatal diagnosis",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "ty"
+          },
+          {
+            "from": "ty",
+            "to": "a1"
+          },
+          {
+            "from": "ty",
+            "to": "bt"
+          },
+          {
+            "from": "ty",
+            "to": "ea"
+          },
+          {
+            "from": "ty",
+            "to": "iron",
+            "label": "ระวัง"
+          },
+          {
+            "from": "a1",
+            "to": "risk"
+          },
+          {
+            "from": "bt",
+            "to": "risk"
+          },
+          {
+            "from": "ea",
+            "to": "risk"
+          },
+          {
+            "from": "risk",
+            "to": "bart"
+          },
+          {
+            "from": "risk",
+            "to": "maj"
+          },
+          {
+            "from": "risk",
+            "to": "be"
+          },
+          {
+            "from": "bart",
+            "to": "pnd"
+          },
+          {
+            "from": "maj",
+            "to": "pnd"
+          },
+          {
+            "from": "be",
+            "to": "pnd"
+          }
+        ]
+      },
+      {
+        "id": "transfusion-reaction",
+        "title": "สงสัย transfusion reaction: หยุด → เช็ค → แยกตามอาการ",
+        "ruleIds": [
+          "r-reaction",
+          "r-restrict"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ระหว่าง/หลังให้เลือดมีอาการ",
+            "tone": "start"
+          },
+          {
+            "id": "stop",
+            "label": "หยุดเลือด · NSS · vital · clerical check · ส่งถุง",
+            "tone": "ok"
+          },
+          {
+            "id": "sym",
+            "label": "อาการเด่น?",
+            "tone": "decision"
+          },
+          {
+            "id": "fev",
+            "label": "ไข้: FNHTR (ตัดอย่างอื่นก่อน)",
+            "tone": "step",
+            "cardId": "fnhtr"
+          },
+          {
+            "id": "ahtr",
+            "label": "ไข้ + BP ตก + ปัสสาวะแดง + DAT บวก = AHTR",
+            "tone": "danger",
+            "cardId": "ahtr"
+          },
+          {
+            "id": "dys",
+            "label": "หอบ: BP/JVP?",
+            "tone": "decision"
+          },
+          {
+            "id": "taco",
+            "label": "สูง/โป่ง ตอบ diuretic = TACO",
+            "tone": "step",
+            "cardId": "taco"
+          },
+          {
+            "id": "trali",
+            "label": "ต่ำ/ปกติ ใน 6 ชม. = TRALI → ห้าม diuretic",
+            "tone": "danger",
+            "cardId": "trali"
+          },
+          {
+            "id": "rash",
+            "label": "ลมพิษอย่างเดียว vital ปกติ = mild allergic",
+            "tone": "step",
+            "cardId": "anaphylaxis-tx"
+          },
+          {
+            "id": "cont",
+            "label": "ยาแก้แพ้แล้วให้ถุงเดิมต่อได้ (เฉพาะกรณีนี้)",
+            "tone": "note"
+          },
+          {
+            "id": "late",
+            "label": "หลายวันต่อมา: DHTR",
+            "tone": "step",
+            "cardId": "dhtr"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "stop"
+          },
+          {
+            "from": "stop",
+            "to": "sym"
+          },
+          {
+            "from": "sym",
+            "to": "fev",
+            "label": "ไข้"
+          },
+          {
+            "from": "sym",
+            "to": "ahtr",
+            "label": "ไข้"
+          },
+          {
+            "from": "sym",
+            "to": "dys",
+            "label": "หอบ"
+          },
+          {
+            "from": "dys",
+            "to": "taco"
+          },
+          {
+            "from": "dys",
+            "to": "trali"
+          },
+          {
+            "from": "sym",
+            "to": "rash",
+            "label": "ผื่น"
+          },
+          {
+            "from": "rash",
+            "to": "cont"
+          },
+          {
+            "from": "sym",
+            "to": "late",
+            "label": "ช้า"
+          }
+        ]
+      }
+    ],
     "board": "Thalassemia = สร้าง globin chain ไม่สมดุล · α มี 4 ยีน (chr 16) β มี 2 ยีน (chr 11) · อ่าน Hb typing เป็นรูปแบบแถบ (A2A, EA, EE, EF, A2F, A2AH, A2ABartH) แล้วโยงไป genotype · ผู้ใหญ่แบ่งตามการให้เลือดเป็น TDT vs NTDT → ปัญหาที่ฆ่าผู้ป่วยคือเหล็กเกิน (หัวใจ) · ฝั่ง transfusion: ให้เท่าที่จำเป็น และจับ reaction ให้ได้ใน 15 นาทีแรก",
     "pieces": [
       { "id": "screen", "name": "OF + DCIP (คัดกรอง)", "role": "OF ผิด = สงสัย thal/α-thal 1/β-trait · DCIP บวก = HbE" },
@@ -428,6 +678,45 @@
     "legality": [
       {
         "id": "lg-couple-ee",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "สามี EA × ภรรยา EA · ไม่ซีด",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "เข้าคู่เสี่ยงทั้ง 3 คู่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ลูกเป็น EE ได้ ซึ่งไม่ค่อยมีอาการ",
+              "tone": "ok"
+            },
+            {
+              "id": "a1",
+              "label": "ยกเว้นมี α-thal 1 แฝงทั้งคู่ → ต้องตรวจเพิ่ม",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "a1"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-screen-couple"] },
@@ -440,6 +729,46 @@
       },
       {
         "id": "lg-plt-chemo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "AML induction · plt 8,000 · ไม่มีเลือดออก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Hypoproliferative + < 10,000?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → ให้ platelet ป้องกัน",
+              "tone": "ok"
+            },
+            {
+              "id": "lp",
+              "label": "LP < 20,000 · ผ่าตัดใหญ่ < 50,000",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "lp",
+              "label": "หัตถการ"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-restrict"] },
@@ -452,6 +781,46 @@
       },
       {
         "id": "lg-plt-dengue",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Dengue วันที่ 5 · plt 12,000 · จุดเลือดออกเล็กน้อย",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Major bleeding?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → ไม่ให้ platelet (consumptive)",
+              "tone": "ok"
+            },
+            {
+              "id": "give",
+              "label": "มี → พิจารณาให้",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "give",
+              "label": "มี"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["r-restrict"] },
@@ -464,6 +833,47 @@
       },
       {
         "id": "lg-chelation-start",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "β/E TDT ได้เลือด 14 ครั้ง · ferritin 1,650 สองครั้ง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Ferritin > 1,000 หรือได้เลือด ~10–20 ครั้ง?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → เริ่ม iron chelation",
+              "tone": "ok",
+              "cardId": "beta-e"
+            },
+            {
+              "id": "wait",
+              "label": "รอ ferritin > 2,500: ช้าเกิน",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "wait",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["r-tdt"] },
@@ -476,6 +886,45 @@
       },
       {
         "id": "lg-typing-recent",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ซีด ม้ามโต · ได้เลือด 3 สัปดาห์ก่อน · typing EFA",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ได้เลือดใน ~3 เดือน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → HbA อาจมาจากผู้บริจาค สรุปไม่ได้",
+              "tone": "danger"
+            },
+            {
+              "id": "next",
+              "label": "ตรวจซ้ำหลัง ~3 เดือน หรือส่ง DNA",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "next"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["r-typing"], "errata": ["e-recent-transfusion"], "trapPairs": ["tp-ee-betae"] },
@@ -488,6 +937,47 @@
       },
       {
         "id": "lg-allergic-restart",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ระหว่าง PRC: ลมพิษ คัน · vital ปกติ ไม่หอบ ไม่ไข้",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Mild allergic อย่างเดียว?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → ยาแก้แพ้แล้วให้ถุงเดิมต่อช้า ๆ",
+              "tone": "ok",
+              "cardId": "anaphylaxis-tx"
+            },
+            {
+              "id": "oth",
+              "label": "Reaction อื่น → ห้ามให้ถุงเดิมต่อ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "oth",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["r-reaction"], "errata": ["e-allergic-restart"] },
@@ -502,6 +992,56 @@
     "mcq": [
       {
         "id": "mcq-hbe-a2",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "DCIP บวก · MCV 74 · แถบ 'A2' 27%",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "แถบ A2 สูงเกิน ~10%?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = HbE (ออกตำแหน่งเดียวกับ A2) → HbE trait",
+              "tone": "ok",
+              "cardId": "hbe-trait"
+            },
+            {
+              "id": "bt",
+              "label": "β-trait: HbA2 4–8% และ DCIP ลบ",
+              "tone": "danger"
+            },
+            {
+              "id": "next",
+              "label": "ต่อไป: ตรวจสามีหา β-trait",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "bt",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "next"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["r-typing"] },
@@ -519,6 +1059,55 @@
       },
       {
         "id": "mcq-dfp-fever",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "TDT ได้ chelator กินวันละ 3 ครั้ง · 5 สัปดาห์ → ไข้ เจ็บคอ",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Deferiprone → agranulocytosis?",
+              "tone": "danger",
+              "cardId": "deferiprone"
+            },
+            {
+              "id": "ans",
+              "label": "หยุดยา + CBC/ANC ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "fn",
+              "label": "ANC ต่ำ → รักษาแบบ febrile neutropenia",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "ให้ยาต่อ + amoxicillin: พลาด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "fn"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["r-tdt"] },
@@ -536,6 +1125,66 @@
       },
       {
         "id": "mcq-taco-trali",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "2 ชม. หลัง FFP: หอบ SpO₂ 84% ไข้ · infiltrate สองข้าง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "BP / JVP / LV?",
+              "tone": "decision"
+            },
+            {
+              "id": "taco",
+              "label": "BP สูง JVP โป่ง → TACO → diuretic",
+              "tone": "step",
+              "cardId": "taco"
+            },
+            {
+              "id": "ans",
+              "label": "BP ต่ำ JVP ปกติ LV ปกติ = TRALI",
+              "tone": "danger",
+              "cardId": "trali"
+            },
+            {
+              "id": "tx",
+              "label": "หยุดเลือด + O₂/ช่วยหายใจ + แจ้งธนาคารเลือด",
+              "tone": "ok"
+            },
+            {
+              "id": "furo",
+              "label": "Furosemide: ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "taco",
+              "label": "สูง"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ต่ำ"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            },
+            {
+              "from": "ans",
+              "to": "furo"
+            }
+          ]
+        },
         "targetSeconds": 85,
         "difficulty": 3,
         "basedOn": { "rules": ["r-reaction"], "trapPairs": ["tp-taco-trali"] },

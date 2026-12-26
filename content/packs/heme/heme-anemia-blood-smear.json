@@ -29,6 +29,227 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "anemia-approach",
+        "title": "ซีด → cell line อื่น → retic → MCV / hemolysis",
+        "ruleIds": [
+          "r-define",
+          "r-retic",
+          "r-mcv",
+          "r-hemolysis-site"
+        ],
+        "nodes": [
+          {
+            "id": "hb",
+            "label": "Hb ต่ำตามเกณฑ์ WHO",
+            "tone": "start"
+          },
+          {
+            "id": "other",
+            "label": "Cell line อื่นผิดด้วย / มี blast?",
+            "tone": "decision"
+          },
+          {
+            "id": "marrow",
+            "label": "คิดไขกระดูก (aplastic, leukemia, MDS)",
+            "tone": "danger"
+          },
+          {
+            "id": "retic",
+            "label": "Retic (corrected) สูงไหม?",
+            "tone": "decision"
+          },
+          {
+            "id": "hemo",
+            "label": "สูง = hemolysis / เสียเลือดเฉียบพลัน",
+            "tone": "step"
+          },
+          {
+            "id": "mcv",
+            "label": "ไม่สูง: MCV?",
+            "tone": "decision"
+          },
+          {
+            "id": "micro",
+            "label": "Microcytic: IDA, thal trait, inflammation",
+            "tone": "step",
+            "cardId": "ida"
+          },
+          {
+            "id": "normo",
+            "label": "Normocytic: CKD, inflammation, marrow infiltration",
+            "tone": "step",
+            "cardId": "anemia-inflammation"
+          },
+          {
+            "id": "macro",
+            "label": "Macrocytic: B12/folate, MDS, ตับ, ยา",
+            "tone": "step",
+            "cardId": "b12-def"
+          }
+        ],
+        "edges": [
+          {
+            "from": "hb",
+            "to": "other"
+          },
+          {
+            "from": "other",
+            "to": "marrow",
+            "label": "ใช่"
+          },
+          {
+            "from": "other",
+            "to": "retic",
+            "label": "ไม่"
+          },
+          {
+            "from": "retic",
+            "to": "hemo",
+            "label": "สูง"
+          },
+          {
+            "from": "retic",
+            "to": "mcv",
+            "label": "ไม่สูง"
+          },
+          {
+            "from": "mcv",
+            "to": "micro",
+            "label": "ต่ำ"
+          },
+          {
+            "from": "mcv",
+            "to": "normo",
+            "label": "ปกติ"
+          },
+          {
+            "from": "mcv",
+            "to": "macro",
+            "label": "สูง"
+          }
+        ]
+      },
+      {
+        "id": "hemolysis-map",
+        "title": "Hemolysis: แตกที่ไหน → DAT → smear",
+        "ruleIds": [
+          "r-hemolysis-site",
+          "r-smear"
+        ],
+        "nodes": [
+          {
+            "id": "h",
+            "label": "LDH ↑ indirect bili ↑ haptoglobin ↓ retic ↑",
+            "tone": "start"
+          },
+          {
+            "id": "site",
+            "label": "แตกที่ไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "iv",
+            "label": "ในหลอดเลือด: hemoglobinuria (blood บวก ไม่มี RBC)",
+            "tone": "step"
+          },
+          {
+            "id": "ttp",
+            "label": "Schistocyte + plt ต่ำ = TTP",
+            "tone": "danger",
+            "cardId": "ttp"
+          },
+          {
+            "id": "g6",
+            "label": "Bite cell + oxidant trigger = G6PD",
+            "tone": "step",
+            "cardId": "g6pd"
+          },
+          {
+            "id": "pnh",
+            "label": "Thrombosis + CD55/CD59 ผิด = PNH",
+            "tone": "step",
+            "cardId": "pnh"
+          },
+          {
+            "id": "ev",
+            "label": "ในม้าม: spherocyte + ม้ามโต",
+            "tone": "step"
+          },
+          {
+            "id": "dat",
+            "label": "DAT?",
+            "tone": "decision"
+          },
+          {
+            "id": "waiha",
+            "label": "IgG ± C3d = warm AIHA",
+            "tone": "step",
+            "cardId": "warm-aiha"
+          },
+          {
+            "id": "cad",
+            "label": "C3d อย่างเดียว + agglutination = cold",
+            "tone": "step",
+            "cardId": "cold-agglutinin"
+          },
+          {
+            "id": "hs",
+            "label": "ลบ + ครอบครัว = HS",
+            "tone": "step",
+            "cardId": "hs"
+          }
+        ],
+        "edges": [
+          {
+            "from": "h",
+            "to": "site"
+          },
+          {
+            "from": "site",
+            "to": "iv",
+            "label": "intravascular"
+          },
+          {
+            "from": "iv",
+            "to": "ttp"
+          },
+          {
+            "from": "iv",
+            "to": "g6"
+          },
+          {
+            "from": "iv",
+            "to": "pnh"
+          },
+          {
+            "from": "site",
+            "to": "ev",
+            "label": "extravascular"
+          },
+          {
+            "from": "ev",
+            "to": "dat"
+          },
+          {
+            "from": "dat",
+            "to": "waiha",
+            "label": "บวก"
+          },
+          {
+            "from": "dat",
+            "to": "cad",
+            "label": "บวก"
+          },
+          {
+            "from": "dat",
+            "to": "hs",
+            "label": "ลบ"
+          }
+        ]
+      }
+    ],
     "board": "ซีด = Hb ต่ำกว่าเกณฑ์ตามเพศ/ภาวะ · ถามสามคำถามตามลำดับ: (1) มี red flag หรือ cell line อื่นผิดด้วยไหม (2) ไขกระดูกตอบสนองไหม (reticulocyte) (3) เม็ดเลือดแดงขนาดเท่าไร (MCV) แล้วให้ blood smear เป็นพยานยืนยัน · hemolysis แยกต่อว่าแตกในหลอดเลือดหรือในม้าม และ DAT บวกหรือลบ",
     "pieces": [
       { "id": "cbc", "name": "CBC + indices", "role": "Hb, MCV, RDW, WBC, platelet — ดูว่าผิดแค่ RBC หรือหลาย cell line" },
@@ -355,6 +576,72 @@
     "deduction": [
       {
         "id": "dd-elderly-ida",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาย 68 ปี เหนื่อย น้ำหนักลด",
+              "tone": "start"
+            },
+            {
+              "id": "cbc",
+              "label": "Hb 8.6 · MCV 68 · RDW 19% · plt 480,000",
+              "tone": "step"
+            },
+            {
+              "id": "fer",
+              "label": "Ferritin 9 · TSAT 6%",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "IDA",
+              "tone": "ok",
+              "cardId": "ida"
+            },
+            {
+              "id": "src",
+              "label": "ชายสูงอายุกินอาหารปกติ = เสียเลือด GI จนกว่าพิสูจน์ได้",
+              "tone": "danger"
+            },
+            {
+              "id": "tx",
+              "label": "EGD + colonoscopy + เริ่มเหล็ก",
+              "tone": "ok"
+            },
+            {
+              "id": "a2",
+              "label": "HbA2 ต่ำช่วงขาดเหล็ก → อย่าใช้ตัด β-trait",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "fer"
+            },
+            {
+              "from": "fer",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "src"
+            },
+            {
+              "from": "src",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "a2"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 1,
         "basedOn": { "rules": ["r-mcv"] },
@@ -387,6 +674,72 @@
       },
       {
         "id": "dd-cola-urine",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "P. vivax ได้ยาเพิ่ม 2 วัน → ปัสสาวะดำ เหลือง",
+              "tone": "start"
+            },
+            {
+              "id": "ua",
+              "label": "UA blood 3+ · RBC 0–1 = hemoglobinuria",
+              "tone": "step"
+            },
+            {
+              "id": "sm",
+              "label": "Smear: bite cell, blister cell",
+              "tone": "step"
+            },
+            {
+              "id": "drug",
+              "label": "ยา: primaquine (oxidant)",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "G6PD deficiency + primaquine hemolysis",
+              "tone": "ok",
+              "cardId": "g6pd"
+            },
+            {
+              "id": "tx",
+              "label": "หยุด primaquine · ให้น้ำ · เฝ้า AKI",
+              "tone": "ok"
+            },
+            {
+              "id": "re",
+              "label": "G6PD level ช่วงนี้ปกติลวง → ตรวจซ้ำ ~3 เดือน",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ua"
+            },
+            {
+              "from": "ua",
+              "to": "sm"
+            },
+            {
+              "from": "sm",
+              "to": "drug"
+            },
+            {
+              "from": "drug",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "re"
+            }
+          ]
+        },
         "targetSeconds": 200,
         "difficulty": 3,
         "basedOn": { "rules": ["r-hemolysis-site", "r-smear"], "errata": ["e-g6pd-acute-normal"] },
@@ -421,6 +774,46 @@
     "legality": [
       {
         "id": "lg-who-cutoff",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ตั้งครรภ์ไตรมาส 2 · Hb 10.8",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ไตรมาส?",
+              "tone": "decision"
+            },
+            {
+              "id": "t2",
+              "label": "ไตรมาส 2: ซีดเมื่อ < 10.5 → ไม่ซีด",
+              "tone": "ok"
+            },
+            {
+              "id": "t13",
+              "label": "ไตรมาส 1, 3: < 11",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "t2",
+              "label": "2"
+            },
+            {
+              "from": "q",
+              "to": "t13",
+              "label": "1, 3"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-define"] },
@@ -433,6 +826,56 @@
       },
       {
         "id": "lg-transfuse-7",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ผู้ป่วยใน stable ไม่มีโรคหัวใจ · Hb 7.6",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Hb < 7?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ยังไม่ให้ หาสาเหตุ",
+              "tone": "ok"
+            },
+            {
+              "id": "give",
+              "label": "< 7 → PRC ทีละ unit แล้วประเมิน",
+              "tone": "step"
+            },
+            {
+              "id": "car",
+              "label": "ผ่าตัดหัวใจ 7.5 · โรคหัวใจ/ผ่าตัดกระดูก 8",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "give",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "car",
+              "label": "ข้อยกเว้น"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["r-transfuse"] },
@@ -445,6 +888,47 @@
       },
       {
         "id": "lg-folate-first",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "MCV 118 + hypersegmented PMN + ชาเท้า",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีอาการประสาท?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = B12 จนกว่าพิสูจน์ → ให้ B12 ด้วย/ก่อน",
+              "tone": "danger",
+              "cardId": "b12-def"
+            },
+            {
+              "id": "fol",
+              "label": "Folate เดี่ยว: แก้ซีดแต่ประสาทแย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "fol",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["r-mcv"], "errata": ["e-folate-masks-b12"] },
@@ -457,6 +941,46 @@
       },
       {
         "id": "lg-ferritin-ra",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "RA active CRP สูง · MCV 74 · TSAT 8% · ferritin 80",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีการอักเสบ?",
+              "tone": "decision"
+            },
+            {
+              "id": "inf",
+              "label": "Ferritin = acute phase reactant ถูกยกขึ้น",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "TSAT ต่ำมาก + microcytic → ยังตัด IDA ไม่ได้",
+              "tone": "ok",
+              "cardId": "ida"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "inf",
+              "label": "ใช่"
+            },
+            {
+              "from": "inf",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["r-mcv"], "errata": ["e-ferritin-inflam"] },
@@ -469,6 +993,45 @@
       },
       {
         "id": "lg-hba2-iron",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Ferritin 5 · MCV 60 · HbA2 3.2% · คู่เป็น β-trait",
+              "tone": "start"
+            },
+            {
+              "id": "iron",
+              "label": "ขาดเหล็กกด HbA2",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "ยังตัด β-trait ไม่ได้ → ให้เหล็กแล้วตรวจซ้ำ (หรือ DNA)",
+              "tone": "ok"
+            },
+            {
+              "id": "risk",
+              "label": "คู่เสี่ยงลูก β-thal major",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "iron"
+            },
+            {
+              "from": "iron",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "risk",
+              "label": "เหตุผล"
+            }
+          ]
+        },
         "targetSeconds": 55,
         "difficulty": 3,
         "basedOn": { "rules": ["r-mcv"], "errata": ["e-hba2-iron"], "trapPairs": ["tp-ida-thal"] },
@@ -483,6 +1046,56 @@
     "mcq": [
       {
         "id": "mcq-spherocyte-dat",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "SLE · ซีด เหลือง · retic 9% · haptoglobin ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "sph",
+              "label": "Spherocyte หลายขนาด = extravascular",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "DAT → ยืนยัน warm AIHA",
+              "tone": "ok",
+              "cardId": "warm-aiha"
+            },
+            {
+              "id": "of",
+              "label": "Osmotic fragility: แยก AIHA กับ HS ไม่ได้",
+              "tone": "danger"
+            },
+            {
+              "id": "pnh",
+              "label": "CD55/CD59: PNH ไม่มี spherocyte",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sph"
+            },
+            {
+              "from": "sph",
+              "to": "ans"
+            },
+            {
+              "from": "sph",
+              "to": "of",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "sph",
+              "to": "pnh",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["r-hemolysis-site"] },
@@ -500,6 +1113,55 @@
       },
       {
         "id": "mcq-cad",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Acrocyanosis เมื่อเย็น · RBC เกาะกลุ่ม",
+              "tone": "start"
+            },
+            {
+              "id": "dat",
+              "label": "DAT: C3d บวก IgG ลบ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Cold agglutinin disease",
+              "tone": "step",
+              "cardId": "cold-agglutinin"
+            },
+            {
+              "id": "ans",
+              "label": "Rituximab ± bendamustine",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Prednisolone / splenectomy: ได้ผลน้อย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dat"
+            },
+            {
+              "from": "dat",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 2,
         "basedOn": { "rules": ["r-smear"], "trapPairs": ["tp-waiha-cad"] },
@@ -517,6 +1179,55 @@
       },
       {
         "id": "mcq-ttp",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "สับสน + petechiae",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "Plt 12,000 · LDH สูง · schistocyte · PT/aPTT ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "TTP",
+              "tone": "danger",
+              "cardId": "ttp"
+            },
+            {
+              "id": "ans",
+              "label": "Plasma exchange + steroid ทันที (ส่ง ADAMTS13 ไม่ต้องรอผล)",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Platelet transfusion / รอผล / heparin: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 2,
         "basedOn": { "rules": ["r-smear", "r-hemolysis-site"] },
@@ -534,6 +1245,65 @@
       },
       {
         "id": "mcq-aplastic-crisis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HS (Hb เดิม 10) · ไข้ + ผื่นลูกไม้",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "Hb 5.2 · retic 0.2%",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Retic ต่ำในโรค hemolysis เรื้อรัง?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Parvovirus B19 aplastic crisis",
+              "tone": "ok",
+              "cardId": "hs"
+            },
+            {
+              "id": "tx",
+              "label": "ให้เลือด",
+              "tone": "ok"
+            },
+            {
+              "id": "seq",
+              "label": "Sequestration / AIHA: retic ต้องสูง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            },
+            {
+              "from": "q",
+              "to": "seq",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 85,
         "difficulty": 3,
         "basedOn": { "rules": ["r-retic"], "errata": ["e-aplastic-crisis"] },

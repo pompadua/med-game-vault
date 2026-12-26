@@ -23,6 +23,232 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "acid-base-steps",
+        "title": "Acid-base 5 ขั้น",
+        "ruleIds": [
+          "abg-validity",
+          "primary-direction",
+          "compensation-formula",
+          "anion-gap",
+          "delta-ratio"
+        ],
+        "nodes": [
+          {
+            "id": "v",
+            "label": "1. เลือดแดงจริง? (PaO₂ + PaCO₂ ≲ 150 ที่ room air)",
+            "tone": "start"
+          },
+          {
+            "id": "p",
+            "label": "2. pH + ตัวที่ไปทางเดียวกับ pH",
+            "tone": "decision"
+          },
+          {
+            "id": "ma",
+            "label": "Metabolic acidosis (HCO₃ ↓)",
+            "tone": "step"
+          },
+          {
+            "id": "oth",
+            "label": "Resp acidosis / metabolic alkalosis / resp alkalosis",
+            "tone": "step"
+          },
+          {
+            "id": "comp",
+            "label": "3. ชดเชยตามสูตร? (MA: Winter 1.5 × HCO₃ + 8 ± 2)",
+            "tone": "decision"
+          },
+          {
+            "id": "two",
+            "label": "หลุดสูตร = มี disorder ที่สอง",
+            "tone": "danger"
+          },
+          {
+            "id": "ag",
+            "label": "4. AG = Na − Cl − HCO₃ (แก้ albumin) กว้าง?",
+            "tone": "decision"
+          },
+          {
+            "id": "hag",
+            "label": "AG กว้าง: ketone, lactate, uremia, toxic alcohol",
+            "tone": "step",
+            "cardId": "dka"
+          },
+          {
+            "id": "nag",
+            "label": "AG ปกติ: urine AG ลบ = diarrhea · บวก = RTA",
+            "tone": "step",
+            "cardId": "rta"
+          },
+          {
+            "id": "dr",
+            "label": "5. Delta ratio?",
+            "tone": "decision"
+          },
+          {
+            "id": "d1",
+            "label": "< 1 = normal AG MA ซ้อน",
+            "tone": "note"
+          },
+          {
+            "id": "d2",
+            "label": "> 2 = metabolic alkalosis ซ้อน",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "v",
+            "to": "p"
+          },
+          {
+            "from": "p",
+            "to": "ma",
+            "label": "pH ต่ำ HCO₃ ต่ำ"
+          },
+          {
+            "from": "p",
+            "to": "oth",
+            "label": "อื่น ๆ"
+          },
+          {
+            "from": "ma",
+            "to": "comp"
+          },
+          {
+            "from": "oth",
+            "to": "comp"
+          },
+          {
+            "from": "comp",
+            "to": "two",
+            "label": "ไม่"
+          },
+          {
+            "from": "comp",
+            "to": "ag",
+            "label": "ใช่"
+          },
+          {
+            "from": "ag",
+            "to": "hag",
+            "label": "กว้าง"
+          },
+          {
+            "from": "ag",
+            "to": "nag",
+            "label": "ปกติ"
+          },
+          {
+            "from": "hag",
+            "to": "dr"
+          },
+          {
+            "from": "dr",
+            "to": "d1",
+            "label": "< 1"
+          },
+          {
+            "from": "dr",
+            "to": "d2",
+            "label": "> 2"
+          }
+        ]
+      },
+      {
+        "id": "oxygenation",
+        "title": "Hypoxemia: A-a gradient แยกกลไก",
+        "ruleIds": [
+          "oxygenation-aa",
+          "alkalosis-urine-cl"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "Hypoxemia (room air)",
+            "tone": "start"
+          },
+          {
+            "id": "aa",
+            "label": "A-a = PAO₂ − PaO₂ (PAO₂ ≈ 150 − PaCO₂/0.8)",
+            "tone": "step"
+          },
+          {
+            "id": "q",
+            "label": "A-a กว้างกว่า อายุ/4 + 4?",
+            "tone": "decision"
+          },
+          {
+            "id": "lung",
+            "label": "กว้าง = ปอด (V/Q, shunt, diffusion)",
+            "tone": "step",
+            "cardId": "pe"
+          },
+          {
+            "id": "shunt",
+            "label": "Shunt: O₂ 100% แล้ว PaO₂ แทบไม่ขึ้น",
+            "tone": "note"
+          },
+          {
+            "id": "hyp",
+            "label": "ปกติ = hypoventilation (PaCO₂ สูง)",
+            "tone": "step",
+            "cardId": "opioid"
+          },
+          {
+            "id": "alk",
+            "label": "Metabolic alkalosis → urine Cl",
+            "tone": "start"
+          },
+          {
+            "id": "resp",
+            "label": "< 20 = saline-responsive (อาเจียน) → NaCl + KCl",
+            "tone": "ok",
+            "cardId": "vomiting"
+          },
+          {
+            "id": "res",
+            "label": "> 20 = saline-resistant (aldosterone, ยังใช้ diuretic)",
+            "tone": "step",
+            "cardId": "hyperaldo"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "aa"
+          },
+          {
+            "from": "aa",
+            "to": "q"
+          },
+          {
+            "from": "q",
+            "to": "lung",
+            "label": "กว้าง"
+          },
+          {
+            "from": "lung",
+            "to": "shunt"
+          },
+          {
+            "from": "q",
+            "to": "hyp",
+            "label": "ปกติ"
+          },
+          {
+            "from": "alk",
+            "to": "resp"
+          },
+          {
+            "from": "alk",
+            "to": "res"
+          }
+        ]
+      }
+    ],
     "board": "ABG ตอบ 3 คำถาม: เลือดได้ O₂ พอไหม (PaO₂, A-a gradient, P/F) · ระบาย CO₂ พอไหม (PaCO₂) · กรดหรือด่าง (pH, HCO₃) แล้วอ่าน acid-base 5 ขั้น pH → primary → compensation → anion gap → delta ถ้าค่าไม่ตรงสูตรคือมีโรคที่สองซ่อนอยู่",
     "pieces": [
       { "id": "ph", "name": "pH", "role": "ผลรวมของ HCO₃ (ไต) กับ CO₂ (ปอด)" },
@@ -357,6 +583,86 @@
     "engine": [
       {
         "id": "en-vomiting",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "อาเจียนมาก 1 สัปดาห์: เสีย HCl + volume",
+              "tone": "start"
+            },
+            {
+              "id": "hco3",
+              "label": "HCO₃ ↑",
+              "tone": "step"
+            },
+            {
+              "id": "cl",
+              "label": "Cl ↓",
+              "tone": "step"
+            },
+            {
+              "id": "aldo",
+              "label": "Volume ↓ → aldosterone ↑",
+              "tone": "step"
+            },
+            {
+              "id": "k",
+              "label": "K ↓",
+              "tone": "step"
+            },
+            {
+              "id": "pco2",
+              "label": "PaCO₂ ↑ (ชดเชย ≈ 0.7 × HCO₃ + 20)",
+              "tone": "ok"
+            },
+            {
+              "id": "ucl",
+              "label": "Urine Cl ↓ (< 20)",
+              "tone": "ok"
+            },
+            {
+              "id": "uph",
+              "label": "Urine pH ↓ = paradoxical aciduria (แม้เลือดเป็นด่าง)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hco3"
+            },
+            {
+              "from": "s",
+              "to": "cl"
+            },
+            {
+              "from": "s",
+              "to": "aldo"
+            },
+            {
+              "from": "aldo",
+              "to": "k"
+            },
+            {
+              "from": "hco3",
+              "to": "pco2",
+              "label": "ชดเชย"
+            },
+            {
+              "from": "aldo",
+              "to": "ucl"
+            },
+            {
+              "from": "k",
+              "to": "uph",
+              "label": "counter-intuitive"
+            },
+            {
+              "from": "aldo",
+              "to": "uph"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["alkalosis-urine-cl", "compensation-formula"] },
@@ -375,6 +681,54 @@
     "legality": [
       {
         "id": "lg-dka-read",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "pH 7.10 · PaCO₂ 18 · HCO₃ 6 · Na 135 Cl 98",
+              "tone": "start"
+            },
+            {
+              "id": "p",
+              "label": "pH ต่ำ + HCO₃ ต่ำ = metabolic acidosis",
+              "tone": "step"
+            },
+            {
+              "id": "w",
+              "label": "Winter: 1.5 × 6 + 8 = 17 ± 2 → ได้ 18 = เหมาะสม",
+              "tone": "step"
+            },
+            {
+              "id": "ag",
+              "label": "AG = 135 − 98 − 6 = 31 (กว้าง)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "High AG MA + compensation เหมาะสม (DKA)",
+              "tone": "ok",
+              "cardId": "dka"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "p"
+            },
+            {
+              "from": "p",
+              "to": "w"
+            },
+            {
+              "from": "w",
+              "to": "ag"
+            },
+            {
+              "from": "ag",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["primary-direction", "compensation-formula", "anion-gap"] },
@@ -392,6 +746,54 @@
       },
       {
         "id": "lg-aa-opioid",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Pupil เล็ก RR 6 · PaO₂ 55 PaCO₂ 70 · อายุ 30",
+              "tone": "start"
+            },
+            {
+              "id": "pa",
+              "label": "PAO₂ = 150 − 70/0.8 = 62.5",
+              "tone": "step"
+            },
+            {
+              "id": "aa",
+              "label": "A-a = 7.5 ≤ 30/4 + 4 = 11.5",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "A-a ปกติ = hypoventilation",
+              "tone": "ok",
+              "cardId": "opioid"
+            },
+            {
+              "id": "tx",
+              "label": "Ventilate + naloxone",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "pa"
+            },
+            {
+              "from": "pa",
+              "to": "aa"
+            },
+            {
+              "from": "aa",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 1,
         "basedOn": { "rules": ["oxygenation-aa"] },
@@ -409,6 +811,67 @@
       },
       {
         "id": "lg-mixed-winter",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "pH 7.15 · PaCO₂ 60 · HCO₃ 10 · Na 140 Cl 110",
+              "tone": "start"
+            },
+            {
+              "id": "w",
+              "label": "Winter คาด 23 ± 2 แต่ได้ 60?",
+              "tone": "decision"
+            },
+            {
+              "id": "ra",
+              "label": "Respiratory acidosis ร่วม",
+              "tone": "danger"
+            },
+            {
+              "id": "ag",
+              "label": "AG 20 → delta (20 − 12)/(24 − 10) = 0.57",
+              "tone": "step"
+            },
+            {
+              "id": "nag",
+              "label": "< 1 → normal AG MA ร่วม",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "MA + respiratory acidosis (+ normal AG MA)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "w"
+            },
+            {
+              "from": "w",
+              "to": "ra",
+              "label": "สูงกว่าคาด"
+            },
+            {
+              "from": "case",
+              "to": "ag"
+            },
+            {
+              "from": "ag",
+              "to": "nag"
+            },
+            {
+              "from": "ra",
+              "to": "ans"
+            },
+            {
+              "from": "nag",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["compensation-formula", "delta-ratio"] },
@@ -426,6 +889,58 @@
       },
       {
         "id": "lg-copd-acute-chronic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "COPD ซึม · pH 7.30 · PaCO₂ 70 · HCO₃ 33",
+              "tone": "start"
+            },
+            {
+              "id": "up",
+              "label": "PaCO₂ ↑ 30",
+              "tone": "step"
+            },
+            {
+              "id": "ac",
+              "label": "Acute คาด HCO₃ 27 (↑ 1 ต่อ 10)",
+              "tone": "step"
+            },
+            {
+              "id": "ch",
+              "label": "Chronic คาด 36 (↑ 4 ต่อ 10)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ได้ 33 อยู่ระหว่าง = acute on chronic → NIPPV",
+              "tone": "ok",
+              "cardId": "copd"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "up"
+            },
+            {
+              "from": "up",
+              "to": "ac"
+            },
+            {
+              "from": "up",
+              "to": "ch"
+            },
+            {
+              "from": "ac",
+              "to": "ans"
+            },
+            {
+              "from": "ch",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["compensation-formula"] },
@@ -443,6 +958,55 @@
       },
       {
         "id": "lg-albumin",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Sepsis · HCO₃ 16 · Na 138 Cl 112 · albumin 2.0",
+              "tone": "start"
+            },
+            {
+              "id": "ag",
+              "label": "AG = 10 (ดูปกติ)",
+              "tone": "step"
+            },
+            {
+              "id": "cor",
+              "label": "+ 2.5 × (4 − 2) = corrected AG 15",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "กว้าง → high AG MA ซ่อน → เจาะ lactate",
+              "tone": "ok",
+              "cardId": "lactic"
+            },
+            {
+              "id": "miss",
+              "label": "ไม่แก้ albumin → พลาด lactic acidosis",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ag"
+            },
+            {
+              "from": "ag",
+              "to": "cor"
+            },
+            {
+              "from": "cor",
+              "to": "ans"
+            },
+            {
+              "from": "ag",
+              "to": "miss",
+              "label": "กับดัก"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["anion-gap"], "errata": ["e-albumin-hides-ag"] },
@@ -460,6 +1024,57 @@
       },
       {
         "id": "lg-anxiety-trap",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ยาคุม + หายใจเร็ว ชาปาก หลังทะเลาะ · PaCO₂ 28 PaO₂ 68 HR 118",
+              "tone": "start"
+            },
+            {
+              "id": "pa",
+              "label": "PAO₂ = 150 − 28/0.8 = 115",
+              "tone": "step"
+            },
+            {
+              "id": "aa",
+              "label": "A-a = 47 กว้าง?",
+              "tone": "decision"
+            },
+            {
+              "id": "anx",
+              "label": "ปกติ = anxiety",
+              "tone": "step",
+              "cardId": "anxiety-hv"
+            },
+            {
+              "id": "ans",
+              "label": "กว้าง → ประเมิน PE (Wells, CTPA)",
+              "tone": "danger",
+              "cardId": "pe"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "pa"
+            },
+            {
+              "from": "pa",
+              "to": "aa"
+            },
+            {
+              "from": "aa",
+              "to": "anx",
+              "label": "ปกติ"
+            },
+            {
+              "from": "aa",
+              "to": "ans",
+              "label": "กว้าง"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["oxygenation-aa"], "trapPairs": ["tp-anxiety-pe"] },
@@ -479,6 +1094,55 @@
     "mcq": [
       {
         "id": "mcq-rta",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Sjögren · HCO₃ 15 · K 2.8 · ไม่มีท้องเสีย",
+              "tone": "start"
+            },
+            {
+              "id": "ag",
+              "label": "AG = 138 − 113 − 15 = 10 → normal AG MA",
+              "tone": "step"
+            },
+            {
+              "id": "uag",
+              "label": "Urine AG = 40 + 30 − 50 = +20 (บวก)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Distal RTA (urine pH 6.5 > 5.5)",
+              "tone": "ok",
+              "cardId": "rta"
+            },
+            {
+              "id": "dia",
+              "label": "Diarrhea: urine AG ต้องลบ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ag"
+            },
+            {
+              "from": "ag",
+              "to": "uag"
+            },
+            {
+              "from": "uag",
+              "to": "ans"
+            },
+            {
+              "from": "uag",
+              "to": "dia",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["anion-gap"] },
@@ -496,6 +1160,45 @@
       },
       {
         "id": "mcq-delta",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "DKA + อาเจียน 3 วัน · Na 140 Cl 88 HCO₃ 18",
+              "tone": "start"
+            },
+            {
+              "id": "ag",
+              "label": "AG = 140 − 88 − 18 = 34",
+              "tone": "step"
+            },
+            {
+              "id": "dr",
+              "label": "Delta = (34 − 12)/(24 − 18) = 3.7",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "> 2 → high AG MA + metabolic alkalosis ซ้อน",
+              "tone": "ok",
+              "cardId": "vomiting"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ag"
+            },
+            {
+              "from": "ag",
+              "to": "dr"
+            },
+            {
+              "from": "dr",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["delta-ratio"] },
@@ -513,6 +1216,44 @@
       },
       {
         "id": "mcq-pf",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "FiO₂ 0.5 · PaO₂ 100",
+              "tone": "start"
+            },
+            {
+              "id": "pf",
+              "label": "P/F = 100 ÷ 0.5 = 200",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "< 300 = gas exchange ผิดปกติชัด",
+              "tone": "ok"
+            },
+            {
+              "id": "ards",
+              "label": "Berlin: 200–300 mild · 100–200 moderate",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pf"
+            },
+            {
+              "from": "pf",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "ards"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["oxygenation-aa"] },
@@ -530,6 +1271,56 @@
       },
       {
         "id": "mcq-diuretic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HCTZ (กินเช้านี้) · HCO₃ 32 · K 2.9 · BP ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "ucl",
+              "label": "Urine Cl 45 (> 20)",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "ยังได้ diuretic อยู่?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = diuretic-induced alkalosis (urine Cl สูงหลอก)",
+              "tone": "ok"
+            },
+            {
+              "id": "aldo",
+              "label": "Hyperaldosteronism: มักมี HT",
+              "tone": "danger",
+              "cardId": "hyperaldo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ucl"
+            },
+            {
+              "from": "ucl",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "aldo",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["alkalosis-urine-cl"], "errata": ["e-diuretic-urine-cl"], "trapPairs": ["tp-vomit-aldo"] },

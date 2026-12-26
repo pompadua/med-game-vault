@@ -91,6 +91,194 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "leukemia-map",
+        "title": "เลือดผิดปกติ → acute vs chronic → ยืนยัน",
+        "ruleIds": [
+          "r-acute",
+          "r-chronic"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "CBC ผิด / blast / WBC สูง",
+            "tone": "start"
+          },
+          {
+            "id": "q",
+            "label": "Blast ล้น + pancytopenia?",
+            "tone": "decision"
+          },
+          {
+            "id": "apl",
+            "label": "Promyelocyte + Auer rod เป็นกำ + DIC = APL → ATRA วันนี้",
+            "tone": "danger",
+            "cardId": "apl"
+          },
+          {
+            "id": "aml",
+            "label": "ผู้ใหญ่ Auer rod เหงือกบวม = AML",
+            "tone": "step",
+            "cardId": "aml"
+          },
+          {
+            "id": "all",
+            "label": "เด็ก/วัยรุ่น ต่อมโต mediastinal mass = ALL",
+            "tone": "step",
+            "cardId": "all"
+          },
+          {
+            "id": "chr",
+            "label": "Chronic: เซลล์ชนิดไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "cml",
+            "label": "Granulocyte ทุกระยะ + basophilia + ม้ามโตมาก = CML → TKI",
+            "tone": "step",
+            "cardId": "cml"
+          },
+          {
+            "id": "lmr",
+            "label": "สาเหตุชัด + toxic granulation = leukemoid",
+            "tone": "note",
+            "cardId": "leukemoid"
+          },
+          {
+            "id": "cll",
+            "label": "B lymphocyte CD5+ CD23+ smudge cell = CLL → watch & wait",
+            "tone": "step",
+            "cardId": "cll"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "q"
+          },
+          {
+            "from": "q",
+            "to": "apl",
+            "label": "acute"
+          },
+          {
+            "from": "q",
+            "to": "aml",
+            "label": "acute"
+          },
+          {
+            "from": "q",
+            "to": "all",
+            "label": "acute"
+          },
+          {
+            "from": "q",
+            "to": "chr",
+            "label": "chronic"
+          },
+          {
+            "from": "chr",
+            "to": "cml",
+            "label": "granulocyte"
+          },
+          {
+            "from": "cml",
+            "to": "lmr",
+            "label": "แยก"
+          },
+          {
+            "from": "chr",
+            "to": "cll",
+            "label": "lymphocyte"
+          }
+        ]
+      },
+      {
+        "id": "onco-emergency",
+        "title": "Lymphoma, myeloma และ oncologic emergencies",
+        "ruleIds": [
+          "r-lymphoma",
+          "r-myeloma",
+          "r-fn",
+          "r-tls"
+        ],
+        "nodes": [
+          {
+            "id": "ln",
+            "label": "ต่อมโตน่าสงสัย",
+            "tone": "start"
+          },
+          {
+            "id": "bx",
+            "label": "Excisional biopsy (ห้าม steroid ก่อน) → PET-CT",
+            "tone": "ok"
+          },
+          {
+            "id": "mm",
+            "label": "สูงอายุ ปวดหลัง ซีด Cr สูง Ca สูง globulin สูง",
+            "tone": "start"
+          },
+          {
+            "id": "mmw",
+            "label": "SPEP/IFE + FLC + BM → BMPC ≥ 10% + CRAB/SLiM",
+            "tone": "step",
+            "cardId": "myeloma"
+          },
+          {
+            "id": "mgus",
+            "label": "ไม่มี CRAB/SLiM = MGUS/smoldering → ติดตาม",
+            "tone": "note",
+            "cardId": "mgus"
+          },
+          {
+            "id": "fn",
+            "label": "ไข้ + ANC < 500 = febrile neutropenia",
+            "tone": "danger",
+            "cardId": "fn"
+          },
+          {
+            "id": "fnt",
+            "label": "Hemoculture → antipseudomonal β-lactam ภายใน 1 ชม.",
+            "tone": "ok"
+          },
+          {
+            "id": "tls",
+            "label": "Chemo วันแรก: K ↑ PO₄ ↑ uric ↑ Ca ↓ = TLS",
+            "tone": "danger",
+            "cardId": "tls"
+          },
+          {
+            "id": "tlst",
+            "label": "น้ำเกลือมาก + allopurinol · rasburicase (ตรวจ G6PD ก่อน)",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ln",
+            "to": "bx"
+          },
+          {
+            "from": "mm",
+            "to": "mmw"
+          },
+          {
+            "from": "mmw",
+            "to": "mgus",
+            "label": "ไม่มี CRAB"
+          },
+          {
+            "from": "fn",
+            "to": "fnt"
+          },
+          {
+            "from": "tls",
+            "to": "tlst"
+          }
+        ]
+      }
+    ],
     "board": "มะเร็งเม็ดเลือดแบ่งตามเซลล์และความเร็ว: acute leukemia (blast ล้นไขกระดูก → ซีด ไข้ เลือดออก) vs chronic (CML: granulocyte ทุกระยะ ม้ามโต · CLL: lymphocyte ตัวเล็กผู้สูงอายุ) · lymphoma (ต่อมโตไม่เจ็บ → excisional biopsy) · myeloma (plasma cell → CRAB) · เกมนี้ชนะด้วยการรู้ว่าใครรอไม่ได้: APL (ATRA ทันที), febrile neutropenia (ยาภายใน 1 ชม.), TLS (น้ำ + ลด uric acid), hypercalcemia/cord compression",
     "pieces": [
       {
@@ -814,6 +1002,72 @@
     "deduction": [
       {
         "id": "dd-fn-shock",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "R-CHOP 10 วันก่อน → ไข้หนาวสั่น · BP 84/50",
+              "tone": "start"
+            },
+            {
+              "id": "cbc",
+              "label": "ANC 245",
+              "tone": "step"
+            },
+            {
+              "id": "ex",
+              "label": "หาแหล่ง: mucositis เล็กน้อย ปอดใส",
+              "tone": "step"
+            },
+            {
+              "id": "cul",
+              "label": "Hemoculture 2 ชุด · lactate 4.1",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "High-risk FN + septic shock",
+              "tone": "danger",
+              "cardId": "fn"
+            },
+            {
+              "id": "tx",
+              "label": "Meropenem ± amikacin + vancomycin ภายใน 1 ชม. + fluid + ICU",
+              "tone": "ok"
+            },
+            {
+              "id": "cxr",
+              "label": "CXR ปกติไม่ตัดปอดอักเสบ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cbc"
+            },
+            {
+              "from": "cbc",
+              "to": "ex"
+            },
+            {
+              "from": "ex",
+              "to": "cul"
+            },
+            {
+              "from": "cul",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "ex",
+              "to": "cxr"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 1,
         "basedOn": {
@@ -923,6 +1177,47 @@
     "legality": [
       {
         "id": "lg-cll-watch",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "CLL · lymphocyte 28,000 · Hb/plt ปกติ · ไม่มีอาการ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Active disease ตาม iwCLL?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → watch and wait",
+              "tone": "ok",
+              "cardId": "cll"
+            },
+            {
+              "id": "tx",
+              "label": "มี → เริ่มรักษา",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "tx",
+              "label": "มี"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": {
@@ -950,6 +1245,46 @@
       },
       {
         "id": "lg-atra-now",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Promyelocyte + Auer rod เป็นกำ · fibrinogen 90",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "สงสัย APL",
+              "tone": "danger",
+              "cardId": "apl"
+            },
+            {
+              "id": "ans",
+              "label": "ATRA ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอ PML-RARA 3 วัน: เสียชีวิตจากเลือดออก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "wait",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": {
@@ -977,6 +1312,45 @@
       },
       {
         "id": "lg-steroid-node",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ก้อน supraclavicular 3 cm + คัน + เหงื่อกลางคืน · รอผ่าตัด 3 วัน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อาการคุกคามชีวิต (เช่น SVC รุนแรง)?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → รอชิ้นเนื้อก่อน ห้าม steroid",
+              "tone": "ok"
+            },
+            {
+              "id": "why",
+              "label": "Steroid ทำให้ชิ้นเนื้ออ่านไม่ได้",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "why"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": {
@@ -1004,6 +1378,46 @@
       },
       {
         "id": "lg-fn-day3",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "FN + cefepime วันที่ 3 · ยังไข้ · stable · culture ลบ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีข้อบ่งชี้ vancomycin?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → ยาเดิมต่อ หาแหล่งซ้ำ",
+              "tone": "ok"
+            },
+            {
+              "id": "vanc",
+              "label": "มี (shock, สาย/ผิวหนังติดเชื้อ ฯลฯ) → เพิ่ม",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไข้อย่างเดียว"
+            },
+            {
+              "from": "q",
+              "to": "vanc",
+              "label": "มี"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": {
@@ -1031,6 +1445,47 @@
       },
       {
         "id": "lg-tls-calcium",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Burkitt chemo วันที่ 1 · K 5.6 PO₄ 8.1 Ca 6.8 · ไม่มีอาการ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Ca ต่ำมีอาการ/EKG เปลี่ยน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ไม่ให้ calcium · น้ำ + ลด uric ± dialysis",
+              "tone": "ok",
+              "cardId": "tls"
+            },
+            {
+              "id": "ppt",
+              "label": "ให้ Ca ตอน PO₄ สูง → ตกตะกอนในไต",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "ppt",
+              "label": "เหตุผล"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": {
@@ -1066,6 +1521,54 @@
     "mcq": [
       {
         "id": "mcq-cml-milestone",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "CML ได้ imatinib · 3 เดือน BCR::ABL1 25%",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "≤ 10% ที่ 3 เดือน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ถึง milestone",
+              "tone": "danger"
+            },
+            {
+              "id": "act",
+              "label": "เช็คการกินยา/ยาตีกัน → ตรวจ ABL1 mutation → เปลี่ยน TKI",
+              "tone": "ok"
+            },
+            {
+              "id": "ms",
+              "label": "Milestones: ≤ 10% (3 ด.) · ≤ 1% (6 ด.) · ≤ 0.1% (12 ด.)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "act"
+            },
+            {
+              "from": "q",
+              "to": "ms"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": {
@@ -1106,6 +1609,55 @@
       },
       {
         "id": "mcq-myeloma",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ปวดหลัง ซีด Cr 2.9 Ca 12.7 globulin 7.4",
+              "tone": "start"
+            },
+            {
+              "id": "dip",
+              "label": "Dipstick trace แต่ UPCR 4 = light chain",
+              "tone": "note"
+            },
+            {
+              "id": "sp",
+              "label": "SPEP/FLC: IgG M-spike",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "BM biopsy: clonal plasma cell ≥ 10%",
+              "tone": "ok",
+              "cardId": "myeloma"
+            },
+            {
+              "id": "bs",
+              "label": "Bone scan: พลาด lytic lesion",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dip"
+            },
+            {
+              "from": "s",
+              "to": "sp"
+            },
+            {
+              "from": "sp",
+              "to": "ans"
+            },
+            {
+              "from": "sp",
+              "to": "bs",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 2,
         "basedOn": {
@@ -1149,6 +1701,56 @@
       },
       {
         "id": "mcq-rasburicase",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Burkitt: LDH สูง uric 10.5 · TLS เสี่ยงสูงมาก",
+              "tone": "start"
+            },
+            {
+              "id": "g6",
+              "label": "G6PD deficiency?",
+              "tone": "decision"
+            },
+            {
+              "id": "ras",
+              "label": "ปกติ → rasburicase",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ขาด → hydration + allopurinol/febuxostat + เตรียม dialysis",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Rasburicase ใน G6PD: hemolysis + methemoglobin",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "g6"
+            },
+            {
+              "from": "g6",
+              "to": "ras",
+              "label": "ไม่ขาด"
+            },
+            {
+              "from": "g6",
+              "to": "ans",
+              "label": "ขาด"
+            },
+            {
+              "from": "ans",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 3,
         "basedOn": {

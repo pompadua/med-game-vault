@@ -17,6 +17,192 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "snake-syndrome",
+        "title": "งูกัด: first aid → จับ syndrome → เซรุ่ม/ช่วยหายใจ",
+        "ruleIds": [
+          "r-first-aid",
+          "r-syndrome",
+          "r-20wbct",
+          "r-av-neuro",
+          "r-av-hemato"
+        ],
+        "nodes": [
+          {
+            "id": "bite",
+            "label": "งูกัด: สงบ อวัยวะนิ่ง ไป รพ. (ห้ามขันชะเนาะ กรีด ดูด)",
+            "tone": "start"
+          },
+          {
+            "id": "syn",
+            "label": "Syndrome?",
+            "tone": "decision"
+          },
+          {
+            "id": "neuro",
+            "label": "Neurotoxic: ptosis → bulbar → หายใจล้มเหลว",
+            "tone": "danger"
+          },
+          {
+            "id": "air",
+            "label": "Airway ก่อน → ใส่ท่อเมื่อกลืนไม่ได้/หายใจตื้น",
+            "tone": "ok"
+          },
+          {
+            "id": "cobra",
+            "label": "แผลปวดบวม = งูเห่า/จงอาง",
+            "tone": "step",
+            "cardId": "cobra"
+          },
+          {
+            "id": "krait",
+            "label": "แผลไม่เจ็บ กัดตอนนอน ปวดท้อง = สามเหลี่ยม/ทับสมิงคลา",
+            "tone": "step",
+            "cardId": "krait"
+          },
+          {
+            "id": "hemo",
+            "label": "Hematotoxic: เลือดออก · 20WBCT ไม่แข็ง",
+            "tone": "step"
+          },
+          {
+            "id": "mpv",
+            "label": "บวม ตุ่มน้ำ เนื้อตาย = กะปะ",
+            "tone": "step",
+            "cardId": "mpv"
+          },
+          {
+            "id": "rv",
+            "label": "บวมน้อย + DIC + AKI = แมวเซา",
+            "tone": "step",
+            "cardId": "russell"
+          },
+          {
+            "id": "myo",
+            "label": "Myotoxic: ปวดกล้าม ปัสสาวะสีโค้ก K สูง = งูทะเล",
+            "tone": "step",
+            "cardId": "sea-snake"
+          }
+        ],
+        "edges": [
+          {
+            "from": "bite",
+            "to": "syn"
+          },
+          {
+            "from": "syn",
+            "to": "neuro",
+            "label": "neuro"
+          },
+          {
+            "from": "neuro",
+            "to": "air"
+          },
+          {
+            "from": "neuro",
+            "to": "cobra"
+          },
+          {
+            "from": "neuro",
+            "to": "krait"
+          },
+          {
+            "from": "syn",
+            "to": "hemo",
+            "label": "hemato"
+          },
+          {
+            "from": "hemo",
+            "to": "mpv"
+          },
+          {
+            "from": "hemo",
+            "to": "rv"
+          },
+          {
+            "from": "syn",
+            "to": "myo",
+            "label": "myo"
+          }
+        ]
+      },
+      {
+        "id": "av-decision",
+        "title": "Hematotoxic: ข้อบ่งชี้เซรุ่ม → ให้ → ตรวจซ้ำ",
+        "ruleIds": [
+          "r-20wbct",
+          "r-av-hemato",
+          "r-av-reaction"
+        ],
+        "nodes": [
+          {
+            "id": "h",
+            "label": "Hematotoxic bite",
+            "tone": "start"
+          },
+          {
+            "id": "q",
+            "label": "เลือดออก / 20WBCT ผิด / INR > 1.2 / plt < 50,000 / บวมรุนแรง?",
+            "tone": "decision"
+          },
+          {
+            "id": "obs",
+            "label": "ไม่มี → เฝ้าดู ตรวจซ้ำ ≥ 24–48 ชม.",
+            "tone": "step"
+          },
+          {
+            "id": "late",
+            "label": "Lab แรกปกติ ≠ ปลอดภัย (coagulopathy มาช้าได้)",
+            "tone": "note"
+          },
+          {
+            "id": "av",
+            "label": "ให้เซรุ่ม (ไม่ทำ skin test) + adrenaline ข้างเตียง",
+            "tone": "ok"
+          },
+          {
+            "id": "re",
+            "label": "20WBCT/INR ซ้ำ ~6 ชม. → ยังผิดให้ซ้ำ",
+            "tone": "step"
+          },
+          {
+            "id": "rx",
+            "label": "Early reaction → หยุด + adrenaline IM → ให้ต่อช้าลง",
+            "tone": "danger"
+          }
+        ],
+        "edges": [
+          {
+            "from": "h",
+            "to": "q"
+          },
+          {
+            "from": "q",
+            "to": "obs",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "obs",
+            "to": "late"
+          },
+          {
+            "from": "q",
+            "to": "av",
+            "label": "มี"
+          },
+          {
+            "from": "av",
+            "to": "re"
+          },
+          {
+            "from": "av",
+            "to": "rx",
+            "label": "reaction"
+          }
+        ]
+      }
+    ],
     "board": "งูพิษในไทยแบ่งตามพิษที่เด่น: Elapidae (เห่า จงอาง สามเหลี่ยม ทับสมิงคลา) = neurotoxic · Viperidae (กะปะ เขียวหางไหม้ แมวเซา) = hematotoxic · งูทะเล = myotoxic · ไม่ต้องรู้ชนิดงูก็รักษาได้ถ้าจับ syndrome ได้: หนังตาตก/กลืนลำบาก = ประสาท · 20WBCT ไม่แข็ง/เลือดออก = เลือด · ปวดกล้ามเนื้อ ปัสสาวะสีโค้ก = กล้ามเนื้อ · เซรุ่มให้เมื่อมีข้อบ่งชี้ ไม่ให้ทุกราย และต้องพร้อม adrenaline เสมอ",
     "pieces": [
       { "id": "first-aid", "name": "First aid", "role": "ล้างแผล ให้อวัยวะอยู่นิ่ง ส่งโรงพยาบาลเร็ว · ไม่ขันชะเนาะ ไม่กรีด ไม่ดูด" },
@@ -257,6 +443,73 @@
     "deduction": [
       {
         "id": "dd-rubber-foot",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "กรีดยางตี 4 ถูกกัดหลังเท้า 2 ชม.",
+              "tone": "start"
+            },
+            {
+              "id": "loc",
+              "label": "รอยเขี้ยว + บวมถึงข้อเท้า + ตุ่มน้ำปนเลือด",
+              "tone": "step"
+            },
+            {
+              "id": "wb",
+              "label": "20WBCT ไม่แข็ง",
+              "tone": "step"
+            },
+            {
+              "id": "lab",
+              "label": "INR 2.4 · plt 110,000",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Malayan pit viper + coagulopathy",
+              "tone": "ok",
+              "cardId": "mpv"
+            },
+            {
+              "id": "tx",
+              "label": "เซรุ่มงูกะปะ + adrenaline ข้างเตียง · 20WBCT ซ้ำ ~6 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "ffp",
+              "label": "FFP: ไม่แก้ venom coagulopathy",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "loc"
+            },
+            {
+              "from": "loc",
+              "to": "wb"
+            },
+            {
+              "from": "wb",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "ffp",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 1,
         "basedOn": { "rules": ["r-av-hemato", "r-20wbct"] },
@@ -289,6 +542,76 @@
       },
       {
         "id": "dd-night-floor",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "นอนบนพื้นกลางคืน · ตื่นมาปวดท้อง · ลืมตาไม่ขึ้น",
+              "tone": "start"
+            },
+            {
+              "id": "skin",
+              "label": "แผลเล็ก 2 จุด ไม่บวมไม่เจ็บ",
+              "tone": "step"
+            },
+            {
+              "id": "bul",
+              "label": "กลืนไม่ลง น้ำลายไหล paradoxical breathing",
+              "tone": "danger"
+            },
+            {
+              "id": "dx",
+              "label": "Krait envenoming (presynaptic)",
+              "tone": "ok",
+              "cardId": "krait"
+            },
+            {
+              "id": "air",
+              "label": "ใส่ท่อช่วยหายใจทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "av",
+              "label": "+ เซรุ่ม neurotoxic",
+              "tone": "ok"
+            },
+            {
+              "id": "nr",
+              "label": "เซรุ่มไม่ย้อนอัมพาตที่เกิดแล้ว → อาจช่วยหายใจนาน",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "skin"
+            },
+            {
+              "from": "skin",
+              "to": "dx"
+            },
+            {
+              "from": "s",
+              "to": "bul"
+            },
+            {
+              "from": "bul",
+              "to": "air"
+            },
+            {
+              "from": "dx",
+              "to": "air"
+            },
+            {
+              "from": "air",
+              "to": "av"
+            },
+            {
+              "from": "av",
+              "to": "nr"
+            }
+          ]
+        },
         "targetSeconds": 200,
         "difficulty": 3,
         "basedOn": { "rules": ["r-av-neuro", "r-syndrome"], "errata": ["e-krait-painless"], "trapPairs": ["tp-cobra-krait"] },
@@ -323,6 +646,55 @@
     "legality": [
       {
         "id": "lg-no-indication",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เขียวหางไหม้กัดนิ้ว 1 ชม. · บวมเฉพาะนิ้ว",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "20WBCT แข็ง · INR 1.0 · plt 230,000",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Systemic envenoming / บวมรุนแรง?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี → ยังไม่ให้ เฝ้าดูและตรวจซ้ำ",
+              "tone": "ok"
+            },
+            {
+              "id": "late",
+              "label": "Coagulopathy อาจเกิดภายหลัง",
+              "tone": "note",
+              "cardId": "gpv"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "ans",
+              "to": "late"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-av-hemato"] },
@@ -335,6 +707,46 @@
       },
       {
         "id": "lg-skin-test",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "มีข้อบ่งชี้เซรุ่มงูกะปะ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Skin test ก่อน?",
+              "tone": "decision"
+            },
+            {
+              "id": "no",
+              "label": "ทำนาย reaction ไม่ได้ + ทำให้ช้า",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ทำ · เตรียม adrenaline แล้วให้เลย",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "no",
+              "label": "ทำ"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่ทำ"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-av-reaction"] },
@@ -347,6 +759,45 @@
       },
       {
         "id": "lg-plt-48k",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "กะปะกัด 8 ชม. ไม่มีเลือดออก · 20WBCT แข็ง INR 1.1",
+              "tone": "start"
+            },
+            {
+              "id": "plt",
+              "label": "Platelet 45,000",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Platelet < 50,000?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = ข้อบ่งชี้เซรุ่ม (เกณฑ์สภากาชาดไทย)",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "plt"
+            },
+            {
+              "from": "plt",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["r-av-hemato"] },
@@ -359,6 +810,56 @@
       },
       {
         "id": "lg-reaction-restart",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เซรุ่มแมวเซา 20 นาที → ลมพิษ หอบ BP ตก",
+              "tone": "start"
+            },
+            {
+              "id": "rx",
+              "label": "หยุดเซรุ่ม + adrenaline IM → ดีขึ้น",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "ยังมีข้อบ่งชี้? (20WBCT ยังไม่แข็ง)",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → ให้ต่อช้าลง เฝ้าใกล้ชิด",
+              "tone": "ok",
+              "cardId": "russell"
+            },
+            {
+              "id": "ffp",
+              "label": "หยุดถาวร ให้ FFP แทน: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "rx"
+            },
+            {
+              "from": "rx",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ffp",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["r-av-reaction"] },
@@ -371,6 +872,55 @@
       },
       {
         "id": "lg-fasciotomy",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "กะปะกัดขา บวมตึงถึงเข่า · 20WBCT ไม่แข็ง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยืนยัน compartment pressure สูง + coagulopathy แก้แล้ว?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ยัง → ให้เซรุ่มก่อน + วัด compartment pressure",
+              "tone": "ok"
+            },
+            {
+              "id": "now",
+              "label": "Fasciotomy ตอนนี้: เลือดออกรุนแรง",
+              "tone": "danger"
+            },
+            {
+              "id": "note",
+              "label": "บวมมาก ≠ compartment syndrome",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ยัง"
+            },
+            {
+              "from": "q",
+              "to": "now",
+              "label": "ข้ามขั้น"
+            },
+            {
+              "from": "case",
+              "to": "note"
+            }
+          ]
+        },
         "targetSeconds": 55,
         "difficulty": 3,
         "basedOn": { "rules": ["r-av-hemato"], "errata": ["e-fasciotomy-coag"], "trapPairs": ["tp-mpv-gpv"] },
@@ -385,6 +935,46 @@
     "mcq": [
       {
         "id": "mcq-russell",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาวนาภาคกลาง: บวมน้อย · เลือดออกเหงือก · 20WBCT ไม่แข็ง · ปัสสาวะน้อย",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "งูแมวเซา: DIC + AKI",
+              "tone": "danger",
+              "cardId": "russell"
+            },
+            {
+              "id": "ans",
+              "label": "เซรุ่มเฉพาะให้เร็วที่สุด (ลดการฟอกไต)",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "FFP / steroid / รอ Cr ขึ้น: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["r-av-hemato"], "trapPairs": ["tp-mpv-russell"] },
@@ -402,6 +992,55 @@
       },
       {
         "id": "mcq-sea-snake",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ชาวประมง: ปวดกล้ามเนื้อทั่วตัว",
+              "tone": "start"
+            },
+            {
+              "id": "uri",
+              "label": "ปัสสาวะดำ: dipstick blood บวก ไม่มี RBC",
+              "tone": "step"
+            },
+            {
+              "id": "k",
+              "label": "K 6.4 (rhabdomyolysis)",
+              "tone": "danger",
+              "cardId": "sea-snake"
+            },
+            {
+              "id": "ans",
+              "label": "ใส่ท่อ: ห้าม succinylcholine (K ขึ้นอีก)",
+              "tone": "danger"
+            },
+            {
+              "id": "roc",
+              "label": "ใช้ rocuronium แทน",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "uri"
+            },
+            {
+              "from": "uri",
+              "to": "k"
+            },
+            {
+              "from": "k",
+              "to": "ans"
+            },
+            {
+              "from": "k",
+              "to": "roc",
+              "label": "ใช้"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["r-syndrome"] },
@@ -419,6 +1058,55 @@
       },
       {
         "id": "mcq-late-coag",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "กะปะกัด 1 ชม. · บวมเล็กน้อย",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "20WBCT แข็ง · INR 1.0 · plt ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Lab แรกปกติ = ปลอดภัย?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → admit ตรวจซ้ำ เฝ้า ≥ 48 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "กลับบ้าน / เซรุ่มป้องกัน / FFP / heparin: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 3,
         "basedOn": { "rules": ["r-av-hemato"], "errata": ["e-late-coag"] },

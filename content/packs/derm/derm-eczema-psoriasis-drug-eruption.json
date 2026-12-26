@@ -24,6 +24,362 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "rash-map",
+        "title": "ผื่นอักเสบ: ตำแหน่งและรูปร่างก่อน",
+        "ruleIds": [
+          "location-tells",
+          "koh-before-steroid"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "ผื่นอักเสบ คัน",
+            "tone": "start"
+          },
+          {
+            "id": "ring",
+            "label": "วงแหวน หรือตุ่มน้ำมือเท้า?",
+            "tone": "decision"
+          },
+          {
+            "id": "koh",
+            "label": "KOH ก่อนทา steroid (tinea เลียนแบบได้)",
+            "tone": "note"
+          },
+          {
+            "id": "where",
+            "label": "ตำแหน่ง/รูปร่าง?",
+            "tone": "decision"
+          },
+          {
+            "id": "cd",
+            "label": "ตามรูปสิ่งสัมผัส = contact",
+            "tone": "step",
+            "cardId": "contact-dermatitis"
+          },
+          {
+            "id": "ad",
+            "label": "Flexural เรื้อรัง + atopy = atopic",
+            "tone": "step",
+            "cardId": "atopic-dermatitis"
+          },
+          {
+            "id": "seb",
+            "label": "Greasy scale ที่ seborrheic area",
+            "tone": "step",
+            "cardId": "seborrheic-dermatitis"
+          },
+          {
+            "id": "pso",
+            "label": "Silvery plaque ที่ extensor = psoriasis",
+            "tone": "step",
+            "cardId": "psoriasis"
+          },
+          {
+            "id": "pr",
+            "label": "Herald patch + Christmas tree = PR",
+            "tone": "step",
+            "cardId": "pityriasis-rosea"
+          },
+          {
+            "id": "lp",
+            "label": "Papule ม่วงที่ flexor wrist = lichen planus",
+            "tone": "step",
+            "cardId": "lichen-planus"
+          },
+          {
+            "id": "st",
+            "label": "หน้าแข้งสองข้าง + hemosiderin = stasis",
+            "tone": "step",
+            "cardId": "stasis-dermatitis"
+          },
+          {
+            "id": "syph",
+            "label": "PR-like + ฝ่ามือฝ่าเท้า → VDRL (syphilis)",
+            "tone": "danger"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "ring"
+          },
+          {
+            "from": "ring",
+            "to": "koh",
+            "label": "ใช่"
+          },
+          {
+            "from": "ring",
+            "to": "where",
+            "label": "ไม่"
+          },
+          {
+            "from": "koh",
+            "to": "where",
+            "label": "KOH ลบ"
+          },
+          {
+            "from": "where",
+            "to": "cd"
+          },
+          {
+            "from": "where",
+            "to": "ad"
+          },
+          {
+            "from": "where",
+            "to": "seb"
+          },
+          {
+            "from": "where",
+            "to": "pso"
+          },
+          {
+            "from": "where",
+            "to": "pr"
+          },
+          {
+            "from": "where",
+            "to": "lp"
+          },
+          {
+            "from": "where",
+            "to": "st"
+          },
+          {
+            "from": "pr",
+            "to": "syph",
+            "label": "ข้อยกเว้น"
+          }
+        ]
+      },
+      {
+        "id": "eczema-tx",
+        "title": "Eczema: ระยะ → vehicle · ตำแหน่ง → potency",
+        "ruleIds": [
+          "eczema-phase-vehicle",
+          "psoriasis-systemic-disease"
+        ],
+        "nodes": [
+          {
+            "id": "ecz",
+            "label": "Eczema",
+            "tone": "start"
+          },
+          {
+            "id": "ph",
+            "label": "ระยะ?",
+            "tone": "decision"
+          },
+          {
+            "id": "ac",
+            "label": "Acute oozing → wet compress → TCS cream",
+            "tone": "step"
+          },
+          {
+            "id": "sub",
+            "label": "Subacute → TCS cream",
+            "tone": "step"
+          },
+          {
+            "id": "chr",
+            "label": "Chronic lichenified → potent ointment ± occlusion",
+            "tone": "step"
+          },
+          {
+            "id": "loc",
+            "label": "หน้า/ข้อพับ = low potency · ฝ่ามือฝ่าเท้า = high",
+            "tone": "note"
+          },
+          {
+            "id": "herp",
+            "label": "แผล punched-out + ไข้ = eczema herpeticum → acyclovir",
+            "tone": "danger"
+          },
+          {
+            "id": "pso",
+            "label": "Psoriasis = โรค systemic",
+            "tone": "start",
+            "cardId": "psoriasis"
+          },
+          {
+            "id": "lim",
+            "label": "จำกัด → TCS ± calcipotriol",
+            "tone": "step"
+          },
+          {
+            "id": "wide",
+            "label": "กว้าง/PsA → NBUVB → MTX/cyclosporine/biologic",
+            "tone": "step"
+          },
+          {
+            "id": "nost",
+            "label": "เลี่ยง systemic steroid, β-blocker, lithium",
+            "tone": "danger"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ecz",
+            "to": "ph"
+          },
+          {
+            "from": "ph",
+            "to": "ac",
+            "label": "acute"
+          },
+          {
+            "from": "ph",
+            "to": "sub",
+            "label": "subacute"
+          },
+          {
+            "from": "ph",
+            "to": "chr",
+            "label": "chronic"
+          },
+          {
+            "from": "ac",
+            "to": "loc"
+          },
+          {
+            "from": "sub",
+            "to": "loc"
+          },
+          {
+            "from": "chr",
+            "to": "loc"
+          },
+          {
+            "from": "ecz",
+            "to": "herp",
+            "label": "ข้อยกเว้น"
+          },
+          {
+            "from": "pso",
+            "to": "lim"
+          },
+          {
+            "from": "pso",
+            "to": "wide"
+          },
+          {
+            "from": "pso",
+            "to": "nost"
+          }
+        ]
+      },
+      {
+        "id": "drug-rash",
+        "title": "ผื่นหลังยา: นับวัน → หา red flag",
+        "ruleIds": [
+          "drug-timeline",
+          "scar-red-flags",
+          "wheal-under-24h"
+        ],
+        "nodes": [
+          {
+            "id": "drug",
+            "label": "ผื่นหลังได้ยาตัวใหม่",
+            "tone": "start"
+          },
+          {
+            "id": "flag",
+            "label": "Mucosa / blister / หน้าบวม / ไข้ / eosinophil / ตับไต?",
+            "tone": "decision"
+          },
+          {
+            "id": "scar",
+            "label": "SCAR → admit + หยุดยา",
+            "tone": "danger"
+          },
+          {
+            "id": "sjs",
+            "label": "1–3 สัปดาห์ + mucosa + Nikolsky = SJS/TEN",
+            "tone": "danger",
+            "cardId": "sjs-ten"
+          },
+          {
+            "id": "dress",
+            "label": "2–6 สัปดาห์ + หน้าบวม + eosinophilia = DRESS",
+            "tone": "danger",
+            "cardId": "dress"
+          },
+          {
+            "id": "mild",
+            "label": "ไม่มี: เวลา/ลักษณะ?",
+            "tone": "decision"
+          },
+          {
+            "id": "mpe",
+            "label": "3–7 วัน morbilliform = simple drug eruption",
+            "tone": "ok",
+            "cardId": "simple-drug-eruption"
+          },
+          {
+            "id": "fde",
+            "label": "ที่เดิมทุกครั้ง = FDE",
+            "tone": "ok",
+            "cardId": "fixed-drug-eruption"
+          },
+          {
+            "id": "urt",
+            "label": "Wheal < 24 ชม. = urticaria",
+            "tone": "ok",
+            "cardId": "urticaria"
+          },
+          {
+            "id": "hla",
+            "label": "ป้องกัน: HLA-B*15:02 (carbamazepine), HLA-B*58:01 (allopurinol)",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "drug",
+            "to": "flag"
+          },
+          {
+            "from": "flag",
+            "to": "scar",
+            "label": "มี"
+          },
+          {
+            "from": "scar",
+            "to": "sjs"
+          },
+          {
+            "from": "scar",
+            "to": "dress"
+          },
+          {
+            "from": "flag",
+            "to": "mild",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "mild",
+            "to": "mpe"
+          },
+          {
+            "from": "mild",
+            "to": "fde"
+          },
+          {
+            "from": "mild",
+            "to": "urt"
+          },
+          {
+            "from": "scar",
+            "to": "hla",
+            "label": "ป้องกัน"
+          }
+        ]
+      }
+    ],
     "board": "ผื่นที่ไม่ใช่ติดเชื้อในผู้ใหญ่ — บรรยาย lesion → color → distribution → shape แล้วให้ตำแหน่งชี้กลุ่มโรค (eczema / papulosquamous / wheal) ส่วนผื่นหลังเริ่มยาให้นับวันจากยาตัวใหม่และคัด severe cutaneous adverse reaction (SCAR) ก่อนเสมอ",
     "pieces": [
       { "id": "distribution", "name": "ตำแหน่งและรูปร่างผื่น", "role": "ตัวชี้ etiology ที่ถูกที่สุด (ตามสิ่งสัมผัส, flexural, seborrheic area, extensor, Christmas tree)" },
@@ -442,6 +798,143 @@
     "guessWho": [
       {
         "id": "gw-scaly-rash",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เป็นกลุ่ม eczema/dermatitis (คัน, vesicle–oozing หรือ greasy/แห้ง ขอบไม่คมแบบ plaque)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "Greasy yellow scale ที่ seborrheic area?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-seb",
+              "label": "Seborrheic dermatitis",
+              "tone": "ok",
+              "cardId": "seborrheic-dermatitis"
+            },
+            {
+              "id": "q3",
+              "label": "Flexural เรื้อรังเป็น ๆ หาย ๆ + atopy?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ad",
+              "label": "Atopic dermatitis",
+              "tone": "ok",
+              "cardId": "atopic-dermatitis"
+            },
+            {
+              "id": "leaf-nummular",
+              "label": "Nummular eczema",
+              "tone": "ok",
+              "cardId": "nummular-eczema"
+            },
+            {
+              "id": "q4",
+              "label": "ผื่นเป็นวงรี/วงแหวนที่มี scale ชัดที่ขอบ?",
+              "tone": "decision"
+            },
+            {
+              "id": "q5",
+              "label": "KOH บวก?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-tinea",
+              "label": "Tinea corporis",
+              "tone": "ok"
+            },
+            {
+              "id": "leaf-pr",
+              "label": "Pityriasis rosea",
+              "tone": "ok",
+              "cardId": "pityriasis-rosea"
+            },
+            {
+              "id": "q6",
+              "label": "Plaque ขอบชัด silvery scale ที่ extensor + nail pitting?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-psoriasis",
+              "label": "Psoriasis",
+              "tone": "ok",
+              "cardId": "psoriasis"
+            },
+            {
+              "id": "leaf-lp",
+              "label": "Lichen planus",
+              "tone": "ok",
+              "cardId": "lichen-planus"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-seb",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-ad",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-nummular",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-tinea",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-pr",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-psoriasis",
+              "label": "ใช่"
+            },
+            {
+              "from": "q6",
+              "to": "leaf-lp",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q6",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "ผื่นแดงมีขุย — 7 ผู้ต้องสงสัย",
         "targetSeconds": 120,
         "difficulty": 1,
@@ -481,6 +974,122 @@
       },
       {
         "id": "gw-drug-rash",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เกิดเร็ว (นาที–ภายใน 2 วันหลังได้ยา/ได้ยาซ้ำ)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "Wheal แต่ละตัวหายใน < 24 ชม.?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-urticaria",
+              "label": "Urticaria",
+              "tone": "ok",
+              "cardId": "urticaria"
+            },
+            {
+              "id": "q3",
+              "label": "Patch ม่วงขึ้นที่เดิมทุกครั้ง?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-fde",
+              "label": "Fixed drug eruption",
+              "tone": "ok",
+              "cardId": "fixed-drug-eruption"
+            },
+            {
+              "id": "leaf-agep",
+              "label": "AGEP",
+              "tone": "ok"
+            },
+            {
+              "id": "q4",
+              "label": "Mucosal erosion ≥ 2 แห่ง + blister/Nikolsky?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-sjs",
+              "label": "SJS/TEN",
+              "tone": "ok",
+              "cardId": "sjs-ten"
+            },
+            {
+              "id": "q5",
+              "label": "หน้าบวม + eosinophilia + ตับอักเสบ?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-dress",
+              "label": "DRESS",
+              "tone": "ok",
+              "cardId": "dress"
+            },
+            {
+              "id": "leaf-mpe",
+              "label": "Simple maculopapular eruption",
+              "tone": "ok",
+              "cardId": "simple-drug-eruption"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-urticaria",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-fde",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-agep",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-sjs",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-dress",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-mpe",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "ผื่นหลังได้ยา — 6 ผู้ต้องสงสัย",
         "targetSeconds": 120,
         "difficulty": 3,
@@ -520,6 +1129,57 @@
     "legality": [
       {
         "id": "lg-bsa",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Carbamazepine 3 สัปดาห์ · ไข้ mucosa 2 แห่ง · Nikolsky บวก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ผิวลอกกี่ % BSA?",
+              "tone": "decision"
+            },
+            {
+              "id": "sjs",
+              "label": "< 10% = SJS",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "10–30% = SJS/TEN overlap (เคสนี้ 15%)",
+              "tone": "ok",
+              "cardId": "sjs-ten"
+            },
+            {
+              "id": "ten",
+              "label": "> 30% = TEN",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "sjs",
+              "label": "< 10"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "10–30"
+            },
+            {
+              "from": "q",
+              "to": "ten",
+              "label": "> 30"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["scar-red-flags"] },
@@ -537,6 +1197,96 @@
       },
       {
         "id": "lg-scorten",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "TEN วันแรก",
+              "tone": "start"
+            },
+            {
+              "id": "a",
+              "label": "อายุ ≥ 40 → 1",
+              "tone": "step"
+            },
+            {
+              "id": "b",
+              "label": "HR ≥ 120 → 1",
+              "tone": "step"
+            },
+            {
+              "id": "c",
+              "label": "BSA ≥ 10% → 1",
+              "tone": "step"
+            },
+            {
+              "id": "d",
+              "label": "BUN > 28 → 1",
+              "tone": "step"
+            },
+            {
+              "id": "e",
+              "label": "HCO₃⁻ < 20 → 1",
+              "tone": "step"
+            },
+            {
+              "id": "no",
+              "label": "Glucose 180 ไม่ถึงเกณฑ์ · ไม่มีมะเร็ง → 0",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "รวม 5 → mortality > 90% → ICU/burn unit",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "a"
+            },
+            {
+              "from": "case",
+              "to": "b"
+            },
+            {
+              "from": "case",
+              "to": "c"
+            },
+            {
+              "from": "case",
+              "to": "d"
+            },
+            {
+              "from": "case",
+              "to": "e"
+            },
+            {
+              "from": "case",
+              "to": "no"
+            },
+            {
+              "from": "a",
+              "to": "ans"
+            },
+            {
+              "from": "b",
+              "to": "ans"
+            },
+            {
+              "from": "c",
+              "to": "ans"
+            },
+            {
+              "from": "d",
+              "to": "ans"
+            },
+            {
+              "from": "e",
+              "to": "ans"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["scar-red-flags"] },
@@ -554,6 +1304,65 @@
       },
       {
         "id": "lg-chronic-urticaria",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ลมพิษเกือบทุกวัน 10 สัปดาห์ ไม่ทิ้งรอย ไม่มี trigger",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "≥ 6 สัปดาห์?",
+              "tone": "decision"
+            },
+            {
+              "id": "csu",
+              "label": "Chronic spontaneous urticaria",
+              "tone": "step",
+              "cardId": "urticaria"
+            },
+            {
+              "id": "ans",
+              "label": "Cetirizine ไม่คุม → เพิ่ม 2nd-gen H1 ได้ถึง 4 เท่า",
+              "tone": "ok"
+            },
+            {
+              "id": "oma",
+              "label": "Omalizumab = ขั้นถัดไปหลัง up-dose",
+              "tone": "note"
+            },
+            {
+              "id": "pred",
+              "label": "Prednisolone ระยะยาว: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "csu",
+              "label": "ใช่"
+            },
+            {
+              "from": "csu",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "oma"
+            },
+            {
+              "from": "csu",
+              "to": "pred",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["wheal-under-24h"] },
@@ -571,6 +1380,47 @@
       },
       {
         "id": "lg-wheal-48h",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ผื่นคล้ายลมพิษ อยู่ 2–3 วัน แสบ ทิ้งรอยช้ำ + ปวดข้อ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Wheal หายใน < 24 ชม. ไม่ทิ้งรอย?",
+              "tone": "decision"
+            },
+            {
+              "id": "urt",
+              "label": "ใช่ = urticaria → antihistamine",
+              "tone": "step",
+              "cardId": "urticaria"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ = urticarial vasculitis → skin biopsy + C3/C4",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "urt",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["wheal-under-24h"], "errata": ["urticarial-vasculitis"] },
@@ -590,6 +1440,55 @@
     "mcq": [
       {
         "id": "mcq-nickel",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ผื่นคันมีตุ่มน้ำใต้หัวเข็มขัด + ติ่งหูสองข้าง",
+              "tone": "start"
+            },
+            {
+              "id": "shape",
+              "label": "ตรงรูปสิ่งสัมผัส = contact",
+              "tone": "step",
+              "cardId": "contact-dermatitis"
+            },
+            {
+              "id": "ans",
+              "label": "Allergic contact dermatitis ต่อ nickel",
+              "tone": "ok"
+            },
+            {
+              "id": "tx",
+              "label": "เลี่ยงสาร + TCS (oozing → wet compress ก่อน)",
+              "tone": "ok"
+            },
+            {
+              "id": "icd",
+              "label": "ICD: แสบ ไม่ใช่ pattern โลหะ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "shape"
+            },
+            {
+              "from": "shape",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "tx"
+            },
+            {
+              "from": "shape",
+              "to": "icd",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["location-tells", "eczema-phase-vehicle"] },
@@ -607,6 +1506,45 @@
       },
       {
         "id": "mcq-psoriasis-steroid",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Psoriasis ได้ prednisolone แล้วหยุด",
+              "tone": "start"
+            },
+            {
+              "id": "gpp",
+              "label": "1 สัปดาห์ต่อมา: ไข้ + pustule บนผิวแดง = generalized pustular psoriasis",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "Admit → cyclosporine / acitretin",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Restart steroid / propranolol / lithium: กระตุ้นโรค",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "gpp"
+            },
+            {
+              "from": "gpp",
+              "to": "ans"
+            },
+            {
+              "from": "gpp",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["psoriasis-systemic-disease"] },
@@ -624,6 +1562,65 @@
       },
       {
         "id": "mcq-dress",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Allopurinol 4 สัปดาห์",
+              "tone": "start"
+            },
+            {
+              "id": "f",
+              "label": "ไข้ หน้าบวม LN · eosinophil 2,800 · ALT 320",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "DRESS",
+              "tone": "danger",
+              "cardId": "dress"
+            },
+            {
+              "id": "ans",
+              "label": "หยุดยา + admit + steroid taper ช้า",
+              "tone": "ok"
+            },
+            {
+              "id": "fast",
+              "label": "Steroid 3 วันแล้วหยุด / ลดขนาด allopurinol: relapse",
+              "tone": "danger"
+            },
+            {
+              "id": "hla",
+              "label": "ควรตรวจ HLA-B*58:01 ก่อนเริ่ม",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "f"
+            },
+            {
+              "from": "f",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "fast",
+              "label": "ผิด"
+            },
+            {
+              "from": "dx",
+              "to": "hla",
+              "label": "ป้องกัน"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["drug-timeline", "scar-red-flags"] },
@@ -641,6 +1638,56 @@
       },
       {
         "id": "mcq-pr-syphilis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ผื่น oval แบบ Christmas tree ที่ลำตัว",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "มีฝ่ามือ/LN/sexually active?",
+              "tone": "decision"
+            },
+            {
+              "id": "pr",
+              "label": "ไม่ = pityriasis rosea หายเอง",
+              "tone": "step",
+              "cardId": "pityriasis-rosea"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = คิด secondary syphilis",
+              "tone": "danger"
+            },
+            {
+              "id": "vdrl",
+              "label": "VDRL/RPR + treponemal test",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "pr",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "vdrl"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["location-tells"], "errata": ["pr-palms-syphilis"], "trapPairs": ["pr-vs-psoriasis"] },

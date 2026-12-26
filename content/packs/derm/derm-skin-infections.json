@@ -26,6 +26,225 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "bacteria-depth",
+        "title": "แบคทีเรียที่ผิว: ความลึกกำหนดการรักษา",
+        "ruleIds": [
+          "depth-sets-treatment",
+          "nonpurulent-strep"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "ติดเชื้อแบคทีเรียที่ผิว",
+            "tone": "start"
+          },
+          {
+            "id": "d",
+            "label": "ลึกแค่ไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "imp",
+            "label": "ตื้นจำกัด (impetigo, folliculitis) → topical",
+            "tone": "step",
+            "cardId": "impetigo"
+          },
+          {
+            "id": "cel",
+            "label": "Dermis กว้าง (cellulitis) → systemic",
+            "tone": "step",
+            "cardId": "cellulitis"
+          },
+          {
+            "id": "pur",
+            "label": "Purulent?",
+            "tone": "decision"
+          },
+          {
+            "id": "np",
+            "label": "Nonpurulent → คลุม Strep 5 วัน",
+            "tone": "ok"
+          },
+          {
+            "id": "pp",
+            "label": "Purulent → drain + คลุม S. aureus ± MRSA",
+            "tone": "ok"
+          },
+          {
+            "id": "abs",
+            "label": "หนองเป็นโพรง (furuncle, abscess) → I&D",
+            "tone": "step",
+            "cardId": "furuncle"
+          },
+          {
+            "id": "nf",
+            "label": "ถึง fascia → ผ่าตัดด่วน",
+            "tone": "danger",
+            "cardId": "necrotizing-fasciitis"
+          },
+          {
+            "id": "pain",
+            "label": "ปวดเกินผื่น บวมเกินขอบแดง bulla เลือด = NF",
+            "tone": "note"
+          },
+          {
+            "id": "leg",
+            "label": "ขาแดงสองข้างเรื้อรัง = stasis ไม่ใช่ cellulitis",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "d"
+          },
+          {
+            "from": "d",
+            "to": "imp",
+            "label": "ตื้น"
+          },
+          {
+            "from": "d",
+            "to": "cel",
+            "label": "dermis"
+          },
+          {
+            "from": "cel",
+            "to": "pur"
+          },
+          {
+            "from": "pur",
+            "to": "np",
+            "label": "ไม่"
+          },
+          {
+            "from": "pur",
+            "to": "pp",
+            "label": "ใช่"
+          },
+          {
+            "from": "d",
+            "to": "abs",
+            "label": "โพรงหนอง"
+          },
+          {
+            "from": "d",
+            "to": "nf",
+            "label": "fascia"
+          },
+          {
+            "from": "cel",
+            "to": "pain",
+            "label": "ระวัง"
+          },
+          {
+            "from": "cel",
+            "to": "leg",
+            "label": "ระวัง"
+          }
+        ]
+      },
+      {
+        "id": "fungus-virus",
+        "title": "Bedside test ก่อนรักษา → เลือกยาตามเชื้อ/ตำแหน่ง",
+        "ruleIds": [
+          "bedside-test-first",
+          "fungus-by-site",
+          "herpesvirus-early",
+          "treat-household",
+          "immune-status-rewrites"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "สงสัยเชื้อรา/ไวรัส/ปรสิต",
+            "tone": "start"
+          },
+          {
+            "id": "koh",
+            "label": "KOH จากขอบ active",
+            "tone": "step"
+          },
+          {
+            "id": "derm",
+            "label": "Hyphae แตกกิ่ง = dermatophyte → azole/terbinafine",
+            "tone": "step",
+            "cardId": "dermatophytosis"
+          },
+          {
+            "id": "tv",
+            "label": "Short hyphae + yeast = Malassezia → azole (terbinafine กินไม่ได้ผล)",
+            "tone": "step",
+            "cardId": "tinea-versicolor"
+          },
+          {
+            "id": "nost",
+            "label": "ห้ามทา steroid บน tinea",
+            "tone": "danger"
+          },
+          {
+            "id": "tz",
+            "label": "Grouped vesicles บนฐานแดง = herpesvirus",
+            "tone": "step"
+          },
+          {
+            "id": "zos",
+            "label": "Dermatome ข้างเดียว → antiviral ภายใน 72 ชม.",
+            "tone": "ok",
+            "cardId": "herpes-zoster"
+          },
+          {
+            "id": "bur",
+            "label": "Burrow → scabies: รักษาทั้งบ้าน + รอบ 2 ใน 1 สัปดาห์",
+            "tone": "step",
+            "cardId": "scabies"
+          },
+          {
+            "id": "imm",
+            "label": "ภูมิต่ำ + umbilicated papule + ไข้ → ขูดย้อม (systemic fungal)",
+            "tone": "danger",
+            "cardId": "talaromycosis"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "koh"
+          },
+          {
+            "from": "s",
+            "to": "tz"
+          },
+          {
+            "from": "s",
+            "to": "bur"
+          },
+          {
+            "from": "koh",
+            "to": "derm"
+          },
+          {
+            "from": "koh",
+            "to": "tv"
+          },
+          {
+            "from": "derm",
+            "to": "nost"
+          },
+          {
+            "from": "tz",
+            "to": "zos"
+          },
+          {
+            "from": "s",
+            "to": "imm",
+            "label": "ภูมิต่ำ"
+          }
+        ]
+      }
+    ],
     "board": "ผื่นติดเชื้อที่ ward/OPD อายุรกรรม — ระบุ primary lesion ก่อน แล้วยิง bedside test ที่ตอบได้เร็ว (KOH, Wood lamp, Tzanck, mineral oil scraping) ความลึกของการติดเชื้อกำหนดว่าจะทา กิน ระบาย หรือผ่าตัด และสถานะภูมิคุ้มกันเปลี่ยนกติกาทั้งกระดาน",
     "pieces": [
       { "id": "koh", "name": "KOH scraping", "role": "Septate hyphae = dermatophyte; spaghetti and meatballs = Malassezia; pseudohyphae + budding yeast = Candida" },
@@ -459,6 +678,120 @@
     "guessWho": [
       {
         "id": "gw-scaly-patch",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "KOH พบเชื้อรา (hyphae/yeast)?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "KOH เป็น septate branching hyphae?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-tinea",
+              "label": "Dermatophytosis",
+              "tone": "ok",
+              "cardId": "dermatophytosis"
+            },
+            {
+              "id": "q3",
+              "label": "แดงสดในซอกพับ + satellite pustule?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-candida",
+              "label": "Candidal intertrigo",
+              "tone": "ok",
+              "cardId": "candidiasis"
+            },
+            {
+              "id": "leaf-tv",
+              "label": "Tinea versicolor",
+              "tone": "ok",
+              "cardId": "tinea-versicolor"
+            },
+            {
+              "id": "q4",
+              "label": "Wood lamp เรืองแสง coral red?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-erythrasma",
+              "label": "Erythrasma",
+              "tone": "ok"
+            },
+            {
+              "id": "q5",
+              "label": "มี herald patch นำ + collarette scale แบบ Christmas tree?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pr",
+              "label": "Pityriasis rosea",
+              "tone": "ok"
+            },
+            {
+              "id": "leaf-nummular",
+              "label": "Nummular eczema",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-tinea",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-candida",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-tv",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-erythrasma",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-pr",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-nummular",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "Scaly/annular patch — เชื้อราหรือตัวหลอก",
         "targetSeconds": 90,
         "difficulty": 1,
@@ -496,6 +829,123 @@
       },
       {
         "id": "gw-vesicle-ulcer",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Tzanck smear พบ multinucleated giant cell?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ตุ่มกลุ่มเรียงตาม dermatome ข้างเดียว ไม่ข้ามเส้นกลาง?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-zoster",
+              "label": "Herpes zoster",
+              "tone": "ok",
+              "cardId": "herpes-zoster"
+            },
+            {
+              "id": "q3",
+              "label": "กระจายทั้งตัวหลายระยะพร้อมกัน + ไข้?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-varicella",
+              "label": "Varicella",
+              "tone": "ok",
+              "cardId": "varicella"
+            },
+            {
+              "id": "leaf-hsv",
+              "label": "Herpes simplex",
+              "tone": "ok",
+              "cardId": "hsv"
+            },
+            {
+              "id": "q4",
+              "label": "มี honey-colored crust?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-impetigo",
+              "label": "Impetigo",
+              "tone": "ok",
+              "cardId": "impetigo"
+            },
+            {
+              "id": "q5",
+              "label": "Papule สีมุกบุ๋มกลาง?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-molluscum",
+              "label": "Molluscum contagiosum",
+              "tone": "ok",
+              "cardId": "molluscum"
+            },
+            {
+              "id": "leaf-chancre",
+              "label": "Primary syphilis",
+              "tone": "ok",
+              "cardId": "primary-syphilis"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-zoster",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-varicella",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-hsv",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-impetigo",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-molluscum",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-chancre",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "title": "ตุ่มน้ำ ตุ่มบุ๋ม และแผล — 6 ผู้ต้องสงสัย",
         "targetSeconds": 90,
         "difficulty": 2,
@@ -535,6 +985,64 @@
     "deduction": [
       {
         "id": "dd-red-leg",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "DM: ขาขวาแดงร้อนบวมเจ็บ 2 วัน ไข้ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "leg",
+              "label": "ข้างเดียว ไม่มี fluctuant/bulla ปวดสมผื่น",
+              "tone": "step"
+            },
+            {
+              "id": "toe",
+              "label": "ซอกนิ้วเท้าขาวเปื่อย = tinea pedis (ประตูเชื้อ)",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Nonpurulent cellulitis",
+              "tone": "ok",
+              "cardId": "cellulitis"
+            },
+            {
+              "id": "tx",
+              "label": "Cephalexin/cloxacillin 5 วัน + ยกขา + ขีดขอบ + รักษา tinea",
+              "tone": "ok"
+            },
+            {
+              "id": "nf",
+              "label": "ไม่มี pain out of proportion → ไม่ใช่ NF",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "leg"
+            },
+            {
+              "from": "leg",
+              "to": "toe"
+            },
+            {
+              "from": "toe",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "leg",
+              "to": "nf",
+              "label": "ตัด"
+            }
+          ]
+        },
         "title": "ขาขวาแดงร้อนบวม",
         "targetSeconds": 120,
         "difficulty": 1,
@@ -567,6 +1075,64 @@
       },
       {
         "id": "dd-vibrio",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ตับแข็ง: ปวดขามาก ผิวยังแดงไม่มาก · BP 86/50",
+              "tone": "start"
+            },
+            {
+              "id": "hx",
+              "label": "กินหอยนางรมดิบ + แผลโดนน้ำทะเล",
+              "tone": "step"
+            },
+            {
+              "id": "pe",
+              "label": "ปวดเกินผื่น บวมเกินขอบ bulla เลือด ชา",
+              "tone": "danger"
+            },
+            {
+              "id": "dx",
+              "label": "Necrotizing fasciitis (Vibrio vulnificus)",
+              "tone": "danger",
+              "cardId": "necrotizing-fasciitis"
+            },
+            {
+              "id": "tx",
+              "label": "Resuscitate + debridement ด่วน + doxycycline + 3rd-gen ceph",
+              "tone": "ok"
+            },
+            {
+              "id": "trap",
+              "label": "รอ CT / LRINEC = กับดักให้ช้า",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hx"
+            },
+            {
+              "from": "hx",
+              "to": "pe"
+            },
+            {
+              "from": "pe",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "dx",
+              "to": "trap",
+              "label": "ห้ามรอ"
+            }
+          ]
+        },
         "title": "ขาปวดมากหลังเที่ยวทะเล",
         "targetSeconds": 150,
         "difficulty": 3,
@@ -601,6 +1167,56 @@
     "mcq": [
       {
         "id": "mcq-tv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Hypopigmented macule + fine scale หลังบน",
+              "tone": "start"
+            },
+            {
+              "id": "koh",
+              "label": "KOH: short hyphae + round yeast",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Malassezia (yeast) = tinea versicolor",
+              "tone": "step",
+              "cardId": "tinea-versicolor"
+            },
+            {
+              "id": "ok",
+              "label": "Ketoconazole / selenium / oral azole: ได้ผล",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "Oral terbinafine: ไม่ได้ผล",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "koh"
+            },
+            {
+              "from": "koh",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ok",
+              "label": "ใช้"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ไม่ได้ผล"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["bedside-test-first", "fungus-by-site"] },
@@ -618,6 +1234,54 @@
       },
       {
         "id": "mcq-hzo",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Vesicle ตาม V1 ขวา + ตุ่มที่ปลายจมูก",
+              "tone": "start"
+            },
+            {
+              "id": "hut",
+              "label": "Hutchinson sign (nasociliary) → เสี่ยงตา",
+              "tone": "danger"
+            },
+            {
+              "id": "av",
+              "label": "Valacyclovir ภายใน 72 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "Ophthalmology ภายใน 24 ชม. (แม้สายตาปกติ)",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "รอ Tzanck / reassure: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hut"
+            },
+            {
+              "from": "hut",
+              "to": "av"
+            },
+            {
+              "from": "hut",
+              "to": "ans"
+            },
+            {
+              "from": "hut",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["herpesvirus-early"], "errata": ["hutchinson-eye"] },
@@ -635,6 +1299,56 @@
       },
       {
         "id": "mcq-scabies-itch",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Permethrin ครบ 2 รอบทั้งบ้าน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยังคันต่อ: มี burrow ใหม่?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี (< 2–4 สัปดาห์) = post-scabietic itch → antihistamine/TCS",
+              "tone": "ok"
+            },
+            {
+              "id": "re",
+              "label": "มี burrow ใหม่ / เกิน 4 สัปดาห์ → ประเมินใหม่",
+              "tone": "step"
+            },
+            {
+              "id": "lin",
+              "label": "Lindane / permethrin ทุกวัน: ไม่จำเป็น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "re",
+              "label": "มี"
+            },
+            {
+              "from": "ans",
+              "to": "lin",
+              "label": "ไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["treat-household"], "errata": ["post-scabietic-itch"] },
@@ -652,6 +1366,57 @@
       },
       {
         "id": "mcq-talaromyces",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "HIV CD4 25 · ไข้ ซีด ตับม้ามโต · umbilicated papule มี necrosis",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ไข้ + ป่วยหนัก + CD4 ต่ำ?",
+              "tone": "decision"
+            },
+            {
+              "id": "mol",
+              "label": "ไม่ = molluscum",
+              "tone": "step",
+              "cardId": "molluscum"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ → ขูด/touch smear ย้อม Wright",
+              "tone": "ok",
+              "cardId": "talaromycosis"
+            },
+            {
+              "id": "res",
+              "label": "Yeast มี septum = Talaromyces → amphotericin B → itraconazole + ART",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "mol",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "res"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["immune-status-rewrites"], "trapPairs": ["molluscum-vs-talaromyces"] },

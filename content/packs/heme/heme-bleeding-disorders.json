@@ -29,6 +29,250 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "coag-pattern",
+        "title": "Coag pattern → mixing test → สาเหตุ",
+        "ruleIds": [
+          "r-pattern",
+          "r-mixing",
+          "r-dic"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "เลือดออก: PT / aPTT / TT / fibrinogen",
+            "tone": "start"
+          },
+          {
+            "id": "p",
+            "label": "ตัวไหนยาว?",
+            "tone": "decision"
+          },
+          {
+            "id": "apt",
+            "label": "aPTT ยาวเดี่ยว → mixing 1:1",
+            "tone": "step"
+          },
+          {
+            "id": "cor",
+            "label": "Correct = ขาดแฟกเตอร์ (hemophilia A/B)",
+            "tone": "ok",
+            "cardId": "hemophilia-a"
+          },
+          {
+            "id": "inh",
+            "label": "ไม่ correct (หลังบ่ม): เลือดออกไหม?",
+            "tone": "decision"
+          },
+          {
+            "id": "aha",
+            "label": "เลือดออก + FVIII ต่ำ = acquired hemophilia",
+            "tone": "danger",
+            "cardId": "acquired-hemophilia"
+          },
+          {
+            "id": "la",
+            "label": "ไม่ออก/ลิ่มเลือด = lupus anticoagulant",
+            "tone": "note",
+            "cardId": "lupus-anticoagulant-lookalike"
+          },
+          {
+            "id": "pt",
+            "label": "PT ยาวเดี่ยว = FVII, warfarin ระยะแรก",
+            "tone": "step",
+            "cardId": "vka-vitk"
+          },
+          {
+            "id": "both",
+            "label": "PT + aPTT ยาว = warfarin, ตับ, DIC",
+            "tone": "step"
+          },
+          {
+            "id": "dic",
+            "label": "+ TT ยาว fibrinogen ต่ำ FVIII ต่ำ = DIC",
+            "tone": "danger",
+            "cardId": "dic"
+          },
+          {
+            "id": "liv",
+            "label": "FVIII ปกติ/สูง = โรคตับ",
+            "tone": "step",
+            "cardId": "cirrhosis-coag"
+          },
+          {
+            "id": "vwd",
+            "label": "Coag ปกติ + mucocutaneous bleed → vWF panel",
+            "tone": "note",
+            "cardId": "vwd"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "p"
+          },
+          {
+            "from": "p",
+            "to": "apt",
+            "label": "aPTT"
+          },
+          {
+            "from": "apt",
+            "to": "cor",
+            "label": "correct"
+          },
+          {
+            "from": "apt",
+            "to": "inh",
+            "label": "ไม่ correct"
+          },
+          {
+            "from": "inh",
+            "to": "aha",
+            "label": "ใช่"
+          },
+          {
+            "from": "inh",
+            "to": "la",
+            "label": "ไม่"
+          },
+          {
+            "from": "p",
+            "to": "pt",
+            "label": "PT"
+          },
+          {
+            "from": "p",
+            "to": "both",
+            "label": "ทั้งคู่"
+          },
+          {
+            "from": "both",
+            "to": "dic"
+          },
+          {
+            "from": "both",
+            "to": "liv"
+          },
+          {
+            "from": "p",
+            "to": "vwd",
+            "label": "ปกติ"
+          }
+        ]
+      },
+      {
+        "id": "plt-reversal",
+        "title": "Platelet ต่ำ และการแก้ฤทธิ์ยาต้านการแข็งตัว",
+        "ruleIds": [
+          "r-platelet-low",
+          "r-reversal",
+          "r-factor-replace"
+        ],
+        "nodes": [
+          {
+            "id": "plt",
+            "label": "Platelet ต่ำ → smear ยืนยันก่อน",
+            "tone": "start"
+          },
+          {
+            "id": "iso",
+            "label": "Isolated หรือมี MAHA/cell line อื่น?",
+            "tone": "decision"
+          },
+          {
+            "id": "itp",
+            "label": "Isolated ไม่เกี่ยวยา = ITP (exclusion)",
+            "tone": "step",
+            "cardId": "itp"
+          },
+          {
+            "id": "hit",
+            "label": "สัมพันธ์ heparin + ลิ่มเลือด = HIT → หยุด heparin",
+            "tone": "danger",
+            "cardId": "hit"
+          },
+          {
+            "id": "oth",
+            "label": "MAHA (TTP/DIC) หรือไขกระดูก",
+            "tone": "step"
+          },
+          {
+            "id": "rev",
+            "label": "เลือดออกจากยา",
+            "tone": "start"
+          },
+          {
+            "id": "war",
+            "label": "Warfarin → vit K IV + 4F-PCC",
+            "tone": "ok"
+          },
+          {
+            "id": "dab",
+            "label": "Dabigatran → idarucizumab",
+            "tone": "ok"
+          },
+          {
+            "id": "xa",
+            "label": "Anti-Xa → andexanet / 4F-PCC",
+            "tone": "ok"
+          },
+          {
+            "id": "hep",
+            "label": "Heparin → protamine",
+            "tone": "ok"
+          },
+          {
+            "id": "fac",
+            "label": "Hemophilia เลือดออก → factor ทันทีก่อนตรวจภาพ",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "plt",
+            "to": "iso"
+          },
+          {
+            "from": "iso",
+            "to": "itp",
+            "label": "isolated"
+          },
+          {
+            "from": "iso",
+            "to": "hit",
+            "label": "isolated"
+          },
+          {
+            "from": "iso",
+            "to": "oth",
+            "label": "ไม่ isolated"
+          },
+          {
+            "from": "rev",
+            "to": "war"
+          },
+          {
+            "from": "rev",
+            "to": "dab"
+          },
+          {
+            "from": "rev",
+            "to": "xa"
+          },
+          {
+            "from": "rev",
+            "to": "hep"
+          },
+          {
+            "from": "rev",
+            "to": "fac",
+            "label": "hemophilia"
+          }
+        ]
+      }
+    ],
     "board": "เลือดออกง่ายแบ่งก่อนว่าเป็น primary hemostasis (เกล็ดเลือด/vWF: จ้ำเล็ก จุดเลือด เลือดกำเดา ประจำเดือนมาก ออกทันทีหลังแผล) หรือ secondary (แฟกเตอร์: เลือดออกในข้อ กล้ามเนื้อ ออกช้าหลังผ่าตัด) แล้วอ่าน platelet + PT + aPTT + TT เป็นแพทเทิร์น · aPTT ยาวต้อง mixing test แยกขาดแฟกเตอร์กับ inhibitor · โรคที่ต้องตัดสินใจเร็ว: acquired hemophilia, TTP, HIT, DIC จาก APL, warfarin + major bleeding",
     "pieces": [
       { "id": "bleed-pattern", "name": "ลักษณะเลือดออก", "role": "Mucocutaneous = เกล็ดเลือด/vWF · ข้อ/กล้ามเนื้อลึก = แฟกเตอร์" },
@@ -356,6 +600,63 @@
     "deduction": [
       {
         "id": "dd-postpartum-bruise",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หลังคลอด 10 สัปดาห์: จ้ำเลือดใหญ่ ไม่เคยเลือดออกง่าย",
+              "tone": "start"
+            },
+            {
+              "id": "coag",
+              "label": "aPTT 78 · PT ปกติ · plt ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "mix",
+              "label": "Mixing: ทันทีสั้นลง · หลังบ่ม 2 ชม. ยาวกลับ",
+              "tone": "step"
+            },
+            {
+              "id": "f8",
+              "label": "FVIII 2% · Bethesda 18 BU",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Acquired hemophilia A",
+              "tone": "danger",
+              "cardId": "acquired-hemophilia"
+            },
+            {
+              "id": "tx",
+              "label": "Bypassing agent (rFVIIa/aPCC) + กดภูมิ",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "coag"
+            },
+            {
+              "from": "coag",
+              "to": "mix"
+            },
+            {
+              "from": "mix",
+              "to": "f8"
+            },
+            {
+              "from": "f8",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            }
+          ]
+        },
         "targetSeconds": 200,
         "difficulty": 2,
         "basedOn": { "rules": ["r-pattern", "r-mixing"], "errata": ["e-fviii-incubation"] },
@@ -391,6 +692,46 @@
     "legality": [
       {
         "id": "lg-factor-first",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Severe hemophilia A + หัวกระแทก GCS 15",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "ให้ FVIII (เป้าเกือบ 100%) ทันที",
+              "tone": "ok",
+              "cardId": "hemophilia-a"
+            },
+            {
+              "id": "ct",
+              "label": "แล้วส่ง CT brain",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "CT ก่อนแล้วค่อยให้ factor: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "ct"
+            },
+            {
+              "from": "case",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-factor-replace"] },
@@ -403,6 +744,47 @@
       },
       {
         "id": "lg-itp-observe",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ITP ใหม่ · plt 48,000 · ไม่มีเลือดออก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Plt < 30,000 หรือมีเลือดออก?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ → ติดตามโดยยังไม่รักษา",
+              "tone": "ok",
+              "cardId": "itp"
+            },
+            {
+              "id": "tx",
+              "label": "ใช่ → เริ่ม steroid",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "q",
+              "to": "tx",
+              "label": "ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["r-platelet-low"] },
@@ -415,6 +797,56 @@
       },
       {
         "id": "lg-inr8",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Warfarin · INR 8.2 · ไม่มีเลือดออก",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "INR?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "4.5–10 → งด warfarin 1–2 dose ไม่ต้อง vit K",
+              "tone": "ok"
+            },
+            {
+              "id": "hi",
+              "label": "> 10 → vit K กิน",
+              "tone": "step"
+            },
+            {
+              "id": "bl",
+              "label": "Major bleeding → vit K IV + 4F-PCC",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "4.5–10"
+            },
+            {
+              "from": "q",
+              "to": "hi",
+              "label": "> 10"
+            },
+            {
+              "from": "q",
+              "to": "bl",
+              "label": "มีเลือดออก"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["r-reversal"] },
@@ -427,6 +859,47 @@
       },
       {
         "id": "lg-hit-low4ts",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Sepsis + enoxaparin วันที่ 2 · plt 180 → 110 พัน",
+              "tone": "start"
+            },
+            {
+              "id": "ts",
+              "label": "4Ts = 2 (ต่ำ)",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "HIT ไม่น่าเป็น → ให้ต่อ หาสาเหตุอื่น (sepsis)",
+              "tone": "ok"
+            },
+            {
+              "id": "hi",
+              "label": "4Ts ปานกลาง/สูง → หยุด heparin + anti-PF4",
+              "tone": "step",
+              "cardId": "hit"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "ts"
+            },
+            {
+              "from": "ts",
+              "to": "ans",
+              "label": "ต่ำ"
+            },
+            {
+              "from": "ts",
+              "to": "hi",
+              "label": "สูง"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["r-platelet-low"], "errata": ["e-hit-no-warfarin"] },
@@ -439,6 +912,46 @@
       },
       {
         "id": "lg-paracentesis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Cirrhosis · INR 2.3 · จะเจาะ paracentesis",
+              "tone": "start"
+            },
+            {
+              "id": "inr",
+              "label": "INR ในตับแข็งไม่สะท้อนความเสี่ยงเลือดออก",
+              "tone": "note",
+              "cardId": "cirrhosis-coag"
+            },
+            {
+              "id": "ans",
+              "label": "เจาะได้เลย ไม่ต้องให้ FFP",
+              "tone": "ok"
+            },
+            {
+              "id": "ffp",
+              "label": "FFP ให้ INR < 1.5: ไม่จำเป็น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "inr"
+            },
+            {
+              "from": "inr",
+              "to": "ans"
+            },
+            {
+              "from": "inr",
+              "to": "ffp",
+              "label": "ไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["r-pattern"], "errata": ["e-cirrhosis-inr"], "trapPairs": ["tp-dic-liver"] },
@@ -453,6 +966,45 @@
     "mcq": [
       {
         "id": "mcq-vwd",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Mucocutaneous bleed ตั้งแต่ menarche · แม่เป็นด้วย",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "Plt / PT / aPTT ปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ส่ง vWF:Ag + activity + FVIII",
+              "tone": "ok",
+              "cardId": "vwd"
+            },
+            {
+              "id": "x",
+              "label": "aPTT ปกติ ≠ ตัด vWD",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "ans"
+            },
+            {
+              "from": "lab",
+              "to": "x"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 1,
         "basedOn": { "rules": ["r-pattern"], "errata": ["e-vwd-normal-aptt"] },
@@ -470,6 +1022,56 @@
       },
       {
         "id": "mcq-hit",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "UFH หลังผ่าตัด · วันที่ 7 plt 240 → 85 พัน + DVT ใหม่",
+              "tone": "start"
+            },
+            {
+              "id": "ts",
+              "label": "4Ts สูง = HIT",
+              "tone": "danger",
+              "cardId": "hit"
+            },
+            {
+              "id": "ans",
+              "label": "หยุด heparin → argatroban/fondaparinux/DOAC → anti-PF4",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "Enoxaparin: cross-react",
+              "tone": "danger"
+            },
+            {
+              "id": "x2",
+              "label": "Warfarin ตอนนี้: venous limb gangrene",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ts"
+            },
+            {
+              "from": "ts",
+              "to": "ans"
+            },
+            {
+              "from": "ts",
+              "to": "x1",
+              "label": "ห้าม"
+            },
+            {
+              "from": "ts",
+              "to": "x2",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 80,
         "difficulty": 2,
         "basedOn": { "rules": ["r-platelet-low"], "errata": ["e-hit-no-warfarin"] },
@@ -487,6 +1089,66 @@
       },
       {
         "id": "mcq-dabigatran",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Dabigatran + ถ่ายดำมาก BP ต่ำ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ยาตัวไหน?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Dabigatran (thrombin inhibitor) → idarucizumab",
+              "tone": "ok"
+            },
+            {
+              "id": "xa",
+              "label": "Anti-Xa → andexanet",
+              "tone": "step"
+            },
+            {
+              "id": "war",
+              "label": "Warfarin → vit K + PCC",
+              "tone": "step"
+            },
+            {
+              "id": "hep",
+              "label": "Heparin → protamine",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "DTI"
+            },
+            {
+              "from": "q",
+              "to": "xa",
+              "label": "ยาอื่น"
+            },
+            {
+              "from": "q",
+              "to": "war",
+              "label": "ยาอื่น"
+            },
+            {
+              "from": "q",
+              "to": "hep",
+              "label": "ยาอื่น"
+            }
+          ]
+        },
         "targetSeconds": 70,
         "difficulty": 2,
         "basedOn": { "rules": ["r-reversal"] },
@@ -504,6 +1166,54 @@
       },
       {
         "id": "mcq-apl-dic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เลือดออกเหงือก · plt 18,000 · fibrinogen 80 · D-dimer สูง",
+              "tone": "start"
+            },
+            {
+              "id": "sm",
+              "label": "Promyelocyte + Auer rod หลายแท่ง",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "APL + DIC",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "ATRA ทันที (ไม่รอ PML-RARA) + platelet + cryo",
+              "tone": "ok"
+            },
+            {
+              "id": "x",
+              "label": "Heparin / leukapheresis / รอผล: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sm"
+            },
+            {
+              "from": "sm",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "x",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 85,
         "difficulty": 3,
         "basedOn": { "rules": ["r-dic"], "errata": ["e-apl-dic"] },
