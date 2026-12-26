@@ -6,24 +6,7 @@ import { vaultIndex } from '../data/vault';
 import { downloadJson, readJsonFile, stamp } from '../download';
 import { useItems, useReviewData } from '../hooks';
 import { exportAll, importMerge, loadVaultData, resolveFlags, saveSettings, setSuspended } from '../repo';
-
-type Theme = 'system' | 'light' | 'dark';
-const THEME_KEY = 'mgv-theme';
-
-export function readTheme(): Theme {
-  try {
-    const t = localStorage.getItem(THEME_KEY);
-    return t === 'light' || t === 'dark' ? t : 'system';
-  } catch {
-    return 'system';
-  }
-}
-
-export function applyTheme(theme: Theme): void {
-  const root = document.documentElement;
-  if (theme === 'system') root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme', theme);
-}
+import { applyTheme, readTheme, saveTheme, THEMES, type Theme } from '../theme';
 
 export function SettingsPage() {
   const [theme, setTheme] = useState<Theme>(readTheme);
@@ -31,12 +14,7 @@ export function SettingsPage() {
 
   useEffect(() => {
     applyTheme(theme);
-    try {
-      if (theme === 'system') localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // browser storage ใช้ไม่ได้ (private mode) — ธีมยังเปลี่ยนได้ในรอบนี้
-    }
+    saveTheme(theme);
   }, [theme]);
 
   return (
@@ -46,11 +24,12 @@ export function SettingsPage() {
       </header>
       <div className="stack">
         <section className="panel">
-          <h2>ธีม</h2>
-          <div className="segmented" role="radiogroup" aria-label="ธีม">
-            {(['system', 'light', 'dark'] as const).map((t) => (
-              <button key={t} type="button" role="radio" aria-checked={theme === t} className={theme === t ? 'seg active' : 'seg'} onClick={() => setTheme(t)}>
-                {t === 'system' ? 'ตามระบบ' : t === 'light' ? 'สว่าง' : 'มืด'}
+          <h2>สีพื้นหลัง</h2>
+          <div className="swatches" role="radiogroup" aria-label="สีพื้นหลัง">
+            {THEMES.map((t) => (
+              <button key={t.id} type="button" role="radio" aria-checked={theme === t.id} className="swatch" onClick={() => setTheme(t.id)}>
+                <span className="swatch-dot" style={{ background: `linear-gradient(135deg, ${t.swatch[0]} 50%, ${t.swatch[1]} 50%)` }} aria-hidden="true" />
+                <span>{t.label}</span>
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { applyTheme, readTheme } from './pages/SettingsPage';
+import { applyTheme, readTheme } from './theme';
 // ฟอนต์แบบ self-host (OFL) เพื่อให้ใช้ offline ได้: Anuphan = เนื้อหา, Chakra Petch = หัวข้อ, IBM Plex Mono = ตัวเลข/ป้าย
 import '@fontsource/anuphan/400.css';
 import '@fontsource/anuphan/500.css';
