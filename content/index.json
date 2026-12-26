@@ -15,7 +15,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-acs-cad.json",
@@ -71,7 +71,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-10-15",
       "verifiedAt": "2026-11-02",
       "file": "cardio/cardio-cvs-basic-science.json",
@@ -131,7 +131,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-cvs-examination.json",
@@ -189,7 +189,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-ekg-arrhythmia.json",
@@ -249,7 +249,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-heart-failure-adult.json",
@@ -301,7 +301,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-shock.json",
@@ -353,7 +353,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-syncope.json",
@@ -410,7 +410,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "cardio/cardio-valvular-heart-disease.json",
@@ -460,7 +460,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": "2026-11-29",
       "file": "derm/derm-eczema-psoriasis-drug-eruption.json",
@@ -515,7 +515,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": "2026-11-29",
       "file": "derm/derm-skin-infections.json",
@@ -571,7 +571,7 @@
         "classification"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-26",
       "verifiedAt": null,
       "file": "em/em-snakebite.json",
@@ -623,7 +623,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-26",
       "verifiedAt": null,
       "file": "heme/heme-anemia-blood-smear.json",
@@ -678,7 +678,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-26",
       "verifiedAt": null,
       "file": "heme/heme-bleeding-disorders.json",
@@ -735,7 +735,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-26",
       "verifiedAt": null,
       "file": "heme/heme-malignancy-febrile-neutropenia.json",
@@ -791,7 +791,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-26",
       "verifiedAt": null,
       "file": "heme/heme-thalassemia-transfusion.json",
@@ -849,7 +849,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-12-21",
       "verifiedAt": null,
       "file": "nephro/nephro-abg-acid-base.json",
@@ -905,7 +905,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": null,
       "file": "neuro/neuro-cns-infection.json",
@@ -961,7 +961,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": null,
       "file": "neuro/neuro-headache-facial-pain.json",
@@ -1019,7 +1019,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": null,
       "file": "neuro/neuro-seizure-epilepsy.json",
@@ -1076,7 +1076,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": null,
       "file": "neuro/neuro-stroke.json",
@@ -1136,7 +1136,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-13",
       "verifiedAt": null,
       "file": "peds/peds-anemia-bleeding.json",
@@ -1204,7 +1204,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-09",
       "verifiedAt": null,
       "file": "peds/peds-congenital-heart-disease.json",
@@ -1272,7 +1272,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-17",
       "verifiedAt": null,
       "file": "peds/peds-exanthems.json",
@@ -1342,7 +1342,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-02",
       "verifiedAt": "2026-11-02",
       "file": "peds/peds-respiratory-infection.json",
@@ -1417,7 +1417,7 @@
         "nle"
       ],
       "status": "draft",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-13",
       "verifiedAt": null,
       "file": "peds/peds-seizure-epilepsy.json",
@@ -1480,7 +1480,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-02",
       "verifiedAt": "2026-11-02",
       "file": "peds/peds-thyroid-disorders.json",
@@ -1550,7 +1550,7 @@
         "nle"
       ],
       "status": "verified",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "createdAt": "2026-11-29",
       "verifiedAt": "2026-11-29",
       "file": "rheum/rheum-arthritis.json",

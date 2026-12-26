@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["congenital-heart-disease", "heart-failure", "ecg", "hemodynamics", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-11-09",
     "verifiedAt": null,
     "sources": [

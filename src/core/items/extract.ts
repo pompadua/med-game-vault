@@ -34,6 +34,12 @@ function omitRetired<T extends { retired?: boolean }>(el: T): Omit<T, 'retired'>
   return rest;
 }
 
+/** แผนภาพเป็นตัวช่วยอธิบาย ไม่ใช่เนื้อหาที่ต้องจำ — ไม่รวมใน contentHash */
+function omitDiagram<T extends { diagram?: unknown }>(el: T): Omit<T, 'diagram'> {
+  const { diagram: _d, ...rest } = el;
+  return rest;
+}
+
 /**
  * แตก pack เป็น review items แบบ deterministic: input เดิม → output เดิมเสมอ
  * และผลลัพธ์เรียงตาม id (ไม่ขึ้นกับลำดับใน array ของ JSON)
@@ -160,7 +166,7 @@ export function extractItems(pack: Pack): ReviewItem[] {
         }
         continue;
       }
-      push(type, g.id, `game:${g.id}`, omitRetired(g), g.retired, {
+      push(type, g.id, `game:${g.id}`, omitDiagram(omitRetired(g)), g.retired, {
         context: 'title' in g ? g.title : undefined,
         targetSeconds: g.targetSeconds,
       });

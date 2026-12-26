@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["exanthem", "drug-eruption", "kawasaki-disease", "emergency", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-11-17",
     "verifiedAt": null,
     "sources": [

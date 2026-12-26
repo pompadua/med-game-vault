@@ -1,3 +1,4 @@
+import { DiagramView } from '../components/Diagram';
 import { useState } from 'react';
 import { MAX_CHOICE_ATTEMPTS, scoreChoice } from '../../core/games/score';
 import type { Legality, Mcq, Pack, Speedrun } from '../../core/schema/pack';
@@ -45,7 +46,7 @@ export function LegalityGame({ game, pack, ctx }: { game: Legality; pack: Pack; 
       {!res.finished && <HintButton hint={game.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {res.finished && (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               <strong>คำตอบ:</strong> {game.options.find((o) => o.id === game.answer)?.label}
             </p>
@@ -118,7 +119,7 @@ export function McqGame({ game, ctx }: { game: Mcq; ctx: PlayContext }) {
       {!res.finished && <HintButton hint={game.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {res.finished && (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               <strong>Tell:</strong> <span lang="en">{game.tell}</span>
             </p>
@@ -160,6 +161,7 @@ export function SpeedrunGame({ game, ctx }: { game: Speedrun; ctx: PlayContext }
           </>
         )}
       </div>
+      {revealedAt !== undefined && game.diagram && <DiagramView diagram={game.diagram} />}
       {revealedAt === undefined ? (
         <div className="answer-bar">
           <button type="button" className="primary big" onClick={() => setRevealedAt(sw.ms)}>

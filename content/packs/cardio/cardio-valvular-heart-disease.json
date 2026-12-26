@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["valvular-heart-disease", "hemodynamics", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [

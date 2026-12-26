@@ -6,7 +6,7 @@ import { z } from 'zod';
  * ถ้าความหมายเปลี่ยนจริง ให้ตั้ง id ใหม่ แล้วติด `retired: true` ที่ของเก่า (ห้ามลบ)
  */
 
-export const CURRENT_PACK_SCHEMA_VERSION = 3 as const;
+export const CURRENT_PACK_SCHEMA_VERSION = 4 as const;
 
 export const Slug = z
   .string()
@@ -36,6 +36,32 @@ const annotations = {
   ruleOfThumb: z.boolean().optional(),
   variants: z.array(Variant).optional(),
 };
+
+// ---------- diagram ----------
+
+/**
+ * แผนภาพกล่อง + ลูกศร (flow chart / แผนผังความคิด) ใช้อธิบายให้เห็นภาพ
+ * กติกา: ใช้เฉพาะเนื้อหาที่มีอยู่แล้วใน pack — ห้ามเพิ่มข้อเท็จจริงใหม่
+ * ไม่เป็น review item และไม่รวมใน contentHash (แก้แผนภาพไม่ทำให้ขึ้น "เนื้อหาอัปเดต")
+ */
+export const DiagramTone = z.enum(['start', 'step', 'decision', 'danger', 'ok', 'note']);
+export const DiagramNode = z.object({
+  id: Slug,
+  label: Text,
+  tone: DiagramTone.optional(),
+  /** กดแล้วเปิดการ์ดโรค (แท็บกติกา) */
+  cardId: Slug.optional(),
+});
+export const DiagramEdge = z.object({ from: Slug, to: Slug, label: Text.optional() });
+export const Diagram = z.object({
+  title: Text.optional(),
+  /** down = บนลงล่าง (ค่าเริ่มต้น), right = ซ้ายไปขวา */
+  direction: z.enum(['down', 'right']).optional(),
+  nodes: z.array(DiagramNode).min(2, 'แผนภาพต้องมีอย่างน้อย 2 กล่อง').max(16, 'แผนภาพไม่เกิน 16 กล่อง'),
+  edges: z.array(DiagramEdge),
+});
+/** แผนภาพภาพรวมในแท็บกติกา */
+export const RulebookDiagram = Diagram.extend({ id: Slug, title: Text, ruleIds: z.array(Slug).optional() });
 
 // ---------- meta ----------
 
@@ -132,6 +158,8 @@ export const Rulebook = z.object({
   errata: z.array(Erratum),
   track: z.array(TrackLevel).optional(),
   classification: z.array(ClassColumn).min(2).optional(),
+  /** v4: แผนภาพภาพรวม (1–3 อัน) แสดงบนสุดของแท็บกติกา */
+  diagrams: z.array(RulebookDiagram).optional(),
 });
 
 // ---------- cards ----------
@@ -207,6 +235,8 @@ const gameBase = {
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   basedOn: BasedOn,
   hint: Text.optional(),
+  /** v4: แผนภาพอธิบายเฉลย แสดงบนสุดของ post-game analysis */
+  diagram: Diagram.optional(),
 };
 
 const Option = z.object({ id: Slug, label: Text });
@@ -416,4 +446,7 @@ export type Matchups = z.infer<typeof Matchups>;
 export type Speedrun = z.infer<typeof Speedrun>;
 export type Mcq = z.infer<typeof Mcq>;
 export type Games = z.infer<typeof Games>;
+export type Diagram = z.infer<typeof Diagram>;
+export type DiagramNode = z.infer<typeof DiagramNode>;
+export type RulebookDiagram = z.infer<typeof RulebookDiagram>;
 export type PackStatus = z.infer<typeof PackStatus>;

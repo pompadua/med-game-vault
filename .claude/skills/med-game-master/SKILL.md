@@ -40,19 +40,21 @@ skill นี้รวมจุดดีของ skill `med-game-master` ส่�
 ไฟล์: `content/packs/<subject>/<packId>.json` · `packId` kebab-case ตั้งครั้งเดียว ห้ามเปลี่ยน · `meta.subject` = ชื่อโฟลเดอร์
 
 ```
-meta: { id, title, subject, rotation, tags[], status: draft|verified|needs-audit, schemaVersion: 3,
+meta: { id, title, subject, rotation, tags[], status: draft|verified|needs-audit, schemaVersion: 4,
         createdAt: YYYY-MM-DD, verifiedAt: YYYY-MM-DD|null, sources[{id, title, url, type, accessedAt}] }
 rulebook: { board, pieces[{id,name,role}], coreRules[{id, rule, generates[], ruleOfThumb?, sourceIds?, variants?}],
             winConditions[], loseConditions[], errata[{id, text, breaksRule, sourceIds?, ruleOfThumb?}],
             track?[{id, name, hint?, cardIds[]}],   ← แผนที่ชั้นของกระดาน (เช่น จมูก→ถุงลม) แสดงในหน้ากติกา ไม่เป็น review item
-            classification?[{id, name, hint?, groups[{id, name, hint?, cardIds[]}]}] }   ← แผนที่จัดกลุ่ม ≥ 2 ฝั่ง (เช่น hypo vs hyper) แสดงในหน้ากติกา ไม่เป็น review item
+            classification?[{id, name, hint?, groups[{id, name, hint?, cardIds[]}]}],   ← แผนที่จัดกลุ่ม ≥ 2 ฝั่ง (เช่น hypo vs hyper) แสดงในหน้ากติกา ไม่เป็น review item
+            diagrams?[{id, title, ruleIds?, ...Diagram}] }   ← แผนภาพภาพรวม 1–3 อัน บนสุดของหน้ากติกา (ดู "แผนภาพ")
 cards[]: { id, name, who, trigger{ruleId, text}, signature, lookAlikes[cardId], tells[{vs: cardId, feature}],
            counter, danger, memorize[{id, prompt, fact, sourceId, variants?}], sourceIds?, ruleOfThumb? }
 exploits[]: { id, ifSee, think, strength: rule|heuristic, exception? }   ← heuristic ต้องมี exception
 distractorPatterns[]: { id, pattern, kill }
 trapPairs[]: { id, a: cardId, b: cardId, decider }
 games: { deduction?, guessWho?, engine?, legality?, campaign?, matchups?, speedrun?, mcq? }
-  ทุกข้อ: { id, targetSeconds, difficulty: 1|2|3, basedOn{rules?, errata?, trapPairs?}, hint? }
+  ทุกข้อ: { id, targetSeconds, difficulty: 1|2|3, basedOn{rules?, errata?, trapPairs?}, hint?, diagram? }
+Diagram: { title?, direction?: down|right, nodes[{id, label, tone?: start|step|decision|danger|ok|note, cardId?}] (2–16), edges[{from, to, label?}] }
 ```
 
 - `source.type`: guideline | thai-guideline | statpearls | review | article | textbook | other
@@ -71,6 +73,21 @@ games: { deduction?, guessWho?, engine?, legality?, campaign?, matchups?, speedr
 - **mcq**: stem/ตัวเลือก **ภาษาอังกฤษแบบ NLE** 5 ตัวเลือก A–E, ตัวหลอกทุกตัวต้องมี `why`, `tell`, `explanation` (ไทยได้)
 
 **ความยากต้องไต่ระดับในแต่ละโหมด**: ข้อแรก difficulty 1 ชนะได้ด้วย core rules · ข้อท้ายต้องใช้ errata หรือ trap pair (`basedOn.errata` / `basedOn.trapPairs`)
+
+## แผนภาพ (ทุก pack ใหม่ต้องมี)
+
+ผู้ใช้เข้าใจจากภาพได้เร็วกว่าข้อความยาว — คำอธิบายทุกที่ที่เป็นลำดับ/เหตุผล/การแยกโรค ให้มีแผนภาพกล่อง + ลูกศรประกอบ
+
+- **`rulebook.diagrams` 1–3 อัน**: ภาพรวมของ pack เช่น algorithm การวินิจฉัย/รักษาหลัก, แผนผังแยกโรค (โรคเป็นกล่องที่มี `cardId` ให้กดเปิดการ์ดได้), กลไก (pathophys chain) · ใส่ `ruleIds` ของกฎที่ภาพนั้นสรุป
+- **`diagram` ในทุกเกม** (ยกเว้นข้อที่คำตอบสั้นจนภาพไม่ช่วย เช่น speedrun ตัวเลขเดี่ยว): แสดงบนสุดของ post-game analysis
+  - deduction: clue สำคัญ → สิ่งที่ตัดออก/ยืนยัน → การวินิจฉัย → next step
+  - guessWho: decision tree ที่ optimal (กล่อง decision + ลูกศร ใช่/ไม่) → โรค
+  - campaign: ลำดับ management ที่ถูก (เส้น best) + จุดที่ harmful แตกออกไป (tone danger)
+  - engine: ตัวแปรต้นเหตุ → ผลต่อเนื่อง (ลูกศร label ↑/↓) เน้นช่องที่ counterIntuitive
+  - legality / mcq: ข้อมูลในโจทย์ → เกณฑ์ที่ใช้ → คำตอบ และตัวหลอกที่ตกเกณฑ์ไหน
+- รูปแบบ: กล่องละ 1 ความคิดสั้น ๆ (≤ ~40 ตัวอักษร) · ลูกศรมี `label` เมื่อเป็นเงื่อนไข (ใช่/ไม่, ↑/↓, ถ้า…) · ≤ 16 กล่อง · ทุกกล่องต้องมีลูกศรเชื่อม · tone: `start` จุดเริ่ม, `decision` คำถาม/จุดแยก, `ok` คำตอบ/การรักษาที่ถูก, `danger` อันตราย/ห้ามทำ, `note` ข้อยกเว้น (errata), `step` ทั่วไป · `direction: right` เมื่อเป็นลำดับยาวแนวนอนสั้น ๆ
+- **ห้ามเพิ่มข้อเท็จจริงใหม่ในแผนภาพ** — ใช้เฉพาะเนื้อหาที่มีอยู่แล้วใน pack · ตัวเลขในกล่องต้องตรงกับที่มี `sourceId` ในการ์ด/memorize แล้ว
+- แผนภาพไม่ใช่ review item และไม่รวมใน contentHash — แก้/เพิ่มภายหลังได้โดยไม่กระทบประวัติการทวน · validator ตรวจว่า edge อ้าง node ที่มีจริง, ไม่มีกล่องลอย, `cardId`/`ruleIds` มีจริง
 
 ## กฎเรื่อง ID (สำคัญที่สุด — ประวัติการทวนผูกอยู่)
 
@@ -110,7 +127,7 @@ games: { deduction?, guessWho?, engine?, legality?, campaign?, matchups?, speedr
 1. Intake: อ่านโน้ต/PDF ทั้งหมดก่อน (ถ้ามี) · ตัดสินใจ subject/rotation/tags จาก taxonomy
 2. ค้นและยืนยันเนื้อหา → จดแหล่งที่ใช้จริงเป็น `meta.sources`
 3. แยกชนิดความรู้ → เลือกโหมด 2–4 โหมด
-4. เขียน rulebook → cards → exploits/distractors/trapPairs → games (ไต่ระดับความยาก)
+4. เขียน rulebook → cards → exploits/distractors/trapPairs → games (ไต่ระดับความยาก) → แผนภาพ (rulebook.diagrams + diagram ของแต่ละเกม)
 5. `npm run pack:new -- <subject> <packId> "<title>"` สร้างโครง หรือเขียนไฟล์เองตาม schema
 6. `npm run validate` (แก้จนไม่มี error, ดู warning ทุกข้อ) → `npm run build:index` → `npm test`
 7. สรุปให้ผู้ใช้ก่อน commit (ดูรูปแบบใน `/new-pack`)

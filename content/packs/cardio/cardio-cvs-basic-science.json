@@ -6,7 +6,7 @@
     "rotation": "preclinic",
     "tags": ["physiology", "hemodynamics", "ecg", "anatomy", "embryology", "valvular-heart-disease", "congenital-heart-disease", "nle"],
     "status": "verified",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-10-15",
     "verifiedAt": "2026-11-02",
     "sources": [

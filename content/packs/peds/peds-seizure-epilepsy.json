@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["epilepsy", "febrile-seizure", "status-epilepticus", "classification", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-11-13",
     "verifiedAt": null,
     "sources": [

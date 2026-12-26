@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["eczema", "psoriasis", "urticaria", "drug-eruption", "nle"],
     "status": "verified",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-11-29",
     "verifiedAt": "2026-11-29",
     "sources": [

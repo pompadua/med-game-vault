@@ -20,15 +20,15 @@ describe('migratePack', () => {
     expect(out.cards[0].id).toBe('keep-me');
   });
 
-  it('v1 → v3 ด้วย migration จริง: เปลี่ยนแค่ version ข้อมูลเดิมครบ', () => {
+  it('v1 → v4 ด้วย migration จริง: เปลี่ยนแค่ version ข้อมูลเดิมครบ', () => {
     const v1 = { ...samplePack(), meta: { ...samplePack().meta, schemaVersion: 1 } };
     const out = migratePack(v1) as any;
-    expect(out.meta.schemaVersion).toBe(3);
+    expect(out.meta.schemaVersion).toBe(4);
     expect(out.cards).toEqual(v1.cards);
     expect(out.rulebook).toEqual(v1.rulebook);
   });
 
-  it('v2 → v3 ด้วย migration จริง: rulebook.track เดิมยังอยู่', () => {
+  it('v2 → v4 ด้วย migration จริง: rulebook.track เดิมยังอยู่', () => {
     const base = samplePack();
     const v2 = {
       ...base,
@@ -36,8 +36,17 @@ describe('migratePack', () => {
       rulebook: { ...base.rulebook, track: [{ id: 'level-a', name: 'A', cardIds: [base.cards[0].id] }] },
     };
     const out = migratePack(v2) as any;
-    expect(out.meta.schemaVersion).toBe(3);
+    expect(out.meta.schemaVersion).toBe(4);
     expect(out.rulebook).toEqual(v2.rulebook);
+  });
+
+  it('v3 → v4 ด้วย migration จริง: เนื้อหาเดิมครบ ไม่เพิ่ม diagram ให้เอง', () => {
+    const base = samplePack();
+    const v3 = { ...base, meta: { ...base.meta, schemaVersion: 3 } };
+    const out = migratePack(v3) as any;
+    expect(out.meta.schemaVersion).toBe(4);
+    expect(out.rulebook).toEqual(v3.rulebook);
+    expect(out.games).toEqual(v3.games);
   });
 
   it('ขาด migration → error', () => {

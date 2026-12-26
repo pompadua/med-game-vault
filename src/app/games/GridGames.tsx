@@ -1,3 +1,4 @@
+import { DiagramView } from '../components/Diagram';
 import { useState } from 'react';
 import { scoreEngine, scoreMatchupRow } from '../../core/games/score';
 import type { Engine, Matchups, Pack } from '../../core/schema/pack';
@@ -68,7 +69,7 @@ export function EngineGame({ game, pack, ctx }: { game: Engine; pack: Pack; ctx:
       {!submitted && <HintButton hint={game.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {submitted ? (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               ถูก {game.cells.length - res.wrong.length}/{game.cells.length} ช่อง {res.correct ? '— ผ่าน' : '— ต้องถูกทุกช่องจึงนับว่าผ่าน'}
             </p>
@@ -141,6 +142,7 @@ export function MatchupGame({ grid, row, ctx }: { grid: Matchups; row: Matchups[
           );
         })}
       </div>
+      {submitted && grid.diagram && <DiagramView diagram={grid.diagram} />}
       {!submitted && <HintButton hint={grid.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {submitted ? (
         <GradeFooter grade={grade} durationMs={sw.ms} detail={{ answers, wrong: res.wrong, hintUsed }} ctx={ctx} />

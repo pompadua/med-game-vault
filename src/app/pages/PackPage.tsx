@@ -4,6 +4,7 @@ import { extractItems, GAME_ITEM_TYPE } from '../../core/items/extract';
 import { ITEM_TYPE_LABEL, type ItemType } from '../../core/items/types';
 import { GAME_MODES, type Card, type GameMode, type Pack } from '../../core/schema/pack';
 import { computeProgress } from '../../core/srs/progress';
+import { DiagramView } from '../components/Diagram';
 import { isPackSession, ResumeCards } from '../components/ResumeCards';
 import { Badge, formatDate, RuleOfThumb, StatusBadge, Toggle } from '../components/ui';
 import { findEntry, rotationLabel, subjectLabel } from '../data/vault';
@@ -252,6 +253,15 @@ function RulesTab({ pack }: { pack: Pack }) {
         </div>
       </section>
 
+      {rulebook.diagrams?.length ? (
+        <section className="diagram-block">
+          <h2 className="h2">แผนภาพภาพรวม</h2>
+          {rulebook.diagrams.map((d) => (
+            <DiagramView key={d.id} diagram={d} title={d.title} onOpenCard={setOpenId} />
+          ))}
+          <p className="muted small">กล่องขอบหนา = กดเพื่อเปิดการ์ดโรค</p>
+        </section>
+      ) : null}
       {rulebook.classification?.length ? <Classification pack={pack} onOpen={setOpenId} /> : null}
       {rulebook.track?.length ? <Track pack={pack} onOpen={setOpenId} /> : null}
       {open && <CardSheet pack={pack} card={open} onClose={() => setOpenId(null)} onOpen={setOpenId} />}

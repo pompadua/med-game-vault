@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { gradePuzzle, type GradingConfig } from '../../core/srs/grading';
 import { GRADE_LABEL, type GradeValue } from '../../core/srs/model';
+import type { Diagram } from '../../core/schema/pack';
+import { DiagramView } from '../components/Diagram';
 import { ErrorSheet } from '../review/ErrorSheet';
 import type { GradeResult } from '../review/MemoryCard';
 
@@ -92,10 +94,11 @@ export function SubmitBar({ disabled, label = 'ส่งคำตอบ', onSubm
   );
 }
 
-export function Analysis({ title = 'Post-game analysis', children }: { title?: string; children: ReactNode }) {
+export function Analysis({ title = 'Post-game analysis', diagram, children }: { title?: string; diagram?: Diagram; children: ReactNode }) {
   return (
     <section className="panel analysis">
       <h3>{title}</h3>
+      {diagram && <DiagramView diagram={diagram} />}
       {children}
     </section>
   );

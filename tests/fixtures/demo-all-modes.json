@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["heart-failure"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-10-12",
     "verifiedAt": null,
     "sources": [

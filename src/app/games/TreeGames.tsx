@@ -104,7 +104,7 @@ export function GuessWhoGame({ game, ctx }: { game: GuessWho; ctx: PlayContext }
       {!submitted && <HintButton hint={game.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {submitted ? (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               tree ของคุณลึก <strong>{res.depth}</strong> ชั้น · optimal <strong>{optimal}</strong> ชั้น
               {!res.separatesAll && ' · ยังแยกไม่ครบทุกโรค'}
@@ -226,7 +226,7 @@ export function DeductionGame({ game, ctx }: { game: Deduction; ctx: PlayContext
       {!submitted && <HintButton hint={game.hint} used={hintUsed} onUse={() => setHintUsed(true)} />}
       {submitted ? (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               วินิจฉัย {dx === game.answer.diagnosis ? '✓' : '✕'} · next step {step === game.answer.nextStep ? '✓' : '✕'} · ใช้ {spent} แต้ม (optimal {opt}, งบ {game.budget})
             </p>
@@ -309,7 +309,7 @@ export function CampaignGame({ game, ctx }: { game: Campaign; ctx: PlayContext }
       {showFeedback && <SubmitBar label={res.finished ? 'ดูสรุป' : 'turn ถัดไป'} onSubmit={() => setShowFeedback(false)} />}
       {ended && (
         <>
-          <Analysis>
+          <Analysis diagram={game.diagram}>
             <p>
               ตัวเลือกอันตราย {res.harmful} ครั้ง · พอได้ {res.ok} ครั้ง
             </p>

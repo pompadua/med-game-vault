@@ -11,6 +11,8 @@ export const packMigrations: Record<number, (pack: Raw) => Raw> = {
   1: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 2 } }),
   // v3 เพิ่ม rulebook.classification (optional) — เปลี่ยนแค่เลข version เช่นกัน
   2: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 3 } }),
+  // v4 เพิ่ม diagram (optional) ที่เกม และ rulebook.diagrams — เปลี่ยนแค่เลข version
+  3: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 4 } }),
 };
 
 export class MigrationError extends Error {}

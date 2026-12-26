@@ -16,6 +16,25 @@ describe('validatePack', () => {
     expect(res.pack?.meta.id).toBe('cardio-heart-failure');
   });
 
+  it('แผนภาพที่อ้าง node/card/rule ผิด → error · แผนภาพถูกต้อง → ผ่าน', () => {
+    const ok = samplePack();
+    const nodes = [
+      { id: 'a', label: 'อาการ', tone: 'start' },
+      { id: 'b', label: ok.cards[0].name, cardId: ok.cards[0].id },
+    ];
+    ok.games.mcq[0].diagram = { nodes, edges: [{ from: 'a', to: 'b', label: 'ใช่' }] };
+    ok.rulebook.diagrams = [{ id: 'overview', title: 'ภาพรวม', ruleIds: [ok.rulebook.coreRules[0].id], nodes, edges: [{ from: 'a', to: 'b' }] }];
+    expect(errorsOf(ok)).toEqual([]);
+
+    const bad = samplePack();
+    bad.games.mcq[0].diagram = { nodes, edges: [{ from: 'a', to: 'ghost' }] };
+    bad.rulebook.diagrams = [{ id: 'overview', title: 'ภาพรวม', ruleIds: ['no-rule'], nodes: [nodes[0], { id: 'b', label: 'x', cardId: 'no-card' }], edges: [{ from: 'a', to: 'b' }] }];
+    const errs = errorsOf(bad);
+    expect(errs.some((e) => e.includes('diagram') && e.includes('ghost'))).toBe(true);
+    expect(errs.some((e) => e.includes('rulebook.diagrams.overview') && e.includes('no-card'))).toBe(true);
+    expect(errs.some((e) => e.includes('rulebook.diagrams.overview') && e.includes('no-rule'))).toBe(true);
+  });
+
   it('card id ซ้ำ → error', () => {
     const p = samplePack();
     p.cards[1].id = p.cards[0].id;

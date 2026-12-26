@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { diagramErrors } from './diagram';
 import { checkTree, minTreeDepth, treeDepth } from './games/guessWho';
 import { extractItems } from './items/extract';
 import { migratePack, MigrationError } from './schema/migrate';
@@ -211,6 +212,16 @@ export function validatePack(raw: unknown, ctx: ValidationContext): ValidationRe
     if (t.a === t.b) errors.push(`trapPairs.${t.id}: a กับ b ต้องต่างกัน`);
   }
 
+  // ---------- diagrams (แท็บกติกา) ----------
+  const diagramIds = new Set<string>();
+  for (const d of pack.rulebook.diagrams ?? []) {
+    const where = `rulebook.diagrams.${d.id}`;
+    if (diagramIds.has(d.id)) errors.push(`${where}: id ซ้ำ`);
+    diagramIds.add(d.id);
+    d.ruleIds?.forEach((r) => needRule(`${where}.ruleIds`, r));
+    diagramErrors(d, cardIds).forEach((e) => errors.push(`${where}: ${e}`));
+  }
+
   // ---------- games ----------
   const usedModes = GAME_MODES.filter((m) => (pack.games[m]?.length ?? 0) > 0);
   if (usedModes.length < 2 || usedModes.length > 4) {
@@ -230,6 +241,7 @@ export function validatePack(raw: unknown, ctx: ValidationContext): ValidationRe
   for (const mode of usedModes) {
     const list = (pack.games[mode] ?? []).filter((g) => !g.retired);
     list.forEach((g) => checkBasedOn(`games.${mode}.${g.id}`, g.basedOn));
+    list.forEach((g) => g.diagram && diagramErrors(g.diagram, cardIds).forEach((e) => errors.push(`games.${mode}.${g.id}.diagram: ${e}`)));
     if (list.length >= 2) {
       const first = list[0]!;
       const last = list[list.length - 1]!;

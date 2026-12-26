@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["headache", "classification", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "createdAt": "2026-11-29",
     "verifiedAt": null,
     "sources": [
