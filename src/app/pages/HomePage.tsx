@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { studyDayKey } from '../../core/srs/day';
 import { averageSecondsByType, buildQueue } from '../../core/srs/queue';
 import { makeScheduler } from '../../core/srs/scheduler';
+import { EnabledPacks } from '../components/EnabledPacks';
 import { ResumeCards } from '../components/ResumeCards';
 import { vaultIndex } from '../data/vault';
 import { useEnabledPackIds, useItems, useReviewData } from '../hooks';
@@ -108,6 +109,8 @@ export function HomePage() {
           </p>
         )}
       </section>
+
+      {enabled && <EnabledPacks enabled={enabled} queue={result?.queue} states={data?.states} />}
 
       <nav className="shortcuts">
         <a className="shortcut" href={href('/vault')}>
