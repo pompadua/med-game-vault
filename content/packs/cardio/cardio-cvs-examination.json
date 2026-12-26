@@ -20,6 +20,221 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "exam-flow",
+        "title": "ตรวจ CVS: pulse → JVP → apex → เสียง → maneuver",
+        "ruleIds": [
+          "pulse-shape",
+          "jvp-gauge",
+          "apex-overload",
+          "extra-sounds",
+          "maneuver-preload"
+        ],
+        "nodes": [
+          {
+            "id": "pulse",
+            "label": "Pulse: รูปคลื่นจากทางออก LV",
+            "tone": "start"
+          },
+          {
+            "id": "parvus",
+            "label": "เล็ก ขึ้นช้า = AS",
+            "tone": "step",
+            "cardId": "as"
+          },
+          {
+            "id": "bound",
+            "label": "ขึ้นแรงลงเร็ว PP กว้าง = AR (และ high output)",
+            "tone": "step",
+            "cardId": "ar"
+          },
+          {
+            "id": "para",
+            "label": "SBP ตก > 10 ตอนหายใจเข้า = paradoxus → tamponade",
+            "tone": "danger",
+            "cardId": "tamponade"
+          },
+          {
+            "id": "jvp",
+            "label": "JVP = มาตรวัด RA",
+            "tone": "start"
+          },
+          {
+            "id": "cannon",
+            "label": "Cannon a = AV dissociation",
+            "tone": "step",
+            "cardId": "chb"
+          },
+          {
+            "id": "kuss",
+            "label": "สูงขึ้นตอนหายใจเข้า = Kussmaul → constrictive",
+            "tone": "note",
+            "cardId": "constrictive"
+          },
+          {
+            "id": "apex",
+            "label": "Apex: ชนิดภาระ LV",
+            "tone": "start"
+          },
+          {
+            "id": "vol",
+            "label": "เลื่อนออก กว้าง = volume overload (MR, AR)",
+            "tone": "step"
+          },
+          {
+            "id": "press",
+            "label": "แรงค้าง ไม่เลื่อน = pressure overload (AS, HT)",
+            "tone": "step"
+          },
+          {
+            "id": "man",
+            "label": "Maneuver: preload ↓ (Valsalva/ยืน)",
+            "tone": "start"
+          },
+          {
+            "id": "soft",
+            "label": "Murmur ส่วนใหญ่เบาลง",
+            "tone": "step"
+          },
+          {
+            "id": "hcm",
+            "label": "HCM ดังขึ้น · MVP click เร็วขึ้น",
+            "tone": "note",
+            "cardId": "hcm"
+          }
+        ],
+        "edges": [
+          {
+            "from": "pulse",
+            "to": "parvus"
+          },
+          {
+            "from": "pulse",
+            "to": "bound"
+          },
+          {
+            "from": "pulse",
+            "to": "para"
+          },
+          {
+            "from": "jvp",
+            "to": "cannon"
+          },
+          {
+            "from": "jvp",
+            "to": "kuss"
+          },
+          {
+            "from": "apex",
+            "to": "vol"
+          },
+          {
+            "from": "apex",
+            "to": "press"
+          },
+          {
+            "from": "man",
+            "to": "soft"
+          },
+          {
+            "from": "man",
+            "to": "hcm",
+            "label": "ข้อยกเว้น"
+          }
+        ]
+      },
+      {
+        "id": "s2-sounds",
+        "title": "S2 split และเสียงเพิ่ม",
+        "ruleIds": [
+          "s2-split",
+          "extra-sounds"
+        ],
+        "nodes": [
+          {
+            "id": "s2",
+            "label": "หายใจเข้า → P2 ช้ากว่า A2 = physiologic split",
+            "tone": "start"
+          },
+          {
+            "id": "wide",
+            "label": "RV เสร็จช้าตลอด → wide split (RBBB, PS)",
+            "tone": "step"
+          },
+          {
+            "id": "fixed",
+            "label": "RA/RV รับเลือดเพิ่มคงที่ → fixed split = ASD",
+            "tone": "step",
+            "cardId": "asd"
+          },
+          {
+            "id": "parad",
+            "label": "LV เสร็จช้า → paradoxical split (LBBB, severe AS)",
+            "tone": "step",
+            "cardId": "lbbb"
+          },
+          {
+            "id": "dia",
+            "label": "เสียงใน diastole",
+            "tone": "start"
+          },
+          {
+            "id": "s3",
+            "label": "S3 ต้น diastole: เลือดลงห้องที่เต็ม (HF, MR)",
+            "tone": "step",
+            "cardId": "hf-overload"
+          },
+          {
+            "id": "s4",
+            "label": "S4 ปลาย diastole: atrium บีบใส่ ventricle แข็ง",
+            "tone": "step"
+          },
+          {
+            "id": "noaf",
+            "label": "AF ไม่มี S4 (ไม่มี atrial kick)",
+            "tone": "note"
+          },
+          {
+            "id": "os",
+            "label": "Opening snap หลัง S2 = MS",
+            "tone": "step",
+            "cardId": "ms"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s2",
+            "to": "wide"
+          },
+          {
+            "from": "s2",
+            "to": "fixed"
+          },
+          {
+            "from": "s2",
+            "to": "parad"
+          },
+          {
+            "from": "dia",
+            "to": "s3"
+          },
+          {
+            "from": "dia",
+            "to": "s4"
+          },
+          {
+            "from": "dia",
+            "to": "os"
+          },
+          {
+            "from": "s4",
+            "to": "noaf",
+            "label": "ข้อยกเว้น"
+          }
+        ]
+      }
+    ],
     "board": "ตรวจ CVS = อ่านสัญญาณจากเลือดที่ไหล: ชีพจรบอก 'ทางออก' ของ LV, JVP บอกความดัน RA, apex บอกว่า LV รับ volume หรือ pressure, เสียงและ murmur บอกลิ้นตัวไหนเสีย และ maneuver ที่เปลี่ยน preload/afterload บอกว่าเป็น murmur ชนิดไหน",
     "pieces": [
       { "id": "pulse", "name": "Arterial pulse", "role": "rate, rhythm, character — บอกทางออกของ LV และ stroke volume" },
@@ -374,6 +589,69 @@
     "engine": [
       {
         "id": "en-valsalva",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "v",
+              "label": "Valsalva / ยืน",
+              "tone": "start"
+            },
+            {
+              "id": "pre",
+              "label": "Preload ↓ → LV EDV ↓",
+              "tone": "step"
+            },
+            {
+              "id": "as",
+              "label": "AS murmur ↓",
+              "tone": "ok",
+              "cardId": "as"
+            },
+            {
+              "id": "mr",
+              "label": "MR murmur ↓",
+              "tone": "ok",
+              "cardId": "mr"
+            },
+            {
+              "id": "hcm",
+              "label": "HCM murmur ↑ (LVOT แคบลง)",
+              "tone": "note",
+              "cardId": "hcm"
+            },
+            {
+              "id": "mvp",
+              "label": "MVP: click เร็วขึ้น (ใกล้ S1)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "v",
+              "to": "pre"
+            },
+            {
+              "from": "pre",
+              "to": "as",
+              "label": "flow ↓"
+            },
+            {
+              "from": "pre",
+              "to": "mr",
+              "label": "flow ↓"
+            },
+            {
+              "from": "pre",
+              "to": "hcm",
+              "label": "counter-intuitive"
+            },
+            {
+              "from": "pre",
+              "to": "mvp",
+              "label": "counter-intuitive"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["maneuver-preload"], "errata": ["e-hcm-valsalva", "e-mvp-click"] },
@@ -391,6 +669,47 @@
     "legality": [
       {
         "id": "lg-parvus",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ชีพจรเล็กขึ้นช้า · apex แรงค้างไม่เลื่อน · S2 เบา",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Volume หรือ pressure overload?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Pressure overload + parvus et tardus = AS",
+              "tone": "ok",
+              "cardId": "as"
+            },
+            {
+              "id": "vol",
+              "label": "AR / MR: volume overload apex เลื่อนออก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "pressure"
+            },
+            {
+              "from": "q",
+              "to": "vol",
+              "label": "volume"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 1,
         "basedOn": { "rules": ["pulse-shape", "apex-overload"] },
@@ -408,6 +727,56 @@
       },
       {
         "id": "lg-fixed-split",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "S2 แยกกว้างเท่ากันทั้งหายใจเข้าและออก + SEM ที่ LUSB",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Split เปลี่ยนตามการหายใจ?",
+              "tone": "decision"
+            },
+            {
+              "id": "wide",
+              "label": "เปลี่ยน แต่กว้าง = RBBB / PS",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่เปลี่ยน (fixed) = ASD → echo + bubble",
+              "tone": "ok",
+              "cardId": "asd"
+            },
+            {
+              "id": "flow",
+              "label": "Murmur = flow ผ่าน pulmonic valve ไม่ใช่ผ่านรู",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "wide",
+              "label": "เปลี่ยน"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "fixed"
+            },
+            {
+              "from": "ans",
+              "to": "flow"
+            }
+          ]
+        },
         "targetSeconds": 35,
         "difficulty": 1,
         "basedOn": { "rules": ["s2-split"] },
@@ -425,6 +794,46 @@
       },
       {
         "id": "lg-jvp-cannon",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HR 38 สม่ำเสมอ · คลื่นใหญ่ที่คอเป็นพัก · S1 ดังไม่เท่ากัน",
+              "tone": "start"
+            },
+            {
+              "id": "mech",
+              "label": "RA บีบชน tricuspid ที่ปิดเป็นครั้งคราว",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Cannon a = AV dissociation (complete heart block)",
+              "tone": "ok",
+              "cardId": "chb"
+            },
+            {
+              "id": "v",
+              "label": "Giant v = TR (คลื่นทุกจังหวะ ช่วง systole)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "mech"
+            },
+            {
+              "from": "mech",
+              "to": "ans"
+            },
+            {
+              "from": "case",
+              "to": "v",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 2,
         "basedOn": { "rules": ["jvp-gauge"] },
@@ -442,6 +851,55 @@
       },
       {
         "id": "lg-tamponade",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "มะเร็งปอด: BP ต่ำ JVP สูง เสียงหัวใจเบา · paradoxus 18 mmHg",
+              "tone": "start"
+            },
+            {
+              "id": "beck",
+              "label": "Beck triad + pulsus paradoxus",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Cardiac tamponade",
+              "tone": "step",
+              "cardId": "tamponade"
+            },
+            {
+              "id": "ans",
+              "label": "Bedside echo → pericardiocentesis",
+              "tone": "ok"
+            },
+            {
+              "id": "furo",
+              "label": "Diuretic / nitrate: preload ↓ → shock แย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "beck"
+            },
+            {
+              "from": "beck",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "furo",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["pulse-shape", "jvp-gauge"] },
@@ -459,6 +917,57 @@
       },
       {
         "id": "lg-hcm-valsalva",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เป็นลมขณะซ้อม · SEM ที่ LSB",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Valsalva/ยืน แล้ว murmur?",
+              "tone": "decision"
+            },
+            {
+              "id": "as",
+              "label": "เบาลง + ชีพจรขึ้นช้า = AS",
+              "tone": "step",
+              "cardId": "as"
+            },
+            {
+              "id": "ans",
+              "label": "ดังขึ้น = HCM → echo · งดกีฬาหนัก",
+              "tone": "ok",
+              "cardId": "hcm"
+            },
+            {
+              "id": "back",
+              "label": "Exertional syncope: ห้ามปล่อยกลับไปเล่น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "as",
+              "label": "เบาลง"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ดังขึ้น"
+            },
+            {
+              "from": "ans",
+              "to": "back"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["maneuver-preload"], "errata": ["e-hcm-valsalva"], "trapPairs": ["tp-as-hcm"] },
@@ -476,6 +985,58 @@
       },
       {
         "id": "lg-kussmaul",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เคย TB pericarditis · ท้องมาน ขาบวม · JVP สูง",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "JVP ตอนหายใจเข้า?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "สูงขึ้น (Kussmaul) + knock = constrictive",
+              "tone": "ok",
+              "cardId": "constrictive"
+            },
+            {
+              "id": "tam",
+              "label": "Paradoxus เด่น y descent หาย = tamponade",
+              "tone": "step",
+              "cardId": "tamponade"
+            },
+            {
+              "id": "cir",
+              "label": "Cirrhosis: JVP ไม่สูง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "สูงขึ้น"
+            },
+            {
+              "from": "q",
+              "to": "tam",
+              "label": "ไม่ใช่เคสนี้"
+            },
+            {
+              "from": "case",
+              "to": "cir",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["jvp-gauge"], "errata": ["e-kussmaul"], "trapPairs": ["tp-tamponade-constrictive"] },
@@ -495,6 +1056,55 @@
     "mcq": [
       {
         "id": "mcq-ms-report",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Loud S1 · tapping apex · opening snap · rumble ที่ apex",
+              "tone": "start"
+            },
+            {
+              "id": "ms",
+              "label": "Mitral stenosis",
+              "tone": "ok",
+              "cardId": "ms"
+            },
+            {
+              "id": "pulse",
+              "label": "ชีพจร irregularly irregular",
+              "tone": "step"
+            },
+            {
+              "id": "af",
+              "label": "+ atrial fibrillation",
+              "tone": "ok"
+            },
+            {
+              "id": "ar",
+              "label": "AR: early diastolic ที่ LSB ไม่มี OS",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ms"
+            },
+            {
+              "from": "pulse",
+              "to": "af"
+            },
+            {
+              "from": "ms",
+              "to": "af"
+            },
+            {
+              "from": "s",
+              "to": "ar",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["extra-sounds"] },
@@ -512,6 +1122,37 @@
       },
       {
         "id": "mcq-s4-af",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s4",
+              "label": "S4 = atrium บีบใส่ ventricle แข็ง",
+              "tone": "start"
+            },
+            {
+              "id": "stiff",
+              "label": "Ventricle แข็ง: HT, AS, MI, HCM → มี S4",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "AF: ไม่มี atrial kick → ไม่มี S4",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s4",
+              "to": "stiff",
+              "label": "sinus rhythm"
+            },
+            {
+              "from": "s4",
+              "to": "ans",
+              "label": "ข้อยกเว้น"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["extra-sounds"], "errata": ["e-s4-af"] },
@@ -529,6 +1170,55 @@
       },
       {
         "id": "mcq-acute-ar",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "S. aureus bacteremia → หอบฉับพลัน · diastolic murmur สั้นเบา",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "LV โตแล้วหรือยัง?",
+              "tone": "decision"
+            },
+            {
+              "id": "chr",
+              "label": "Chronic AR: LV โต PP กว้าง มี peripheral sign",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Acute severe AR จาก IE: LVEDP พุ่ง PP ไม่กว้าง",
+              "tone": "ok"
+            },
+            {
+              "id": "next",
+              "label": "Echo + ปรึกษาผ่าตัดด่วน",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "chr",
+              "label": "โตแล้ว"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ยังไม่ทัน"
+            },
+            {
+              "from": "ans",
+              "to": "next"
+            }
+          ]
+        },
         "targetSeconds": 70,
         "difficulty": 3,
         "basedOn": { "rules": ["pulse-shape"], "errata": ["e-acute-ar"] },
@@ -546,6 +1236,46 @@
       },
       {
         "id": "mcq-paradoxus-asthma",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Asthma กำเริบ · SBP ตก 15 ตอนหายใจเข้า · JVP ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "Pulsus paradoxus จาก severe asthma = บอกความรุนแรง",
+              "tone": "ok"
+            },
+            {
+              "id": "tam",
+              "label": "ไม่ใช่ tamponade (JVP/เสียงหัวใจปกติ)",
+              "tone": "danger"
+            },
+            {
+              "id": "kus",
+              "label": "Kussmaul = JVP ขึ้นตอนหายใจเข้า (คนละอย่าง)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "tam",
+              "label": "ตัด"
+            },
+            {
+              "from": "s",
+              "to": "kus",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["pulse-shape"], "errata": ["e-paradoxus-asthma"], "trapPairs": ["tp-tamponade-constrictive"] },

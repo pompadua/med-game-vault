@@ -21,6 +21,269 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "shock-types",
+        "title": "ผิวอุ่น/เย็น + JVP + ปอด → ชนิด shock → รักษาสาเหตุ",
+        "ruleIds": [
+          "hemo-profile",
+          "cause-specific"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Shock",
+            "tone": "start"
+          },
+          {
+            "id": "skin",
+            "label": "ผิวอุ่นหรือเย็น?",
+            "tone": "decision"
+          },
+          {
+            "id": "dist",
+            "label": "อุ่น = distributive (SVR ↓)",
+            "tone": "step"
+          },
+          {
+            "id": "sep",
+            "label": "ไข้ + แหล่งติดเชื้อ = septic",
+            "tone": "step",
+            "cardId": "septic"
+          },
+          {
+            "id": "ana",
+            "label": "หลังสัมผัส + ลมพิษ = anaphylactic → epinephrine IM",
+            "tone": "step",
+            "cardId": "anaphylactic"
+          },
+          {
+            "id": "neu",
+            "label": "HR ช้า + อ่อนแรงตามระดับไขสันหลัง = neurogenic",
+            "tone": "step",
+            "cardId": "neurogenic"
+          },
+          {
+            "id": "jvp",
+            "label": "เย็น: JVP?",
+            "tone": "decision"
+          },
+          {
+            "id": "hypo",
+            "label": "แบน = hypovolemic → หยุดเลือด + เลือด",
+            "tone": "step",
+            "cardId": "hemorrhagic"
+          },
+          {
+            "id": "lung",
+            "label": "JVP สูง: ปอด?",
+            "tone": "decision"
+          },
+          {
+            "id": "card",
+            "label": "ชื้น = cardiogenic → NE ± dobutamine + PCI",
+            "tone": "step",
+            "cardId": "cardiogenic-mi"
+          },
+          {
+            "id": "obs",
+            "label": "ใส = obstructive: ตัวไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "tam",
+            "label": "เสียงหัวใจเบา + paradoxus = tamponade → เจาะระบาย",
+            "tone": "danger",
+            "cardId": "tamponade"
+          },
+          {
+            "id": "ptx",
+            "label": "เสียงปอดข้างเดียวหาย = tension ptx → decompress",
+            "tone": "danger",
+            "cardId": "tension-ptx"
+          },
+          {
+            "id": "pe",
+            "label": "RV โต + หอบทันที = massive PE → thrombolysis",
+            "tone": "danger",
+            "cardId": "massive-pe"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "skin"
+          },
+          {
+            "from": "skin",
+            "to": "dist",
+            "label": "อุ่น"
+          },
+          {
+            "from": "dist",
+            "to": "sep"
+          },
+          {
+            "from": "dist",
+            "to": "ana"
+          },
+          {
+            "from": "dist",
+            "to": "neu"
+          },
+          {
+            "from": "skin",
+            "to": "jvp",
+            "label": "เย็น"
+          },
+          {
+            "from": "jvp",
+            "to": "hypo",
+            "label": "แบน"
+          },
+          {
+            "from": "jvp",
+            "to": "lung",
+            "label": "สูง"
+          },
+          {
+            "from": "lung",
+            "to": "card",
+            "label": "ชื้น"
+          },
+          {
+            "from": "lung",
+            "to": "obs",
+            "label": "ใส"
+          },
+          {
+            "from": "obs",
+            "to": "tam"
+          },
+          {
+            "from": "obs",
+            "to": "ptx"
+          },
+          {
+            "from": "obs",
+            "to": "pe"
+          }
+        ]
+      },
+      {
+        "id": "sepsis-hour1",
+        "title": "Septic shock: hour-1 bundle → บันได vasopressor",
+        "ruleIds": [
+          "sepsis-def",
+          "sepsis-bundle",
+          "pressor-ladder"
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "label": "Sepsis = ติดเชื้อ + SOFA เพิ่ม ≥ 2",
+            "tone": "start"
+          },
+          {
+            "id": "hc",
+            "label": "Hemoculture (ไม่ทำให้ช้า)",
+            "tone": "step"
+          },
+          {
+            "id": "abx",
+            "label": "Antibiotic ภายใน 1 ชม.",
+            "tone": "ok"
+          },
+          {
+            "id": "fluid",
+            "label": "Balanced crystalloid ≥ 30 mL/kg ใน 3 ชม.",
+            "tone": "ok"
+          },
+          {
+            "id": "map",
+            "label": "MAP ≥ 65 แล้ว?",
+            "tone": "decision"
+          },
+          {
+            "id": "ne",
+            "label": "Norepinephrine (peripheral ได้)",
+            "tone": "ok",
+            "cardId": "septic"
+          },
+          {
+            "id": "vaso",
+            "label": "NE 0.25–0.5 ยังไม่ถึง → + vasopressin 0.03 U/min",
+            "tone": "step"
+          },
+          {
+            "id": "hc2",
+            "label": "ยังต้องใช้ pressor → + hydrocortisone 200 mg/วัน",
+            "tone": "step"
+          },
+          {
+            "id": "dobu",
+            "label": "Cardiac dysfunction → + dobutamine / epinephrine",
+            "tone": "step"
+          },
+          {
+            "id": "dop",
+            "label": "Dopamine ไม่ใช่ยาแรก",
+            "tone": "danger"
+          },
+          {
+            "id": "src",
+            "label": "Source control + lactate ซ้ำ",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "hc"
+          },
+          {
+            "from": "hc",
+            "to": "abx"
+          },
+          {
+            "from": "abx",
+            "to": "fluid"
+          },
+          {
+            "from": "fluid",
+            "to": "map"
+          },
+          {
+            "from": "map",
+            "to": "ne",
+            "label": "ไม่"
+          },
+          {
+            "from": "ne",
+            "to": "vaso"
+          },
+          {
+            "from": "vaso",
+            "to": "hc2"
+          },
+          {
+            "from": "ne",
+            "to": "dobu",
+            "label": "หัวใจบีบอ่อน"
+          },
+          {
+            "from": "ne",
+            "to": "dop",
+            "label": "ไม่ใช้"
+          },
+          {
+            "from": "map",
+            "to": "src",
+            "label": "ใช่"
+          }
+        ]
+      }
+    ],
     "board": "Shock = BP ต่ำ (MAP < 65 หรือ SBP < 90) + hypoperfusion (ซึม, ปลายเย็น/CRT > 3 วินาที, ปัสสาวะ < 0.5 mL/kg/ชม., lactate > 2) · BP = CO × SVR → ถามทีละขั้น: preload (JVP/CVP/PCWP) → SVR (ผิวอุ่นหรือเย็น) → CO (pump) แล้วจัดเป็น hypovolemic, cardiogenic, obstructive, distributive · รักษาไปพร้อมกับหาสาเหตุ",
     "pieces": [
       { "id": "preload", "name": "Preload (JVP, CVP, PCWP)", "role": "ต่ำ = hypovolemic/distributive · สูง = cardiogenic/obstructive" },
@@ -295,6 +558,64 @@
     "legality": [
       {
         "id": "lg-septic-uti",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "UTI · BP 60/40 ผิวอุ่น lactate 5 · 60 kg",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Septic shock",
+              "tone": "step",
+              "cardId": "septic"
+            },
+            {
+              "id": "abx",
+              "label": "Hemoculture → antibiotic ≤ 1 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "fl",
+              "label": "Crystalloid 30 mL/kg = 1,800 mL ใน 3 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "ne",
+              "label": "NE ถ้า MAP < 65",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอ culture / dopamine / furosemide: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "abx"
+            },
+            {
+              "from": "abx",
+              "to": "fl"
+            },
+            {
+              "from": "fl",
+              "to": "ne"
+            },
+            {
+              "from": "dx",
+              "to": "wait",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["sepsis-bundle"] },
@@ -312,6 +633,46 @@
       },
       {
         "id": "lg-anaphylaxis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "5 นาทีหลัง ceftriaxone: ลมพิษ wheeze BP 70/40",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Anaphylactic shock",
+              "tone": "step",
+              "cardId": "anaphylactic"
+            },
+            {
+              "id": "ans",
+              "label": "Epinephrine IM ต้นขาด้านนอก",
+              "tone": "ok"
+            },
+            {
+              "id": "add",
+              "label": "Antihistamine/steroid = ยาเสริม ไม่ช่วยทันที",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "add",
+              "label": "ไม่ใช่ยาแรก"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["cause-specific"] },
@@ -329,6 +690,46 @@
       },
       {
         "id": "lg-profile",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Anterior STEMI · BP 78/50 ปลายเย็น · ปอดชื้น JVP สูง",
+              "tone": "start"
+            },
+            {
+              "id": "p",
+              "label": "Preload ↑ + CO ↓ + SVR ↑",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Cardiogenic → NE ± dobutamine + primary PCI",
+              "tone": "ok",
+              "cardId": "cardiogenic-mi"
+            },
+            {
+              "id": "fl",
+              "label": "NSS 2 L: pulmonary edema แย่ลง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "p"
+            },
+            {
+              "from": "p",
+              "to": "ans"
+            },
+            {
+              "from": "p",
+              "to": "fl",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["hemo-profile"] },
@@ -346,6 +747,56 @@
       },
       {
         "id": "lg-pressor-ladder",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Septic shock: fluid ครบ · NE 0.35 · MAP 60 · EF ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "NE 0.25–0.5 แล้วยังไม่ถึงเป้า?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "+ Vasopressin 0.03 U/min",
+              "tone": "ok"
+            },
+            {
+              "id": "dob",
+              "label": "Dobutamine: เมื่อ cardiac dysfunction (EF ปกติ → ไม่ใช่)",
+              "tone": "note"
+            },
+            {
+              "id": "dop",
+              "label": "Dopamine: arrhythmia มากกว่า",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "dob",
+              "label": "ไม่ใช่เคสนี้"
+            },
+            {
+              "from": "q",
+              "to": "dop",
+              "label": "ไม่ใช้"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["pressor-ladder"] },
@@ -363,6 +814,58 @@
       },
       {
         "id": "lg-tamponade",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "หลังผ่าตัดหัวใจ: BP ต่ำ JVP สูง เสียงหัวใจเบา · paradoxus 18",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "เสียงปอดข้างเดียวหาย/trachea เบี้ยว?",
+              "tone": "decision"
+            },
+            {
+              "id": "ptx",
+              "label": "ใช่ = tension ptx → needle decompression",
+              "tone": "step",
+              "cardId": "tension-ptx"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ (ปอดเท่ากัน) = tamponade → echo → เจาะระบาย",
+              "tone": "ok",
+              "cardId": "tamponade"
+            },
+            {
+              "id": "no",
+              "label": "Furosemide / nitrate: preload ↓ → arrest",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ptx",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "no",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["cause-specific"], "trapPairs": ["tp-tamponade-ptx"] },
@@ -380,6 +883,46 @@
       },
       {
         "id": "lg-elderly-map",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "อายุ 78 septic shock · NE แล้ว MAP 62 · lactate ลด ปัสสาวะดี",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ ≥ 65?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "เป้า MAP 60–65 → คง NE ขนาดเดิม",
+              "tone": "ok"
+            },
+            {
+              "id": "hi",
+              "label": "ดัน MAP 80–85 / fluid เพิ่ม: ไม่จำเป็น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "hi",
+              "label": "ไม่ต้อง"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["sepsis-bundle"], "errata": ["e-map-elderly"] },
@@ -399,6 +942,56 @@
     "mcq": [
       {
         "id": "mcq-first-pressor",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Septic shock: fluid แล้ว MAP < 65",
+              "tone": "start"
+            },
+            {
+              "id": "ans",
+              "label": "Norepinephrine = ยาแรก",
+              "tone": "ok"
+            },
+            {
+              "id": "vaso",
+              "label": "Vasopressin: เสริมเมื่อ NE ขนาดสูง",
+              "tone": "step"
+            },
+            {
+              "id": "epi",
+              "label": "Epinephrine: ทางเลือก/ยาเสริม",
+              "tone": "step"
+            },
+            {
+              "id": "dop",
+              "label": "Dopamine: arrhythmia มากกว่า",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "vaso",
+              "label": "ต่อมา"
+            },
+            {
+              "from": "ans",
+              "to": "epi",
+              "label": "ต่อมา"
+            },
+            {
+              "from": "s",
+              "to": "dop",
+              "label": "ไม่ใช้"
+            }
+          ]
+        },
         "targetSeconds": 30,
         "difficulty": 1,
         "basedOn": { "rules": ["pressor-ladder"] },
@@ -416,6 +1009,46 @@
       },
       {
         "id": "mcq-sepsis3",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ติดเชื้อ + SOFA เพิ่ม ≥ 2 = sepsis",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Fluid พอแล้วยังต้อง pressor ให้ MAP ≥ 65 และ lactate > 2?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Septic shock",
+              "tone": "ok"
+            },
+            {
+              "id": "qs",
+              "label": "qSOFA / SBP < 90 / SIRS: ไม่ใช่นิยาม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "qs",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["sepsis-def"] },
@@ -433,6 +1066,55 @@
       },
       {
         "id": "mcq-ptx",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ใส่ท่อช่วยหายใจ: BP ตก airway pressure ↑",
+              "tone": "start"
+            },
+            {
+              "id": "f",
+              "label": "เสียงขวาหาย + trachea ไปซ้าย + JVP สูง",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Tension pneumothorax ขวา",
+              "tone": "danger",
+              "cardId": "tension-ptx"
+            },
+            {
+              "id": "ans",
+              "label": "Needle/finger decompression ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "cxr",
+              "label": "รอ CXR / เพิ่ม PEEP: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "f"
+            },
+            {
+              "from": "f",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "cxr",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["cause-specific", "hemo-profile"], "trapPairs": ["tp-tamponade-ptx"] },
@@ -450,6 +1132,46 @@
       },
       {
         "id": "mcq-elderly-map",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Septic shock ในผู้ใหญ่",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "อายุ ≥ 65?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "MAP เริ่มต้น 60–65 mmHg",
+              "tone": "ok"
+            },
+            {
+              "id": "gen",
+              "label": "ผู้ใหญ่ทั่วไป: เป้า 65",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "gen",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 3,
         "basedOn": { "rules": ["sepsis-bundle"], "errata": ["e-map-elderly"] },

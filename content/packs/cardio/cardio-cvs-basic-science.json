@@ -47,6 +47,306 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "murmur-map",
+        "title": "Murmur: ช่วงเวลา + ตำแหน่ง → valve ที่ผิด",
+        "ruleIds": [
+          "valve-events",
+          "chest-wall-map",
+          "upstream-overload"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Murmur = turbulent flow ผ่าน valve ที่ผิดปกติ",
+            "tone": "start"
+          },
+          {
+            "id": "time",
+            "label": "ดังช่วงไหน?",
+            "tone": "decision"
+          },
+          {
+            "id": "sys",
+            "label": "Systolic: ejection หรือ holosystolic?",
+            "tone": "decision"
+          },
+          {
+            "id": "as",
+            "label": "Ejection ที่ 2nd right ICS ร้าวคอ = AS",
+            "tone": "ok",
+            "cardId": "aortic-stenosis"
+          },
+          {
+            "id": "asd",
+            "label": "Ejection ที่ pulmonic + fixed split S2 = ASD",
+            "tone": "note",
+            "cardId": "asd"
+          },
+          {
+            "id": "mr",
+            "label": "Holosystolic ที่ apex ร้าวรักแร้ = MR",
+            "tone": "ok",
+            "cardId": "mitral-regurgitation"
+          },
+          {
+            "id": "vsd",
+            "label": "Holosystolic ที่ lower LSB = VSD",
+            "tone": "ok",
+            "cardId": "vsd"
+          },
+          {
+            "id": "mvp",
+            "label": "Click แล้ว late systolic = MVP",
+            "tone": "note",
+            "cardId": "mitral-valve-prolapse"
+          },
+          {
+            "id": "dia",
+            "label": "Diastolic: early หรือ mid?",
+            "tone": "decision"
+          },
+          {
+            "id": "ar",
+            "label": "Early decrescendo blowing ที่ LSB = AR",
+            "tone": "ok",
+            "cardId": "aortic-regurgitation"
+          },
+          {
+            "id": "ms",
+            "label": "Opening snap + rumble ที่ apex = MS",
+            "tone": "ok",
+            "cardId": "mitral-stenosis"
+          },
+          {
+            "id": "pda",
+            "label": "Continuous machine-like = PDA",
+            "tone": "step",
+            "cardId": "pda"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "time"
+          },
+          {
+            "from": "time",
+            "to": "sys",
+            "label": "systole"
+          },
+          {
+            "from": "time",
+            "to": "dia",
+            "label": "diastole"
+          },
+          {
+            "from": "time",
+            "to": "pda",
+            "label": "ตลอด"
+          },
+          {
+            "from": "sys",
+            "to": "as",
+            "label": "ejection"
+          },
+          {
+            "from": "sys",
+            "to": "asd",
+            "label": "ejection"
+          },
+          {
+            "from": "sys",
+            "to": "mr",
+            "label": "holosystolic"
+          },
+          {
+            "from": "sys",
+            "to": "vsd",
+            "label": "holosystolic"
+          },
+          {
+            "from": "sys",
+            "to": "mvp",
+            "label": "มี click"
+          },
+          {
+            "from": "dia",
+            "to": "ar",
+            "label": "early"
+          },
+          {
+            "from": "dia",
+            "to": "ms",
+            "label": "mid"
+          }
+        ]
+      },
+      {
+        "id": "shunt-life",
+        "title": "Shunt ไหลตามความดัน: ในครรภ์ → หลังคลอด → Eisenmenger",
+        "ruleIds": [
+          "shunt-follows-pressure",
+          "conotruncal-septum"
+        ],
+        "nodes": [
+          {
+            "id": "fetal",
+            "label": "ในครรภ์: PVR สูง → R→L ผ่าน foramen ovale + ductus",
+            "tone": "start"
+          },
+          {
+            "id": "birth",
+            "label": "หลังคลอด PVR ลด → shunt L→R (acyanotic)",
+            "tone": "step"
+          },
+          {
+            "id": "lesion",
+            "label": "ASD / VSD / PDA: เลือดไปปอดมากเกิน",
+            "tone": "step"
+          },
+          {
+            "id": "ph",
+            "label": "Pulmonary hypertension → PVR > SVR",
+            "tone": "danger"
+          },
+          {
+            "id": "eis",
+            "label": "Shunt กลับทิศ = Eisenmenger → เขียวทีหลัง",
+            "tone": "danger"
+          },
+          {
+            "id": "pdaeis",
+            "label": "PDA Eisenmenger: เขียว/clubbing เฉพาะขา",
+            "tone": "note",
+            "cardId": "pda"
+          },
+          {
+            "id": "cono",
+            "label": "Conotruncal septum (neural crest) บิดเกลียวแบ่ง outflow",
+            "tone": "start"
+          },
+          {
+            "id": "tga",
+            "label": "ไม่บิด → TGA (ต้องมีจุดผสมเลือด)",
+            "tone": "danger",
+            "cardId": "tga"
+          },
+          {
+            "id": "tof",
+            "label": "เบี่ยงไปหน้า → TOF",
+            "tone": "danger",
+            "cardId": "tof"
+          }
+        ],
+        "edges": [
+          {
+            "from": "fetal",
+            "to": "birth"
+          },
+          {
+            "from": "birth",
+            "to": "lesion"
+          },
+          {
+            "from": "lesion",
+            "to": "ph"
+          },
+          {
+            "from": "ph",
+            "to": "eis"
+          },
+          {
+            "from": "eis",
+            "to": "pdaeis",
+            "label": "ข้อยกเว้น"
+          },
+          {
+            "from": "cono",
+            "to": "tga",
+            "label": "ไม่บิด"
+          },
+          {
+            "from": "cono",
+            "to": "tof",
+            "label": "anterior malalignment"
+          }
+        ]
+      },
+      {
+        "id": "map-baroreflex",
+        "title": "MAP = CO × TPR และ baroreflex ชดเชยทางตรงข้าม",
+        "ruleIds": [
+          "map-co-tpr"
+        ],
+        "nodes": [
+          {
+            "id": "map",
+            "label": "MAP = CO × TPR",
+            "tone": "start"
+          },
+          {
+            "id": "co",
+            "label": "CO = HR × SV",
+            "tone": "step"
+          },
+          {
+            "id": "tpr",
+            "label": "TPR (หลอดเลือดหด/ขยาย)",
+            "tone": "step"
+          },
+          {
+            "id": "sv",
+            "label": "SV ← preload (venous return), contractility",
+            "tone": "step"
+          },
+          {
+            "id": "drop",
+            "label": "ความดันตก?",
+            "tone": "decision"
+          },
+          {
+            "id": "reflex",
+            "label": "Baroreflex: sympathetic ↑ vagal ↓ → HR ↑ TPR ↑",
+            "tone": "ok"
+          },
+          {
+            "id": "tachy",
+            "label": "HR สูงมาก → diastole สั้น → filling ↓ SV ↓",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "map",
+            "to": "co"
+          },
+          {
+            "from": "map",
+            "to": "tpr"
+          },
+          {
+            "from": "co",
+            "to": "sv"
+          },
+          {
+            "from": "map",
+            "to": "drop"
+          },
+          {
+            "from": "drop",
+            "to": "reflex",
+            "label": "ใช่"
+          },
+          {
+            "from": "co",
+            "to": "tachy",
+            "label": "ข้อยกเว้น"
+          }
+        ]
+      }
+    ],
     "board": "ระบบไหลเวียนเป็นท่อ 2 วงจร (systemic และ pulmonary) ที่ต่อกันผ่านหัวใจ 4 ห้องและ valve 4 อัน เลือดไหลจากความดันสูงไปความดันต่ำเสมอ valve เปิดหรือปิดตาม gradient นั้น เราวัดหัวใจได้ 3 ทาง คือฟังเสียง (stethoscope), ดูไฟฟ้า (ECG) และวัดความดัน (catheter)",
     "pieces": [
       { "id": "valves", "name": "Valves: mitral, tricuspid (AV) และ aortic, pulmonic (semilunar)", "role": "เปิดหรือปิดตาม pressure gradient เสียงหัวใจเกิดตอน valve ปิด ส่วน murmur เกิดเมื่อเลือดไหลผ่าน valve ที่ผิดปกติแบบ turbulent" },
@@ -635,6 +935,82 @@
     "engine": [
       {
         "id": "eng-carotid-massage",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "press",
+              "label": "กด carotid sinus",
+              "tone": "start"
+            },
+            {
+              "id": "baro",
+              "label": "Baroreceptor (CN IX) ยิง ↑ (เหมือน BP สูง)",
+              "tone": "step"
+            },
+            {
+              "id": "vagal",
+              "label": "Vagal ↑",
+              "tone": "step"
+            },
+            {
+              "id": "symp",
+              "label": "Sympathetic ↓",
+              "tone": "step"
+            },
+            {
+              "id": "hr",
+              "label": "HR ↓",
+              "tone": "ok"
+            },
+            {
+              "id": "tpr",
+              "label": "TPR ↓ (vasodilation ทั้งที่กดหลอดเลือด)",
+              "tone": "note"
+            },
+            {
+              "id": "map",
+              "label": "MAP ↓",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "press",
+              "to": "baro"
+            },
+            {
+              "from": "baro",
+              "to": "vagal",
+              "label": "↑"
+            },
+            {
+              "from": "baro",
+              "to": "symp",
+              "label": "↓"
+            },
+            {
+              "from": "vagal",
+              "to": "hr"
+            },
+            {
+              "from": "symp",
+              "to": "hr"
+            },
+            {
+              "from": "symp",
+              "to": "tpr",
+              "label": "counter-intuitive"
+            },
+            {
+              "from": "hr",
+              "to": "map"
+            },
+            {
+              "from": "tpr",
+              "to": "map"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 1,
         "basedOn": { "rules": ["map-co-tpr"] },
@@ -652,6 +1028,63 @@
       },
       {
         "id": "eng-tachycardia-filling",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "hr",
+              "label": "HR 60 → 150/min",
+              "tone": "start"
+            },
+            {
+              "id": "cycle",
+              "label": "RR interval ↓ (1.0 → 0.4 s)",
+              "tone": "step"
+            },
+            {
+              "id": "dia",
+              "label": "Diastole ↓ (ถูกตัดมากกว่า systole)",
+              "tone": "step"
+            },
+            {
+              "id": "sysf",
+              "label": "สัดส่วน systole ต่อ cycle ↑",
+              "tone": "note"
+            },
+            {
+              "id": "cor",
+              "label": "เวลา coronary flow ของ LV ↓",
+              "tone": "danger"
+            },
+            {
+              "id": "co",
+              "label": "CO ↑ (ถ้า SV ยังพอ) · HR สูงจน filling ไม่พอ → SV ตก",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "hr",
+              "to": "cycle"
+            },
+            {
+              "from": "cycle",
+              "to": "dia"
+            },
+            {
+              "from": "cycle",
+              "to": "sysf",
+              "label": "counter-intuitive"
+            },
+            {
+              "from": "dia",
+              "to": "cor"
+            },
+            {
+              "from": "hr",
+              "to": "co"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 2,
         "basedOn": { "rules": ["map-co-tpr", "valve-events"], "errata": ["tachycardia-diastole"] },
@@ -668,6 +1101,63 @@
       },
       {
         "id": "eng-eisenmenger-vsd",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "vsd",
+              "label": "VSD ใหญ่ไม่ผ่าตัด หลายปี",
+              "tone": "start"
+            },
+            {
+              "id": "pvr",
+              "label": "PVR ↑ (หลอดเลือดปอด remodel)",
+              "tone": "step"
+            },
+            {
+              "id": "lr",
+              "label": "L→R shunt ↓ → bidirectional / R→L",
+              "tone": "step"
+            },
+            {
+              "id": "sao2",
+              "label": "SaO₂ ↓ (เขียว)",
+              "tone": "danger"
+            },
+            {
+              "id": "hct",
+              "label": "Hct ↑ (EPO)",
+              "tone": "step"
+            },
+            {
+              "id": "mur",
+              "label": "Murmur เบาลง (gradient หาย) ทั้งที่โรคแย่ลง",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "vsd",
+              "to": "pvr"
+            },
+            {
+              "from": "pvr",
+              "to": "lr"
+            },
+            {
+              "from": "lr",
+              "to": "sao2"
+            },
+            {
+              "from": "sao2",
+              "to": "hct"
+            },
+            {
+              "from": "lr",
+              "to": "mur",
+              "label": "counter-intuitive"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["shunt-follows-pressure"], "errata": ["small-vsd-louder"] },
@@ -685,6 +1175,123 @@
     "guessWho": [
       {
         "id": "gw-murmur-six",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "Murmur อยู่ใน diastole ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "ได้ยินชัดที่สุดที่ apex ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-ms",
+              "label": "Mitral stenosis",
+              "tone": "ok",
+              "cardId": "mitral-stenosis"
+            },
+            {
+              "id": "leaf-ar",
+              "label": "Aortic regurgitation",
+              "tone": "ok",
+              "cardId": "aortic-regurgitation"
+            },
+            {
+              "id": "q3",
+              "label": "เป็น holosystolic murmur ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q4",
+              "label": "ได้ยินชัดที่สุดที่ apex ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-mr",
+              "label": "Mitral regurgitation",
+              "tone": "ok",
+              "cardId": "mitral-regurgitation"
+            },
+            {
+              "id": "leaf-vsd",
+              "label": "VSD",
+              "tone": "ok",
+              "cardId": "vsd"
+            },
+            {
+              "id": "q5",
+              "label": "ร้าวไปที่คอ (carotid) ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-as",
+              "label": "Aortic stenosis",
+              "tone": "ok",
+              "cardId": "aortic-stenosis"
+            },
+            {
+              "id": "leaf-asd",
+              "label": "ASD",
+              "tone": "ok",
+              "cardId": "asd"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-ms",
+              "label": "ใช่"
+            },
+            {
+              "from": "q2",
+              "to": "leaf-ar",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-mr",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-vsd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q4",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-as",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-asd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q3",
+              "to": "q5",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q3",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 120,
         "difficulty": 1,
         "basedOn": { "rules": ["valve-events", "chest-wall-map"] },
@@ -720,6 +1327,123 @@
       },
       {
         "id": "gw-chd-six",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "q1",
+              "label": "เป็น L→R shunt ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q2",
+              "label": "มี fixed split S2 ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-asd",
+              "label": "ASD",
+              "tone": "ok",
+              "cardId": "asd"
+            },
+            {
+              "id": "q3",
+              "label": "มี continuous machine-like murmur ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-pda",
+              "label": "PDA",
+              "tone": "ok",
+              "cardId": "pda"
+            },
+            {
+              "id": "leaf-vsd",
+              "label": "VSD",
+              "tone": "ok",
+              "cardId": "vsd"
+            },
+            {
+              "id": "q4",
+              "label": "เป็น cyanotic (R→L) lesion ใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "q5",
+              "label": "Aorta ออกจาก RV ทั้งหมดใช่ไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "leaf-tga",
+              "label": "d-TGA",
+              "tone": "ok",
+              "cardId": "tga"
+            },
+            {
+              "id": "leaf-tof",
+              "label": "Tetralogy of Fallot",
+              "tone": "ok",
+              "cardId": "tof"
+            },
+            {
+              "id": "leaf-coarct",
+              "label": "Coarctation of the aorta",
+              "tone": "ok",
+              "cardId": "coarctation"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q2",
+              "to": "leaf-asd",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-pda",
+              "label": "ใช่"
+            },
+            {
+              "from": "q3",
+              "to": "leaf-vsd",
+              "label": "ไม่"
+            },
+            {
+              "from": "q2",
+              "to": "q3",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q2",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-tga",
+              "label": "ใช่"
+            },
+            {
+              "from": "q5",
+              "to": "leaf-tof",
+              "label": "ไม่"
+            },
+            {
+              "from": "q4",
+              "to": "q5",
+              "label": "ใช่"
+            },
+            {
+              "from": "q4",
+              "to": "leaf-coarct",
+              "label": "ไม่"
+            },
+            {
+              "from": "q1",
+              "to": "q4",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 150,
         "difficulty": 3,
         "basedOn": { "rules": ["shunt-follows-pressure", "conotruncal-septum"], "trapPairs": ["tp-tof-vs-tga", "tp-asd-vs-vsd"] },
@@ -778,6 +1502,46 @@
     "mcq": [
       {
         "id": "mcq-cycle-ejection",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Aortic valve เพิ่งเปิด",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Volume เปลี่ยนไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "iso",
+              "label": "Volume คงที่ = isovolumetric (valve ปิดหมด)",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "Volume ลด + pressure ยังขึ้น = rapid ejection",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "iso",
+              "label": "คงที่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ลดลง"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["valve-events"] },
@@ -795,6 +1559,67 @@
       },
       {
         "id": "mcq-flow-murmur",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Hb 6.5 · murmur systolic เบา · valve ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "hi",
+              "label": "High-output: velocity ↑",
+              "tone": "step"
+            },
+            {
+              "id": "vis",
+              "label": "เลือดใส: viscosity ↓",
+              "tone": "step"
+            },
+            {
+              "id": "rey",
+              "label": "Reynolds number ↑ → turbulent",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Flow murmur จาก velocity ที่เพิ่ม",
+              "tone": "ok"
+            },
+            {
+              "id": "ps",
+              "label": "Pulmonic stenosis: echo valve ปกติ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "hi"
+            },
+            {
+              "from": "s",
+              "to": "vis"
+            },
+            {
+              "from": "hi",
+              "to": "rey"
+            },
+            {
+              "from": "vis",
+              "to": "rey"
+            },
+            {
+              "from": "rey",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "ps",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["valve-events"] },
@@ -812,6 +1637,44 @@
       },
       {
         "id": "mcq-anaphylaxis-tpr",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Anaphylaxis: BP 78/40 · ผิวอุ่นแดง",
+              "tone": "start"
+            },
+            {
+              "id": "eq",
+              "label": "MAP = CO × TPR",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Histamine → vasodilation → TPR ↓",
+              "tone": "ok"
+            },
+            {
+              "id": "hr",
+              "label": "HR 128 = baroreflex ชดเชย (ไม่ใช่สาเหตุ)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "eq"
+            },
+            {
+              "from": "eq",
+              "to": "ans"
+            },
+            {
+              "from": "eq",
+              "to": "hr"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 1,
         "basedOn": { "rules": ["map-co-tpr"] },
@@ -829,6 +1692,54 @@
       },
       {
         "id": "mcq-supine-pregnancy",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ครรภ์ 36 wk นอนหงาย → BP ตก",
+              "tone": "start"
+            },
+            {
+              "id": "ivc",
+              "label": "มดลูกกด IVC",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Venous return (preload) ↓ → CO ↓ → BP ↓",
+              "tone": "ok"
+            },
+            {
+              "id": "left",
+              "label": "ตะแคงซ้าย → หาย",
+              "tone": "ok"
+            },
+            {
+              "id": "prog",
+              "label": "Progesterone vasodilation: มีทุกท่า ไม่อธิบาย",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ivc"
+            },
+            {
+              "from": "ivc",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "left"
+            },
+            {
+              "from": "s",
+              "to": "prog",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["map-co-tpr"] },
@@ -846,6 +1757,58 @@
       },
       {
         "id": "mcq-inferior-stemi-av",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ST ขึ้น II, III, aVF + complete heart block",
+              "tone": "start"
+            },
+            {
+              "id": "inf",
+              "label": "II, III, aVF = inferior wall",
+              "tone": "step"
+            },
+            {
+              "id": "avn",
+              "label": "AV nodal artery มาจาก RCA เป็นส่วนใหญ่",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "RCA",
+              "tone": "ok"
+            },
+            {
+              "id": "lad",
+              "label": "LAD = anterior/anteroseptal",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "inf"
+            },
+            {
+              "from": "s",
+              "to": "avn"
+            },
+            {
+              "from": "inf",
+              "to": "ans"
+            },
+            {
+              "from": "avn",
+              "to": "ans"
+            },
+            {
+              "from": "s",
+              "to": "lad",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["ecg-ruler-map"] },
@@ -863,6 +1826,65 @@
       },
       {
         "id": "mcq-ms-pressures",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เคย rheumatic fever · LA 26 สูง แต่ LV diastolic 8 ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "grad",
+              "label": "Gradient LA > LV ช่วง diastole",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Mitral stenosis",
+              "tone": "ok",
+              "cardId": "mitral-stenosis"
+            },
+            {
+              "id": "back",
+              "label": "ความดันย้อน → PA systolic 55",
+              "tone": "step"
+            },
+            {
+              "id": "ar",
+              "label": "AR: LVEDP สูง pulse pressure กว้าง",
+              "tone": "danger"
+            },
+            {
+              "id": "con",
+              "label": "Constriction: diastolic pressure สูงเท่ากันทุกห้อง",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "grad"
+            },
+            {
+              "from": "grad",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "back"
+            },
+            {
+              "from": "s",
+              "to": "ar",
+              "label": "ตัด"
+            },
+            {
+              "from": "s",
+              "to": "con",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 2,
         "basedOn": { "rules": ["upstream-overload"], "trapPairs": ["tp-ms-vs-ar"] },
@@ -880,6 +1902,56 @@
       },
       {
         "id": "mcq-arf-mechanism",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "3 สัปดาห์หลังเจ็บคอ GAS · migratory arthritis + MR murmur · ASO สูง",
+              "tone": "start"
+            },
+            {
+              "id": "arf",
+              "label": "Acute rheumatic fever",
+              "tone": "step",
+              "cardId": "acute-rheumatic-fever"
+            },
+            {
+              "id": "ans",
+              "label": "Antibody ต่อ M protein cross-react กับ myosin/valve (mimicry)",
+              "tone": "ok"
+            },
+            {
+              "id": "ie",
+              "label": "เชื้อเข้า valve = infective endocarditis",
+              "tone": "danger"
+            },
+            {
+              "id": "ic",
+              "label": "Immune complex: ไม่ใช่ (type II)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "arf"
+            },
+            {
+              "from": "arf",
+              "to": "ans"
+            },
+            {
+              "from": "arf",
+              "to": "ie",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "arf",
+              "to": "ic",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 75,
         "difficulty": 2,
         "basedOn": { "rules": ["upstream-overload"], "trapPairs": ["tp-arf-vs-ms"] },
@@ -897,6 +1969,55 @@
       },
       {
         "id": "mcq-eisenmenger",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "VSD ไม่ผ่าตัด · ตอนนี้เขียว clubbing Hct 62% · murmur เบาลง",
+              "tone": "start"
+            },
+            {
+              "id": "pvr",
+              "label": "Lung remodel → PVR > SVR",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Shunt กลับทิศ R→L = Eisenmenger",
+              "tone": "ok",
+              "cardId": "vsd"
+            },
+            {
+              "id": "mur",
+              "label": "Murmur เบาเพราะ gradient หาย",
+              "tone": "note"
+            },
+            {
+              "id": "close",
+              "label": "ปิดเอง: ไม่ทำให้เขียว",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pvr"
+            },
+            {
+              "from": "pvr",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "mur"
+            },
+            {
+              "from": "s",
+              "to": "close",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["shunt-follows-pressure"], "errata": ["small-vsd-louder"] },
@@ -914,6 +2035,57 @@
       },
       {
         "id": "mcq-asd-murmur-source",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Fixed split S2 + ejection murmur 2nd left ICS · RV โต",
+              "tone": "start"
+            },
+            {
+              "id": "asd",
+              "label": "ASD: L→R ที่ atrium",
+              "tone": "step",
+              "cardId": "asd"
+            },
+            {
+              "id": "hole",
+              "label": "รูรั่ว: gradient ต่ำ → เงียบ",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "เลือดมากผ่าน pulmonic valve ปกติ = ที่มาของ murmur",
+              "tone": "ok"
+            },
+            {
+              "id": "ps",
+              "label": "PS: split ยังเปลี่ยนตามหายใจ",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "asd"
+            },
+            {
+              "from": "asd",
+              "to": "hole",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "asd",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "s",
+              "to": "ps",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 90,
         "difficulty": 3,
         "basedOn": { "rules": ["valve-events", "shunt-follows-pressure"], "errata": ["asd-fixed-split", "asd-murmur-flow"], "trapPairs": ["tp-asd-vs-vsd"] },

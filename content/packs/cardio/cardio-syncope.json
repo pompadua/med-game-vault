@@ -18,6 +18,218 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "syncope-path",
+        "title": "TLOC → syncope จริงไหม → high risk ก่อน → แยกกิ่ง",
+        "ruleIds": [
+          "tloc-def",
+          "high-risk-first",
+          "reflex-pattern",
+          "orthostatic-rule"
+        ],
+        "nodes": [
+          {
+            "id": "tloc",
+            "label": "TLOC (หมดสติชั่วคราว)",
+            "tone": "start"
+          },
+          {
+            "id": "q1",
+            "label": "เริ่มเร็ว สั้น ฟื้นเองสมบูรณ์?",
+            "tone": "decision"
+          },
+          {
+            "id": "mimic",
+            "label": "ไม่ = mimic: seizure / hypoglycemia",
+            "tone": "note",
+            "cardId": "seizure"
+          },
+          {
+            "id": "base",
+            "label": "History + PE + orthostatic BP + 12-lead EKG",
+            "tone": "step"
+          },
+          {
+            "id": "hr",
+            "label": "High-risk feature?",
+            "tone": "decision"
+          },
+          {
+            "id": "admit",
+            "label": "ออกแรง/ไม่มี prodrome/โรคหัวใจ/EKG ผิด → admit + monitor",
+            "tone": "danger"
+          },
+          {
+            "id": "cause",
+            "label": "Trigger + prodrome หรือ ลุกยืน?",
+            "tone": "decision"
+          },
+          {
+            "id": "reflex",
+            "label": "Reflex (vasovagal) → วินิจฉัยจากประวัติ",
+            "tone": "ok",
+            "cardId": "vasovagal"
+          },
+          {
+            "id": "oh",
+            "label": "ยืนแล้ว BP ตก ≥ 20/10 ใน 3 นาที: HR?",
+            "tone": "decision"
+          },
+          {
+            "id": "ohv",
+            "label": "HR ขึ้นดี = volume / ยา",
+            "tone": "ok",
+            "cardId": "oh-drug"
+          },
+          {
+            "id": "ohn",
+            "label": "HR ไม่ขึ้น = neurogenic (autonomic failure)",
+            "tone": "step",
+            "cardId": "oh-neuro"
+          }
+        ],
+        "edges": [
+          {
+            "from": "tloc",
+            "to": "q1"
+          },
+          {
+            "from": "q1",
+            "to": "mimic",
+            "label": "ไม่"
+          },
+          {
+            "from": "q1",
+            "to": "base",
+            "label": "ใช่"
+          },
+          {
+            "from": "base",
+            "to": "hr"
+          },
+          {
+            "from": "hr",
+            "to": "admit",
+            "label": "มี"
+          },
+          {
+            "from": "hr",
+            "to": "cause",
+            "label": "ไม่มี"
+          },
+          {
+            "from": "cause",
+            "to": "reflex",
+            "label": "trigger"
+          },
+          {
+            "from": "cause",
+            "to": "oh",
+            "label": "ลุกยืน"
+          },
+          {
+            "from": "oh",
+            "to": "ohv",
+            "label": "ขึ้น"
+          },
+          {
+            "from": "oh",
+            "to": "ohn",
+            "label": "ไม่ขึ้น"
+          }
+        ]
+      },
+      {
+        "id": "cardiac-treat",
+        "title": "Cardiac syncope → test → รักษาตามกลไก",
+        "ruleIds": [
+          "ekg-everyone",
+          "treat-by-mechanism"
+        ],
+        "nodes": [
+          {
+            "id": "c",
+            "label": "Cardiac syncope",
+            "tone": "start"
+          },
+          {
+            "id": "br",
+            "label": "Bradyarrhythmia (CHB, pause) → pacemaker",
+            "tone": "step",
+            "cardId": "brady"
+          },
+          {
+            "id": "vt",
+            "label": "VT / EF ต่ำ / channelopathy → ICD",
+            "tone": "danger",
+            "cardId": "vt"
+          },
+          {
+            "id": "as",
+            "label": "Exertional + SEM RUSB = AS → AVR",
+            "tone": "step",
+            "cardId": "as-syncope"
+          },
+          {
+            "id": "tdp",
+            "label": "Torsades → magnesium (ห้าม amiodarone)",
+            "tone": "danger",
+            "cardId": "long-qt"
+          },
+          {
+            "id": "t",
+            "label": "เลือก test ตามความถี่อาการ",
+            "tone": "start"
+          },
+          {
+            "id": "hol",
+            "label": "บ่อยรายสัปดาห์ → Holter",
+            "tone": "step"
+          },
+          {
+            "id": "ilr",
+            "label": "นานห่าง → implantable loop recorder",
+            "tone": "step"
+          },
+          {
+            "id": "tilt",
+            "label": "Reflex ไม่ชัด → tilt test",
+            "tone": "step"
+          }
+        ],
+        "edges": [
+          {
+            "from": "c",
+            "to": "br"
+          },
+          {
+            "from": "c",
+            "to": "vt"
+          },
+          {
+            "from": "c",
+            "to": "as"
+          },
+          {
+            "from": "c",
+            "to": "tdp"
+          },
+          {
+            "from": "t",
+            "to": "hol"
+          },
+          {
+            "from": "t",
+            "to": "ilr"
+          },
+          {
+            "from": "t",
+            "to": "tilt"
+          }
+        ]
+      }
+    ],
     "board": "Syncope = หมดสติชั่วคราวจากสมองขาดเลือดทั้งสมอง (BP = CO × SVR ตก) เริ่มเร็ว สั้น ฟื้นเองสมบูรณ์ · งานแรกคือหา high-risk feature ของ cardiac syncope ที่ตายได้ แล้วจึงแยก reflex, orthostatic, arrhythmic, structural และ mimic ที่ไม่ใช่ syncope",
     "pieces": [
       { "id": "history", "name": "ประวัติ 3 ช่วง (คนเห็นเหตุการณ์)", "role": "ก่อน: ท่า trigger prodrome · ระหว่าง: กระตุก สีหน้า · หลัง: ฟื้นเร็วหรือสับสน" },
@@ -371,6 +583,73 @@
     "deduction": [
       {
         "id": "dd-elderly-tv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "80 ปี หมดสติทันทีขณะนั่ง หัวแตก",
+              "tone": "start"
+            },
+            {
+              "id": "pro",
+              "label": "ไม่มี prodrome + บาดเจ็บ = high risk",
+              "tone": "danger"
+            },
+            {
+              "id": "pulse",
+              "label": "HR 38 สม่ำเสมอ + cannon a wave",
+              "tone": "step"
+            },
+            {
+              "id": "ekg",
+              "label": "EKG: P กับ QRS ไม่สัมพันธ์ QRS 150 ms",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Infranodal complete heart block",
+              "tone": "ok",
+              "cardId": "brady"
+            },
+            {
+              "id": "tx",
+              "label": "Pad pacing → permanent pacemaker",
+              "tone": "ok"
+            },
+            {
+              "id": "ct",
+              "label": "CT brain ไม่ได้หาสาเหตุ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "pro"
+            },
+            {
+              "from": "pro",
+              "to": "pulse"
+            },
+            {
+              "from": "pulse",
+              "to": "ekg"
+            },
+            {
+              "from": "ekg",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "tx"
+            },
+            {
+              "from": "s",
+              "to": "ct",
+              "label": "ไม่ช่วย"
+            }
+          ]
+        },
         "targetSeconds": 180,
         "difficulty": 2,
         "basedOn": { "rules": ["high-risk-first", "ekg-everyone"] },
@@ -406,6 +685,57 @@
     "legality": [
       {
         "id": "lg-vasovagal",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ยืนผ่าตัดนาน → prodrome → หมดสติ 1 นาที ฟื้นเอง · PE/EKG ปกติ",
+              "tone": "start"
+            },
+            {
+              "id": "hr",
+              "label": "High-risk feature?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่มี = vasovagal → อธิบาย เลี่ยง trigger counter-pressure",
+              "tone": "ok",
+              "cardId": "vasovagal"
+            },
+            {
+              "id": "adm",
+              "label": "Admit/echo/EEG: ไม่จำเป็น",
+              "tone": "danger"
+            },
+            {
+              "id": "bb",
+              "label": "Metoprolol: ไม่ได้ผลใน vasovagal",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "hr"
+            },
+            {
+              "from": "hr",
+              "to": "ans",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "ans",
+              "to": "adm",
+              "label": "ไม่ต้อง"
+            },
+            {
+              "from": "ans",
+              "to": "bb",
+              "label": "ไม่แนะนำ"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["reflex-pattern", "high-risk-first"] },
@@ -423,6 +753,57 @@
       },
       {
         "id": "lg-doxazosin",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เพิ่งเพิ่ม doxazosin · ล้มหลังลุกจากเตียง",
+              "tone": "start"
+            },
+            {
+              "id": "bp",
+              "label": "ยืน 3 นาที: SBP 140 → 105 (ตก 35)",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "HR ขึ้นชดเชย?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ขึ้น (78 → 92) = drug-induced OH → หยุด/ลด doxazosin",
+              "tone": "ok",
+              "cardId": "oh-drug"
+            },
+            {
+              "id": "neu",
+              "label": "ไม่ขึ้น = neurogenic OH",
+              "tone": "step",
+              "cardId": "oh-neuro"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "bp"
+            },
+            {
+              "from": "bp",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ขึ้น"
+            },
+            {
+              "from": "q",
+              "to": "neu",
+              "label": "ไม่ขึ้น"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["orthostatic-rule"] },
@@ -440,6 +821,67 @@
       },
       {
         "id": "lg-neurogenic",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "DM 20 ปี · ท้องผูก ปัสสาวะลำบาก · มึนเวลายืน",
+              "tone": "start"
+            },
+            {
+              "id": "tilt",
+              "label": "Tilt 11 นาที: BP 121 → 62 · HR 62 → 60",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "HR ขึ้นไหม?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ขึ้น = neurogenic OH (delayed: ตกหลัง 3 นาที)",
+              "tone": "ok",
+              "cardId": "oh-neuro"
+            },
+            {
+              "id": "vol",
+              "label": "ขึ้นมาก = hypovolemia",
+              "tone": "step",
+              "cardId": "oh-volume"
+            },
+            {
+              "id": "pots",
+              "label": "POTS: HR ขึ้นแต่ BP ไม่ตก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "tilt"
+            },
+            {
+              "from": "tilt",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่ขึ้น"
+            },
+            {
+              "from": "q",
+              "to": "vol",
+              "label": "ขึ้น"
+            },
+            {
+              "from": "case",
+              "to": "pots",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["orthostatic-rule"], "trapPairs": ["tp-ohvol-ohneuro"] },
@@ -457,6 +899,55 @@
       },
       {
         "id": "lg-exertional",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "หมดสติขณะขึ้นบันได + angina · SEM RUSB ร้าวคอ",
+              "tone": "start"
+            },
+            {
+              "id": "echo",
+              "label": "Echo: Vmax 4.8 m/s · AVA 0.6 cm²",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Severe symptomatic AS",
+              "tone": "danger",
+              "cardId": "as-syncope"
+            },
+            {
+              "id": "ans",
+              "label": "ส่ง TAVI / SAVR",
+              "tone": "ok"
+            },
+            {
+              "id": "ntg",
+              "label": "Nitroglycerin: BP ตก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "echo"
+            },
+            {
+              "from": "echo",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "ntg",
+              "label": "เลี่ยง"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["high-risk-first", "treat-by-mechanism"] },
@@ -474,6 +965,66 @@
       },
       {
         "id": "lg-convulsive",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เห็นเลือด → ซีด เหงื่อแตก → ล้ม",
+              "tone": "start"
+            },
+            {
+              "id": "f",
+              "label": "กระตุก 5 วินาที + ปัสสาวะราด",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "ฟื้นทันที ไม่สับสน ไม่กัดลิ้น?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "ใช่ = convulsive vasovagal syncope",
+              "tone": "ok",
+              "cardId": "vasovagal"
+            },
+            {
+              "id": "sz",
+              "label": "สับสนนาน + กัดข้างลิ้น = seizure",
+              "tone": "step",
+              "cardId": "seizure"
+            },
+            {
+              "id": "ur",
+              "label": "ปัสสาวะราดแยกสองโรคไม่ได้",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "f"
+            },
+            {
+              "from": "f",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "sz",
+              "label": "ไม่"
+            },
+            {
+              "from": "f",
+              "to": "ur"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["tloc-def"], "errata": ["e-convulsive-syncope", "e-incontinence"], "trapPairs": ["tp-vasovagal-seizure"] },
@@ -491,6 +1042,65 @@
       },
       {
         "id": "lg-torsades",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ได้ levofloxacin + ondansetron · ท้องเสีย",
+              "tone": "start"
+            },
+            {
+              "id": "lab",
+              "label": "QTc 560 · K 2.9 · Mg 1.4",
+              "tone": "step"
+            },
+            {
+              "id": "dx",
+              "label": "Acquired long QT → torsades",
+              "tone": "danger",
+              "cardId": "long-qt"
+            },
+            {
+              "id": "ans",
+              "label": "MgSO₄ 2 g IV + หยุดยายืด QT + แก้ K",
+              "tone": "ok"
+            },
+            {
+              "id": "amio",
+              "label": "Amiodarone: ยืด QT เพิ่ม",
+              "tone": "danger"
+            },
+            {
+              "id": "icd",
+              "label": "ICD: ไม่ใช่สำหรับสาเหตุที่แก้ได้",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "lab"
+            },
+            {
+              "from": "lab",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans"
+            },
+            {
+              "from": "dx",
+              "to": "amio",
+              "label": "ห้าม"
+            },
+            {
+              "from": "dx",
+              "to": "icd",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["high-risk-first", "treat-by-mechanism"], "errata": ["e-torsades-no-amio"], "trapPairs": ["tp-longqt-brugada"] },
@@ -510,6 +1120,56 @@
     "mcq": [
       {
         "id": "mcq-ekg-all",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Syncope ทุกราย",
+              "tone": "start"
+            },
+            {
+              "id": "all",
+              "label": "History + PE + orthostatic BP + 12-lead EKG",
+              "tone": "ok"
+            },
+            {
+              "id": "echo",
+              "label": "Murmur/โรคหัวใจ → echo",
+              "tone": "step"
+            },
+            {
+              "id": "tilt",
+              "label": "Reflex ไม่ชัด → tilt test",
+              "tone": "step"
+            },
+            {
+              "id": "eeg",
+              "label": "EEG / CT brain: ไม่ routine",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "all"
+            },
+            {
+              "from": "all",
+              "to": "echo",
+              "label": "ตามกิ่ง"
+            },
+            {
+              "from": "all",
+              "to": "tilt",
+              "label": "ตามกิ่ง"
+            },
+            {
+              "from": "all",
+              "to": "eeg",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["ekg-everyone"] },
@@ -527,6 +1187,47 @@
       },
       {
         "id": "mcq-csm",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หมดสติตอนโกนหนวด = สงสัย carotid sinus syndrome",
+              "tone": "start",
+              "cardId": "css"
+            },
+            {
+              "id": "csm",
+              "label": "อายุ > 40 → carotid sinus massage",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ห้ามถ้ามี carotid bruit / stenosis / stroke-TIA ใน 3 เดือน",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "อายุ, HT, DM, AF: ไม่ใช่ข้อห้าม",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "csm"
+            },
+            {
+              "from": "csm",
+              "to": "ans",
+              "label": "ห้าม"
+            },
+            {
+              "from": "csm",
+              "to": "ok",
+              "label": "ทำได้"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["ekg-everyone", "reflex-pattern"] },
@@ -544,6 +1245,63 @@
       },
       {
         "id": "mcq-bifascicular",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "หมดสติทันทีขณะนั่ง ไม่มีเตือน",
+              "tone": "start"
+            },
+            {
+              "id": "ekg",
+              "label": "EKG: RBBB + LAFB (bifascicular)",
+              "tone": "step"
+            },
+            {
+              "id": "hr",
+              "label": "High risk: สงสัย paroxysmal CHB",
+              "tone": "danger"
+            },
+            {
+              "id": "ans",
+              "label": "Admit + EKG monitor (± EP study / ILR)",
+              "tone": "ok"
+            },
+            {
+              "id": "pm",
+              "label": "ยืนยัน → pacemaker",
+              "tone": "ok"
+            },
+            {
+              "id": "dc",
+              "label": "จำหน่าย / tilt ก่อน / metoprolol: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ekg"
+            },
+            {
+              "from": "ekg",
+              "to": "hr"
+            },
+            {
+              "from": "hr",
+              "to": "ans"
+            },
+            {
+              "from": "ans",
+              "to": "pm"
+            },
+            {
+              "from": "hr",
+              "to": "dc",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 2,
         "basedOn": { "rules": ["high-risk-first"] },
@@ -561,6 +1319,64 @@
       },
       {
         "id": "mcq-elderly-fall",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "82 ปี ล้มไม่ทราบสาเหตุ หน้าบาดเจ็บ · จำไม่ได้",
+              "tone": "start"
+            },
+            {
+              "id": "am",
+              "label": "ผู้สูงอายุจำการหมดสติไม่ได้ → คิด syncope",
+              "tone": "note"
+            },
+            {
+              "id": "ekg",
+              "label": "EKG แรกปกติ",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ยังต้องหา arrhythmia: monitor / Holter / ILR",
+              "tone": "ok"
+            },
+            {
+              "id": "css",
+              "label": "พิจารณา CSS",
+              "tone": "step",
+              "cardId": "css"
+            },
+            {
+              "id": "no",
+              "label": "EKG ปกติ = ตัด arrhythmia: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "am"
+            },
+            {
+              "from": "am",
+              "to": "ekg"
+            },
+            {
+              "from": "ekg",
+              "to": "ans"
+            },
+            {
+              "from": "am",
+              "to": "css"
+            },
+            {
+              "from": "ekg",
+              "to": "no",
+              "label": "ไม่จริง"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["reflex-pattern", "ekg-everyone"], "errata": ["e-elderly-fall", "e-ekg-normal-monitor"] },

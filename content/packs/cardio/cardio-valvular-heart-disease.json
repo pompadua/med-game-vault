@@ -18,6 +18,196 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "stenosis-path",
+        "title": "Stenosis: severe + อาการ → เปิด/เปลี่ยนลิ้น (ยาไม่ชะลอโรค)",
+        "ruleIds": [
+          "as-rule",
+          "ms-rule"
+        ],
+        "nodes": [
+          {
+            "id": "as",
+            "label": "AS: Vmax ≥ 4 · MG ≥ 40 · AVA ≤ 1.0",
+            "tone": "start",
+            "cardId": "as"
+          },
+          {
+            "id": "asq",
+            "label": "มีอาการ หรือ EF < 50%?",
+            "tone": "decision"
+          },
+          {
+            "id": "avr",
+            "label": "AVR (TAVI/SAVR โดย Heart Team)",
+            "tone": "ok"
+          },
+          {
+            "id": "lflg",
+            "label": "AVA เล็กแต่ gradient < 40 + EF ต่ำ → dobutamine stress echo",
+            "tone": "note",
+            "cardId": "lflg-as"
+          },
+          {
+            "id": "ms",
+            "label": "MS: MVA ≤ 1.5 (very severe ≤ 1.0)",
+            "tone": "start",
+            "cardId": "ms"
+          },
+          {
+            "id": "msq",
+            "label": "อาการ + Wilkins ต่ำ + ไม่มี LA thrombus + MR น้อย?",
+            "tone": "decision"
+          },
+          {
+            "id": "pbmv",
+            "label": "PBMV",
+            "tone": "ok"
+          },
+          {
+            "id": "surg",
+            "label": "ไม่เหมาะ → ผ่าตัด",
+            "tone": "step"
+          },
+          {
+            "id": "af",
+            "label": "MS + AF → warfarin (ห้าม DOAC)",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "as",
+            "to": "asq"
+          },
+          {
+            "from": "asq",
+            "to": "avr",
+            "label": "ใช่"
+          },
+          {
+            "from": "as",
+            "to": "lflg",
+            "label": "ข้อยกเว้น"
+          },
+          {
+            "from": "ms",
+            "to": "msq"
+          },
+          {
+            "from": "msq",
+            "to": "pbmv",
+            "label": "ใช่"
+          },
+          {
+            "from": "msq",
+            "to": "surg",
+            "label": "ไม่"
+          },
+          {
+            "from": "ms",
+            "to": "af"
+          }
+        ]
+      },
+      {
+        "id": "regurg-path",
+        "title": "Regurgitation: ดู LV trigger ก่อนสายเกิน",
+        "ruleIds": [
+          "ar-rule",
+          "mr-rule",
+          "valve-anticoag"
+        ],
+        "nodes": [
+          {
+            "id": "ar",
+            "label": "Severe AR",
+            "tone": "start",
+            "cardId": "ar-chronic"
+          },
+          {
+            "id": "acute",
+            "label": "Acute (IE, dissection) → shock → ผ่าตัดด่วน · ห้าม IABP",
+            "tone": "danger",
+            "cardId": "ar-acute"
+          },
+          {
+            "id": "art",
+            "label": "อาการ หรือ EF ≤ 55% หรือ LVESD > 50?",
+            "tone": "decision"
+          },
+          {
+            "id": "avr",
+            "label": "AVR",
+            "tone": "ok"
+          },
+          {
+            "id": "mr",
+            "label": "MR: primary หรือ secondary?",
+            "tone": "start"
+          },
+          {
+            "id": "prim",
+            "label": "Primary: อาการ หรือ EF ≤ 60% หรือ LVESD ≥ 40?",
+            "tone": "decision",
+            "cardId": "mr-primary"
+          },
+          {
+            "id": "rep",
+            "label": "MV repair (แม้ไม่มีอาการ)",
+            "tone": "ok"
+          },
+          {
+            "id": "sec",
+            "label": "Secondary: GDMT/CRT ก่อน → TEER",
+            "tone": "step",
+            "cardId": "mr-secondary"
+          },
+          {
+            "id": "ef",
+            "label": "EF ใน MR หลอกสูง",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ar",
+            "to": "acute",
+            "label": "เฉียบพลัน"
+          },
+          {
+            "from": "ar",
+            "to": "art",
+            "label": "chronic"
+          },
+          {
+            "from": "art",
+            "to": "avr",
+            "label": "ใช่"
+          },
+          {
+            "from": "mr",
+            "to": "prim",
+            "label": "primary"
+          },
+          {
+            "from": "mr",
+            "to": "sec",
+            "label": "secondary"
+          },
+          {
+            "from": "prim",
+            "to": "rep",
+            "label": "ใช่"
+          },
+          {
+            "from": "prim",
+            "to": "ef"
+          }
+        ]
+      }
+    ],
     "board": "ลิ้นหัวใจแต่ละตัวมี 3 คำถาม: severe หรือยัง (echo cutoff) · มีอาการหรือไม่ · ventricle เริ่มเสียหรือยัง (EF/LVESD) · severe + อาการ หรือ severe + LV เริ่มเสีย = ผ่าตัด/หัตถการ · ยาไม่ชะลอโรคลิ้นตีบ",
     "pieces": [
       { "id": "echo-cut", "name": "Echo severity cutoff", "role": "ตัวเลขที่บอก severe ของแต่ละลิ้น" },
@@ -274,6 +464,55 @@
     "legality": [
       {
         "id": "lg-as-tavi",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Severe AS (Vmax 4.8, AVA 0.6) + หอบ · 78 ปี tricuspid femoral ดี",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Severe + อาการ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "AVR → TAVI (≥ 70 ปี, transfemoral ได้)",
+              "tone": "ok"
+            },
+            {
+              "id": "ex",
+              "label": "Exercise test เมื่อมีอาการ: ห้าม",
+              "tone": "danger"
+            },
+            {
+              "id": "med",
+              "label": "Diuretic แล้วติดตาม: ยาไม่ชะลอโรค",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "ex"
+            },
+            {
+              "from": "q",
+              "to": "med",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["as-rule"] },
@@ -291,6 +530,56 @@
       },
       {
         "id": "lg-ms-anticoag",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "MS (MVA 0.9) + AF",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Rheumatic MS ระดับ moderate–severe?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Warfarin INR 2–3",
+              "tone": "ok"
+            },
+            {
+              "id": "doac",
+              "label": "Rivaroxaban/apixaban: ด้อยกว่า VKA (INVICTUS)",
+              "tone": "danger"
+            },
+            {
+              "id": "asp",
+              "label": "Aspirin: ไม่พอกันลิ่มเลือด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "doac",
+              "label": "ห้าม"
+            },
+            {
+              "from": "q",
+              "to": "asp",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["ms-rule", "valve-anticoag"] },
@@ -308,6 +597,55 @@
       },
       {
         "id": "lg-pbmv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Rheumatic MS มีอาการ · MVA 1.1",
+              "tone": "start"
+            },
+            {
+              "id": "chk",
+              "label": "Wilkins 7 · MR เล็กน้อย · TEE ไม่มี thrombus",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "PBMV",
+              "tone": "ok"
+            },
+            {
+              "id": "mvr",
+              "label": "MVR ทันที: เกินจำเป็นเมื่อ anatomy เหมาะ",
+              "tone": "danger"
+            },
+            {
+              "id": "wait",
+              "label": "รอ MVA < 1.0: severe = ≤ 1.5 แล้ว",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "chk"
+            },
+            {
+              "from": "chk",
+              "to": "ans"
+            },
+            {
+              "from": "chk",
+              "to": "mvr",
+              "label": "ไม่ใช่"
+            },
+            {
+              "from": "case",
+              "to": "wait",
+              "label": "ไม่ต้องรอ"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["ms-rule"] },
@@ -325,6 +663,55 @@
       },
       {
         "id": "lg-mr-ef",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "MVP · severe primary MR · ไม่มีอาการ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "EF ≤ 60% หรือ LVESD ≥ 40?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "EF 58%, LVESD 42 → MV repair",
+              "tone": "ok"
+            },
+            {
+              "id": "ef",
+              "label": "EF 58% ดูปกติ แต่ใน MR = LV เริ่มเสีย",
+              "tone": "note"
+            },
+            {
+              "id": "ace",
+              "label": "ACEi / TEER: ไม่ใช่สำหรับ primary MR",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "ef"
+            },
+            {
+              "from": "q",
+              "to": "ace",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["mr-rule"], "errata": ["e-mr-ef60"] },
@@ -342,6 +729,56 @@
       },
       {
         "id": "lg-ar-lv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Bicuspid · severe chronic AR · ไม่มีอาการ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "EF ≤ 55% หรือ LVESD > 50?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "EF 50%, LVESD 54 → AVR",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอจนมีอาการ / nifedipine: LV เสียถาวร",
+              "tone": "danger"
+            },
+            {
+              "id": "iabp",
+              "label": "IABP: ห้ามใน AR",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "wait",
+              "label": "ผิด"
+            },
+            {
+              "from": "case",
+              "to": "iabp",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["ar-rule"], "trapPairs": ["tp-ar-acute-chronic"] },
@@ -359,6 +796,65 @@
       },
       {
         "id": "lg-lflg",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "AVA 0.8 · mean gradient 28 · EF 30%",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "AVA เล็กแต่ gradient ต่ำ + EF ต่ำ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Low-flow low-gradient → dobutamine stress echo",
+              "tone": "ok",
+              "cardId": "lflg-as"
+            },
+            {
+              "id": "true",
+              "label": "True severe → AVR",
+              "tone": "step"
+            },
+            {
+              "id": "pseudo",
+              "label": "Pseudo-severe → รักษา HF",
+              "tone": "step"
+            },
+            {
+              "id": "mod",
+              "label": "เรียก moderate แล้วติดตาม: พลาด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "true"
+            },
+            {
+              "from": "ans",
+              "to": "pseudo"
+            },
+            {
+              "from": "q",
+              "to": "mod",
+              "label": "ผิด"
+            }
+          ]
+        },
         "targetSeconds": 55,
         "difficulty": 3,
         "basedOn": { "rules": ["as-rule"], "errata": ["e-lflg-as"], "trapPairs": ["tp-as-lflg"] },
@@ -378,6 +874,47 @@
     "mcq": [
       {
         "id": "mcq-as-def",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Echo: AS รุนแรงแค่ไหน?",
+              "tone": "start"
+            },
+            {
+              "id": "cut",
+              "label": "Severe: Vmax ≥ 4 · mean gradient ≥ 40 · AVA ≤ 1.0",
+              "tone": "ok"
+            },
+            {
+              "id": "mod",
+              "label": "MG 25 / AVA 1.4 = moderate",
+              "tone": "step"
+            },
+            {
+              "id": "mild",
+              "label": "Vmax 3 / AVA 2 = mild–moderate",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "cut",
+              "label": "4–40–1"
+            },
+            {
+              "from": "s",
+              "to": "mod",
+              "label": "ไม่ถึงเกณฑ์"
+            },
+            {
+              "from": "s",
+              "to": "mild",
+              "label": "ไม่ถึงเกณฑ์"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["as-rule"] },
@@ -395,6 +932,56 @@
       },
       {
         "id": "mcq-ms-def",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "MS: MVA (ปกติ 4–6 cm²)",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "MVA เท่าไร?",
+              "tone": "decision"
+            },
+            {
+              "id": "sev",
+              "label": "≤ 1.5 cm² = severe",
+              "tone": "ok"
+            },
+            {
+              "id": "vs",
+              "label": "≤ 1.0 cm² = very severe",
+              "tone": "step"
+            },
+            {
+              "id": "prog",
+              "label": "≤ 2.0 progressive · ≤ 2.5 mild",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "sev",
+              "label": "1.5"
+            },
+            {
+              "from": "sev",
+              "to": "vs",
+              "label": "1.0"
+            },
+            {
+              "from": "q",
+              "to": "prog",
+              "label": "ไม่ถึง"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["ms-rule"] },
@@ -412,6 +999,56 @@
       },
       {
         "id": "mcq-mr-surgery",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Severe primary MR ไม่มีอาการ",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "EF ≤ 60% หรือ LVESD ≥ 40?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "EF 58% → ผ่าตัด",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "EF 65% / LVESD 35 → ยังติดตาม",
+              "tone": "step"
+            },
+            {
+              "id": "x",
+              "label": "LA 40 mm / murmur ดัง: ไม่ใช่ trigger",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "no",
+              "label": "ไม่"
+            },
+            {
+              "from": "s",
+              "to": "x",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["mr-rule"], "errata": ["e-mr-ef60"] },
@@ -429,6 +1066,47 @@
       },
       {
         "id": "mcq-acute-ar",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "IE ที่ aortic valve → pulmonary edema ฉับพลัน PP แคบ",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Acute severe AR",
+              "tone": "danger",
+              "cardId": "ar-acute"
+            },
+            {
+              "id": "ok",
+              "label": "Echo · nitroprusside เป็น bridge · ผ่าตัดด่วน · culture + ยา",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "IABP: พองตอน diastole ดันเลือดย้อนเข้า LV",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ok",
+              "label": "ทำ"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["ar-rule"], "errata": ["e-acute-ar-iabp"] },

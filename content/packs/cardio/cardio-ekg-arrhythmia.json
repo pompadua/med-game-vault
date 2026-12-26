@@ -26,6 +26,303 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "tachy-algo",
+        "title": "Tachycardia: unstable ก่อน → QRS + ความสม่ำเสมอ",
+        "ruleIds": [
+          "unstable-first",
+          "tachy-split"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Tachyarrhythmia",
+            "tone": "start"
+          },
+          {
+            "id": "uns",
+            "label": "Unstable จาก rate? (BP ต่ำ ซึม shock เจ็บอก HF)",
+            "tone": "decision"
+          },
+          {
+            "id": "cv",
+            "label": "Synchronized cardioversion ทันที",
+            "tone": "danger"
+          },
+          {
+            "id": "qrs",
+            "label": "QRS แคบหรือกว้าง?",
+            "tone": "decision"
+          },
+          {
+            "id": "nreg",
+            "label": "แคบ สม่ำเสมอ → vagal → adenosine 6 → 12 mg",
+            "tone": "step",
+            "cardId": "avnrt"
+          },
+          {
+            "id": "nirr",
+            "label": "แคบ ไม่สม่ำเสมอ (AF) → rate control",
+            "tone": "step",
+            "cardId": "af"
+          },
+          {
+            "id": "wreg",
+            "label": "กว้าง สม่ำเสมอ → ถือเป็น VT ไว้ก่อน",
+            "tone": "step",
+            "cardId": "vt"
+          },
+          {
+            "id": "wirr",
+            "label": "กว้าง ไม่สม่ำเสมอ → pre-excited AF / torsades",
+            "tone": "danger",
+            "cardId": "preexcited-af"
+          },
+          {
+            "id": "nonod",
+            "label": "Pre-excited AF: ห้าม AV nodal blocker",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "uns"
+          },
+          {
+            "from": "uns",
+            "to": "cv",
+            "label": "ใช่"
+          },
+          {
+            "from": "uns",
+            "to": "qrs",
+            "label": "ไม่"
+          },
+          {
+            "from": "qrs",
+            "to": "nreg",
+            "label": "แคบ"
+          },
+          {
+            "from": "qrs",
+            "to": "nirr",
+            "label": "แคบ"
+          },
+          {
+            "from": "qrs",
+            "to": "wreg",
+            "label": "กว้าง"
+          },
+          {
+            "from": "qrs",
+            "to": "wirr",
+            "label": "กว้าง"
+          },
+          {
+            "from": "wirr",
+            "to": "nonod",
+            "label": "ข้อยกเว้น"
+          }
+        ]
+      },
+      {
+        "id": "brady-af",
+        "title": "AV block ดูตำแหน่ง · AF มี 2 ทางแยกกัน",
+        "ruleIds": [
+          "av-block-level",
+          "af-two-tracks"
+        ],
+        "nodes": [
+          {
+            "id": "block",
+            "label": "AV block: ตำแหน่งสำคัญกว่าดีกรี",
+            "tone": "start"
+          },
+          {
+            "id": "nodal",
+            "label": "Nodal: Mobitz I, inferior MI · QRS แคบ ตอบ atropine",
+            "tone": "step",
+            "cardId": "mobitz1"
+          },
+          {
+            "id": "infra",
+            "label": "Infranodal: Mobitz II, CHB QRS กว้าง → pacing",
+            "tone": "danger",
+            "cardId": "mobitz2"
+          },
+          {
+            "id": "noatr",
+            "label": "Atropine ไม่ช่วยใน infranodal",
+            "tone": "note",
+            "cardId": "chb-wide"
+          },
+          {
+            "id": "af",
+            "label": "AF",
+            "tone": "start",
+            "cardId": "af"
+          },
+          {
+            "id": "oac",
+            "label": "ทาง 1: anticoagulant ตาม risk score",
+            "tone": "step"
+          },
+          {
+            "id": "rate",
+            "label": "ทาง 2: rate หรือ rhythm control",
+            "tone": "step"
+          },
+          {
+            "id": "keep",
+            "label": "Sinus แล้วยังต้องกันลิ่มเลือดตาม risk score",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "block",
+            "to": "nodal"
+          },
+          {
+            "from": "block",
+            "to": "infra"
+          },
+          {
+            "from": "infra",
+            "to": "noatr"
+          },
+          {
+            "from": "af",
+            "to": "oac"
+          },
+          {
+            "from": "af",
+            "to": "rate"
+          },
+          {
+            "from": "rate",
+            "to": "keep",
+            "label": "ข้อยกเว้น"
+          },
+          {
+            "from": "oac",
+            "to": "keep"
+          }
+        ]
+      },
+      {
+        "id": "st-territory",
+        "title": "ST ขึ้น: territory หรือ mimic?",
+        "ruleIds": [
+          "stemi-criteria",
+          "territory",
+          "st-mimics"
+        ],
+        "nodes": [
+          {
+            "id": "st",
+            "label": "ST ขึ้นที่ J point ≥ 2 lead ติดกัน",
+            "tone": "start"
+          },
+          {
+            "id": "q",
+            "label": "ตาม territory + reciprocal?",
+            "tone": "decision"
+          },
+          {
+            "id": "ant",
+            "label": "V1–V4 = anterior (LAD)",
+            "tone": "ok",
+            "cardId": "anterior-stemi"
+          },
+          {
+            "id": "inf",
+            "label": "II III aVF = inferior (RCA) → ทำ V4R",
+            "tone": "ok",
+            "cardId": "inferior-rv"
+          },
+          {
+            "id": "post",
+            "label": "ST ลง V1–V3 + R สูง = posterior → V7–V9",
+            "tone": "note",
+            "cardId": "posterior-mi"
+          },
+          {
+            "id": "mim",
+            "label": "Mimic?",
+            "tone": "decision"
+          },
+          {
+            "id": "peri",
+            "label": "Diffuse เว้า + PR depression = pericarditis",
+            "tone": "step",
+            "cardId": "pericarditis"
+          },
+          {
+            "id": "k",
+            "label": "T สูงแหลม → QRS กว้าง = hyperkalemia",
+            "tone": "step",
+            "cardId": "hyperkalemia"
+          },
+          {
+            "id": "lbbb",
+            "label": "LBBB/paced → ใช้ Sgarbossa",
+            "tone": "step"
+          },
+          {
+            "id": "well",
+            "label": "ไม่มี ST ขึ้นแต่ T หัวกลับลึก V2–V3 = Wellens",
+            "tone": "note",
+            "cardId": "wellens"
+          }
+        ],
+        "edges": [
+          {
+            "from": "st",
+            "to": "q"
+          },
+          {
+            "from": "q",
+            "to": "ant",
+            "label": "ใช่"
+          },
+          {
+            "from": "q",
+            "to": "inf",
+            "label": "ใช่"
+          },
+          {
+            "from": "q",
+            "to": "post",
+            "label": "equivalent"
+          },
+          {
+            "from": "q",
+            "to": "mim",
+            "label": "ไม่"
+          },
+          {
+            "from": "mim",
+            "to": "peri"
+          },
+          {
+            "from": "mim",
+            "to": "k"
+          },
+          {
+            "from": "mim",
+            "to": "lbbb"
+          },
+          {
+            "from": "q",
+            "to": "well",
+            "label": "ระวัง"
+          }
+        ]
+      }
+    ],
     "board": "EKG อ่านเป็นลำดับ: rate → rhythm → axis → interval (PR/QRS/QT) → chamber → ST-T · เมื่อเป็น arrhythmia ให้ถามก่อนว่า unstable หรือไม่ แล้วแยกด้วย QRS กว้าง/แคบ + สม่ำเสมอ/ไม่สม่ำเสมอ · เมื่อเป็น ST elevation ให้หา territory + reciprocal และตัด mimic",
     "pieces": [
       { "id": "rate-rhythm", "name": "Rate + rhythm", "role": "Tachy > 100 · brady < 50 · regular หรือ irregularly irregular" },
@@ -451,6 +748,56 @@
     "legality": [
       {
         "id": "lg-svt-stable",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HR 190 QRS แคบ สม่ำเสมอ · BP ปกติ รู้ตัวดี",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Unstable?",
+              "tone": "decision"
+            },
+            {
+              "id": "cv",
+              "label": "Cardioversion: สำหรับ unstable",
+              "tone": "danger"
+            },
+            {
+              "id": "vag",
+              "label": "Modified Valsalva",
+              "tone": "ok"
+            },
+            {
+              "id": "ade",
+              "label": "Adenosine 6 mg → 12 mg",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "cv",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "vag",
+              "label": "ไม่ (stable)"
+            },
+            {
+              "from": "vag",
+              "to": "ade",
+              "label": "ไม่หาย"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["tachy-split"] },
@@ -468,6 +815,55 @@
       },
       {
         "id": "lg-af-unstable",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "AF HR 170 · BP 72/40 ซึม ตัวเย็น",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Unstable จาก rate?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Synchronized cardioversion ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอ TEE/anticoagulant: ไม่ต้องรอเมื่อ unstable",
+              "tone": "danger"
+            },
+            {
+              "id": "dil",
+              "label": "Diltiazem: BP ตกเพิ่ม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "ans",
+              "to": "wait"
+            },
+            {
+              "from": "q",
+              "to": "dil",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["unstable-first"] },
@@ -485,6 +881,66 @@
       },
       {
         "id": "lg-mobitz",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "PR คงที่แล้ว P drop · QRS กว้าง (RBBB) · HR 44",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "PR ก่อน drop?",
+              "tone": "decision"
+            },
+            {
+              "id": "m1",
+              "label": "ยาวขึ้น = Mobitz I (nodal)",
+              "tone": "step",
+              "cardId": "mobitz1"
+            },
+            {
+              "id": "ans",
+              "label": "คงที่ + QRS กว้าง = Mobitz II (infranodal)",
+              "tone": "danger",
+              "cardId": "mobitz2"
+            },
+            {
+              "id": "pace",
+              "label": "Pacing pad พร้อม → permanent pacemaker",
+              "tone": "ok"
+            },
+            {
+              "id": "atr",
+              "label": "Atropine ไม่ใช่คำตอบ",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "m1",
+              "label": "ยาวขึ้น"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "คงที่"
+            },
+            {
+              "from": "ans",
+              "to": "pace"
+            },
+            {
+              "from": "ans",
+              "to": "atr"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["av-block-level"], "trapPairs": ["tp-mobitz"] },
@@ -502,6 +958,47 @@
       },
       {
         "id": "lg-inferior-rv",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "ST ขึ้น II III aVF · BP ต่ำ JVP สูง ปอดใส · V4R ST ขึ้น",
+              "tone": "start"
+            },
+            {
+              "id": "rv",
+              "label": "Inferior STEMI + RV infarct (พึ่ง preload)",
+              "tone": "danger",
+              "cardId": "inferior-rv"
+            },
+            {
+              "id": "ans",
+              "label": "IV NaCl bolus + aspirin/P2Y12 → PCI",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "Nitrate / morphine / furosemide: BP ตก",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "rv"
+            },
+            {
+              "from": "rv",
+              "to": "ans",
+              "label": "ให้"
+            },
+            {
+              "from": "rv",
+              "to": "no",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["territory"], "errata": ["e-rv-nitrate"], "trapPairs": ["tp-inferior-posterior"] },
@@ -519,6 +1016,47 @@
       },
       {
         "id": "lg-preexcited",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "HR 240 irregular QRS กว้างหลายรูป · เคยมี delta wave",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Pre-excited AF (AF + WPW)",
+              "tone": "danger",
+              "cardId": "preexcited-af"
+            },
+            {
+              "id": "ans",
+              "label": "Procainamide IV หรือ cardioversion",
+              "tone": "ok"
+            },
+            {
+              "id": "no",
+              "label": "Adenosine / verapamil / digoxin: นำผ่าน pathway → VF",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ใช้"
+            },
+            {
+              "from": "dx",
+              "to": "no",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["tachy-split"], "errata": ["e-preexcited-af"], "trapPairs": ["tp-af-preexcited"] },
@@ -536,6 +1074,58 @@
       },
       {
         "id": "lg-pericarditis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เจ็บแปลบตอนหายใจ นั่งโน้มดีขึ้น · ST ขึ้นเว้า diffuse + PR depression",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ตาม territory + reciprocal?",
+              "tone": "decision"
+            },
+            {
+              "id": "stemi",
+              "label": "ใช่ = STEMI → cath lab",
+              "tone": "step",
+              "cardId": "anterior-stemi"
+            },
+            {
+              "id": "ans",
+              "label": "ไม่ = pericarditis → NSAID/aspirin + colchicine + echo",
+              "tone": "ok",
+              "cardId": "pericarditis"
+            },
+            {
+              "id": "lys",
+              "label": "Thrombolysis: เสี่ยง hemopericardium",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "stemi",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "lys",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["st-mimics"], "trapPairs": ["tp-pericarditis-stemi"] },
@@ -555,6 +1145,66 @@
     "mcq": [
       {
         "id": "mcq-stemi-woman",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "ST ขึ้นใน V2–V3",
+              "tone": "start"
+            },
+            {
+              "id": "sex",
+              "label": "เพศ/อายุ?",
+              "tone": "decision"
+            },
+            {
+              "id": "w",
+              "label": "หญิง ≥ 1.5 mm",
+              "tone": "ok"
+            },
+            {
+              "id": "m40",
+              "label": "ชาย ≥ 40 ปี ≥ 2 mm",
+              "tone": "step"
+            },
+            {
+              "id": "my",
+              "label": "ชาย < 40 ปี ≥ 2.5 mm",
+              "tone": "step"
+            },
+            {
+              "id": "oth",
+              "label": "Lead อื่น ≥ 1 mm · V7–V9/V4R ≥ 0.5 mm",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "sex"
+            },
+            {
+              "from": "sex",
+              "to": "w",
+              "label": "หญิง"
+            },
+            {
+              "from": "sex",
+              "to": "m40",
+              "label": "ชาย ≥ 40"
+            },
+            {
+              "from": "sex",
+              "to": "my",
+              "label": "ชาย < 40"
+            },
+            {
+              "from": "s",
+              "to": "oth",
+              "label": "lead อื่น"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["stemi-criteria"] },
@@ -572,6 +1222,56 @@
       },
       {
         "id": "mcq-hfref-af",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "AF rate 130 + HFrEF EF 25%",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "เลือกยา rate control",
+              "tone": "decision"
+            },
+            {
+              "id": "bb",
+              "label": "Beta-blocker (เมื่อไม่ decompensate)",
+              "tone": "ok"
+            },
+            {
+              "id": "dig",
+              "label": "Digoxin / amiodarone",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "Diltiazem/verapamil: ลด contractility → ห้าม",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "bb",
+              "label": "ได้"
+            },
+            {
+              "from": "q",
+              "to": "dig",
+              "label": "ได้"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "เลี่ยง"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["af-two-tracks"], "errata": ["e-non-dhp-hfref"] },
@@ -589,6 +1289,55 @@
       },
       {
         "id": "mcq-sgarbossa",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "LBBB + เจ็บอกต่อเนื่อง",
+              "tone": "start"
+            },
+            {
+              "id": "base",
+              "label": "LBBB มี ST/T discordant อยู่แล้ว",
+              "tone": "step"
+            },
+            {
+              "id": "q",
+              "label": "Concordant change?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Concordant ST ขึ้น ≥ 1 mm = Sgarbossa สูงสุด → MI",
+              "tone": "ok"
+            },
+            {
+              "id": "dis",
+              "label": "ST ขึ้น 2 mm discordant ใน V1–V2 = ปกติของ LBBB",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "base"
+            },
+            {
+              "from": "base",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "dis",
+              "label": "ไม่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["stemi-criteria", "st-mimics"], "errata": ["e-lbbb-sgarbossa"] },
@@ -606,6 +1355,57 @@
       },
       {
         "id": "mcq-wellens",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เจ็บอกเมื่อวานหายแล้ว · T หัวกลับลึก V2–V3 ไม่มี ST ขึ้น",
+              "tone": "start"
+            },
+            {
+              "id": "dx",
+              "label": "Wellens = LAD proximal ตีบวิกฤต",
+              "tone": "danger",
+              "cardId": "wellens"
+            },
+            {
+              "id": "ans",
+              "label": "Early coronary angiography",
+              "tone": "ok"
+            },
+            {
+              "id": "st",
+              "label": "Stress test: อาจกระตุ้น anterior MI",
+              "tone": "danger"
+            },
+            {
+              "id": "lys",
+              "label": "Thrombolysis: ไม่มี ST ขึ้น",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "dx"
+            },
+            {
+              "from": "dx",
+              "to": "ans",
+              "label": "ทำ"
+            },
+            {
+              "from": "dx",
+              "to": "st",
+              "label": "ห้าม"
+            },
+            {
+              "from": "dx",
+              "to": "lys",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["st-mimics"], "errata": ["e-wellens-stress"] },

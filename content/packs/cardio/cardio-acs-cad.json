@@ -21,6 +21,297 @@
     ]
   },
   "rulebook": {
+    "diagrams": [
+      {
+        "id": "chest-pain-triage",
+        "title": "เจ็บอก → EKG ใน 10 นาที → แยกทาง",
+        "ruleIds": [
+          "five-killers",
+          "mi-definition",
+          "stemi-clock",
+          "nste-timing"
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "เจ็บอก: ABC + vital + BP สองแขน + EKG ใน 10 นาที",
+            "tone": "start"
+          },
+          {
+            "id": "kill",
+            "label": "ฉีกร้าวไปหลัง / BP แขนต่าง > 20?",
+            "tone": "decision"
+          },
+          {
+            "id": "diss",
+            "label": "สงสัย dissection → CTA · ห้าม antithrombotic",
+            "tone": "danger",
+            "cardId": "dissection"
+          },
+          {
+            "id": "ekg",
+            "label": "EKG: ST ขึ้นตามเกณฑ์?",
+            "tone": "decision"
+          },
+          {
+            "id": "stemi",
+            "label": "STEMI → reperfusion (ไม่รอ troponin)",
+            "tone": "ok",
+            "cardId": "stemi"
+          },
+          {
+            "id": "trop",
+            "label": "hs-troponin ขึ้น-ลงเกิน 99th percentile?",
+            "tone": "decision"
+          },
+          {
+            "id": "nstemi",
+            "label": "NSTEMI → angiography ตาม risk",
+            "tone": "step",
+            "cardId": "nstemi"
+          },
+          {
+            "id": "ua",
+            "label": "Unstable angina → จัดการแบบ NSTE-ACS",
+            "tone": "step",
+            "cardId": "ua"
+          },
+          {
+            "id": "other",
+            "label": "Troponin สูงแต่ไม่ขึ้นลง/มีเหตุอื่น = myocardial injury, type 2 MI",
+            "tone": "note"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "kill"
+          },
+          {
+            "from": "kill",
+            "to": "diss",
+            "label": "ใช่"
+          },
+          {
+            "from": "kill",
+            "to": "ekg",
+            "label": "ไม่"
+          },
+          {
+            "from": "ekg",
+            "to": "stemi",
+            "label": "ใช่"
+          },
+          {
+            "from": "ekg",
+            "to": "trop",
+            "label": "ไม่"
+          },
+          {
+            "from": "trop",
+            "to": "nstemi",
+            "label": "ใช่"
+          },
+          {
+            "from": "trop",
+            "to": "ua",
+            "label": "ไม่"
+          },
+          {
+            "from": "trop",
+            "to": "other",
+            "label": "ระวัง"
+          }
+        ]
+      },
+      {
+        "id": "stemi-nste-clock",
+        "title": "นาฬิกา reperfusion: STEMI vs NSTE-ACS",
+        "ruleIds": [
+          "stemi-clock",
+          "nste-timing",
+          "acs-drugs"
+        ],
+        "nodes": [
+          {
+            "id": "acs",
+            "label": "ACS (ตัด dissection แล้ว): aspirin + P2Y12 + anticoagulant + statin",
+            "tone": "start"
+          },
+          {
+            "id": "type",
+            "label": "ST ขึ้น?",
+            "tone": "decision"
+          },
+          {
+            "id": "pci",
+            "label": "PCI ทันใน ≤ 120 นาที?",
+            "tone": "decision"
+          },
+          {
+            "id": "ppci",
+            "label": "Primary PCI",
+            "tone": "ok"
+          },
+          {
+            "id": "lysis",
+            "label": "Fibrinolysis ใน 10 นาที + clopidogrel",
+            "tone": "step"
+          },
+          {
+            "id": "transfer",
+            "label": "ส่ง PCI center ทุกราย · ล้มเหลว → rescue PCI",
+            "tone": "note"
+          },
+          {
+            "id": "risk",
+            "label": "Risk ของ NSTE-ACS?",
+            "tone": "decision"
+          },
+          {
+            "id": "vh",
+            "label": "Very high (shock, VT/VF, เจ็บดื้อยา, acute HF) → < 2 ชม.",
+            "tone": "danger"
+          },
+          {
+            "id": "high",
+            "label": "High (NSTEMI, ST-T เปลี่ยน, GRACE > 140) → < 24 ชม.",
+            "tone": "step"
+          },
+          {
+            "id": "low",
+            "label": "ไม่ high → selective ตาม non-invasive test",
+            "tone": "step"
+          }
+        ],
+        "edges": [
+          {
+            "from": "acs",
+            "to": "type"
+          },
+          {
+            "from": "type",
+            "to": "pci",
+            "label": "STEMI"
+          },
+          {
+            "from": "pci",
+            "to": "ppci",
+            "label": "ทัน"
+          },
+          {
+            "from": "pci",
+            "to": "lysis",
+            "label": "ไม่ทัน"
+          },
+          {
+            "from": "lysis",
+            "to": "transfer"
+          },
+          {
+            "from": "type",
+            "to": "risk",
+            "label": "NSTE-ACS"
+          },
+          {
+            "from": "risk",
+            "to": "vh"
+          },
+          {
+            "from": "risk",
+            "to": "high"
+          },
+          {
+            "from": "risk",
+            "to": "low"
+          }
+        ]
+      },
+      {
+        "id": "post-mi-timeline",
+        "title": "ภาวะแทรกซ้อนหลัง MI ตามเวลา",
+        "ruleIds": [
+          "post-mi-clock"
+        ],
+        "direction": "right",
+        "nodes": [
+          {
+            "id": "mi",
+            "label": "MI",
+            "tone": "start"
+          },
+          {
+            "id": "h48",
+            "label": "48 ชม.แรก: VF/VT, AV block",
+            "tone": "decision"
+          },
+          {
+            "id": "rv",
+            "label": "Inferior MI + BP ต่ำ JVP สูง ปอดใส = RV infarct",
+            "tone": "step",
+            "cardId": "rv-infarct"
+          },
+          {
+            "id": "d35",
+            "label": "วันที่ 3–5: mechanical rupture",
+            "tone": "decision"
+          },
+          {
+            "id": "pap",
+            "label": "Pulmonary edema + murmur เบา = papillary rupture",
+            "tone": "danger",
+            "cardId": "papillary-rupture"
+          },
+          {
+            "id": "vsr",
+            "label": "Murmur ดัง + thrill + O₂ step-up = VSR",
+            "tone": "danger",
+            "cardId": "vsr"
+          },
+          {
+            "id": "wk",
+            "label": "สัปดาห์: LV thrombus/aneurysm",
+            "tone": "step"
+          },
+          {
+            "id": "dress",
+            "label": "2–10 สัปดาห์: Dressler pericarditis",
+            "tone": "step",
+            "cardId": "dressler"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mi",
+            "to": "h48"
+          },
+          {
+            "from": "h48",
+            "to": "d35"
+          },
+          {
+            "from": "d35",
+            "to": "wk"
+          },
+          {
+            "from": "wk",
+            "to": "dress"
+          },
+          {
+            "from": "h48",
+            "to": "rv"
+          },
+          {
+            "from": "d35",
+            "to": "pap"
+          },
+          {
+            "from": "d35",
+            "to": "vsr"
+          }
+        ]
+      }
+    ],
     "board": "เจ็บอก: vital signs + BP สองแขน + 12-lead EKG ภายใน 10 นาที แล้วตัด 5 โรคตายเร็ว (STEMI/ACS, aortic dissection, PE, tension pneumothorax, tamponade) ก่อนคิดโรคอื่น · ACS แยกด้วย EKG เป็น STEMI (เปิดเส้นตามนาฬิกา) และ NSTE-ACS (เลือกเวลา invasive ตาม risk) · chronic coronary syndrome รักษาทั้งอาการและป้องกันเหตุการณ์",
     "pieces": [
       { "id": "ekg10", "name": "EKG ใน 10 นาที", "role": "STE → reperfusion · ไม่ใช่ STE → troponin + risk" },
@@ -346,6 +637,55 @@
     "legality": [
       {
         "id": "lg-stemi-pci",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "แน่นอก 1 ชม. ST ขึ้น V1–V4 · รพ.มี cath lab",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "STEMI: PCI ทันใน 120 นาที?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Aspirin + P2Y12 + heparin → primary PCI",
+              "tone": "ok"
+            },
+            {
+              "id": "wait",
+              "label": "รอ troponin: ห้าม (STEMI ตัดสินจาก EKG)",
+              "tone": "danger"
+            },
+            {
+              "id": "lysis",
+              "label": "Fibrinolysis ใช้เมื่อ PCI ไม่ทัน",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ทัน"
+            },
+            {
+              "from": "q",
+              "to": "wait"
+            },
+            {
+              "from": "q",
+              "to": "lysis",
+              "label": "ไม่ทัน"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["stemi-clock"] },
@@ -363,6 +703,64 @@
       },
       {
         "id": "lg-community",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Inferior STEMI 2 ชม. · รพ.ชุมชน ส่งต่อ 3 ชม.",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "PCI ทันใน 120 นาที?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Fibrinolysis ใน 10 นาที + clopidogrel",
+              "tone": "ok"
+            },
+            {
+              "id": "send",
+              "label": "แล้วส่ง PCI center ทุกราย",
+              "tone": "ok"
+            },
+            {
+              "id": "noth",
+              "label": "ส่งต่อเปล่า ๆ / heparin รอดู: เสียเวลาเปิดเส้น",
+              "tone": "danger"
+            },
+            {
+              "id": "stay",
+              "label": "Lysis แล้วไม่ส่งต่อ: ผิด",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่ทัน"
+            },
+            {
+              "from": "ans",
+              "to": "send"
+            },
+            {
+              "from": "q",
+              "to": "noth"
+            },
+            {
+              "from": "ans",
+              "to": "stay",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 1,
         "basedOn": { "rules": ["stemi-clock"] },
@@ -380,6 +778,56 @@
       },
       {
         "id": "lg-nste-risk",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "NSTEMI: troponin ขึ้นชัด ST ลด · GRACE 162 · ไม่มี HF/shock",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Risk?",
+              "tone": "decision"
+            },
+            {
+              "id": "vh",
+              "label": "Very high (shock, VT/VF, เจ็บดื้อยา, HF) → < 2 ชม.",
+              "tone": "note"
+            },
+            {
+              "id": "ans",
+              "label": "High (NSTEMI, GRACE > 140) → early invasive < 24 ชม.",
+              "tone": "ok"
+            },
+            {
+              "id": "low",
+              "label": "ไม่ high → selective ตาม stress test",
+              "tone": "step"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "vh",
+              "label": "ไม่มี"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "low",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["nste-timing"] },
@@ -397,6 +845,66 @@
       },
       {
         "id": "lg-dissection",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "เจ็บฉีกร้าวไปหลังทันที · BP แขนต่าง 40 mmHg",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "สงสัย dissection",
+              "tone": "decision"
+            },
+            {
+              "id": "ok1",
+              "label": "CTA aorta · bedside echo",
+              "tone": "ok"
+            },
+            {
+              "id": "ok2",
+              "label": "Esmolol IV: HR < 60, SBP < 120",
+              "tone": "ok"
+            },
+            {
+              "id": "ans",
+              "label": "Aspirin/antithrombotic = ห้าม (เลือดออกถึงตาย)",
+              "tone": "danger"
+            },
+            {
+              "id": "mimic",
+              "label": "Type A อาจอุด RCA ทำ inferior STEMI ได้",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ok1",
+              "label": "ทำได้"
+            },
+            {
+              "from": "q",
+              "to": "ok2",
+              "label": "ทำได้"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ห้าม"
+            },
+            {
+              "from": "q",
+              "to": "mimic",
+              "label": "ระวัง"
+            }
+          ]
+        },
         "targetSeconds": 45,
         "difficulty": 2,
         "basedOn": { "rules": ["five-killers"], "errata": ["e-dissection-mimic"], "trapPairs": ["tp-stemi-dissection"] },
@@ -414,6 +922,65 @@
       },
       {
         "id": "lg-rescue",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "Anterior STEMI ได้ streptokinase · 90 นาทีต่อมา",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ST ลด ≥ 50% และหายเจ็บ?",
+              "tone": "decision"
+            },
+            {
+              "id": "ok",
+              "label": "สำเร็จ → angiography 2–24 ชม.",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "ST 3 → 2.5 mm ยังเจ็บ = failed lysis",
+              "tone": "danger"
+            },
+            {
+              "id": "pci",
+              "label": "Rescue PCI ทันที",
+              "tone": "ok"
+            },
+            {
+              "id": "sk",
+              "label": "Streptokinase ซ้ำ: ห้าม (antibody)",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ok",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "ans",
+              "to": "pci"
+            },
+            {
+              "from": "ans",
+              "to": "sk",
+              "label": "ห้าม"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["stemi-clock"], "errata": ["e-lysis-transfer"] },
@@ -431,6 +998,66 @@
       },
       {
         "id": "lg-mech",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "case",
+              "label": "วันที่ 4 หลัง inferoposterior MI: หอบฉับพลัน + shock",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "Murmur ดัง + thrill + O₂ step-up?",
+              "tone": "decision"
+            },
+            {
+              "id": "vsr",
+              "label": "VSR",
+              "tone": "step"
+            },
+            {
+              "id": "ans",
+              "label": "Pulmonary edema + murmur เบา ไม่มี step-up = papillary rupture",
+              "tone": "ok"
+            },
+            {
+              "id": "rv",
+              "label": "RV infarct: ปอดใส JVP สูง (ไม่ใช่เคสนี้)",
+              "tone": "note"
+            },
+            {
+              "id": "dress",
+              "label": "Dressler: 2–10 สัปดาห์ (ไม่ใช่วันที่ 4)",
+              "tone": "note"
+            }
+          ],
+          "edges": [
+            {
+              "from": "case",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "vsr",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ไม่"
+            },
+            {
+              "from": "case",
+              "to": "rv",
+              "label": "ตัด"
+            },
+            {
+              "from": "case",
+              "to": "dress",
+              "label": "ตัด"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 3,
         "basedOn": { "rules": ["post-mi-clock"], "trapPairs": ["tp-mr-vsr"] },
@@ -450,6 +1077,54 @@
     "mcq": [
       {
         "id": "mcq-chest-10",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "เจ็บอกมาถึง ER",
+              "tone": "start"
+            },
+            {
+              "id": "ekg",
+              "label": "12-lead EKG ภายใน 10 นาที",
+              "tone": "ok"
+            },
+            {
+              "id": "st",
+              "label": "ST ขึ้น?",
+              "tone": "decision"
+            },
+            {
+              "id": "stemi",
+              "label": "STEMI → reperfusion",
+              "tone": "step"
+            },
+            {
+              "id": "trop",
+              "label": "ห้ามรอ troponin ก่อนอ่าน EKG",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "ekg"
+            },
+            {
+              "from": "ekg",
+              "to": "st"
+            },
+            {
+              "from": "st",
+              "to": "stemi",
+              "label": "ใช่"
+            },
+            {
+              "from": "ekg",
+              "to": "trop"
+            }
+          ]
+        },
         "targetSeconds": 40,
         "difficulty": 1,
         "basedOn": { "rules": ["five-killers"] },
@@ -467,6 +1142,56 @@
       },
       {
         "id": "mcq-p2y12-lysis",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "STEMI · PCI ไม่ทัน 120 นาที → tenecteplase",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "P2Y12 ที่คู่ fibrinolysis?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Clopidogrel 300 mg",
+              "tone": "ok"
+            },
+            {
+              "id": "old",
+              "label": "อายุ > 75 ปี: clopidogrel 75 mg ไม่ loading · tenecteplase ครึ่งขนาด",
+              "tone": "note"
+            },
+            {
+              "id": "x1",
+              "label": "Ticagrelor/prasugrel: ใช้เมื่อจะ PCI",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ตัวเดียวที่มีข้อมูล"
+            },
+            {
+              "from": "ans",
+              "to": "old",
+              "label": "ข้อยกเว้น"
+            },
+            {
+              "from": "q",
+              "to": "x1",
+              "label": "ไม่ใช่"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["acs-drugs"], "errata": ["e-lysis-elderly"] },
@@ -484,6 +1209,47 @@
       },
       {
         "id": "mcq-ccs",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Angina ออกแรง หายเมื่อพัก pattern คงที่ = CCS",
+              "tone": "start"
+            },
+            {
+              "id": "prev",
+              "label": "ป้องกันเหตุการณ์: aspirin + high-intensity statin",
+              "tone": "ok"
+            },
+            {
+              "id": "sym",
+              "label": "คุมอาการ: beta-blocker/CCB + nitrate SL prn",
+              "tone": "ok"
+            },
+            {
+              "id": "x1",
+              "label": "Nitrate/ranolazine เดี่ยว: ไม่ป้องกันเหตุการณ์",
+              "tone": "danger"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "prev",
+              "label": "เป้า 1"
+            },
+            {
+              "from": "s",
+              "to": "sym",
+              "label": "เป้า 2"
+            },
+            {
+              "from": "s",
+              "to": "x1",
+              "label": "ขาดเป้า 1"
+            }
+          ]
+        },
         "targetSeconds": 50,
         "difficulty": 2,
         "basedOn": { "rules": ["ccs-two-goals"] },
@@ -501,6 +1267,46 @@
       },
       {
         "id": "mcq-pde5",
+        "diagram": {
+          "nodes": [
+            {
+              "id": "s",
+              "label": "NSTE-ACS ยังเจ็บ · ใช้ sildenafil 10 ชม.ก่อน",
+              "tone": "start"
+            },
+            {
+              "id": "q",
+              "label": "ใช้ PDE5 inhibitor ในช่วงห้าม?",
+              "tone": "decision"
+            },
+            {
+              "id": "ans",
+              "label": "Sildenafil < 24 ชม. → ห้าม nitrate (BP ตกรุนแรง)",
+              "tone": "danger"
+            },
+            {
+              "id": "ok",
+              "label": "Aspirin, enoxaparin, statin, oral beta-blocker ให้ได้",
+              "tone": "ok"
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "ans",
+              "label": "ใช่"
+            },
+            {
+              "from": "q",
+              "to": "ok",
+              "label": "ยาอื่น"
+            }
+          ]
+        },
         "targetSeconds": 60,
         "difficulty": 3,
         "basedOn": { "rules": ["acs-drugs"], "errata": ["e-nitrate-pde5"] },
