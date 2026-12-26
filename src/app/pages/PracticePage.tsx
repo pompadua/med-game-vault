@@ -1,6 +1,14 @@
 import { useState } from 'react';
+import type { PausedSession } from '../../core/srs/paused';
+import { ResumeCards } from '../components/ResumeCards';
 import { rotationLabel, vaultIndex } from '../data/vault';
 import { navigate } from '../router';
+
+/** ชุดที่เริ่มจากหน้า pack (นับ FSRS) */
+function isPackSession(s: PausedSession): boolean {
+  const q = new URLSearchParams(s.query);
+  return q.get('mode') === 'practice' && q.get('fsrs') === '1';
+}
 
 /** ตั้งค่าการฝึกนอกตาราง และ boss round */
 export function PracticePage() {
@@ -24,6 +32,8 @@ export function PracticePage() {
         <h1>ฝึกนอกตาราง</h1>
         <p className="muted small">ไม่กระทบตาราง FSRS — เหมาะกับก่อนสอบหรือเก็บจุดอ่อน</p>
       </header>
+      {/* ชุดจากหน้า pack (นับ FSRS) ไปแสดงที่หน้า pack นั้น */}
+      <ResumeCards filter={(x) => !isPackSession(x)} />
       <div className="stack">
         <section className="panel">
           <h2>เลือกชุดฝึก</h2>

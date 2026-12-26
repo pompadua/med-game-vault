@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { extractItems } from '../../core/items/extract';
+import { extractItems, GAME_ITEM_TYPE } from '../../core/items/extract';
 import { ITEM_TYPE_LABEL, type ItemType } from '../../core/items/types';
 import { GAME_MODES, type Card, type GameMode, type Pack } from '../../core/schema/pack';
 import { computeProgress } from '../../core/srs/progress';
+import { isPackSession, ResumeCards } from '../components/ResumeCards';
 import { Badge, formatDate, RuleOfThumb, StatusBadge, Toggle } from '../components/ui';
 import { findEntry, rotationLabel, subjectLabel } from '../data/vault';
 import { db, setPackEnabled } from '../db';
@@ -477,17 +478,25 @@ function gamePreview(mode: GameMode, g: Record<string, unknown>): string {
 function GamesTab({ pack }: { pack: Pack }) {
   const modes = GAME_MODES.filter((m) => (pack.games[m]?.length ?? 0) > 0);
   const items = extractItems(pack);
+  // เล่นจากหน้า pack = นับเข้า FSRS เสมอ (fsrs=1)
+  const playHref = (types: string) => href('/play', { mode: 'practice', packs: pack.meta.id, types, n: '200', fsrs: '1' });
   const itemsFor = (m: GameMode, id: string) =>
     items.filter((i) => !i.retired && (m === 'matchups' ? i.type === 'matchup' && i.elementId.startsWith(`${id}.`) : i.elementId === id && i.kind === 'puzzle'));
   return (
     <div className="stack">
-      <p className="hint">กด “เล่น” เพื่อฝึกข้อนั้นนอกตาราง (ไม่กระทบ FSRS) — ต้องตอบก่อนจึงเห็นเฉลยและ post-game analysis</p>
-      <a className="button-link" href={href('/play', { mode: 'practice', packs: pack.meta.id, types: 'puzzle', n: '50' })}>
-        เล่นทุกเกมของ pack นี้
+      <p className="hint">ทุกการเล่นในหน้านี้นับเข้าตารางทวน FSRS · กด ⏸ ระหว่างเล่นเพื่อพัก/บันทึกไว้เล่นต่อ</p>
+      <ResumeCards filter={(s) => isPackSession(s, pack.meta.id)} />
+      <a className="button-link primary" href={playHref('puzzle')}>
+        ▶ เล่นทุกเกมของ pack นี้
       </a>
       {modes.map((m) => (
         <section key={m} className="panel">
-          <h2>{MODE_LABEL[m]}</h2>
+          <div className="mode-head">
+            <h2>{MODE_LABEL[m]}</h2>
+            <a className="button-link" href={playHref(GAME_ITEM_TYPE[m])}>
+              ▶ เล่นหมวดนี้ทั้งหมด
+            </a>
+          </div>
           <ol className="game-list">
             {(pack.games[m] ?? [])
               .filter((g) => !g.retired)
@@ -501,7 +510,7 @@ function GamesTab({ pack }: { pack: Pack }) {
                   <span className="muted small"> · {g.targetSeconds} วิ</span>
                   <div className="play-links">
                     {itemsFor(m, g.id).map((it) => (
-                      <a key={it.id} className="chip" href={href('/play', { item: it.id })}>
+                      <a key={it.id} className="chip" href={href('/play', { item: it.id, fsrs: '1' })}>
                         ▶ {m === 'matchups' ? (it.context?.split(' · ').pop() ?? 'เล่น') : 'เล่น'}
                       </a>
                     ))}

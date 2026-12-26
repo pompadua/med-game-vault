@@ -18,7 +18,7 @@ export function parseItemId(id: string): { packId: string; type: ItemType; eleme
   return { packId: packId ?? '', type: type as ItemType, elementId: rest.join(':') };
 }
 
-const GAME_ITEM_TYPE: Record<GameMode, ItemType> = {
+export const GAME_ITEM_TYPE: Record<GameMode, ItemType> = {
   deduction: 'deduction',
   guessWho: 'guessWho',
   engine: 'engine',

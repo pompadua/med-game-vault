@@ -1,23 +1,36 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { gradePuzzle, type GradingConfig } from '../../core/srs/grading';
 import { GRADE_LABEL, type GradeValue } from '../../core/srs/model';
 import { ErrorSheet } from '../review/ErrorSheet';
 import type { GradeResult } from '../review/MemoryCard';
 
-/** นาฬิกาจับเวลา: หยุดเมื่อ stopped = true */
+/** true ระหว่างผู้เล่นกด pause — นาฬิกาของเกมหยุดเดิน (ช่วง pause ไม่นับเป็นเวลาตอบ) */
+export const PausedContext = createContext(false);
+
+/** นาฬิกาจับเวลา: หยุดเมื่อ stopped = true และไม่นับช่วงที่ pause */
 export function useStopwatch(stopped: boolean) {
+  const paused = useContext(PausedContext);
   const start = useRef(performance.now());
+  const pausedMs = useRef(0);
+  const pausedAt = useRef<number | undefined>(undefined);
   const [stopAt, setStopAt] = useState<number>();
   const [, force] = useState(0);
+  useEffect(() => {
+    if (paused) pausedAt.current = performance.now();
+    else if (pausedAt.current !== undefined) {
+      pausedMs.current += performance.now() - pausedAt.current;
+      pausedAt.current = undefined;
+    }
+  }, [paused]);
   useEffect(() => {
     if (stopped && stopAt === undefined) setStopAt(performance.now());
   }, [stopped, stopAt]);
   useEffect(() => {
-    if (stopped) return;
+    if (stopped || paused) return;
     const id = window.setInterval(() => force((n) => n + 1), 1000);
     return () => window.clearInterval(id);
-  }, [stopped]);
-  const ms = (stopAt ?? performance.now()) - start.current;
+  }, [stopped, paused]);
+  const ms = (stopAt ?? pausedAt.current ?? performance.now()) - start.current - pausedMs.current;
   return { ms, seconds: ms / 1000 };
 }
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { studyDayKey } from '../../core/srs/day';
 import { averageSecondsByType, buildQueue } from '../../core/srs/queue';
 import { makeScheduler } from '../../core/srs/scheduler';
+import { ResumeCards } from '../components/ResumeCards';
 import { vaultIndex } from '../data/vault';
 import { useEnabledPackIds, useItems, useReviewData } from '../hooks';
 import { PLAYABLE_TYPES } from '../playable';
@@ -78,6 +79,8 @@ export function HomePage() {
           ไม่ได้สำรองข้อมูลเกิน {data!.settings.backupReminderDays} วัน — กดเพื่อ export
         </a>
       )}
+
+      <ResumeCards />
 
       <section className="hero panel">
         <p className="muted small">วันนี้</p>

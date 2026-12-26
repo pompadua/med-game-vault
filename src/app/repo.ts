@@ -3,6 +3,7 @@ import { makeExport, mergeVault, parseExport, type MergeSummary, type VaultData 
 import { nextDayStart } from '../core/srs/day';
 import type { ErrorType, ExportFile, GradeValue, ItemState, ReviewLogEntry, SessionKind } from '../core/srs/model';
 import { applyGrade, makeScheduler, newStoredCard } from '../core/srs/scheduler';
+import { PausedSession } from '../core/srs/paused';
 import { resolveSettings, type ReviewSettings } from '../core/srs/settings';
 import { db as defaultDb, type VaultDB } from './db';
 
@@ -160,4 +161,28 @@ export async function importMerge(raw: unknown, database: VaultDB = defaultDb): 
 
 export async function resolveFlags(ids: string[], database: VaultDB = defaultDb): Promise<void> {
   await database.contentFlags.where('id').anyOf(ids).modify({ resolved: true });
+}
+
+// ---------- ชุดเล่นที่ค้างไว้ (pause) ----------
+const PAUSED_PREFIX = 'paused:';
+
+export async function savePaused(s: PausedSession, database: VaultDB = defaultDb): Promise<void> {
+  await database.kv.put({ key: PAUSED_PREFIX + s.key, value: PausedSession.parse(s) });
+}
+
+export async function getPaused(key: string, database: VaultDB = defaultDb): Promise<PausedSession | undefined> {
+  const parsed = PausedSession.safeParse((await database.kv.get(PAUSED_PREFIX + key))?.value);
+  return parsed.success ? parsed.data : undefined;
+}
+
+export async function listPaused(database: VaultDB = defaultDb): Promise<PausedSession[]> {
+  const rows = await database.kv.where('key').startsWith(PAUSED_PREFIX).toArray();
+  return rows
+    .map((r) => PausedSession.safeParse(r.value))
+    .flatMap((p) => (p.success ? [p.data] : []))
+    .sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+}
+
+export async function clearPaused(key: string, database: VaultDB = defaultDb): Promise<void> {
+  await database.kv.delete(PAUSED_PREFIX + key);
 }

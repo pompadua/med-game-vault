@@ -2015,3 +2015,75 @@ li.q-ok {
     margin-top: 0;
   }
 }
+
+/* ---------- pause / เล่นต่อ ---------- */
+.paused-hide {
+  visibility: hidden;
+}
+.session-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 2px 0 6px;
+}
+.session-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.pause-sheet {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  width: min(420px, calc(100vw - 32px));
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+  margin: auto;
+}
+.pause-sheet h2 {
+  margin: 0;
+}
+.pause-sheet p {
+  margin: 0 0 4px;
+}
+.danger-text {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+.resume-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.resume-card .resume-text {
+  flex: 1;
+  min-width: 160px;
+}
+.resume-card .resume-text strong {
+  display: block;
+}
+.resume-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mode-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.mode-head h2 {
+  margin: 0;
+}

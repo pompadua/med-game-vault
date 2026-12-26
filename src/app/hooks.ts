@@ -7,6 +7,8 @@ import { resolveSettings, type ReviewSettings } from '../core/srs/settings';
 import { loadAllItems, loadItems } from './data/items';
 import { loadPack } from './data/vault';
 import { db } from './db';
+import { listPaused } from './repo';
+import type { PausedSession } from '../core/srs/paused';
 
 /** map packId → เปิดทวนอยู่ไหม (ไม่มี record = ยังไม่เปิด) */
 export function usePackPrefs(): Map<string, boolean> {
@@ -82,4 +84,9 @@ export function useItems(packIds?: string[]): { items: ReviewItem[]; packs: Map<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return value && value.key === key ? value : undefined;
+}
+
+/** ชุดเล่นที่ค้างไว้ทั้งหมด (ใหม่สุดก่อน) */
+export function usePausedSessions(): PausedSession[] | undefined {
+  return useLiveQuery(() => listPaused(), []);
 }
