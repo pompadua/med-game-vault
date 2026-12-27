@@ -35,12 +35,14 @@ skill นี้รวมจุดดีของ skill `med-game-master` ส่�
 
 เลือก **2–4 โหมด** ที่เหมาะกับเนื้อหาจริง (validator เตือนถ้านอกช่วงนี้) ไม่ต้องใช้ครบทุกโหมด
 
+**บังคับทุก pack: `games.meq` อย่างน้อย 1 เคส** (ไม่นับใน 2–4 โหมด, ไม่มี = validate error) · Flashcard ไม่ต้องเขียนเพิ่ม แอปสร้างจาก memory item ให้เอง
+
 ## Schema (ย่อ) — ดูตัวจริงที่ `src/core/schema/pack.ts`
 
 ไฟล์: `content/packs/<subject>/<packId>.json` · `packId` kebab-case ตั้งครั้งเดียว ห้ามเปลี่ยน · `meta.subject` = ชื่อโฟลเดอร์
 
 ```
-meta: { id, title, subject, rotation, tags[], status: draft|verified|needs-audit, schemaVersion: 4,
+meta: { id, title, subject, rotation, tags[], status: draft|verified|needs-audit, schemaVersion: 5,
         createdAt: YYYY-MM-DD, verifiedAt: YYYY-MM-DD|null, sources[{id, title, url, type, accessedAt}] }
 rulebook: { board, pieces[{id,name,role}], coreRules[{id, rule, generates[], ruleOfThumb?, sourceIds?, variants?}],
             winConditions[], loseConditions[], errata[{id, text, breaksRule, sourceIds?, ruleOfThumb?}],
@@ -52,7 +54,7 @@ cards[]: { id, name, who, trigger{ruleId, text}, signature, lookAlikes[cardId], 
 exploits[]: { id, ifSee, think, strength: rule|heuristic, exception? }   ← heuristic ต้องมี exception
 distractorPatterns[]: { id, pattern, kill }
 trapPairs[]: { id, a: cardId, b: cardId, decider }
-games: { deduction?, guessWho?, engine?, legality?, campaign?, matchups?, speedrun?, mcq? }
+games: { deduction?, guessWho?, engine?, legality?, campaign?, matchups?, speedrun?, mcq?, meq }
   ทุกข้อ: { id, targetSeconds, difficulty: 1|2|3, basedOn{rules?, errata?, trapPairs?}, hint?, diagram? }
 Diagram: { title?, direction?: down|right, nodes[{id, label, tone?: start|step|decision|danger|ok|note, cardId?}] (2–16), edges[{from, to, label?}] }
 ```
@@ -71,6 +73,12 @@ Diagram: { title?, direction?: down|right, nodes[{id, label, tone?: start|step|d
 - **matchups**: `conditions`, `rows[{id, drug, cells[{condition, verdict: legal|illegal|combo, why, sourceId?}]}]` — 1 แถว = 1 review item
 - **speedrun**: `prompt`, `answer`, `sourceId?` (ใส่ถ้าเป็นตัวเลข)
 - **mcq**: stem/ตัวเลือก **ภาษาอังกฤษแบบ NLE** 5 ตัวเลือก A–E, ตัวหลอกทุกตัวต้องมี `why`, `tell`, `explanation` (ไทยได้)
+- **meq** (จำลองข้อสอบ MEQ): `{ id, title, targetSeconds: 1800, difficulty, basedOn, sourceIds, parts[3–8], explanation }`
+  - part = `{ id, scenario, question, keyPoints[{ id, text, points }] }` ปกติ 5 ตอน รวมราว 40 คะแนน
+  - **scenario ของตอนถัดไปต้องเฉลยคำถามตอนก่อนหน้าไปในตัว** (เช่น ตอน 1 ถามการวินิจฉัย → ตอน 2 เปิดผลที่ยืนยันโรค → ถามการรักษา → ตอน 3 "ให้ยา X แล้ว…")
+  - คำถามเป็นปลายเปิด ห้ามใบ้คำตอบ ห้ามมีตัวเลือก และ scenario ห้ามเฉลยคำถามของตอนตัวเอง
+  - ไล่ลำดับแบบข้อสอบจริง: วินิจฉัยแยกโรค → ตรวจเพิ่ม/แปลผล → รักษา → ภาวะแทรกซ้อน → ระยะยาว/ป้องกัน
+  - `keyPoints` ใช้เฉพาะข้อเท็จจริงที่มีใน pack แล้ว validator เตือนถ้ามีตัวเลขที่ไม่อยู่ในส่วนอื่นของ pack หรือในโจทย์ · ผู้ป่วยเป็นเคสแต่งเท่านั้น ห้ามใช้เคสจริง
 
 **ความยากต้องไต่ระดับในแต่ละโหมด**: ข้อแรก difficulty 1 ชนะได้ด้วย core rules · ข้อท้ายต้องใช้ errata หรือ trap pair (`basedOn.errata` / `basedOn.trapPairs`)
 

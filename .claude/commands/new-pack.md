@@ -15,7 +15,7 @@ argument-hint: <หัวข้อ หรือ path ของไฟล์โน
    - ตั้ง `packId` แบบ kebab-case `<subject>-<topic>` และเช็คว่ายังไม่มีใน `content/index.json` (packId ห้ามเปลี่ยนภายหลัง)
    - ถามผู้ใช้เฉพาะสิ่งที่ตัดสินใจแทนไม่ได้จริง ๆ
 2. **ตรวจเนื้อหาก่อนเขียน**: ค้น guideline ปัจจุบัน (สากล + แนวทางไทยถ้ามี), StatPearls และ PubMed ตัวเลขทุกตัวต้องมีแหล่ง ห้ามแต่ง citation ถ้าเปิดแหล่งไหนไม่ได้ให้จดไว้บอกผู้ใช้
-3. **ออกแบบ**: core rules 3–7 ข้อ + errata → การ์ด (lookAlikes/tells/memorize) → exploits / distractorPatterns / trapPairs → เลือก 2–4 โหมดเกม โดยไต่ความยากจาก core rules ไปถึง errata/trap pair
+3. **ออกแบบ**: core rules 3–7 ข้อ + errata → การ์ด (lookAlikes/tells/memorize) → exploits / distractorPatterns / trapPairs → เลือก 2–4 โหมดเกม โดยไต่ความยากจาก core rules ไปถึง errata/trap pair + **MEQ อย่างน้อย 1 เคส (บังคับ)** → ถ้าหัวข้อตรงกับเรื่องใน `content/study-plan.json` ให้ใส่ packId ใน `packIds` ของเรื่องนั้น (และลบ/แก้ `missing`)
 4. **เขียนไฟล์** `content/packs/<subject>/<packId>.json` ด้วย `status: "draft"` และ `verifiedAt: null` (สร้างโครงได้ด้วย `npm run pack:new -- <subject> <packId> "<title>" [rotation]`)
    - เพิ่มหัวข้อใน `content/curriculum.json` ของ rotation นั้นพร้อม `packId`
 5. **ตรวจ** (บน Windows ใช้ `npm.cmd` ใน PowerShell):

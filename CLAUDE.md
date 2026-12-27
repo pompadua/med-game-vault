@@ -22,6 +22,7 @@
 content/
   taxonomy.json            subject / rotation / tag (+aliases) ที่อนุญาต
   curriculum.json          หัวข้อต่อ rotation (ใช้กับ /vault) + currentRotation
+  study-plan.json          แผนอ่าน + วันสอบ (สาธารณะ: ชื่อเรื่อง วันที่ วันสอบ เท่านั้น) อัปเดตด้วย /sync-plan
   packs/<subject>/<packId>.json   1 pack = 1 ไฟล์
   index.json               สร้างโดย npm run build:index (commit ไว้; validate เช็คว่าไม่ stale)
 src/core/                  TypeScript ล้วน ใช้ร่วมกันระหว่างสคริปต์และแอป (มี test)
@@ -33,15 +34,16 @@ src/core/                  TypeScript ล้วน ใช้ร่วมกั�
   srs/                     settings, day (04:00 Asia/Bangkok), scheduler (ts-fsrs 5.x), grading,
                            queue (R ต่ำก่อน + interleave + sibling + limits), backup (export/import merge),
                            practice (ฝึกนอกตาราง/boss), progress, stats, paused (ชุดที่ค้างไว้)
+  plan.ts                  แผนอ่าน: วันนี้/ค้าง/พรุ่งนี้, ความครอบคลุมคลัง, จำนวนข้อแกนต่อวัน (CORE_TYPES)
   diagram.ts               ตรวจ + จัด layout แผนภาพ (dagre)
   search.ts, vaultIndex.ts, vaultFilter.ts
 src/app/                   Vite + React 19 PWA (hash router, Dexie/IndexedDB)
   db.ts (Dexie schema, เพิ่ม version ใหม่เมื่อเปลี่ยน — ห้ามแก้ version เก่า), repo.ts (อ่าน/เขียน DB)
-  pages/ (Home, Vault, Pack, Review, Play, Practice, Stats, Settings), games/ (UI 8 โหมด), review/
+  pages/ (Home, Vault, Pack, Review, Play, Practice, Plan, Stats, Settings), games/ (UI 9 โหมด รวม MEQ), review/ (รวม FlipCard = flashcard)
 scripts/                   validate, build-index, new-pack, vault-report, debrief-summary, deploy, clean
 tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุกโหมดสำหรับ test และหน้า DEV demo)
 .claude/skills/med-game-master/SKILL.md   วิธีการสร้าง pack (อ่านทุกครั้งก่อนแตะ content/packs)
-.claude/commands/          /new-pack, /debrief, /audit-pack, /vault
+.claude/commands/          /new-pack, /debrief, /audit-pack, /vault, /sync-plan
 ```
 
 ## Schema และกฎเรื่อง ID
@@ -51,12 +53,15 @@ tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุ�
 - ID เดิมแต่ `contentHash` เปลี่ยน → แอปคง progress และแสดง "เนื้อหาอัปเดต"
 - ความหมายเปลี่ยนจริง → id ใหม่ + `retired: true` ที่ของเก่า **ห้ามลบ** (validate error ถ้า id ที่เคยมีใน HEAD หายไป)
 - ห้ามเปลี่ยน `packId` · เปลี่ยน schema → เพิ่ม `CURRENT_PACK_SCHEMA_VERSION` + migration + test
-- ชนิด item: memory = rule, erratum, signature, counter, danger, tell, memorize, exploit, distractor, trapPair · puzzle = speedrun, engine, guessWho, legality, matchup, mcq, deduction, campaign
+- ชนิด item: memory = rule, erratum, signature, counter, danger, tell, memorize, exploit, distractor, trapPair · puzzle = speedrun, engine, guessWho, legality, matchup, mcq, deduction, campaign, meq
 
 ## ระบบทวน (สรุป)
 - FSRS ผ่าน `ts-fsrs` 5.4 (`fsrs(generatorParameters(...))`, `repeat`, `next`, `get_retrievability`) desired retention ตั้งได้ (0.9)
 - คิว: due จาก pack ที่ "เปิดทวน" → R ต่ำก่อน → interleave ข้าม pack → sibling (การ์ดเดียวกัน) วันละ 1 → จำกัด new/วัน, deduction+campaign/วัน, งบเวลา
 - เกรด puzzle อัตโนมัติ: ผิด Again / hint·เกินเวลา·ตอบ >1 ครั้ง Hard / ภายในเวลา Good / ครั้งแรก ≤50% เวลา Easy · deduction และ guessWho มีกฎเฉพาะ (`src/core/srs/grading.ts`) · ข้อเลือกตอบได้สูงสุด 2 ครั้ง
+- MEQ: พิมพ์ตอบเอง ให้คะแนนตาม checklist · < 50% Again / < 70% Hard / < 85% Good / ≥ 85% Easy, เกิน 30 นาทีได้ไม่เกิน Hard, ทำแล้ววันนั้นไม่วนกลับ · ร่างคำตอบอยู่ใน localStorage `mgv-meq:<itemId>`
+- Flashcard (`#/play?flash=1`, `core=1` = ข้อแกน, `unseen=1` = ยังไม่เคยดู): จำได้ = Good, จำไม่ได้ = Again (errorType `fact`) แล้ววนท้ายกอง 1 ครั้ง
+- ติ๊กเรื่องในแผนอ่าน = เปิดทวน pack ของเรื่องนั้น (ตาราง `planTicks`, อยู่ในไฟล์สำรอง, ไม่ sync ข้ามเครื่อง)
 - ตอบผิด → บังคับเลือกชนิดความผิดพลาด (fact / rule / trap / clue)
 - review log append-only · export/import JSON ไฟล์เดียว (merge ตาม item ID, เลือกที่ทวนล่าสุดกว่า) · เตือนสำรองเมื่อเกิน 7 วัน
 - leech: lapses ≥ 6 · export สำหรับ Claude (`kind: med-game-vault-debrief`) = errors + leeches + flags
@@ -68,12 +73,14 @@ tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุ�
 | ปรับ pack จากผลทวน | ผู้ใช้กด "Export สำหรับ /debrief" ในหน้าตั้งค่า → `/debrief <path>` |
 | ตรวจข้อเท็จจริง | `/audit-pack <packId> [export path]` → แก้หลังผู้ใช้ยืนยัน → อัปเดต verifiedAt/status |
 | ดูภาพรวมคลัง | `/vault` (`npm run vault:report`) |
+| ดึงตารางอ่าน/วันสอบใหม่ | `/sync-plan` |
 | ตรวจทั้งหมด | `npm run check` (= validate + test + build) |
 | dev server | `npm.cmd run dev` → http://localhost:5173 · DEV demo ทุกโหมด: `#/play?demo=1&types=puzzle` |
 | deploy | `npm run deploy` (build + push `dist` ไป branch `gh-pages`) — ต้องมี remote ก่อน และ**ถามผู้ใช้ก่อนทุกครั้ง** |
 
 ## สถานะ (2026-11-02)
 - Phase 1–5 เสร็จ (คลัง, ระบบทวน, เกม 8 โหมด, Claude Code commands, stats/PWA/deploy script)
+- pack schema v5 (2026-12-27): `games.meq` บังคับทุก pack (ครบ 27 pack แล้ว เขียนจากข้อเท็จจริงใน pack ยังไม่ได้ /audit-pack) · หน้าหลักเป็นแผนอ่านสอบ + หน้า `#/plan`
 - pack schema v4: `diagram` (กล่อง + ลูกศร) ในทุกเกม + `rulebook.diagrams` — ไม่รวมใน contentHash, วาดด้วย `src/core/diagram.ts` (dagre) + `components/Diagram.tsx` · มีแผนภาพแล้ว: `peds-thyroid-disorders`, `cardio-heart-failure-adult` (อีก 25 pack ยังไม่มี) (2026-12-26)
 - v3 `rulebook.classification` = แผนที่จัดกลุ่มหลายฝั่ง · `peds-thyroid-disorders` ใช้แยก Hypothyroidism / Thyrotoxicosis / ตัวเลขหลอก (2026-11-04)
 - UX (2026-12-26): ธีมพาสเทล (`src/app/theme.ts`), คลังมีแถบกรองข้าง/ชิปติดจอ, เล่นจากหน้า pack นับ FSRS (`fsrs=1`) + ปุ่มเล่นทั้งหมวด, pause/เล่นต่อเก็บใน kv `paused:<sessionKey>` (`src/core/srs/paused.ts`)
