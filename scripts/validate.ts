@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { Taxonomy } from '../src/core/schema/taxonomy';
+import { planErrors, StudyPlan } from '../src/core/plan';
 import { validatePack } from '../src/core/validate';
-import { INDEX_PATH, listPackFiles, readFromGitHead, readJson, TAXONOMY_PATH } from './lib/content';
+import { INDEX_PATH, listPackFiles, readFromGitHead, readJson, STUDY_PLAN_PATH, TAXONOMY_PATH } from './lib/content';
 import { generateIndexText } from './lib/indexGen';
 
 /**
@@ -52,6 +53,15 @@ if (current.replace(/\r\n/g, '\n') !== text) {
   errorCount++;
 } else {
   console.log('✓ content/index.json ตรงกับ pack ปัจจุบัน');
+}
+
+// แผนอ่านสอบ (ไม่มีไฟล์ = ไม่มีแผน)
+if (existsSync(STUDY_PLAN_PATH)) {
+  const plan = StudyPlan.safeParse(readJson(STUDY_PLAN_PATH));
+  const problems = plan.success ? planErrors(plan.data, new Set(seenIds.keys())) : plan.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+  console.log(`${problems.length ? '✗' : '✓'} content/study-plan.json`);
+  for (const p of problems) console.error(`   ERROR   ${p}`);
+  errorCount += problems.length;
 }
 
 console.log(`\nสรุป: ${files.length} pack, ${errorCount} error, ${warningCount} warning`);

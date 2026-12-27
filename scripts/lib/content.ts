@@ -8,6 +8,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const CONTENT_DIR = path.join(ROOT, 'content');
 export const PACKS_DIR = path.join(CONTENT_DIR, 'packs');
 export const INDEX_PATH = path.join(CONTENT_DIR, 'index.json');
+export const STUDY_PLAN_PATH = path.join(CONTENT_DIR, 'study-plan.json');
 export const TAXONOMY_PATH = path.join(CONTENT_DIR, 'taxonomy.json');
 
 export interface PackFile {
