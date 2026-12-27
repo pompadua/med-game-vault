@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["arthritis", "gout", "spondyloarthritis", "sle", "low-back-pain", "classification", "nle"],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": "2026-11-29",
     "sources": [
@@ -1897,6 +1897,73 @@
         "answer": "C",
         "tell": "Crystal + fever + WBC > 50,000",
         "explanation": "CPP crystal ไม่ตัด septic — คลุม antibiotic จนกว่า culture ลบ แล้วค่อยฉีด steroid เข้าข้อ"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-hot-knee",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["hot-joint-tap-first", "crystal-proves", "treat-to-target"], "cards": ["septic-arthritis", "gout"] },
+        "title": "ชาย 62 ปี เข่าบวมแดงร้อนฉับพลัน",
+        "sourceIds": ["aafp-septic-2011", "acr-gout-2020", "acr-gout-2020-press"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 62 ปี เป็นเบาหวานและความดันสูง ได้ hydrochlorothiazide เข่าขวาบวมแดงร้อน ปวดมาก 1 วัน มีไข้ 38.6 °C เคยปวดบวมโคนนิ้วหัวแม่เท้าเป็น ๆ หาย ๆ ปีละ 3 ครั้ง\nตรวจร่างกาย: เข่าขวามี effusion ขยับ passive แล้วปวดทุกทิศ",
+            "question": "วินิจฉัยแยกโรคที่สำคัญ 3 อย่าง และโรคใดต้องถือว่าเป็นไว้ก่อนจนกว่าจะพิสูจน์ได้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Septic arthritis — ต้องถือว่าเป็นไว้ก่อน (ข้อเดียวร้อนแดงเฉียบพลัน + ไข้ + เบาหวาน)" },
+              { "id": "k2", "points": 2, "text": "Gout — เคยปวดโคนนิ้วหัวแม่เท้าเป็น ๆ หาย ๆ ได้ thiazide" },
+              { "id": "k3", "points": 1, "text": "CPPD (pseudogout)" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "คุณสงสัย septic arthritis มากที่สุดและต้องแยกจาก crystal arthritis",
+            "question": "การตรวจที่สำคัญที่สุดคืออะไร ส่งอะไรบ้าง และควรให้ antibiotic เมื่อใด",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เจาะข้อ (arthrocentesis) ทันที ก่อนให้ antibiotic" },
+              { "id": "k2", "points": 2, "text": "ส่ง cell count, Gram stain, culture และ crystal" },
+              { "id": "k3", "points": 1, "text": "ส่ง hemoculture" },
+              { "id": "k4", "points": 2, "text": "เริ่ม empirical IV antibiotic ทันทีหลังเก็บตัวอย่าง ไม่รอผล culture" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "น้ำในข้อขุ่น WBC 82,000/mm³ PMN 94% พบ needle-shaped crystal, strongly negative birefringent · Gram stain พบ gram-positive cocci in clusters",
+            "question": "แปลผลอย่างไร เชื้อใดน่าจะเป็นสาเหตุ และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Septic arthritis ร่วมกับ gout — เจอ crystal ไม่ตัดการติดเชื้อ" },
+              { "id": "k2", "points": 2, "text": "Staphylococcus aureus" },
+              { "id": "k3", "points": 2, "text": "Cloxacillin หรือ cefazolin IV (เสี่ยง MRSA → vancomycin)" },
+              { "id": "k4", "points": 2, "text": "ระบายหนองด้วยการเจาะดูดทุกวัน หรือปรึกษา ortho" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ cloxacillin และเจาะระบายทุกวัน culture ขึ้น S. aureus ไข้ลงและเข่าดีขึ้น มีผู้เสนอให้ฉีด steroid เข้าข้อเพื่อรักษา gout",
+            "question": "เห็นด้วยหรือไม่ เพราะอะไร และหลังหายจากการติดเชื้อผู้ป่วยมีข้อบ่งชี้เริ่มยาลดกรดยูริกหรือไม่",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ไม่เห็นด้วย: ห้ามฉีด steroid เข้าข้อที่ยังติดเชื้อ" },
+              { "id": "k2", "points": 3, "text": "มีข้อบ่งชี้ ULT: flare ≥ 2 ครั้ง/ปี" },
+              { "id": "k3", "points": 1, "text": "ข้อบ่งชี้อื่นที่ต้องหา: tophus ≥ 1 หรือ radiographic damage" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "หลังติดเชื้อหายดี ตัดสินใจเริ่ม ULT",
+            "question": "เลือกยาอะไร ตรวจอะไรก่อนเริ่ม เริ่มอย่างไร เป้าหมายเท่าไร และปรับยาเดิมอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Allopurinol start low go slow" },
+              { "id": "k2", "points": 2, "text": "ตรวจ HLA-B*5801 ก่อน (เสี่ยง SJS/TEN/DRESS)" },
+              { "id": "k3", "points": 2, "text": "เป้า serum urate < 6 mg/dL" },
+              { "id": "k4", "points": 2, "text": "ให้ colchicine prophylaxis ร่วม" },
+              { "id": "k5", "points": 1, "text": "ทบทวน thiazide เพราะเป็นปัจจัยเสี่ยงของ gout" }
+            ]
+          }
+        ],
+        "explanation": "ข้อเดียวร้อนแดง + ไข้ = เจาะข้อก่อนเสมอ และการเจอ crystal ไม่ตัด septic arthritis · เก็บตัวอย่างแล้วให้ antibiotic ทันที · gout ที่ flare ≥ 2 ครั้ง/ปีเริ่ม ULT โดยตรวจ HLA-B*5801 ก่อน ตั้งเป้า < 6 mg/dL"
       }
     ]
   }

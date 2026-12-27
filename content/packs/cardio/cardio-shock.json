@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["shock", "hemodynamics", "emergency", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1198,6 +1198,77 @@
       { "id": "sr-ai", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["cause-specific"] }, "prompt": "Adrenal crisis: hydrocortisone", "answer": "100 mg IV แล้ว 200 mg/24 ชม.", "sourceId": "endo-ai-2016" },
       { "id": "sr-pe-lysis", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["cause-specific"] }, "prompt": "High-risk PE: alteplase", "answer": "100 mg IV ใน 2 ชม.", "sourceId": "esc-pe-2019" },
       { "id": "sr-peripheral-ne", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["sepsis-bundle"], "errata": ["e-peripheral-ne"] }, "prompt": "ยังไม่มี central line เริ่ม norepinephrine ได้ไหม", "answer": "ได้ ทาง peripheral vein ระหว่างรอ central line", "sourceId": "ssc-2021" }
+    ],
+    "meq": [
+      {
+        "id": "meq-septic-shock",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["hemo-profile", "sepsis-def", "sepsis-bundle", "pressor-ladder"], "cards": ["septic"] },
+        "title": "หญิง 68 ปี ไข้ สับสน ความดันต่ำ",
+        "sourceIds": ["ssc-2021", "ssc-2026", "sepsis3"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 68 ปี เบาหวาน น้ำหนัก 60 kg ปัสสาวะแสบขัด 3 วัน วันนี้ไข้หนาวสั่นและสับสน\nตรวจร่างกาย: BT 39.4 °C BP 82/40 mmHg (MAP 54) ชีพจร 122 ครั้ง/นาที RR 26 ครั้ง/นาที ผิวอุ่น JVP แบน ปอดใส เคาะเจ็บที่ CVA ขวา",
+            "question": "เป็น shock ชนิดใด ใช้ข้อมูลใดบอก และชนิดอื่นต่างกันอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Distributive shock จากการติดเชื้อ (septic) แหล่งจากทางเดินปัสสาวะ" },
+              { "id": "k2", "points": 2, "text": "ผิวอุ่น pulse pressure กว้าง JVP แบน = SVR ต่ำ" },
+              { "id": "k3", "points": 1, "text": "Hypovolemic: ปลายเย็น JVP แบน" },
+              { "id": "k4", "points": 1, "text": "Cardiogenic: ปลายเย็น ปอดชื้น" },
+              { "id": "k5", "points": 1, "text": "Obstructive: JVP สูง ปอดใส" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "คุณสงสัย septic shock จาก pyelonephritis",
+            "question": "ทำอะไรใน 1 ชั่วโมงแรก และให้สารน้ำอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Hemoculture (และ urine culture) ก่อนยา โดยไม่ทำให้ยาช้า" },
+              { "id": "k2", "points": 3, "text": "Broad-spectrum antibiotic ภายใน 1 ชม." },
+              { "id": "k3", "points": 1, "text": "เจาะ lactate" },
+              { "id": "k4", "points": 3, "text": "Balanced crystalloid อย่างน้อย 30 mL/kg (1,800 mL) ภายใน 3 ชม." },
+              { "id": "k5", "points": 1, "text": "ประเมินการตอบสนองแบบ dynamic" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ได้ antibiotic และสารน้ำ 1,800 mL แล้ว BP 86/44 mmHg (MAP 58) lactate 4.6 mmol/L ยังไม่มี central line",
+            "question": "ให้อะไรต่อ ทางใด เป้าหมายเท่าไร และเข้าเกณฑ์ septic shock ตาม Sepsis-3 หรือไม่",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Norepinephrine เป็นยาแรก" },
+              { "id": "k2", "points": 2, "text": "ให้ทาง peripheral vein ได้เลยระหว่างรอ central line" },
+              { "id": "k3", "points": 2, "text": "เป้า MAP 65 (SSC 2026: อายุ ≥ 65 ปี เริ่มที่ 60–65)" },
+              { "id": "k4", "points": 2, "text": "เข้าเกณฑ์เมื่อ: ต้องใช้ vasopressor ให้ MAP ≥ 65 + lactate > 2 แม้ได้ fluid พอ" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ norepinephrine จนถึง 0.4 mcg/kg/min MAP ยัง 58 mmHg",
+            "question": "เพิ่มยาอะไรตามลำดับ ขนาดเท่าไร และทำไมไม่เลือก dopamine",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Vasopressin 0.03 U/min" },
+              { "id": "k2", "points": 3, "text": "ยังต้องใช้ vasopressor ต่อเนื่อง: hydrocortisone 200 mg/วัน (50 mg IV ทุก 6 ชม.)" },
+              { "id": "k3", "points": 1, "text": "มี cardiac dysfunction: เพิ่ม dobutamine หรือเปลี่ยนเป็น epinephrine" },
+              { "id": "k4", "points": 2, "text": "Dopamine ทำให้เกิด arrhythmia มากกว่า norepinephrine" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "MAP ขึ้นเป็น 66 mmHg แต่ยังไข้สูง Ultrasound พบ hydronephrosis ข้างขวาจากนิ่วอุดท่อไต",
+            "question": "ขาดการรักษาส่วนใด และติดตามอะไรว่าดีขึ้น เฝ้าภาวะแทรกซ้อนอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Source control: ระบายทางเดินปัสสาวะที่อุดตันโดยเร็ว" },
+              { "id": "k2", "points": 2, "text": "Lactate ซ้ำ" },
+              { "id": "k3", "points": 1, "text": "MAP, urine output, ระดับความรู้สึกตัว" },
+              { "id": "k4", "points": 2, "text": "ภาวะแทรกซ้อน: ARDS, AKI, DIC" },
+              { "id": "k5", "points": 1, "text": "ปรับ antibiotic ตามผล culture" }
+            ]
+          }
+        ],
+        "explanation": "ผิวอุ่น + JVP แบน + ไข้ = septic shock · ชั่วโมงแรก: culture → antibiotic → 30 mL/kg · MAP ไม่ถึงให้ norepinephrine ทาง peripheral ได้ → vasopressin → hydrocortisone · ไม่ดีขึ้นต้องหา source ที่ยังไม่ได้ระบาย"
+      }
     ]
   }
 }

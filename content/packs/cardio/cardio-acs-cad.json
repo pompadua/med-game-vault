@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["acs", "ecg", "emergency", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1331,6 +1331,79 @@
       { "id": "sr-dissection", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["five-killers"] }, "prompt": "Dissection: เป้า HR/SBP", "answer": "HR < 60 · SBP < 120", "sourceId": "acc-aorta-2022" },
       { "id": "sr-tnk-elderly", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["acs-drugs"], "errata": ["e-lysis-elderly"] }, "prompt": "Tenecteplase อายุ ≥ 75 ปี", "answer": "ครึ่งขนาด", "sourceId": "esc-acs-2023" },
       { "id": "sr-ldl", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["ccs-two-goals"], "errata": ["e-ccs-unstable"] }, "prompt": "เป้า LDL หลัง ACS/CCS", "answer": "< 55 mg/dL + ลด ≥ 50%", "sourceId": "esc-acs-2023" }
+    ],
+    "meq": [
+      {
+        "id": "meq-nstemi-papillary",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["five-killers", "mi-definition", "nste-timing", "acs-drugs", "post-mi-clock"], "cards": ["nstemi", "papillary-rupture"] },
+        "title": "ชาย 67 ปี แน่นอกขณะพัก",
+        "sourceIds": ["esc-acs-2023", "udmi-2018"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 67 ปี เบาหวาน ความดันสูง สูบบุหรี่ แน่นกลางอกขณะนั่งพัก 40 นาที ค่อย ๆ มากขึ้น ร้าวกราม\nตรวจร่างกาย: BP 148/86 mmHg เท่ากันสองแขน ชีพจร 92 ครั้ง/นาที ปอดใส",
+            "question": "ทำอะไรภายใน 10 นาทีแรก และวินิจฉัยแยกโรคเจ็บอกที่ทำให้ตายเร็วได้อะไรบ้าง ข้อมูลใดทำให้คิดถึงแต่ละโรคมากหรือน้อย",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "EKG 12 lead ภายใน 10 นาที" },
+              { "id": "k2", "points": 2, "text": "ACS: ค่อย ๆ มากขึ้นในหลายนาที ร้าวกราม มีปัจจัยเสี่ยง" },
+              { "id": "k3", "points": 2, "text": "Aortic dissection: คิดน้อยลง เพราะไม่ได้เจ็บฉีกรุนแรงสุดทันที และ BP สองแขนเท่ากัน" },
+              { "id": "k4", "points": 1, "text": "PE" },
+              { "id": "k5", "points": 1, "text": "Pneumothorax" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "EKG: ST ลง 1.5 mm ใน V4–V6 ไม่มี ST ขึ้น · hs-troponin แรกเกิน 99th percentile และ 1 ชั่วโมงต่อมาเพิ่มเป็น 3 เท่า",
+            "question": "วินิจฉัยว่าอะไร ต่างจาก unstable angina อย่างไร และให้ยาอะไรบ้าง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "NSTEMI: troponin ขึ้น-ลงเกิน 99th percentile + หลักฐาน ischemia" },
+              { "id": "k2", "points": 1, "text": "Unstable angina: troponin ปกติ" },
+              { "id": "k3", "points": 2, "text": "Aspirin loading 150–300 mg เคี้ยว" },
+              { "id": "k4", "points": 1, "text": "P2Y12 inhibitor (DAPT)" },
+              { "id": "k5", "points": 2, "text": "Parenteral anticoagulant (enoxaparin/fondaparinux)" },
+              { "id": "k6", "points": 1, "text": "High-intensity statin" },
+              { "id": "k7", "points": 1, "text": "Beta-blocker เมื่อไม่มี HF/shock" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ยาครบและให้ nitrate แล้ว 1 ชั่วโมงผ่านไปยังเจ็บแน่นอกไม่หาย ST ลงมากขึ้น",
+            "question": "ควรทำ coronary angiography เมื่อใด เพราะอะไร และเกณฑ์ของกลุ่มเสี่ยงอื่นเป็นอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ทันที (< 2 ชม.) เพราะเจ็บดื้อยา = very high risk" },
+              { "id": "k2", "points": 2, "text": "Very high risk อื่น: shock, VT/VF, acute HF, mechanical complication" },
+              { "id": "k3", "points": 2, "text": "High risk (NSTEMI ยืนยัน, ST-T เปลี่ยน, GRACE > 140): < 24 ชม." },
+              { "id": "k4", "points": 1, "text": "ไม่ high risk: selective invasive" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ทำ PCI ที่ LCx สำเร็จ วันที่ 4 หอบฉับพลัน BP 80/50 mmHg crepitation ทั่วปอดสองข้าง ฟังได้ murmur เบา ๆ ที่ apex",
+            "question": "เกิดอะไรขึ้น วินิจฉัยแยกอะไร ตรวจอะไร และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Papillary muscle rupture → acute severe MR" },
+              { "id": "k2", "points": 1, "text": "แยกจาก VSR และ free wall rupture" },
+              { "id": "k3", "points": 2, "text": "Echo ด่วน" },
+              { "id": "k4", "points": 1, "text": "รู้ว่า murmur เบาไม่ตัดโรค" },
+              { "id": "k5", "points": 3, "text": "ผ่าตัดฉุกเฉิน ระหว่างรอพยุงด้วย IABP/MCS ± ลด afterload" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ผ่าตัดลิ้นไมทรัลฉุกเฉินสำเร็จ อาการคงที่ เตรียมกลับบ้าน",
+            "question": "วางแผนยาและเป้าหมายระยะยาวอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Aspirin 75–100 mg วันละครั้ง ร่วมกับ P2Y12 inhibitor" },
+              { "id": "k2", "points": 2, "text": "High-intensity statin เป้า LDL < 55 mg/dL" },
+              { "id": "k3", "points": 1, "text": "Beta-blocker เริ่มแบบกินเมื่อ stable" },
+              { "id": "k4", "points": 2, "text": "หยุดบุหรี่ คุมเบาหวานและความดัน" }
+            ]
+          }
+        ],
+        "explanation": "EKG ใน 10 นาที แยก dissection ก่อนให้ antithrombotic · NSTEMI ที่ยังเจ็บดื้อยาต้องสวนหัวใจภายใน 2 ชม. · วันที่ 3–5 หลัง MI + น้ำท่วมปอดฉับพลัน + shock = papillary muscle rupture แม้ murmur เบา ผ่าตัดฉุกเฉิน"
+      }
     ]
   }
 }

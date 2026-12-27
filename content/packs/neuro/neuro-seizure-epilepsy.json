@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["epilepsy", "status-epilepticus", "classification", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": null,
     "sources": [
@@ -1551,6 +1551,74 @@
         "answer": "C",
         "tell": "Na-channel blockers (CBZ, PHT, OXC) worsen absence/myoclonic.",
         "explanation": "Absence = generalized thalamocortical · CBZ/PHT/OXC ทำให้แย่ลง · ใช้ valproate/ethosuximide"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-status-epilepticus",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["se-clock", "epilepsy-definition", "asm-match", "treat-patient"], "cards": ["convulsive-se"] },
+        "title": "หญิง 24 ปี ชักไม่หยุด",
+        "sourceIds": ["aes-cse-2016", "esett-2019", "ilae-se-2015", "ilae-def-2014"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 24 ปี น้ำหนัก 50 kg ญาตินำส่งเพราะชักเกร็งกระตุกทั้งตัวมา 8 นาทีและยังไม่หยุด เป็นลมชักอยู่เดิม\nตรวจร่างกาย: ตาเปิด เขียวเล็กน้อย กระตุกทั้งตัว",
+            "question": "ภาวะนี้เรียกว่าอะไร ใช้เกณฑ์ใด และทำอะไรในช่วงแรกก่อนให้ยากันชัก",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Convulsive status epilepticus: GTC ≥ 5 นาที (t1) หรือชักซ้ำโดยไม่ฟื้นระหว่างครั้ง" },
+              { "id": "k2", "points": 2, "text": "ABC: เปิดทางเดินหายใจ ให้ O₂ เปิด IV monitor" },
+              { "id": "k3", "points": 2, "text": "เจาะ DTX ทันที ถ้าต่ำให้ thiamine ก่อน glucose" },
+              { "id": "k4", "points": 1, "text": "รู้ว่าเกิน 30 นาที (t2) เริ่มเสี่ยงผลเสียระยะยาว" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "เปิด IV ได้ DTX 110 mg/dL ยังชักอยู่",
+            "question": "ยาตัวแรกคืออะไร ขนาดเท่าไร และถ้าเปิด IV ไม่ได้จะใช้อะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Diazepam IV 0.15–0.2 mg/kg (สูงสุด 10 mg ต่อครั้ง)" },
+              { "id": "k2", "points": 1, "text": "ซ้ำได้ 1 ครั้ง" },
+              { "id": "k3", "points": 2, "text": "ไม่มี IV: midazolam 10 mg IM" },
+              { "id": "k4", "points": 1, "text": "เฝ้าระวังการกดหายใจ และไม่ให้ขนาดต่ำเกินไป" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ diazepam 10 mg IV สองครั้งแล้วยังชัก รวมเวลา 20 นาที",
+            "question": "ให้ยากลุ่มถัดไปอะไร ขนาดเท่าไร (บอกได้อย่างน้อย 2 ตัวเลือก) และถ้ายังไม่หยุดทำอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Levetiracetam 60 mg/kg IV = 3,000 mg" },
+              { "id": "k2", "points": 2, "text": "หรือ valproate 40 mg/kg IV (สูงสุด 3,000 mg)" },
+              { "id": "k3", "points": 2, "text": "หรือ phenytoin 20 mg/kg ผสม NSS ไม่เกิน 50 mg/min พร้อม monitor EKG/BP" },
+              { "id": "k4", "points": 2, "text": "ยังชัก = refractory SE: intubate + midazolam/propofol infusion + ICU + cEEG" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ levetiracetam 3,000 mg IV แล้วหยุดชัก แต่ผ่านไป 45 นาทียังไม่รู้สึกตัว มุมปากซ้ายกระตุกเบา ๆ",
+            "question": "กังวลภาวะใด ยืนยันอย่างไร และต้องหาสาเหตุอะไรของการชักครั้งนี้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Nonconvulsive status epilepticus" },
+              { "id": "k2", "points": 2, "text": "ทำ EEG ด่วน" },
+              { "id": "k3", "points": 2, "text": "หาสาเหตุ: ขาดยากันชัก (บ่อยสุดในคนที่เป็นลมชัก), ติดเชื้อใน CNS, stroke, metabolic, alcohol" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "EEG ไม่พบ NCSE ผู้ป่วยค่อย ๆ ฟื้น เล่าว่าหยุด valproate เองเมื่อ 1 สัปดาห์ก่อนเพราะกำลังวางแผนมีบุตร โรคเดิมเป็นชนิด generalized tonic-clonic",
+            "question": "ให้คำแนะนำเรื่องยาระยะยาวอย่างไร เลือกยาอะไร และยากลุ่มใดไม่เหมาะ",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เปลี่ยนเป็น levetiracetam หรือ lamotrigine เพราะ valproate ก่อ neural tube defect และ IQ ต่ำในลูก" },
+              { "id": "k2", "points": 2, "text": "ห้ามหยุดยาเอง" },
+              { "id": "k3", "points": 1, "text": "ถ้าเปลี่ยนไป lamotrigine ช่วงที่ยังมี valproate ต้องเริ่มขนาดต่ำ titrate ช้า (เสี่ยง SJS)" },
+              { "id": "k4", "points": 1, "text": "เลี่ยง Na-channel blocker ถ้ามี absence/myoclonic ร่วม" },
+              { "id": "k5", "points": 1, "text": "งดขับรถ ว่ายน้ำคนเดียว ทำงานที่สูง เลี่ยงอดนอนและเหล้า" }
+            ]
+          }
+        ],
+        "explanation": "SE ใช้นาฬิกาเป็นตัวนำ: 5 นาทีให้ benzodiazepine ขนาดพอ → 20 นาทีให้ second line → ยังชักคือ refractory · หยุดกระตุกแต่ไม่ฟื้นใน 30–60 นาทีต้องทำ EEG หา NCSE · หญิงวัยเจริญพันธุ์เลี่ยง valproate แต่ต้องเปลี่ยนยาไม่ใช่หยุดยา"
       }
     ]
   }

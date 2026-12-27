@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["eczema", "psoriasis", "urticaria", "drug-eruption", "nle"],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": "2026-11-29",
     "sources": [
@@ -1702,6 +1702,78 @@
         "answer": "C",
         "tell": "PR-like rash + palms + lymphadenopathy",
         "explanation": "Erratum: ผื่นคล้าย PR ที่มีฝ่ามือฝ่าเท้า = secondary syphilis จนกว่า VDRL จะลบ → บวกให้ benzathine penicillin G"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-sjs-ten",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["drug-timeline", "scar-red-flags"], "cards": ["sjs-ten"] },
+        "title": "ชาย 45 ปี ผื่นเจ็บและแผลในปากหลังได้ยา",
+        "sourceIds": ["msd-sjs", "msd-scorten", "acr-gout-2020-press"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 45 ปี มีไข้ เจ็บคอ แสบตา 2 วัน แล้วมีผื่นขึ้นที่ลำตัว เจ็บผิว กลืนลำบาก\nตรวจร่างกาย: BT 38.9 °C ชีพจร 124 ครั้ง/นาที ผื่นแดงคล้ำแบนกระจายที่ลำตัว เยื่อบุตาแดง ปากเป็นแผลถลอก",
+            "question": "ต้องถามประวัติอะไรที่สำคัญที่สุด และอาการใดบ้างที่บอกว่าเป็น drug eruption ชนิดรุนแรง",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ประวัติยาทุกชนิดพร้อมวันที่เริ่ม (นับวันจากยาตัวใหม่) และประวัติแพ้ยา" },
+              { "id": "k2", "points": 2, "text": "Mucosal erosion" },
+              { "id": "k3", "points": 2, "text": "ผิวเจ็บ / ตุ่มน้ำ / Nikolsky sign" },
+              { "id": "k4", "points": 1, "text": "ไข้สูง หน้าบวม" },
+              { "id": "k5", "points": 1, "text": "Eosinophilia หรือตับไตผิดปกติ" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "ผู้ป่วยเริ่ม allopurinol มา 2 สัปดาห์เพราะเป็นเกาต์ วันนี้เริ่มมี flaccid bulla ที่หลัง ถูแล้วผิวลอก มีแผลที่ปาก ตา และอวัยวะเพศ พื้นที่ผิวลอกรวม 12% BSA",
+            "question": "วินิจฉัยว่าอะไร จัดอยู่ในกลุ่มใดตาม BSA และแยกจาก DRESS อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Stevens-Johnson syndrome/TEN จาก allopurinol" },
+              { "id": "k2", "points": 2, "text": "SJS/TEN overlap: ผิวลอก 10–30% (SJS < 10%, TEN > 30%)" },
+              { "id": "k3", "points": 2, "text": "DRESS: เริ่มช้า 2–6 สัปดาห์ หน้าบวม ต่อมน้ำเหลืองโต eosinophilia ตับ/ไตอักเสบ ไม่เด่นผิวลอก" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "วินิจฉัย SJS/TEN overlap จาก allopurinol · Lab: BUN 20 mg/dL, HCO₃ 22 mEq/L, glucose 130 mg/dL ไม่มีประวัติมะเร็ง",
+            "question": "คำนวณ SCORTEN แสดงข้อที่ได้คะแนน พยากรณ์โรค และควรดูแลที่ใด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "อายุ ≥ 40 = 1" },
+              { "id": "k2", "points": 2, "text": "HR ≥ 120 = 1" },
+              { "id": "k3", "points": 2, "text": "BSA detached ≥ 10% = 1" },
+              { "id": "k4", "points": 2, "text": "รวม 3 คะแนน mortality ราว 35%" },
+              { "id": "k5", "points": 2, "text": "SCORTEN ≥ 3 → ICU/burn unit" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ย้ายเข้า burn unit",
+            "question": "ให้การรักษาอย่างไร บอกอย่างน้อย 5 อย่าง และอะไรที่ไม่ควรทำ",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "หยุด allopurinol ทันที" },
+              { "id": "k2", "points": 1, "text": "ห้องอุ่น ให้ fluid ปรับตาม urine output" },
+              { "id": "k3", "points": 1, "text": "ดูแลแผล ไม่ debride" },
+              { "id": "k4", "points": 2, "text": "ปรึกษาจักษุภายใน 24 ชม." },
+              { "id": "k5", "points": 1, "text": "ดูแลปาก อวัยวะเพศ และ nutrition" },
+              { "id": "k6", "points": 2, "text": "ส่ง culture แต่ไม่ให้ prophylactic antibiotic" },
+              { "id": "k7", "points": 1, "text": "พิจารณา cyclosporine" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "วันที่ 6 ไข้สูงขึ้น BP ตก culture จากเลือดขึ้นเชื้อ ได้รับ antibiotic ตามเชื้อและพ้นวิกฤต ผิวเริ่มงอก เตรียมกลับบ้าน",
+            "question": "ภาวะแทรกซ้อนใดเป็นสาเหตุตายอันดับหนึ่ง ภาวะแทรกซ้อนระยะยาวที่ต้องตามคืออะไร และให้คำแนะนำเรื่องยาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Sepsis เป็นสาเหตุตายอันดับหนึ่ง" },
+              { "id": "k2", "points": 2, "text": "ตา: symblepharon ตาบอด — นัดจักษุต่อเนื่อง" },
+              { "id": "k3", "points": 2, "text": "ห้ามได้ allopurinol ซ้ำ (rechallenge) ตลอดชีวิต และออกบัตรแพ้ยา" },
+              { "id": "k4", "points": 2, "text": "การป้องกันในคนไทย: ตรวจ HLA-B*58:01 ก่อน allopurinol" }
+            ]
+          }
+        ],
+        "explanation": "ผิวเจ็บ + mucosal erosion ≥ 2 แห่ง + ยาใหม่ 1–3 สัปดาห์ = SJS/TEN · แบ่งด้วย BSA ประเมิน SCORTEN · หยุดยาทันที ดูแลแบบ burn ไม่ให้ antibiotic ป้องกัน ปรึกษาจักษุเร็ว · ป้องกันด้วย HLA-B*58:01"
       }
     ]
   }

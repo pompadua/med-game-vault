@@ -13,7 +13,7 @@
       "nle"
     ],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-13",
     "verifiedAt": null,
     "sources": [
@@ -6258,6 +6258,73 @@
         "answer": "B",
         "tell": "Breastfed + home birth (no vitamin K at birth) + age 2 weeks–6 months + ICH + PT/APTT prolonged with normal TT",
         "explanation": "Late VKDB (IVKDI) กับ ICH → vitamin K1 IV + FFP 10 mL/kg ทันทีไม่ต้องรอผล แล้วค่อย CT/neurosurgery · ต่างจาก classic HDN (2–7 วัน GI bleed) และ DIC (TT ยาว platelet ต่ำ)"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-hemophilia-a",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["bleed-pattern", "coag-map", "replace-missing"], "cards": ["hemophilia-a"] },
+        "title": "เด็กชาย 4 ปี เข่าบวมหลังหกล้มเบา ๆ",
+        "sourceIds": ["msd-hemophilia"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กชาย 4 ปี น้ำหนัก 16 kg เข่าขวาบวมปวด งอไม่ได้ หลังหกล้มเบา ๆ เมื่อเช้า เคยมีจ้ำเลือดก้อนใหญ่ที่ต้นขาตอนหัดเดิน น้าชาย (น้องแม่) มีข้อเข่าพิการจากเลือดออก\nตรวจร่างกาย: เข่าขวาบวมตึง ไม่มี petechiae",
+            "question": "เลือดออกแบบนี้เป็นความผิดปกติของการห้ามเลือดขั้นใด ใช้อะไรบอก และส่งตรวจอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Secondary hemostasis: hemarthrosis, hematoma กล้ามเนื้อ, เลือดออกช้า" },
+              { "id": "k2", "points": 2, "text": "Primary hemostasis จะเป็น petechiae, จ้ำตื้น, เลือดออกเยื่อบุ" },
+              { "id": "k3", "points": 2, "text": "ส่ง CBC (platelet), PT, APTT ± TT" },
+              { "id": "k4", "points": 1, "text": "ประวัติญาติผู้ชายฝ่ายแม่ → X-linked" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "Platelet 310,000/µL · PT ปกติ TT ปกติ APTT 88 วินาที (ค่าควบคุม 30)",
+            "question": "APTT ยาวอย่างเดียวบอกว่าขาดแฟกเตอร์ใดได้บ้าง ตรวจยืนยันอะไร และทำไม factor XIII deficiency จึงไม่ใช่ผลแบบนี้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Intrinsic pathway: XII, XI, IX, VIII" },
+              { "id": "k2", "points": 2, "text": "วัด FVIII และ FIX activity (vWF ถ้าสงสัย)" },
+              { "id": "k3", "points": 2, "text": "Factor XIII ทำงานหลังเกิด fibrin จึงได้ coagulogram ปกติทั้งหมด" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "FVIII activity < 1% FIX ปกติ",
+            "question": "วินิจฉัยและบอกความรุนแรง คำนวณขนาด FVIII เพื่อให้ได้ระดับ 50% และบอกความถี่",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Severe hemophilia A (FVIII < 1%)" },
+              { "id": "k2", "points": 3, "text": "Dose = (50 − 0) × 0.5 × 16 IU" },
+              { "id": "k3", "points": 2, "text": "ซ้ำทุก 8–12 ชม." },
+              { "id": "k4", "points": 1, "text": "ไม่มี concentrate: ใช้ cryoprecipitate หรือ FFP" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ FVIII concentrate แล้วเข่ายุบ แพทย์อีกคนสั่ง ibuprofen แก้ปวด และเสนอ DDAVP แทนครั้งหน้าเพราะราคาถูกกว่า",
+            "question": "แก้คำสั่งทั้งสองข้ออย่างไร และข้อห้ามอื่นในเด็กคนนี้มีอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ห้าม NSAID/aspirin ใช้ paracetamol แทน" },
+              { "id": "k2", "points": 3, "text": "DDAVP ไม่ได้ผลใน severe hemophilia A เพราะไม่มี FVIII ในคลังให้ปล่อย" },
+              { "id": "k3", "points": 2, "text": "ห้ามฉีดเข้ากล้าม วัคซีนฉีด SC" },
+              { "id": "k4", "points": 1, "text": "พกบัตรประจำตัวผู้ป่วย" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "สองปีต่อมาหกล้มศีรษะกระแทก ปวดศีรษะและอาเจียน 2 ครั้ง รู้ตัวดี แม่กำลังตั้งครรภ์ลูกชายและถามว่าลูกคนนี้จะเป็นโรคหรือไม่",
+            "question": "ทำอะไรก่อนระหว่าง CT กับการให้ factor ตั้งเป้าระดับเท่าไร วางแผนระยะยาวอย่างไร และตอบแม่อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ให้ FVIII ทันทีก่อนส่ง CT เป้าราว 100%" },
+              { "id": "k2", "points": 2, "text": "ระยะยาว: prophylaxis สม่ำเสมอเพราะเป็น severe" },
+              { "id": "k3", "points": 1, "text": "เฝ้าระวัง inhibitor และ hemophilic arthropathy" },
+              { "id": "k4", "points": 3, "text": "แม่น่าจะเป็น carrier: ลูกชายแต่ละคนมีโอกาสเป็นโรค 50%" }
+            ]
+          }
+        ],
+        "explanation": "ข้อบวม + APTT ยาวอย่างเดียว + ญาติชายฝ่ายแม่ = hemophilia ต้องวัด FVIII/FIX แยก A กับ B · FVIII dose = ส่วนที่ขาด × 0.5 × น้ำหนัก · สงสัยเลือดออกในสมองให้ factor ก่อน CT · severe A ใช้ DDAVP ไม่ได้ผล"
       }
     ]
   }

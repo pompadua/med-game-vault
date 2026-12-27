@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["stroke", "anatomy", "emergency", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": null,
     "sources": [
@@ -1984,6 +1984,74 @@
         "answer": "C",
         "tell": "GCS 5–12 = 1, volume 40 mL ≥ 30 = 1, IVH = 1.",
         "explanation": "Volume = 5×4×4÷2 = 40 mL (1) + GCS 11 (1) + IVH (1) + supratentorial (0) + อายุ 70 (0) = 3 → ราว 72% (Hemphill 2001)"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-mca-af",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["territory-map", "dtx-ct-gate", "reperfusion-window", "bp-dial", "toast-prevention"], "cards": ["mca", "cardioembolic"] },
+        "title": "หญิง 72 ปี พูดไม่ได้และแขนขาขวาอ่อนแรงทันที",
+        "sourceIds": ["aha-ais-2026", "aha-sp-2021", "ehra-noac-2021"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 72 ปี ญาติพบว่าพูดไม่ออกและแขนขาขวาอ่อนแรงทันทีเมื่อ 1 ชั่วโมงก่อน ก่อนหน้านั้นปกติดี\nตรวจร่างกาย: BP 195/105 mmHg ชีพจร 96 ครั้ง/นาที ไม่สม่ำเสมอเลย ไม่เข้าใจคำพูดและพูดไม่ได้ ตามองไปทางซ้าย ปากเบี้ยวและแขนขวาอ่อนแรงมากกว่าขา",
+            "question": "รอยโรคอยู่ที่ใด หลอดเลือดใด เพราะอะไร และต้องทำอะไร 2 อย่างแรกทันที",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Left MCA territory (cortex ซีกซ้าย)" },
+              { "id": "k2", "points": 2, "text": "เหตุผล: หน้า/แขน > ขา + aphasia + ตามองไปข้างรอยโรค = มี cortical sign" },
+              { "id": "k3", "points": 2, "text": "DTX ตัด hypoglycemia" },
+              { "id": "k4", "points": 2, "text": "CT brain non-contrast ตัด hemorrhage" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "DTX 118 mg/dL · CT brain non-contrast ไม่พบเลือดออก เวลาผ่านไป 1 ชั่วโมง 40 นาทีจาก last known well · NIHSS 17",
+            "question": "ให้การรักษาอะไร ขนาดเท่าไร ต้องจัดการ BP อย่างไรก่อน และต้องตรวจอะไรเพิ่มโดยไม่ทำให้ช้า",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "IV thrombolysis: alteplase 0.9 mg/kg หรือ tenecteplase 0.25 mg/kg เพราะ disabling และอยู่ใน 4.5 ชม." },
+              { "id": "k2", "points": 3, "text": "ลด BP ให้ < 185/110 ก่อนให้ยา" },
+              { "id": "k3", "points": 1, "text": "คุม < 180/105 นาน 24 ชม. หลังให้" },
+              { "id": "k4", "points": 2, "text": "CTA หา large vessel occlusion" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ลด BP แล้วให้ alteplase · CTA พบ left M1 occlusion โรงพยาบาลนี้ทำ thrombectomy ไม่ได้",
+            "question": "ทำอย่างไรต่อ มีเวลาเท่าไร และช่วง 24 ชั่วโมงแรกหลังให้ยาต้องงดอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ส่งต่อไปทำ endovascular thrombectomy ทันที (drip and ship) ไม่รอดูผลยา" },
+              { "id": "k2", "points": 2, "text": "EVT ทำได้ถึง 24 ชม. (เกิน 6 ชม. เลือกด้วย imaging)" },
+              { "id": "k3", "points": 2, "text": "งด antiplatelet/anticoagulant 24 ชม. แล้ว CT ซ้ำก่อนเริ่ม" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ทำ thrombectomy แล้วเปิดหลอดเลือดได้บางส่วน ชั่วโมงที่ 36 ผู้ป่วยซึมลง pupil ซ้ายโตกว่าขวา",
+            "question": "เกิดอะไรขึ้นได้บ้าง ตรวจอะไร และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Malignant MCA edema (สูงสุดวันที่ 2–5)" },
+              { "id": "k2", "points": 1, "text": "Hemorrhagic transformation" },
+              { "id": "k3", "points": 2, "text": "CT brain ซ้ำด่วน" },
+              { "id": "k4", "points": 3, "text": "Decompressive craniectomy ภายใน 48 ชม." }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "CT พบ edema กด midline ทำ craniectomy แล้วอาการคงที่ EKG ยืนยัน atrial fibrillation · Echo ไม่มี mitral stenosis ไม่มีลิ้นเทียม",
+            "question": "วางแผนป้องกันระยะยาวอย่างไร เลือกยาอะไร เริ่มเมื่อใด และเป้าหมายอื่นมีอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "OAC ระยะยาว: เลือก DOAC (non-valvular AF) ไม่ใช้ antiplatelet แทน" },
+              { "id": "k2", "points": 2, "text": "Severe stroke (NIHSS ≥ 16): เริ่มราววันที่ 12 หลังทำ imaging ซ้ำ" },
+              { "id": "k3", "points": 1, "text": "ไม่ทำ heparin bridging" },
+              { "id": "k4", "points": 1, "text": "BP ระยะยาว < 130/80" },
+              { "id": "k5", "points": 1, "text": "High-intensity statin, LDL < 70 mg/dL" }
+            ]
+          }
+        ],
+        "explanation": "หน้า/แขน > ขา + aphasia + ชีพจรไม่สม่ำเสมอ = left MCA จาก cardioembolism · DTX → CT → IVT โดยลด BP ให้ < 185/110 · LVO ส่งทำ EVT ทันที · วันที่ 2–5 เฝ้า malignant edema · AF ใช้ OAC ตามเวลา 1-3-6-12"
       }
     ]
   }

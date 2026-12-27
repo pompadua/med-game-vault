@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["headache", "classification", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": null,
     "sources": [
@@ -1733,6 +1733,72 @@
         "answer": "C",
         "tell": "TIA = negative and sudden; aura = positive and marching.",
         "explanation": "Aura: positive phenomenon ลามช้า ≥ 5 นาที อยู่ 5–60 นาที ตามด้วยปวด · TIA: negative (มืด ชา อ่อนแรง) เต็มที่ตั้งแต่เริ่มในคนมี vascular risk"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-thunderclap",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["snoop-first", "pattern-tells"], "cards": ["sah"] },
+        "title": "หญิง 48 ปี ปวดศีรษะรุนแรงทันที",
+        "sourceIds": ["snnoop10", "ichd3"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 48 ปี สูบบุหรี่และเป็นความดันสูง ปวดศีรษะรุนแรงที่สุดในชีวิตขณะล้างจาน ปวดถึงจุดสูงสุดในไม่กี่วินาที อาเจียน 2 ครั้ง เคยเป็น migraine ตอนสาว ๆ\nตรวจร่างกาย: BP 170/100 mmHg รู้ตัวดี ไม่มีไข้ คอเริ่มแข็ง ไม่มี focal deficit",
+            "question": "มี red flag อะไรบ้าง และทำไมไม่ควรวินิจฉัยว่าเป็น migraine",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Onset ทันที (thunderclap) ถึงจุดสูงสุดภายใน 1 นาที" },
+              { "id": "k2", "points": 2, "text": "คอแข็ง (neurologic sign)" },
+              { "id": "k3", "points": 3, "text": "Migraine ค่อย ๆ ปวดขึ้นและเป็น pattern เดิม thunderclap ครั้งแรกจึงเป็น secondary จนกว่าจะพิสูจน์ได้" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "คุณสงสัย secondary headache ที่ต้องวินิจฉัยด่วน",
+            "question": "วินิจฉัยแยกโรค 3 อย่าง และส่งตรวจอะไรเป็นอย่างแรก",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Subarachnoid hemorrhage" },
+              { "id": "k2", "points": 2, "text": "โรคอื่นที่ให้ thunderclap: RCVS, CVT, pituitary apoplexy (ตอบได้ 2 ข้อ)" },
+              { "id": "k3", "points": 1, "text": "Meningitis — คิดน้อยกว่าเพราะไม่มีไข้นำและ onset ทันที" },
+              { "id": "k4", "points": 3, "text": "CT brain non-contrast ทันที" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "CT brain non-contrast อ่านว่าปกติ ผู้ป่วยยังปวดมากและคอแข็งชัดขึ้น",
+            "question": "ทำอะไรต่อ คาดว่าจะพบอะไร และก่อนทำต้องแน่ใจเรื่องใด",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Lumbar puncture" },
+              { "id": "k2", "points": 2, "text": "หา xanthochromia/RBC" },
+              { "id": "k3", "points": 2, "text": "ต้องไม่มี papilledema, focal deficit หรือซึม (เสี่ยง herniation)" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "LP พบ xanthochromia ยืนยัน SAH",
+            "question": "ตรวจอะไรต่อเพื่อหาสาเหตุ และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "CTA หา aneurysm (สาเหตุคือ ruptured saccular aneurysm)" },
+              { "id": "k2", "points": 2, "text": "คุม BP" },
+              { "id": "k3", "points": 2, "text": "Nimodipine" },
+              { "id": "k4", "points": 2, "text": "ส่ง neurosurgery" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "CTA พบ saccular aneurysm และได้รับการรักษาที่ aneurysm แล้ว ต่อมาผู้ป่วยอาการทั่วไปดีขึ้น แต่ญาติกังวลว่าจะทรุดอีก",
+            "question": "ภาวะแทรกซ้อนสำคัญ 2 อย่างที่ต้องเฝ้าระวังคืออะไร และลดปัจจัยเสี่ยงอะไรในระยะยาว",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Rebleeding" },
+              { "id": "k2", "points": 2, "text": "Vasospasm" },
+              { "id": "k3", "points": 2, "text": "หยุดบุหรี่" },
+              { "id": "k4", "points": 2, "text": "คุมความดันโลหิต" }
+            ]
+          }
+        ],
+        "explanation": "ปวดถึงจุดสูงสุดภายใน 1 นาที = SAH จนกว่าจะพิสูจน์ได้ แม้เคยเป็น migraine · CT ปกติแต่ยังสงสัยต้อง LP · ยืนยันแล้วทำ CTA คุม BP ให้ nimodipine ส่ง neurosurgery และเฝ้า rebleed กับ vasospasm"
       }
     ]
   }

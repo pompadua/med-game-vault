@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["physical-exam", "valvular-heart-disease", "hemodynamics", "physiology", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1300,6 +1300,73 @@
       { "id": "sr-paradoxical-split", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["s2-split"] }, "prompt": "Paradoxical split S2 พบในอะไร (2 อย่างที่ต้องจำ)", "answer": "LBBB และ severe AS (รวม RV pacing)", "sourceId": "sp-heart-sounds" },
       { "id": "sr-handgrip", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["maneuver-preload"] }, "prompt": "Handgrip ทำให้ murmur ใดดังขึ้น และใดเบาลง", "answer": "ดังขึ้น: MR, AR, VSD · เบาลง: AS, HCM", "sourceId": "sp-cardiac-exam" },
       { "id": "sr-s3-normal", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["extra-sounds"], "errata": ["e-s3-normal-young"] }, "prompt": "S3 ปกติได้ในกลุ่มใด", "answer": "เด็ก คนหนุ่มสาว นักกีฬา หญิงตั้งครรภ์", "sourceId": "sp-heart-sounds" }
+    ],
+    "meq": [
+      {
+        "id": "meq-chronic-ar",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["pulse-shape", "apex-overload", "extra-sounds", "maneuver-preload", "murmur-grade"], "cards": ["ar"] },
+        "title": "ชาย 42 ปี ใจเต้นแรงและเหนื่อยเวลาออกแรง",
+        "sourceIds": ["sp-cardiac-exam", "sp-heart-sounds", "sp-ar"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 42 ปี รู้สึกใจเต้นแรงโดยเฉพาะตอนนอนตะแคงซ้าย เหนื่อยเวลาออกแรงมา 3 เดือน\nBP 164/48 mmHg ชีพจร 88 ครั้ง/นาที สม่ำเสมอ",
+            "question": "แปลผลความดัน คาดว่าจะคลำชีพจรได้ลักษณะใด และภาวะใดให้ชีพจรแบบนี้ได้บ้าง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Pulse pressure กว้าง" },
+              { "id": "k2", "points": 2, "text": "Bounding/collapsing pulse: ขึ้นแรงลงเร็ว" },
+              { "id": "k3", "points": 2, "text": "Aortic regurgitation" },
+              { "id": "k4", "points": 2, "text": "ภาวะอื่น: PDA, ไข้, ซีด, thyrotoxicosis" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "คลำได้ collapsing pulse เห็นชีพจรที่คอเต้นแรงและศีรษะผงกตามจังหวะหัวใจ",
+            "question": "เรียก sign เหล่านี้ว่าอะไร และจะคลำ apex ได้ลักษณะใด ต่างจาก pressure overload อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 1, "text": "Corrigan sign (ชีพจรที่คอ)" },
+              { "id": "k2", "points": 1, "text": "de Musset sign (ศีรษะผงก)" },
+              { "id": "k3", "points": 3, "text": "Volume overload: apex เลื่อนออกนอก midclavicular line และกว้าง" },
+              { "id": "k4", "points": 3, "text": "Pressure overload (AS, HT): apex แรงค้างนานแต่ไม่เลื่อนมาก" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "Apex อยู่ที่ช่องซี่โครงที่ 6 นอก midclavicular line กว้าง",
+            "question": "จะฟัง murmur ของโรคนี้ที่ใด ท่าใด อยู่ช่วงใดของ cardiac cycle และใช้ maneuver ใดช่วย",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Early diastolic decrescendo" },
+              { "id": "k2", "points": 2, "text": "Erb point / left sternal border" },
+              { "id": "k3", "points": 2, "text": "นั่งโน้มตัวไปข้างหน้า หายใจออกแล้วกลั้น" },
+              { "id": "k4", "points": 2, "text": "Handgrip หรือนั่งยอง (afterload ↑) ทำให้ดังขึ้น" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ได้ยิน early diastolic decrescendo murmur ที่ left sternal border และ S3 ไม่มี opening snap",
+            "question": "แยกจาก mitral stenosis อย่างไร S3 หมายถึงอะไร และตรวจอะไรต่อเพื่อบอกความรุนแรง",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "MS: mid-diastolic rumble ที่ apex นอนตะแคงซ้าย ใช้ bell มี opening snap" },
+              { "id": "k2", "points": 2, "text": "S3 = เลือดไหลลง ventricle ที่เต็มอยู่แล้ว บ่ง volume overload/HF" },
+              { "id": "k3", "points": 3, "text": "Echo ดูความรุนแรง ขนาด LV และ EF — ไม่ใช้ความดังของ murmur หรือ Hill sign" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "Echo: bicuspid aortic valve, severe AR, LV โต · ระหว่างรอพบศัลยแพทย์ ผู้ป่วยไข้ 5 วัน แล้วหอบเฉียบพลัน BP 90/60 mmHg น้ำท่วมปอด",
+            "question": "เกิดอะไรขึ้น ทำไม sign ของ AR เรื้อรังจึงหายไป และต้องทำอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Acute AR จาก infective endocarditis ซ้ำเติม" },
+              { "id": "k2", "points": 3, "text": "LV ปรับตัวต่อเลือดที่รั่วเพิ่มทันทีไม่ทัน: pulse pressure ไม่กว้าง ไม่มี peripheral sign" },
+              { "id": "k3", "points": 2, "text": "Echo ด่วน" },
+              { "id": "k4", "points": 2, "text": "ผ่าตัดด่วน" }
+            ]
+          }
+        ],
+        "explanation": "Pulse pressure กว้าง + collapsing pulse + apex เลื่อนออก = chronic AR ฟังที่ left sternal border นั่งโน้มหายใจออก · ความรุนแรงดูจาก echo · acute AR ไม่มี peripheral sign และมาด้วยน้ำท่วมปอด/shock"
+      }
     ]
   }
 }

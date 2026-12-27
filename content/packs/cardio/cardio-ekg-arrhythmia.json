@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["ecg", "arrhythmia", "acs", "emergency", "pharmacology", "electrolytes", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1431,6 +1431,74 @@
       { "id": "sr-v4r", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["territory"], "errata": ["e-rv-nitrate"] }, "prompt": "เกณฑ์ ST ขึ้นใน V4R / V7–V9", "answer": "≥ 0.5 mm (V7–V9 ชาย < 40 ปี ≥ 1 mm)", "sourceId": "udmi-2018" },
       { "id": "sr-hyperk", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["st-mimics"], "errata": ["e-k-ladder"] }, "prompt": "Hyperkalemia ลำดับการรักษา 3 ขั้น", "answer": "Stabilize: calcium IV → shift: insulin + glucose, salbutamol → remove: diuretic/binder/dialysis", "sourceId": "aha-special-2025" },
       { "id": "sr-af-oac", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["af-two-tracks"], "errata": ["e-rhythm-not-stop-oac"] }, "prompt": "AF: score ที่ต้องให้ anticoagulant (ESC 2024)", "answer": "CHA₂DS₂-VA ≥ 2 ให้ · = 1 พิจารณา (ไม่ขึ้นกับว่า rhythm กลับ sinus)", "sourceId": "esc-af-2024" }
+    ],
+    "meq": [
+      {
+        "id": "meq-inferior-rv-block",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["unstable-first", "av-block-level", "stemi-criteria", "territory"], "cards": ["inferior-rv"] },
+        "title": "ชาย 64 ปี เจ็บแน่นอกและหน้ามืด",
+        "sourceIds": ["esc-acs-2023", "udmi-2018", "aha-als-2025"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 64 ปี เจ็บแน่นกลางอก 2 ชั่วโมง เหงื่อแตก หน้ามืด\nตรวจร่างกาย: BP 84/50 mmHg ชีพจร 42 ครั้ง/นาที JVP สูง ปอดใส ปลายมือเย็น",
+            "question": "ต้องตรวจอะไรภายในไม่กี่นาทีแรก และจาก BP ต่ำ + JVP สูง + ปอดใส นึกถึงอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "EKG 12 lead ทันที" },
+              { "id": "k2", "points": 1, "text": "ติด monitor และเตรียม pacing/defibrillator" },
+              { "id": "k3", "points": 3, "text": "Inferior MI ที่มี RV infarction" },
+              { "id": "k4", "points": 1, "text": "แยกจาก tamponade และ massive PE ซึ่งให้ BP ต่ำ JVP สูง ปอดใสได้เหมือนกัน" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "EKG: ST ขึ้นใน II, III, aVF โดย III สูงกว่า II · ST ลงใน I, aVL · P กับ QRS ไม่สัมพันธ์กัน QRS แคบ อัตรา 42 ครั้ง/นาที",
+            "question": "แปลผล EKG ให้ครบ หลอดเลือดใดอุดตัน และต้องทำ EKG lead ใดเพิ่ม ใช้เกณฑ์เท่าไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Inferior STEMI มี reciprocal ที่ I, aVL" },
+              { "id": "k2", "points": 2, "text": "Complete AV block ที่ QRS แคบ (ระดับ AV node)" },
+              { "id": "k3", "points": 2, "text": "RCA occlusion" },
+              { "id": "k4", "points": 3, "text": "ทำ V3R/V4R: ST ขึ้น ≥ 0.5 mm = RV infarction" },
+              { "id": "k5", "points": 1, "text": "ทำ V7–V9 ถ้าสงสัย posterior" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "V4R ST ขึ้น 1.5 mm ยืนยัน RV infarction · BP ยัง 82/50 mmHg พยาบาลถามว่าจะให้ nitroglycerin อมใต้ลิ้นเพื่อลดเจ็บอกหรือไม่",
+            "question": "ตอบอย่างไร เพราะอะไร และจัดการ BP กับหัวใจเต้นช้าอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ห้าม nitrate (และ morphine, diuretic) เพราะ RV ต้องพึ่ง preload" },
+              { "id": "k2", "points": 2, "text": "ให้ IV fluid" },
+              { "id": "k3", "points": 2, "text": "Atropine — block ระดับ node มักตอบสนอง" },
+              { "id": "k4", "points": 2, "text": "ไม่ตอบ: transcutaneous pacing หรือ dopamine/epinephrine infusion" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ IV fluid และ atropine แล้ว BP 104/64 mmHg ชีพจร 68 ครั้ง/นาที",
+            "question": "การรักษาจำเพาะที่สำคัญที่สุดคืออะไร และผู้ป่วยต้องใส่ permanent pacemaker หรือไม่ เทียบกับ block ใน anterior MI",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Primary PCI ทันที" },
+              { "id": "k2", "points": 3, "text": "ยังไม่ต้อง permanent pacemaker: block จาก inferior MI เป็นระดับ node มักชั่วคราว หายเอง" },
+              { "id": "k3", "points": 3, "text": "Anterior MI: block ใต้ node, QRS กว้าง escape ช้าไม่มั่นคง atropine ไม่ช่วย → ต้อง pacing" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ทำ PCI ที่ RCA สำเร็จ AV block หายใน 2 วัน วันที่ 3 monitor พบ wide-complex tachycardia สม่ำเสมอ 170 ครั้ง/นาที ผู้ป่วยรู้ตัวดี BP 118/70 mmHg",
+            "question": "วินิจฉัยและรักษาอย่างไร ยาใดห้ามให้ และถ้า BP ตกจะทำอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ถือเป็น VT ไว้ก่อน แม้ BP ปกติ" },
+              { "id": "k2", "points": 2, "text": "Amiodarone 150 mg IV ใน 10 นาที (หรือ procainamide)" },
+              { "id": "k3", "points": 2, "text": "ห้าม verapamil" },
+              { "id": "k4", "points": 2, "text": "Unstable → synchronized cardioversion · ไม่มีชีพจร → ACLS" }
+            ]
+          }
+        ],
+        "explanation": "Inferior STEMI ทุกรายทำ V4R · BP ต่ำ + JVP สูง + ปอดใส = RV infarct ให้น้ำ ห้าม nitrate · block จาก inferior MI อยู่ที่ node มักหายเอง ต่างจาก anterior MI · wide regular tachycardia หลัง MI = VT จนกว่าจะพิสูจน์ได้"
+      }
     ]
   }
 }

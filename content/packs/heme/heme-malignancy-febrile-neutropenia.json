@@ -14,7 +14,7 @@
       "nle"
     ],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-26",
     "verifiedAt": null,
     "sources": [
@@ -1887,6 +1887,75 @@
         "prompt": "กระดูกพังหลายจุดแต่ bone scan และ ALP ปกติ",
         "answer": "Multiple myeloma (lytic ล้วน osteoblast ถูกกด)",
         "sourceId": "imwg-2014"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-febrile-neutropenia",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-fn"], "cards": ["fn", "aml"] },
+        "title": "หญิง 50 ปี ไข้หลังได้เคมีบำบัด",
+        "sourceIds": ["idsa-fn-2011", "seom-fn-2018"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 50 ปี เป็น AML ได้ induction chemotherapy มา 10 วัน มีไข้หนาวสั่น 2 ชั่วโมง มีสายสวนหลอดเลือดดำส่วนกลาง\nตรวจร่างกาย: BT 38.8 °C BP 116/70 mmHg ชีพจร 108 ครั้ง/นาที เจ็บปากเล็กน้อย ปอดปกติ",
+            "question": "ภาวะฉุกเฉินที่ต้องนึกถึงคืออะไร ใช้เกณฑ์วินิจฉัยใด และตรวจร่างกายหาแหล่งติดเชื้อตรงไหนบ้าง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Febrile neutropenia" },
+              { "id": "k2", "points": 3, "text": "ไข้ ≥ 38.3 °C ครั้งเดียว หรือ ≥ 38.0 °C นาน ≥ 1 ชม. + ANC < 500 (หรือคาดว่าจะ < 500 ใน 48 ชม.)" },
+              { "id": "k3", "points": 2, "text": "ตรวจปาก สายสวน ผิวหนัง ปอด ท้อง และรอบทวารโดยดูจากภายนอก" },
+              { "id": "k4", "points": 2, "text": "ไม่ตรวจภายในทวารหนัก" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "CBC: WBC 300/µL ANC 60/µL Hb 8.1 g/dL platelet 22,000/µL · รอบสายสวนไม่แดง",
+            "question": "ทำอะไรในชั่วโมงแรก เลือกยาอะไร และต้องให้ vancomycin ตั้งแต่แรกหรือไม่ เพราะอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Hemoculture 2 ชุด (peripheral + สายสวน)" },
+              { "id": "k2", "points": 3, "text": "Antipseudomonal β-lactam ภายใน 1 ชม.: cefepime, piperacillin-tazobactam หรือ meropenem" },
+              { "id": "k3", "points": 2, "text": "ยังไม่ให้ vancomycin เพราะไม่มีข้อบ่งชี้" },
+              { "id": "k4", "points": 2, "text": "ข้อบ่งชี้: สายสวนติดเชื้อ, ผิวหนัง/soft tissue, pneumonia, hemodynamic unstable, เคยมี MRSA" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ cefepime แล้ว 4 ชั่วโมงต่อมา BP 78/44 mmHg ซึมลง",
+            "question": "ปรับการรักษาอย่างไร และกังวลเชื้อกลุ่มใดมากที่สุด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Gram-negative โดยเฉพาะ Pseudomonas" },
+              { "id": "k2", "points": 2, "text": "เปลี่ยนเป็น carbapenem ± amikacin" },
+              { "id": "k3", "points": 2, "text": "เพิ่ม vancomycin เพราะ hemodynamic unstable" },
+              { "id": "k4", "points": 2, "text": "Resuscitate แบบ septic shock: fluid, vasopressor, ICU" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "Hemoculture ขึ้น Pseudomonas aeruginosa ไวต่อ meropenem ความดันกลับมาปกติใน 2 วัน แต่วันที่ 6 ไข้กลับมาอีก ANC ยัง 40/µL",
+            "question": "คิดถึงอะไรเพิ่ม ตรวจอะไร และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เชื้อรา (ไข้นานเกิน 4–7 วันใน high risk)" },
+              { "id": "k2", "points": 2, "text": "CT chest" },
+              { "id": "k3", "points": 2, "text": "Galactomannan" },
+              { "id": "k4", "points": 2, "text": "เริ่ม antifungal" },
+              { "id": "k5", "points": 1, "text": "หาแหล่งอื่น: typhlitis, สายสวน" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "CT พบ nodule เข้าได้กับเชื้อรา ให้ antifungal แล้วไข้ลง ANC ฟื้น ผู้ป่วยถามว่ารอบหน้าป้องกันได้ไหม และเพื่อนที่มีไข้หลังคีโมทำไมได้ยากินกลับบ้าน",
+            "question": "ตอบทั้งสองคำถาม",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "G-CSF primary prophylaxis เมื่อสูตรยามีความเสี่ยง FN > 20%" },
+              { "id": "k2", "points": 3, "text": "ผู้ป่วยเสี่ยงต่ำ (MASCC ≥ 21) อาจใช้ยากิน ciprofloxacin + amoxicillin-clavulanate" },
+              { "id": "k3", "points": 2, "text": "ผู้ป่วยรายนี้เสี่ยงสูง (AML, neutropenia ลึกและนาน) ต้องรักษาในโรงพยาบาล" },
+              { "id": "k4", "points": 1, "text": "แนะนำให้มาโรงพยาบาลทันทีเมื่อมีไข้" }
+            ]
+          }
+        ],
+        "explanation": "ไข้ + ANC < 500 = ให้ antipseudomonal β-lactam ภายใน 1 ชม. หลัง culture · vancomycin เฉพาะมีข้อบ่งชี้ เช่น ช็อก · ไข้นานเกิน 4–7 วันหาเชื้อรา · MASCC ≥ 21 จึงเป็นกลุ่มเสี่ยงต่ำ"
       }
     ]
   }

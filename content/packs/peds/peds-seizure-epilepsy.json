@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["epilepsy", "febrile-seizure", "status-epilepticus", "classification", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-13",
     "verifiedAt": null,
     "sources": [
@@ -3162,6 +3162,77 @@
         "answer": "C",
         "tell": "Age 6–12 months + Hib/pneumococcal status deficient or unknown → LP is an option (AAP 2011).",
         "explanation": "AAP 2011: LP เมื่อมี sign ของ meningitis และเป็น option ใน 6–12 mo ที่วัคซีนไม่ครบ/ไม่ทราบ หรือได้ antibiotic มาก่อน · lecture ไทยบางที่สอน LP ทุกรายที่ < 12 mo (ข้อนี้ได้คำตอบเดียวกัน)"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-febrile-seizure",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["fs-exclusion", "se-clock", "provoked-gate"], "cards": ["simple-fs", "complex-fs", "convulsive-se"] },
+        "title": "เด็กชาย 14 เดือน ไข้และชัก",
+        "sourceIds": ["aap-fs-eval-2011", "aap-fs-ltm-2008", "aes-cse-2016", "ilae-se-2015"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กชาย 14 เดือน น้ำหนัก 10 kg พัฒนาการปกติ ไข้ 1 วัน ชักเกร็งกระตุกทั้งตัว มาถึงห้องฉุกเฉินยังชักอยู่ รวมเวลา 8 นาที BT 39.8 °C",
+            "question": "ต้องรอดูว่าจะครบ 15 นาทีก่อนหรือไม่ เพราะอะไร และทำอะไรทันที",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ไม่รอ: ชัก tonic-clonic ≥ 5 นาที (t1) จัดการแบบ status epilepticus" },
+              { "id": "k2", "points": 1, "text": "เกณฑ์ 15 นาทีใช้แยก simple/complex ย้อนหลัง" },
+              { "id": "k3", "points": 2, "text": "ABC, O₂, ตะแคง, เปิด IV/IO" },
+              { "id": "k4", "points": 2, "text": "DTX: < 60 mg/dL ให้ D12.5W 4 mL/kg (อายุ < 2 ปี)" },
+              { "id": "k5", "points": 1, "text": "ห้ามเอาอะไรใส่ปาก" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "DTX 104 mg/dL เปิด IV ได้ ยังชักอยู่",
+            "question": "ให้ยาตัวแรกอะไร ขนาดเท่าไร ให้ได้กี่ครั้ง และถ้ายังไม่หยุดเลือก second-line ตัวใด ตัวใดควรเลี่ยงในเด็กคนนี้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Diazepam 0.15–0.2 mg/kg IV (หรือ lorazepam 0.1 mg/kg IV)" },
+              { "id": "k2", "points": 1, "text": "ซ้ำได้ 1 ครั้ง ไม่ให้ dose ที่ 3 เพราะกดหายใจ" },
+              { "id": "k3", "points": 2, "text": "Levetiracetam 60 mg/kg หรือ fosphenytoin 20 mg PE/kg" },
+              { "id": "k4", "points": 2, "text": "เลี่ยง valproate เพราะอายุ < 2 ปี (hepatotoxicity)" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ diazepam ครั้งเดียวหยุดชัก รวมเวลา 10 นาที ตื่นดีใน 30 นาที เล่นได้ ไม่มี focal deficit กระหม่อมไม่โป่ง คอแดง วัคซีนครบ ยังไม่เคยได้ antibiotic",
+            "question": "ณ ตอนนี้จัดเป็น febrile seizure ชนิดใด ต้องตรวจ EEG, CT หรือ LP หรือไม่ และเมื่อใดจึงควรทำ LP",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Simple febrile seizure: 6–60 เดือน, generalized, < 15 นาที, ไม่ซ้ำใน 24 ชม." },
+              { "id": "k2", "points": 2, "text": "ไม่ต้อง EEG, lab routine, imaging — หาแหล่งไข้" },
+              { "id": "k3", "points": 2, "text": "LP เมื่อมี meningeal sign/ซึมไม่ฟื้น" },
+              { "id": "k4", "points": 2, "text": "พิจารณา LP: 6–12 เดือนที่วัคซีน Hib/pneumococcus ไม่ครบ หรือได้ antibiotic มาก่อน" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "สังเกตอาการ 10 ชั่วโมงต่อมาชักซ้ำอีกครั้ง เกร็งกระตุกทั้งตัว 2 นาทีแล้วหยุดเอง ฟื้นดี",
+            "question": "การจำแนกเปลี่ยนเป็นอะไร เพราะอะไร และการดูแลเปลี่ยนไปอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Complex febrile seizure เพราะชักซ้ำใน 24 ชม." },
+              { "id": "k2", "points": 1, "text": "เกณฑ์ complex อื่น: focal หรือ > 15 นาที" },
+              { "id": "k3", "points": 2, "text": "Admit observe" },
+              { "id": "k4", "points": 2, "text": "ประเมิน CNS infection ซ้ำ ± LP และพิจารณา EEG" },
+              { "id": "k5", "points": 1, "text": "Imaging เมื่อมี focal deficit, ICP สูง หรือ trauma" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ไข้ลง ตรวจไม่พบ CNS infection ไม่ชักอีก เตรียมกลับบ้าน พ่อถามว่าจะเป็นลมชักหรือไม่ ต้องกินยากันชักไหม และถ้าชักอีกต้องทำอย่างไร",
+            "question": "ตอบคำถามทั้งสามข้อ",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Simple FS เสี่ยงลมชักราว 1% ใกล้เคียงเด็กทั่วไป ส่วน complex (รายนี้) เสี่ยงมากกว่านั้น" },
+              { "id": "k2", "points": 2, "text": "โอกาสชักซ้ำเมื่อมีไข้ราว 30% (ครั้งแรกอายุ > 12 เดือน)" },
+              { "id": "k3", "points": 2, "text": "ไม่แนะนำยากันชักต่อเนื่องหรือเป็นช่วง และยาลดไข้ไม่ได้กันชัก" },
+              { "id": "k4", "points": 2, "text": "ที่บ้าน: จับตะแคง จับเวลา ไม่งัดปาก ไม่ป้อนยา" },
+              { "id": "k5", "points": 2, "text": "ชักถึง 5 นาที หรือไม่ฟื้น → เรียกรถพยาบาล/มาโรงพยาบาลทันที" }
+            ]
+          }
+        ],
+        "explanation": "เด็กไข้ที่ยังชักครบ 5 นาทีรักษาแบบ SE ทันที · simple ต้องครบ generalized + < 15 นาที + ไม่ซ้ำใน 24 ชม. · ผิดข้อเดียวเป็น complex ต้อง admit และคิดถึง CNS infection ซ้ำ · ไม่ให้ยากันชักป้องกัน"
       }
     ]
   }

@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["thalassemia", "transfusion", "anemia", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-26",
     "verifiedAt": null,
     "sources": [
@@ -1210,6 +1210,76 @@
       { "id": "sr-trali-time", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-reaction"] }, "prompt": "TRALI เกิดภายในกี่ชั่วโมง", "answer": "6 ชั่วโมง", "sourceId": "delaney-txrx-2016" },
       { "id": "sr-txa", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-restrict"] }, "prompt": "CRASH-2: ขนาด tranexamic acid ใน trauma ที่เลือดออกมาก", "answer": "1 g IV ใน 10 นาที แล้ว 1 g drip ใน 8 ชม. (เริ่มภายใน 8 ชม.หลังบาดเจ็บ ยิ่งเร็วยิ่งดี)", "sourceId": "crash2-2010" },
       { "id": "sr-tagvhd", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-reaction"], "errata": ["e-allergic-restart"] }, "prompt": "ไข้ ผื่น ท้องเสีย pancytopenia 10 วันหลังได้เลือดจากญาติ", "answer": "TA-GVHD — ป้องกันด้วย irradiated blood", "sourceId": "delaney-txrx-2016" }
+    ],
+    "meq": [
+      {
+        "id": "meq-beta-e-transfusion",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-typing", "r-tdt", "r-reaction", "r-screen-couple"], "cards": ["beta-e", "ahtr", "deferiprone"] },
+        "title": "หญิง 22 ปี ซีดเรื้อรังและต้องรับเลือด",
+        "sourceIds": ["hbe-thal-2012", "tif-tdt-2021", "delaney-txrx-2016"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 22 ปี ซีดมาตั้งแต่เด็ก เคยได้เลือดเป็นครั้งคราว\nตรวจร่างกาย: ซีด ตาเหลืองเล็กน้อย โหนกแก้มสูง คลำม้ามได้ 6 cm ใต้ชายโครง\nCBC: Hb 6.2 g/dL, MCV 58 fL",
+            "question": "สงสัยโรคกลุ่มใด เพราะอะไร และส่งตรวจอะไรยืนยัน มีข้อควรระวังอะไรก่อนส่ง",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Thalassemia disease: ซีดเรื้อรัง microcytic, thalassemic facies, ม้ามโต ดีซ่าน" },
+              { "id": "k2", "points": 2, "text": "Hb typing" },
+              { "id": "k3", "points": 2, "text": "ถ้าเพิ่งได้เลือดในราว 3 เดือน ผลปนของผู้บริจาค ให้รอหรือส่ง DNA" },
+              { "id": "k4", "points": 1, "text": "Peripheral smear และ ferritin" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "ไม่ได้รับเลือดมา 8 เดือน · Hb typing: EF ไม่มี HbA",
+            "question": "แปลผลอย่างไร ต่างจาก EFA, EE และ A2F อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "EF = β0-thalassemia/HbE disease" },
+              { "id": "k2", "points": 2, "text": "EFA = β+/E" },
+              { "id": "k3", "points": 2, "text": "EE = homozygous HbE มักไม่ค่อยซีด ไม่มี F เด่น" },
+              { "id": "k4", "points": 2, "text": "A2F = β-thalassemia major" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "วินิจฉัย β0-thal/HbE ต่อมา Hb ต่ำกว่า 7 g/dL ตลอดและต้องให้เลือดทุกเดือน",
+            "question": "จัดเป็นกลุ่มใด ตั้งเป้า Hb ก่อนให้เลือดเท่าไร และต้องติดตามกับให้ยาอะไรเพราะการให้เลือด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Transfusion-dependent thalassemia (TDT)" },
+              { "id": "k2", "points": 3, "text": "Pre-transfusion Hb 9.5–10.5 g/dL" },
+              { "id": "k3", "points": 2, "text": "ติดตามเหล็ก: ferritin, LIC, cardiac T2*" },
+              { "id": "k4", "points": 2, "text": "Iron chelation ตามเกณฑ์" },
+              { "id": "k5", "points": 1, "text": "Folic acid" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "วันนี้ให้ PRC ไปได้ 20 mL ผู้ป่วยหนาวสั่น ปวดหลัง BP 84/50 mmHg ปัสสาวะสีแดง",
+            "question": "วินิจฉัยอะไร ทำอะไรทันทีตามลำดับ และจะยืนยันอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Acute hemolytic transfusion reaction จาก ABO incompatibility" },
+              { "id": "k2", "points": 3, "text": "หยุดเลือดทันที" },
+              { "id": "k3", "points": 2, "text": "เปิดเส้นด้วย NSS ให้ปัสสาวะออกดี รักษา shock/DIC" },
+              { "id": "k4", "points": 2, "text": "ตรวจป้ายถุงและตัวผู้ป่วย (clerical check) ส่งถุงและเลือดไปธนาคารเลือด" },
+              { "id": "k5", "points": 1, "text": "DAT บวก และตรวจหมู่เลือดซ้ำไม่ตรง" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "พบว่าสลับถุงเลือดกับผู้ป่วยอีกคน แจ้งธนาคารเลือดทัน ผู้ป่วยฟื้นดี ต่อมาเริ่ม deferiprone 2 เดือนแล้วมาด้วยไข้ 39 °C เจ็บคอ",
+            "question": "กังวลอะไร ทำอะไรทันที และควรติดตามยานี้อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Agranulocytosis จาก deferiprone เสี่ยง sepsis" },
+              { "id": "k2", "points": 3, "text": "หยุดยาทันทีแล้วตรวจ CBC/ANC" },
+              { "id": "k3", "points": 2, "text": "ระหว่างใช้ยาต้องนับ ANC ทุกสัปดาห์" },
+              { "id": "k4", "points": 1, "text": "รักษาแบบ febrile neutropenia ถ้า ANC ต่ำ" }
+            ]
+          }
+        ],
+        "explanation": "EF ไม่มี HbA = β0/E · ให้เลือดสม่ำเสมอต้องตั้งเป้า Hb 9.5–10.5 และเฝ้าเหล็กเกิน · อาการผิดปกติขณะให้เลือดหยุดก่อนทุกครั้ง · ไข้ระหว่างกิน deferiprone = หยุดยาและตรวจ ANC ทันที"
+      }
     ]
   }
 }

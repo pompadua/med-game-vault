@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["cns-infection", "emergency", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": null,
     "sources": [
@@ -1882,6 +1882,75 @@
         "answer": "B",
         "tell": "HIV + very high OP + few cells = cryptococcus.",
         "explanation": "OP สูงมาก + inflammation น้อย ใน HIV CD4 ต่ำ = crypto → CrAg (lateral flow ไวสูง) / India ink · ส่ง AFB/Xpert ร่วมเพื่อตัด TB"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-s-suis",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["dont-wait", "csf-ladder", "onset-host", "bact-regimen"], "cards": ["s-suis", "pneumococcal"] },
+        "title": "ชาย 52 ปี ไข้ ปวดศีรษะ และหูไม่ได้ยิน",
+        "sourceIds": ["idsa-2004", "escmid-2016"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 52 ปี ดื่มสุราประจำ ไข้สูง ปวดศีรษะมาก 1 วัน วันนี้ซึมลง\nตรวจร่างกาย: BT 39.5 °C BP 130/80 mmHg GCS 13 คอแข็ง ไม่มีผื่น แขนขาไม่อ่อนแรง",
+            "question": "สงสัยโรคอะไร ลำดับการทำใน 1 ชั่วโมงแรกเป็นอย่างไร และต้องทำ CT ก่อน LP หรือไม่",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Acute bacterial meningitis" },
+              { "id": "k2", "points": 2, "text": "Blood culture ก่อน" },
+              { "id": "k3", "points": 3, "text": "Dexamethasone + antibiotic ทันที ภายใน 1 ชม. ไม่รอ CT/LP" },
+              { "id": "k4", "points": 2, "text": "ต้อง CT ก่อน LP เพราะระดับความรู้สึกตัวผิดปกติ" },
+              { "id": "k5", "points": 1, "text": "ข้อบ่งชี้ CT อื่น: immunocompromised, โรค CNS เดิม, ชักใหม่, papilledema, focal deficit" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "เก็บ blood culture แล้ว กำลังจะส่ง CT",
+            "question": "เขียนคำสั่งยา empirical ให้ครบ พร้อมขนาด และบอกเหตุผลของยาแต่ละตัว",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Dexamethasone 0.15 mg/kg IV ทุก 6 ชม. dose แรกก่อนหรือพร้อม antibiotic" },
+              { "id": "k2", "points": 3, "text": "Ceftriaxone 2 g IV ทุก 12 ชม." },
+              { "id": "k3", "points": 1, "text": "± Vancomycin สำหรับ pneumococcus ดื้อยา" },
+              { "id": "k4", "points": 2, "text": "Ampicillin 2 g IV ทุก 4 ชม. เพราะเสี่ยง Listeria (อายุ ≥ 50, สุรา)" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ยาครบแล้ว CT ไม่มี mass effect · LP: CSF ขุ่น WBC 2,400/mm³ PMN 92% glucose 20 mg/dL (เลือด 110) protein 280 mg/dL",
+            "question": "แปลผล CSF และบอกว่าถ้าเป็นไวรัส หรือ TB/crypto ผลจะต่างอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "PMN เด่น + glucose ratio ต่ำกว่า 0.4 = bacterial meningitis" },
+              { "id": "k2", "points": 2, "text": "Virus: lymphocyte + glucose ปกติ" },
+              { "id": "k3", "points": 2, "text": "TB/crypto: lymphocyte + glucose ต่ำ อาการเป็นสัปดาห์" },
+              { "id": "k4", "points": 1, "text": "TB: protein สูงมาก · crypto: opening pressure สูงมาก" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "Gram stain พบ gram-positive cocci in chains ผู้ป่วยตื่นดีขึ้นแต่บ่นว่าหูสองข้างแทบไม่ได้ยินและเวียนศีรษะ",
+            "question": "เชื้อใดน่าจะเป็นสาเหตุ ต้องถามประวัติอะไร และปรับยาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Streptococcus suis" },
+              { "id": "k2", "points": 2, "text": "กินหมูดิบ (ลาบ หลู้) หรือทำงานกับหมู" },
+              { "id": "k3", "points": 2, "text": "Penicillin G หรือ ceftriaxone ตามผลความไว" },
+              { "id": "k4", "points": 1, "text": "หยุด ampicillin/vancomycin เมื่อรู้เชื้อแล้ว" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ยืนยัน S. suis จากประวัติกินหลู้ 4 วันก่อน ไข้ลงและรู้ตัวดี เตรียมกลับบ้าน",
+            "question": "ก่อนกลับบ้านต้องตรวจอะไร ภาวะแทรกซ้อนใดเป็นถาวร และให้คำแนะนำอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Audiometry" },
+              { "id": "k2", "points": 2, "text": "Sensorineural hearing loss อาจถาวร" },
+              { "id": "k3", "points": 2, "text": "ไม่กินหมูดิบ ปรุงให้สุก" },
+              { "id": "k4", "points": 1, "text": "ป้องกันแผลสัมผัสเมื่อทำงานกับหมู" }
+            ]
+          }
+        ],
+        "explanation": "สงสัย bacterial meningitis ห้ามรอ: blood culture → dexamethasone + antibiotic → CT/LP · ceftriaxone ใช้ 2 g ทุก 12 ชม. เติม ampicillin เมื่อเสี่ยง Listeria · หมูดิบ + หูหนวก + GPC in chains = S. suis ต้องตรวจการได้ยินก่อนกลับบ้าน"
       }
     ]
   }

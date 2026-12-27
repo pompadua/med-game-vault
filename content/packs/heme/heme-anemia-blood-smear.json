@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["anemia", "hemolysis", "blood-smear", "transfusion", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-26",
     "verifiedAt": null,
     "sources": [
@@ -1328,6 +1328,73 @@
       { "id": "sr-heinz", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-smear"] }, "prompt": "Heinz body (supravital stain) + bite cell", "answer": "G6PD deficiency (oxidant hemolysis)" },
       { "id": "sr-pseudopelger", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-mcv"] }, "prompt": "Macrocytosis + pseudo-Pelger-Huët (bilobed hypogranular PMN)", "answer": "MDS" },
       { "id": "sr-autoagg", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-smear"], "trapPairs": ["tp-waiha-cad"] }, "prompt": "MCV 128 ลวง + RBC เกาะกลุ่มที่อุณหภูมิห้อง", "answer": "Cold agglutinin (อุ่นตัวอย่างแล้ว MCV กลับปกติ)" }
+    ],
+    "meq": [
+      {
+        "id": "meq-ida-colon",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-define", "r-retic", "r-mcv", "r-smear", "r-transfuse"], "cards": ["ida"] },
+        "title": "ชาย 66 ปี เหนื่อยง่ายและซีด",
+        "sourceIds": ["aga-ida-2020", "sp-ida", "mentzer-2022", "aabb-rbc-2023"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 66 ปี เหนื่อยง่ายขึ้นใน 3 เดือน น้ำหนักลดเล็กน้อย ไม่มีถ่ายดำ\nตรวจร่างกาย: ซีด ไม่เหลือง ไม่มีตับม้ามโต BP 126/74 mmHg ชีพจร 84 ครั้ง/นาที\nCBC: Hb 7.8 g/dL, MCV 66 fL, RDW 19%, RBC 3.6 ล้าน/µL, WBC ปกติ, platelet 480,000/µL",
+            "question": "จัดกลุ่มซีดชนิดใด วินิจฉัยแยกโรคอะไร และใช้ตัวเลขใน CBC แยกอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Microcytic anemia" },
+              { "id": "k2", "points": 2, "text": "แยก: iron deficiency, thalassemia trait, anemia of inflammation (sideroblastic/lead)" },
+              { "id": "k3", "points": 2, "text": "Mentzer index 66 ÷ 3.6 ≈ 18 (> 13) เอียงไป IDA" },
+              { "id": "k4", "points": 2, "text": "RDW สูงและ platelet สูง สนับสนุน IDA" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "คุณคิดถึง iron deficiency anemia มากที่สุด",
+            "question": "ส่งตรวจอะไรยืนยัน คาดว่าจะพบอะไร และจะเห็นอะไรใน smear",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Ferritin ต่ำ (< 45 ng/mL)" },
+              { "id": "k2", "points": 2, "text": "TSAT ต่ำ TIBC สูง" },
+              { "id": "k3", "points": 2, "text": "Smear: hypochromic microcytic, pencil cell" },
+              { "id": "k4", "points": 1, "text": "ถ้ามีการอักเสบ ferritin อาจปกติลวง ให้ดู TSAT ประกอบ" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "Ferritin 8 ng/mL TSAT 5% ยืนยันขาดเหล็ก แพทย์อีกคนสั่ง PRC 2 ถุงเพราะ Hb 7.8",
+            "question": "ควรให้เลือดหรือไม่ และขั้นตอนที่สำคัญที่สุดต่อไปในผู้ป่วยรายนี้คืออะไร เพราะอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ยังไม่ต้องให้: hemodynamics คงที่ เกณฑ์คือ Hb < 7 g/dL (มีโรคหัวใจ 8) และให้ทีละ unit" },
+              { "id": "k2", "points": 3, "text": "หาแหล่งเสียเลือด: EGD + colonoscopy" },
+              { "id": "k3", "points": 2, "text": "ชายสูงอายุที่ขาดเหล็ก = colon cancer จนกว่าจะพิสูจน์ได้ว่าไม่ใช่" },
+              { "id": "k4", "points": 1, "text": "ตรวจ celiac serology และ H. pylori" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "EGD ปกติ · Colonoscopy พบก้อนที่ ascending colon ผลชิ้นเนื้อเป็น adenocarcinoma",
+            "question": "ระหว่างรอผ่าตัด รักษาภาวะขาดเหล็กอย่างไร เมื่อใดเลือกแบบฉีด และติดตามการตอบสนองอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "เหล็กกินวันละครั้งหรือวันเว้นวัน" },
+              { "id": "k2", "points": 3, "text": "IV iron เมื่อกินไม่ได้ ดูดซึมไม่ได้ เสียเลือดต่อเนื่อง หรือ CKD (รายนี้ยังเสียเลือดอยู่)" },
+              { "id": "k3", "points": 2, "text": "Retic ขึ้นในราว 1 สัปดาห์" },
+              { "id": "k4", "points": 2, "text": "Hb ขึ้นชัดใน 2–4 สัปดาห์" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ได้ IV iron และผ่าตัดเรียบร้อย Hb กลับมา 13.4 g/dL แต่ MCV ยัง 70 fL ลูกสาวแจ้งว่าในครอบครัวมีโรคเลือดจาง",
+            "question": "ยังต้องให้เหล็กต่อหรือไม่ นานเท่าไร และควรตรวจอะไรเพิ่ม ทำไมต้องตรวจหลังแก้ขาดเหล็กแล้ว",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ให้ต่ออีกราว 3 เดือนหลัง Hb ปกติเพื่อเติมคลัง" },
+              { "id": "k2", "points": 3, "text": "Hb typing หา thalassemia trait (HbA2 > 3.5% ชี้ β-thal trait)" },
+              { "id": "k3", "points": 3, "text": "ขาดเหล็กทำให้ HbA2 ต่ำลง กลบ β-thal trait ได้ จึงตรวจหลังให้เหล็กจนพอ" }
+            ]
+          }
+        ],
+        "explanation": "Microcytic + RDW สูง + Mentzer > 13 = เอียงไป IDA ยืนยันด้วย ferritin < 45 · ชายหรือหญิงวัยหมดประจำเดือนต้องส่อง EGD + colonoscopy · Hb คงที่ ≥ 7 ไม่ต้องให้เลือด · MCV ไม่ขึ้นหลังเติมเหล็กให้นึกถึง thal trait"
+      }
     ]
   }
 }

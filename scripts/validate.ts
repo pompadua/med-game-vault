@@ -27,6 +27,7 @@ for (const f of files) {
   const raw = readJson(f.absPath);
   const previous = readFromGitHead(`content/packs/${f.file}`);
   const res = validatePack(raw, {
+    requireMeq: true,
     taxonomy,
     expectedId: f.baseName,
     expectedSubject: f.subjectDir,

@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["congenital-heart-disease", "heart-failure", "ecg", "hemodynamics", "pharmacology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-09",
     "verifiedAt": null,
     "sources": [
@@ -3689,6 +3689,77 @@
         "answer": "B",
         "tell": "Loop diuretic + digoxin + low K + vomiting/bradycardia = digoxin toxicity.",
         "explanation": "Hypokalemia จาก loop diuretic เพิ่มการจับของ digoxin ที่ Na-K ATPase → toxicity (vomiting, bradycardia, AV block) · ระวังเพิ่มเมื่อให้ตัวเลข TDD เป็นขนาดต่อวันโดยผิดพลาด (maintenance ≈ 25% ของ TDD ต่อวันแบ่ง BID)"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-tof-spell",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["pbf-map", "tof-balance"], "cards": ["tof", "hypercyanotic-spell"] },
+        "title": "ทารก 6 เดือน เขียวมากขึ้นหลังร้องไห้",
+        "sourceIds": ["sp-tof", "wikem-tof"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ทารกชาย 6 เดือน แม่สังเกตว่าปากเขียวเวลาร้องมาตั้งแต่อายุ 3 เดือน น้ำหนัก 7 kg\nตรวจร่างกาย: SpO₂ 84% precordium นิ่ง systolic ejection murmur ที่ left upper sternal border S2 เสียงเดียว",
+            "question": "ถามคำถาม 2 ข้อใดเพื่อจัดกลุ่มโรคหัวใจแต่กำเนิด ส่งตรวจอะไรเบื้องต้น และคาดว่าจะพบอะไรถ้าเป็นโรคที่คุณสงสัย",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "เขียวหรือไม่ และ pulmonary blood flow มาก ปกติ หรือน้อย" },
+              { "id": "k2", "points": 3, "text": "สงสัย tetralogy of Fallot" },
+              { "id": "k3", "points": 2, "text": "CXR: หัวใจขนาดปกติ boot-shaped ปอดดำ" },
+              { "id": "k4", "points": 2, "text": "EKG: RAD + RVH" },
+              { "id": "k5", "points": 1, "text": "Echocardiogram ยืนยัน" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "CXR: boot-shaped ปอดดำ · EKG: RAD, RVH · Echo ยืนยัน TOF",
+            "question": "อธิบายว่าทำไมเด็ก TOF จึงเขียวมากบ้างน้อยบ้าง และ murmur มาจากส่วนใด",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "VSD ใหญ่ทำให้ความดัน RV = LV ทิศทาง shunt ขึ้นกับ RVOT obstruction เทียบกับ SVR" },
+              { "id": "k2", "points": 2, "text": "RVOT ตีบมากขึ้นหรือ SVR ลดลง → เลือดดำออก aorta มากขึ้น → เขียวขึ้น" },
+              { "id": "k3", "points": 2, "text": "Murmur มาจาก RVOT ที่ตีบ ไม่ใช่จาก VSD" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ระหว่างรอผล ทารกตื่นมาร้องไห้ไม่หยุด หายใจเร็วลึก เขียวเข้ม SpO₂ 52% murmur เบาลงกว่าเดิม",
+            "question": "วินิจฉัยอะไร ทำไม murmur เบาลง และทำอะไร 4 อย่างแรกตามลำดับ",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Hypercyanotic (tet) spell" },
+              { "id": "k2", "points": 2, "text": "RVOT บีบแคบจนเลือดผ่านน้อย murmur จึงเบาลง" },
+              { "id": "k3", "points": 2, "text": "ปลอบ + ท่า knee-chest (เพิ่ม SVR)" },
+              { "id": "k4", "points": 1, "text": "ให้ O₂" },
+              { "id": "k5", "points": 2, "text": "Morphine 0.1–0.2 mg/kg" },
+              { "id": "k6", "points": 1, "text": "NS bolus 10–20 mL/kg" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ทำครบแล้ว SpO₂ 60% ABG พบ metabolic acidosis ยังเขียว",
+            "question": "ให้ยาอะไรต่อ (อย่างน้อย 3 อย่าง) และยากลุ่มใดห้ามให้ เพราะอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 1, "text": "NaHCO₃ 1–2 mEq/kg IV ช้า ๆ" },
+              { "id": "k2", "points": 3, "text": "Beta-blocker IV: propranolol 0.1–0.2 mg/kg หรือ esmolol (คลาย infundibulum)" },
+              { "id": "k3", "points": 2, "text": "Phenylephrine เพิ่ม SVR" },
+              { "id": "k4", "points": 1, "text": "Ketamine/ใส่ท่อช่วยหายใจ ถ้ายังไม่ดี" },
+              { "id": "k5", "points": 2, "text": "ห้าม inotrope/β-agonist เพราะทำให้ infundibulum บีบแรงขึ้น" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ให้ propranolol และ phenylephrine แล้ว SpO₂ กลับมา 85% กุมารแพทย์โรคหัวใจมาดูต่อ",
+            "question": "แผนการรักษาถาวรคืออะไร มีทางเลือกใดถ้ายังซ่อมไม่ได้ สอนพ่อแม่อย่างไร และหลังผ่าตัดต้องตามเรื่องใด",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Total repair: ปิด VSD + ขยาย RVOT" },
+              { "id": "k2", "points": 2, "text": "Modified Blalock-Taussig shunt ถ้ายังซ่อมไม่ได้" },
+              { "id": "k3", "points": 2, "text": "สอนพ่อแม่ทำ knee-chest และมาโรงพยาบาลทันทีเมื่อเขียวมากขึ้น" },
+              { "id": "k4", "points": 2, "text": "ตามตลอดชีวิต: pulmonary regurgitation → RV โต, ventricular arrhythmia" }
+            ]
+          }
+        ],
+        "explanation": "เขียว + ปอดดำ + boot-shaped = TOF · spell เกิดเมื่อ RVOT ตีบขึ้นหรือ SVR ลด murmur จึงเบาลง · รักษาโดยเพิ่ม SVR คลาย infundibulum เพิ่ม preload · ห้าม inotrope"
       }
     ]
   }

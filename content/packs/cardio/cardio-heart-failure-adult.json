@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["heart-failure", "hfref", "hfpef", "acute-heart-failure", "gdmt", "pharmacology", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1226,6 +1226,75 @@
       { "id": "sr-crt", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["device-3mo"] }, "prompt": "CRT class I", "answer": "EF ≤ 35% + sinus + LBBB QRS ≥ 150 ms หลัง OMT", "sourceId": "esc-hf-2021" },
       { "id": "sr-diuretic", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["acute-profile"] }, "prompt": "Acute HF: diuretic ไม่พอเมื่อ", "answer": "Urine Na < 50–70 mmol/L ที่ 2 ชม. หรือ UO < 100–150 mL/ชม. ใน 6 ชม. → เพิ่มเท่าตัว", "sourceId": "esc-hf-2021" },
       { "id": "sr-cr", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["four-pillars"], "errata": ["e-cr-rise"] }, "prompt": "Cr ขึ้นเท่าไรหลังเริ่ม RAAS/SGLT2i ยังให้ยาต่อได้", "answer": "< 50% จากเดิม (และ ≤ 3.5 mg/dL)", "sourceId": "esc-hf-2021" }
+    ],
+    "meq": [
+      {
+        "id": "meq-hfref-decompensated",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["np-gate", "ef-split", "four-pillars", "device-3mo", "acute-profile"], "cards": ["hfref", "warm-wet"] },
+        "title": "ชาย 60 ปี นอนราบไม่ได้",
+        "sourceIds": ["esc-hf-2021", "esc-hf-2026"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 60 ปี เคยเป็น MI เมื่อ 3 ปีก่อน ขาดยามา 1 เดือน เหนื่อย นอนราบไม่ได้ และขาบวม 1 สัปดาห์\nตรวจร่างกาย: BP 150/90 mmHg ชีพจร 100 ครั้ง/นาที สม่ำเสมอ JVP สูง crepitation สองข้าง S3 apex เลื่อนออกข้าง ขาบวมกดบุ๋ม ปลายมืออุ่น",
+            "question": "วินิจฉัยว่าอะไร อยู่ใน hemodynamic profile ใด เพราะอะไร และอะไรเป็นตัวกระตุ้นที่น่าจะเป็น",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Acute decompensated heart failure" },
+              { "id": "k2", "points": 3, "text": "Warm-wet: congestion (JVP สูง crepitation ขาบวม) แต่ปลายมืออุ่นและ BP ดี" },
+              { "id": "k3", "points": 1, "text": "ตัวกระตุ้น: ขาดยา" },
+              { "id": "k4", "points": 1, "text": "ต้องหา trigger อื่นด้วย เช่น ischemia, arrhythmia, ติดเชื้อ, กินเค็ม, NSAID" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "สรุปว่าเป็น acute HF แบบ warm-wet จากการขาดยา",
+            "question": "ให้การรักษาระยะเฉียบพลันอย่างไร และประเมินการตอบสนองต่อ diuretic ด้วยอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Furosemide IV: ขนาด 1–2 เท่าของ oral เดิม หรือ 20–40 mg ถ้าไม่เคยได้" },
+              { "id": "k2", "points": 1, "text": "O₂ ตามเป้า" },
+              { "id": "k3", "points": 1, "text": "Vasodilator (nitrate) เพราะ BP สูง" },
+              { "id": "k4", "points": 2, "text": "Spot urine Na ที่ 2 ชม. (ไม่พอถ้า < 50–70 mmol/L) หรือ urine output ใน 6 ชม. (ไม่พอถ้า < 100–150 mL/ชม.)" },
+              { "id": "k5", "points": 1, "text": "ตอบสนองไม่พอ → เพิ่มขนาดเท่าตัว" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ให้ furosemide IV และ nitrate ปัสสาวะออกดี หายหอบ · Echo: LV โต EF 30% ผนังด้านหน้าบีบตัวลดลง",
+            "question": "จัดเป็น HF ชนิดใด และยาที่ลดอัตราตายมีกี่กลุ่ม อะไรบ้าง ยกตัวอย่างยา",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "HFrEF" },
+              { "id": "k2", "points": 2, "text": "Beta-blocker: bisoprolol, carvedilol หรือ metoprolol succinate" },
+              { "id": "k3", "points": 2, "text": "ARNI (หรือ ACEi/ARB)" },
+              { "id": "k4", "points": 2, "text": "MRA" },
+              { "id": "k5", "points": 2, "text": "SGLT2i: dapagliflozin หรือ empagliflozin 10 mg OD" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "เริ่มยาครบ 4 กลุ่มก่อนกลับบ้าน นัด 2 สัปดาห์: ไม่บวม BP 112/70 mmHg · Cr ขึ้นจาก 1.0 เป็น 1.3 mg/dL, K 4.8 mmol/L",
+            "question": "แปลผลเลือดอย่างไร จะปรับยาหรือไม่ และยาใดที่ผู้ป่วยรายนี้ต้องเลี่ยง",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Cr ขึ้นไม่เกิน 50% จากเดิม ยอมรับได้ ไม่หยุดยาลดตาย" },
+              { "id": "k2", "points": 2, "text": "K ยังไม่เกิน 5.5 ใช้ MRA ต่อได้ และติดตาม Cr/K ซ้ำ" },
+              { "id": "k3", "points": 2, "text": "เลี่ยง NSAID และ non-DHP CCB (diltiazem, verapamil)" },
+              { "id": "k4", "points": 1, "text": "เลี่ยง pioglitazone, saxagliptin" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ใช้ยาต่อและปรับขนาดจนถึงเป้า ครบ 3 เดือนแล้ว ผู้ป่วย NYHA II Echo ซ้ำ EF 30% · EKG: sinus rhythm, LBBB, QRS 160 ms",
+            "question": "มีข้อบ่งชี้ใส่อุปกรณ์ใด เพราะอะไร และทำไมต้องรอถึงตอนนี้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ICD (primary prevention): EF ≤ 35% NYHA II–III หลังยาครบ ≥ 3 เดือน" },
+              { "id": "k2", "points": 3, "text": "CRT: EF ≤ 35% + sinus + LBBB QRS ≥ 150 ms" },
+              { "id": "k3", "points": 2, "text": "ต้องรอ เพราะ EF อาจดีขึ้นมากหลังได้ยาครบ (และไม่ใส่ ICD ภายใน 40 วันหลัง MI)" }
+            ]
+          }
+        ],
+        "explanation": "แยก profile ก่อน: อุ่น + บวม = warm-wet ให้ IV diuretic แล้ววัดผลเร็ว · HFrEF เริ่มยา 4 กลุ่มให้ครบ · Cr ขึ้นเล็กน้อยไม่ใช่เหตุหยุดยา · ครบ 3 เดือนค่อยตัดสินเรื่อง ICD/CRT"
+      }
     ]
   }
 }

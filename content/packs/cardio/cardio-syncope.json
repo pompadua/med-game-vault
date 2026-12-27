@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["syncope", "arrhythmia", "ecg", "emergency", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1400,6 +1400,72 @@
       { "id": "sr-atropine", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["treat-by-mechanism"] }, "prompt": "Atropine ขนาดและขนาดสูงสุด (ACLS)", "answer": "1 mg IV q 3–5 นาที สูงสุด 3 mg", "sourceId": "aha-als-2025" },
       { "id": "sr-brugada", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["high-risk-first"] }, "prompt": "Brugada type 1 บน EKG", "answer": "Coved ST elevation ≥ 2 mm ใน V1–V2 + T ลบ", "sourceId": "esc-syncope-2018" },
       { "id": "sr-csm-contra", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["ekg-everyone"], "errata": ["e-csm-bruit"] }, "prompt": "ข้อห้ามของ carotid sinus massage", "answer": "Carotid bruit/stenosis, stroke หรือ TIA ใน 3 เดือน", "sourceId": "esc-syncope-2018" }
+    ],
+    "meq": [
+      {
+        "id": "meq-hcm-athlete",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["tloc-def", "high-risk-first", "ekg-everyone", "treat-by-mechanism"], "cards": ["hcm-syncope"] },
+        "title": "ชาย 17 ปี หมดสติขณะแข่งฟุตบอล",
+        "sourceIds": ["esc-syncope-2018"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 17 ปี นักฟุตบอลโรงเรียน หมดสติขณะวิ่งในสนาม ล้มทันทีไม่มีอาการนำ กระตุกแขนขา 5–6 วินาที ตื่นเองใน 30 วินาที รู้เรื่องทันที ปัสสาวะราด",
+            "question": "เป็น syncope หรือชัก ใช้ข้อมูลใดตัดสิน และข้อมูลใดแยกไม่ได้",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Syncope: สั้น ฟื้นเองเร็ว ไม่สับสนหลังตื่น" },
+              { "id": "k2", "points": 2, "text": "กระตุกสั้น < 15 วินาที เป็น convulsive syncope ได้" },
+              { "id": "k3", "points": 2, "text": "ปัสสาวะราดแยกไม่ได้" },
+              { "id": "k4", "points": 2, "text": "ชัก: postictal สับสนนาน กัดข้างลิ้น" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "สรุปว่าเป็น syncope",
+            "question": "ผู้ป่วยเป็นกลุ่ม high risk หรือไม่ เพราะอะไร ต้องถามประวัติอะไรเพิ่ม และทุกรายต้องตรวจอะไรขั้นต้น",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "High risk: หมดสติขณะออกแรง และไม่มี prodrome" },
+              { "id": "k2", "points": 2, "text": "ถามญาติเสียชีวิตเฉียบพลันอายุน้อย" },
+              { "id": "k3", "points": 1, "text": "ถามใจสั่นนำ เจ็บอก โรคหัวใจเดิม ยา" },
+              { "id": "k4", "points": 2, "text": "ตรวจร่างกาย + orthostatic BP + 12-lead EKG" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "อาเสียชีวิตกะทันหันตอนอายุ 28 ปี ตรวจพบ systolic ejection murmur ที่ left sternal border · EKG: LVH, Q wave ลึกแคบใน lateral leads",
+            "question": "จะตรวจร่างกายท่าใดเพื่อแยกโรคที่สงสัยจาก aortic stenosis คาดว่าจะได้ยินอะไร และส่งตรวจอะไรยืนยัน",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Valsalva หรือยืน: HCM murmur ดังขึ้น ส่วน AS เบาลง" },
+              { "id": "k2", "points": 2, "text": "AS: ดังที่ RUSB ร้าวไปคอ ชีพจรขึ้นช้าและเบา มักผู้สูงอายุ" },
+              { "id": "k3", "points": 3, "text": "Echocardiogram" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "Murmur ดังขึ้นตอน Valsalva · Echo: septum หนา LVOT obstruction ยืนยัน hypertrophic cardiomyopathy",
+            "question": "รับไว้ในโรงพยาบาลหรือไม่ ให้การรักษาอย่างไร และอะไรที่ต้องหลีกเลี่ยง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Admit + EKG monitor" },
+              { "id": "k2", "points": 2, "text": "Beta-blocker" },
+              { "id": "k3", "points": 3, "text": "ICD เพราะ unexplained syncope เสี่ยง sudden cardiac death" },
+              { "id": "k4", "points": 2, "text": "งดกีฬาหนัก ห้ามขาดน้ำ" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ใส่ ICD แล้ว ผู้ป่วยและครอบครัวเตรียมกลับบ้าน แม่ถามว่าน้องสาวอายุ 14 ปีที่เป็นลมตอนเข้าแถวกลางแดดเป็นโรคเดียวกันหรือไม่",
+            "question": "ตอบแม่อย่างไร อาการของน้องสาวเข้ากับอะไร และควรทำอะไรกับน้องสาว",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ยืนนาน + ร้อน เข้ากับ reflex (vasovagal) syncope โดยเฉพาะถ้ามีเหงื่อแตก คลื่นไส้ ตาลายนำ" },
+              { "id": "k2", "points": 3, "text": "แต่มีประวัติครอบครัว ต้องตรวจร่างกาย EKG และ echo ก่อนสรุป" },
+              { "id": "k3", "points": 2, "text": "ถ้าเป็น vasovagal: เลี่ยงสิ่งกระตุ้น ดื่มน้ำ counter-pressure maneuver ไม่ใช้ beta-blocker" }
+            ]
+          }
+        ],
+        "explanation": "หมดสติขณะออกแรงหรือไม่มีอาการนำ = high risk · คนหนุ่ม + SEM ที่ดังขึ้นตอน Valsalva + LVH = HCM · syncope ที่อธิบายไม่ได้ใน HCM เป็นข้อบ่งชี้ ICD และต้องตรวจญาติ"
+      }
     ]
   }
 }

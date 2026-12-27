@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["bleeding-disorders", "transfusion", "classification", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-26",
     "verifiedAt": null,
     "sources": [
@@ -1237,6 +1237,73 @@
       { "id": "sr-protamine", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-reversal"] }, "prompt": "Reverse unfractionated heparin", "answer": "Protamine (ราว 1 mg ต่อ heparin 100 units ที่ให้ในช่วง 2–3 ชม.)", "sourceId": "accp-vka-2012" },
       { "id": "sr-bethesda", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["r-mixing"] }, "prompt": "Bethesda assay ใช้วัดอะไร", "answer": "Titer ของ factor inhibitor (เช่น FVIII inhibitor)", "sourceId": "aha-tiede-2020" },
       { "id": "sr-2b", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-factor-replace"], "errata": ["e-ddavp-2b"] }, "prompt": "vWD ชนิดใดที่ DDAVP อาจทำให้ platelet ต่ำลง", "answer": "Type 2B", "sourceId": "msd-vwd" }
+    ],
+    "meq": [
+      {
+        "id": "meq-itp-young-woman",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-platelet-low"], "cards": ["itp"] },
+        "title": "หญิง 28 ปี จ้ำเลือดตามตัว",
+        "sourceIds": ["ash-itp-2019", "msd-itp"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 28 ปี แข็งแรงดีมาก่อน มีจ้ำเลือดตามแขนขาและเลือดออกตามไรฟัน 1 สัปดาห์ ไม่มีไข้ ไม่ได้ใช้ยาประจำ\nตรวจร่างกาย: petechiae ที่ขาสองข้าง ไม่ซีด ไม่มีต่อมน้ำเหลืองโต คลำไม่พบตับม้าม",
+            "question": "ปัญหานี้เข้ากับความผิดปกติของการห้ามเลือดส่วนใด และส่งตรวจเบื้องต้นอะไร พร้อมเหตุผล",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ระบุว่าเป็นความผิดปกติของเกล็ดเลือด (จุดเลือดออก จ้ำ เลือดออกเยื่อบุ)" },
+              { "id": "k2", "points": 2, "text": "ส่ง CBC ดูจำนวนเกล็ดเลือดและ cell line อื่น" },
+              { "id": "k3", "points": 3, "text": "ดู peripheral blood smear ยืนยันว่าเกล็ดเลือดต่ำจริง (ตัด EDTA clump) และหา schistocyte/blast" },
+              { "id": "k4", "points": 1, "text": "ส่ง PT, aPTT เพื่อแยก DIC และความผิดปกติของแฟกเตอร์" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "ผล CBC: Hb 12.6 g/dL, WBC 7,200/µL, platelet 18,000/µL\nSmear: เกล็ดเลือดน้อยจริง ตัวใหญ่ ไม่พบ schistocyte ไม่พบ blast · PT, aPTT ปกติ",
+            "question": "การวินิจฉัยที่เป็นไปได้มากที่สุดคืออะไร และโรคสำคัญที่ต้องแยกมีอะไรบ้าง ใช้ข้อมูลใดแยก",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Immune thrombocytopenia (ITP) — เกล็ดเลือดต่ำอย่างเดียว ไม่มีม้ามโต เป็น diagnosis of exclusion" },
+              { "id": "k2", "points": 2, "text": "TTP/HUS/DIC: ไม่น่าใช่เพราะไม่มี schistocyte และ coag ปกติ" },
+              { "id": "k3", "points": 2, "text": "Leukemia/APL หรือโรคไขกระดูก: ไม่น่าใช่เพราะ cell line อื่นปกติและไม่มี blast" },
+              { "id": "k4", "points": 1, "text": "Heparin-induced หรือยาอื่น: ไม่มีประวัติได้ยา" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "วินิจฉัยว่าเป็น ITP รายใหม่ ผู้ป่วยยังมีเลือดออกตามไรฟันแต่สัญญาณชีพปกติ",
+            "question": "ต้องตรวจหาสาเหตุทุติยภูมิอะไรเพิ่ม และรายนี้ควรเริ่มรักษาหรือไม่ ด้วยยาอะไร นานเท่าไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ตรวจ HIV และ HCV (นึกถึง SLE, CLL, H. pylori ตามอาการ)" },
+              { "id": "k2", "points": 2, "text": "ควรรักษา เพราะ platelet < 30,000 และมีเลือดออก" },
+              { "id": "k3", "points": 3, "text": "First line: corticosteroid — prednisolone ไม่เกิน 6 สัปดาห์ หรือ dexamethasone 40 mg × 4 วัน" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ผล HIV และ HCV เป็นลบ เริ่ม prednisolone แล้ว วันที่ 3 ผู้ป่วยปวดศีรษะรุนแรงและซึมลง CT พบเลือดออกในสมอง platelet 9,000/µL",
+            "question": "ให้การรักษาเร่งด่วนอะไรบ้าง",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "IVIG 1 g/kg (1–2 วัน)" },
+              { "id": "k2", "points": 2, "text": "IV corticosteroid" },
+              { "id": "k3", "points": 2, "text": "Platelet transfusion (± TXA) — ให้ได้เพราะเลือดออกรุนแรง" },
+              { "id": "k4", "points": 1, "text": "ดูแล airway ปรึกษาศัลยกรรมประสาทและเฝ้าระวังใน ICU" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ได้ IVIG, IV steroid และ platelet แล้วเลือดหยุด ผู้ป่วยฟื้นดี 5 เดือนต่อมาหยุด steroid ไม่ได้ platelet กลับลงมา 15,000/µL ทุกครั้ง ผู้ป่วยถามเรื่องตัดม้าม",
+            "question": "ระยะโรคตอนนี้เรียกว่าอะไร และให้คำแนะนำเรื่องการรักษาขั้นต่อไปอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Persistent ITP (3–12 เดือน)" },
+              { "id": "k2", "points": 3, "text": "Second line: TPO-RA หรือ rituximab ก่อน" },
+              { "id": "k3", "points": 2, "text": "Splenectomy ควรรออย่างน้อย 12 เดือนหลังวินิจฉัย เพราะอาจหายเอง" },
+              { "id": "k4", "points": 1, "text": "ไม่ควรใช้ steroid ต่อเนื่องระยะยาว" }
+            ]
+          }
+        ],
+        "explanation": "เกล็ดเลือดต่ำอย่างเดียว ต้องดู smear ก่อนให้ steroid เสมอ เพื่อไม่พลาด TTP และ APL · รักษาเมื่อ platelet < 30,000 หรือมีเลือดออก steroid ใช้สั้น · เลือดออกรุนแรงให้ IVIG + IV steroid + platelet พร้อมกัน · ตัดม้ามรออย่างน้อย 12 เดือน"
+      }
     ]
   }
 }

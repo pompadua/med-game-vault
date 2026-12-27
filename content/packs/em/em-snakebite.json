@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["snakebite", "toxicology", "emergency", "bleeding-disorders", "classification"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-26",
     "verifiedAt": null,
     "sources": [
@@ -1130,6 +1130,74 @@
       { "id": "sr-indications", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-av-hemato"] }, "prompt": "ข้อบ่งชี้เซรุ่มงู hematotoxic (สภากาชาดไทย)", "answer": "เลือดออกในระบบ, 20WBCT/VCT ผิดปกติ, INR > 1.2, platelet < 50,000/µL", "sourceId": "mpv-thai-2021" },
       { "id": "sr-wbct-acc", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["r-20wbct"] }, "prompt": "20WBCT ตรวจจับ INR > 1.4: sensitivity/specificity", "answer": "~0.84 / ~0.91 (จำเพาะสูง พลาด coagulopathy เล็กน้อยได้)", "sourceId": "wbct-meta-2021" },
       { "id": "sr-tourniquet", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["r-first-aid"], "errata": ["e-tourniquet-release"] }, "prompt": "ญาติขันชะเนาะแน่นมา 3 ชม. งูเห่ากัด", "answer": "เตรียมเซรุ่มและอุปกรณ์ทางเดินหายใจก่อน แล้วค่อย ๆ คลาย", "sourceId": "who-snake-2016" }
+    ],
+    "meq": [
+      {
+        "id": "meq-russell-viper",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["r-first-aid", "r-syndrome", "r-20wbct", "r-av-hemato", "r-av-reaction"], "cards": ["russell", "av-reaction"] },
+        "title": "ชาย 38 ปี ถูกงูกัดในทุ่งนา",
+        "sourceIds": ["who-snake-2016", "rv-thai-2026", "wbct-meta-2021"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 38 ปี ถูกงูกัดที่ข้อเท้าขวาขณะเกี่ยวข้าวภาคกลาง 30 นาทีก่อน เพื่อนขันชะเนาะไว้แน่นเหนือเข่าและกำลังจะกรีดแผลดูดพิษ โทรมาถามคุณ",
+            "question": "แนะนำการปฐมพยาบาลอย่างไร อะไรที่ห้ามทำ และเมื่อมาถึงโรงพยาบาลพร้อมชะเนาะต้องระวังอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ให้สงบ อวัยวะที่ถูกกัดอยู่นิ่ง ถอดแหวน/กำไล รีบไปโรงพยาบาล" },
+              { "id": "k2", "points": 3, "text": "ห้ามกรีด ดูด จี้ ประคบน้ำแข็ง และห้ามขันชะเนาะแน่น" },
+              { "id": "k3", "points": 3, "text": "คลายชะเนาะช้า ๆ หลังเตรียมเซรุ่มและทางเดินหายใจพร้อม เพราะพิษอาจเข้าระบบทันที" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "ถึงโรงพยาบาล คลายชะเนาะอย่างปลอดภัย\nตรวจร่างกาย: ข้อเท้าบวมเล็กน้อย มีรอยเขี้ยว 2 จุด เลือดซึม เลือดออกตามไรฟัน ลืมตาได้ดี กลืนได้ แขนขาแรงปกติ",
+            "question": "พิษงูแบ่งเป็นกลุ่มอาการอะไรบ้าง รายนี้เข้ากลุ่มใด นึกถึงงูใด และทำการตรวจข้างเตียงอะไร ทำอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "3 กลุ่ม: neurotoxic, hematotoxic, myotoxic" },
+              { "id": "k2", "points": 1, "text": "รายนี้ hematotoxic: เลือดออก ไม่มีหนังตาตกหรืออ่อนแรง" },
+              { "id": "k3", "points": 2, "text": "งูแมวเซา: ทุ่งนาภาคกลาง บวมน้อย (งูกะปะบวมและเนื้อตายเด่นกว่า)" },
+              { "id": "k4", "points": 3, "text": "20WBCT: เลือดในหลอดแก้วใหม่ สะอาด แห้ง ตั้งนิ่ง 20 นาที ไม่แข็ง = coagulopathy" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "20WBCT ไม่แข็งตัว · INR 4.8 platelet 42,000/µL Cr 1.1 mg/dL",
+            "question": "มีข้อบ่งชี้ให้เซรุ่มหรือไม่ ข้อใดบ้าง ทำไมต้องรีบ และต้องเตรียมอะไรก่อนให้ ต้องทำ skin test หรือไม่",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "มี: เลือดออกในระบบ, 20WBCT ผิดปกติ, INR > 1.2, platelet < 50,000" },
+              { "id": "k2", "points": 2, "text": "ให้เซรุ่มงูแมวเซาเร็ว ภายใน 2 ชม. สัมพันธ์กับการฟอกไตน้อยลง" },
+              { "id": "k3", "points": 2, "text": "เตรียม adrenaline 0.5 mg IM ไว้ข้างเตียง" },
+              { "id": "k4", "points": 2, "text": "ไม่ต้องทำ skin test เพราะทำนายการแพ้ไม่ได้" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "เริ่มเซรุ่มได้ 15 นาที ผู้ป่วยมีลมพิษ หายใจมี wheeze BP 80/50 mmHg",
+            "question": "วินิจฉัยและรักษาอย่างไร แล้วจะให้เซรุ่มต่อหรือไม่",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Early anaphylactic reaction ต่อเซรุ่ม" },
+              { "id": "k2", "points": 2, "text": "หยุดเซรุ่มทันที" },
+              { "id": "k3", "points": 3, "text": "Adrenaline 0.5 mg IM ที่ต้นขา" },
+              { "id": "k4", "points": 1, "text": "± antihistamine/steroid เป็นยาเสริม" },
+              { "id": "k5", "points": 3, "text": "อาการหายแล้วให้ต่อช้าลง เพราะยังมีข้อบ่งชี้" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ให้เซรุ่มต่อจนครบ อาการแพ้หายดี 6 ชั่วโมงต่อมาปัสสาวะออกน้อยลง",
+            "question": "ตรวจอะไรซ้ำเพื่อตัดสินใจเรื่องเซรุ่ม กังวลภาวะแทรกซ้อนใด ติดตามอะไร และเตือนผู้ป่วยเรื่องใดก่อนกลับบ้าน",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "20WBCT/INR ซ้ำที่ราว 6 ชม. ยังผิดปกติให้เซรุ่มซ้ำ" },
+              { "id": "k2", "points": 3, "text": "AKI (พบราวครึ่งหนึ่งในงูแมวเซา): ติดตาม Cr, K, ปัสสาวะ" },
+              { "id": "k3", "points": 1, "text": "Dialysis เมื่อจำเป็น" },
+              { "id": "k4", "points": 2, "text": "Serum sickness 1–12 วัน: ไข้ ผื่น ปวดข้อ ให้กลับมาตรวจ" }
+            ]
+          }
+        ],
+        "explanation": "เลือดออก + บวมน้อย + ทุ่งนาภาคกลาง = งูแมวเซา · 20WBCT ไม่แข็งคือข้อบ่งชี้เซรุ่ม ให้เร็วเพื่อลดการฟอกไต · แพ้เซรุ่มให้หยุด ฉีด adrenaline แล้วให้ต่อช้าลง · ตรวจซ้ำที่ 6 ชม. และเฝ้า AKI"
+      }
     ]
   }
 }

@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["respiratory-infection", "upper-airway-obstruction", "pneumonia", "pharmacology", "emergency", "nle"],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-02",
     "verifiedAt": "2026-11-02",
     "sources": [
@@ -3259,6 +3259,74 @@
         "answer": "C",
         "tell": "Croup-like illness that turns toxic and fails to respond to nebulized epinephrine.",
         "explanation": "Croup ที่ทรุด toxic แต่ยังไอก้อง นอนราบได้ และไม่ตอบสนองต่อ epinephrine = bacterial tracheitis ซึ่งเชื้อหลักคือ S. aureus"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-pneumonia-empyema",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["toxic-airway-first", "drug-as-test"], "cards": ["bacterial-pneumonia", "empyema"] },
+        "title": "เด็กหญิง 3 ปี ไข้สูงและหายใจเร็ว",
+        "sourceIds": ["th-cpg-ari-2562", "idsa-cap-2011"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กหญิง 3 ปี วัคซีนครบ ไข้สูง ไอ 3 วัน กินได้น้อยลง\nตรวจร่างกาย: BT 39.4 °C RR 48 ครั้ง/นาที SpO₂ 96% ไม่มี retraction ได้ยิน fine crackles ที่ชายปอดขวา",
+            "question": "หายใจเร็วหรือไม่ ใช้เกณฑ์ใด (บอกให้ครบทุกช่วงอายุ) และวินิจฉัยอะไร เชื้อใดพบบ่อยสุด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "หายใจเร็ว: อายุ 1–5 ปี เกณฑ์ ≥ 40 ครั้ง/นาที" },
+              { "id": "k2", "points": 3, "text": "< 2 เดือน ≥ 60 · 2–12 เดือน ≥ 50 · > 5 ปี ≥ 30" },
+              { "id": "k3", "points": 2, "text": "Bacterial pneumonia (ไข้สูง + tachypnea + lung sign เฉพาะที่)" },
+              { "id": "k4", "points": 2, "text": "S. pneumoniae" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "วินิจฉัย bacterial pneumonia ไม่รุนแรง ยังกินน้ำได้",
+            "question": "รักษาแบบผู้ป่วยนอกได้หรือไม่ ให้ยาอะไรขนาดเท่าไร และนัดติดตามเมื่อใด บอกอาการที่ต้องกลับมาก่อนนัด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ได้: SpO₂ ≥ 92% ไม่มี retraction กินได้" },
+              { "id": "k2", "points": 3, "text": "Amoxicillin 80–90 mg/kg/day" },
+              { "id": "k3", "points": 2, "text": "ประเมินซ้ำที่ 48 ชม." },
+              { "id": "k4", "points": 1, "text": "กลับมาทันทีถ้าหอบ ซึม กินไม่ได้" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ครบ 48 ชั่วโมงไข้ยัง 39.5 °C หายใจ 56 ครั้ง/นาที มี retraction SpO₂ 90% ปอดขวาเคาะทึบและเสียงหายใจลดลง",
+            "question": "เกิดอะไรขึ้น รับไว้หรือไม่ ตรวจอะไร และให้การรักษาเบื้องต้นอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Parapneumonic effusion/empyema" },
+              { "id": "k2", "points": 2, "text": "Admit ให้ O₂ เพราะ SpO₂ < 92%" },
+              { "id": "k3", "points": 2, "text": "Chest ultrasound + เจาะ pleural fluid" },
+              { "id": "k4", "points": 2, "text": "Ampicillin 150–200 mg/kg/day IV แบ่งทุก 6 ชม. หรือ 3rd-gen cephalosporin" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "Ultrasound: น้ำปริมาณมาก มี septation · Pleural fluid: pH 7.05, glucose 22 mg/dL, LDH 2,600 IU/L",
+            "question": "แปลผลอย่างไร ใช้เกณฑ์ใด และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Complicated effusion/empyema: pH < 7.2, glucose < 40, LDH > 1,000" },
+              { "id": "k2", "points": 3, "text": "Chest tube" },
+              { "id": "k3", "points": 2, "text": "± Intrapleural fibrinolytic เพราะมี septation" },
+              { "id": "k4", "points": 1, "text": "ให้ IV antibiotic ต่อ ปรับตาม culture" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ใส่ chest tube แล้วไข้เริ่มลง แต่วันที่ 2 เด็กซึมและชักสั้น ๆ 1 ครั้ง คอไม่แข็ง",
+            "question": "ต้องตรวจอะไรก่อน นึกถึงภาวะแทรกซ้อนใดของ pneumonia และจัดการเรื่องสารน้ำอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เจาะ Na (และ glucose)" },
+              { "id": "k2", "points": 3, "text": "SIADH ทำให้ hyponatremia" },
+              { "id": "k3", "points": 2, "text": "ระวังให้สารน้ำมากเกิน" },
+              { "id": "k4", "points": 1, "text": "ยังต้องคิดถึง meningitis ถ้า Na ปกติหรือไม่ฟื้น" }
+            ]
+          }
+        ],
+        "explanation": "นับอัตราหายใจตามเกณฑ์อายุก่อนเสมอ · ไข้ไม่ลงใน 48–72 ชม. + เคาะทึบ = effusion/empyema · pH < 7.2, glucose < 40, LDH > 1,000 ต้องใส่ chest tube · เด็ก pneumonia ที่ซึมหรือชักให้เจาะ Na หา SIADH"
       }
     ]
   }

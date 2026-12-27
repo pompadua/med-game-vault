@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["skin-infection", "fungal-infection", "sti", "nle"],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-29",
     "verifiedAt": "2026-11-29",
     "sources": [
@@ -1431,6 +1431,74 @@
         "answer": "B",
         "tell": "AIDS + fever + umbilicated papules = scrape and stain",
         "explanation": "Wright stain เห็น yeast มี transverse septum (Talaromyces marneffei) ได้ในชั่วโมง + hemoculture fungus + serum CrAg; รักษา amphotericin B → itraconazole + ART"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-necrotizing-fasciitis",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["depth-sets-treatment", "nonpurulent-strep", "immune-status-rewrites"], "cards": ["necrotizing-fasciitis", "cellulitis"] },
+        "title": "ชาย 58 ปี ปวดขามากหลังลุยน้ำทะเล",
+        "sourceIds": ["idsa-ssti-2014"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 58 ปี ตับแข็งจากสุรา ขาขวาแดงบวมและปวดมาก 12 ชั่วโมง เมื่อวานลุยน้ำทะเลทั้งที่มีแผลถลอกที่หน้าแข้ง\nตรวจร่างกาย: BT 39.1 °C BP 100/60 mmHg ชีพจร 118 ครั้ง/นาที ขาขวาแดงจาง ๆ ที่หน้าแข้ง แต่กดเจ็บและบวมแข็งขึ้นไปถึงเหนือเข่า",
+            "question": "วินิจฉัยแยกโรค 2 อย่างที่สำคัญ และข้อมูลใดในรายนี้ที่ทำให้กังวลโรคที่รุนแรงกว่า",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Necrotizing fasciitis" },
+              { "id": "k2", "points": 1, "text": "Cellulitis" },
+              { "id": "k3", "points": 2, "text": "ปวดมากเกินผื่น (pain out of proportion)" },
+              { "id": "k4", "points": 2, "text": "บวมแข็งเกินขอบแดง และลามเร็วเป็นชั่วโมง" },
+              { "id": "k5", "points": 2, "text": "Host เสี่ยง: ตับแข็ง + แผลสัมผัสน้ำทะเล และมี systemic toxicity" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "2 ชั่วโมงต่อมาพบตุ่มน้ำสีเลือดที่หน้าแข้ง ผิวม่วงคล้ำ ผู้ป่วยบอกว่าบริเวณนั้นเริ่มชา แพทย์เวรเสนอให้รอผล CT และคะแนน LRINEC ก่อน",
+            "question": "เห็นด้วยหรือไม่ เพราะอะไร และการรักษาที่สำคัญที่สุดคืออะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ไม่เห็นด้วย: CT ต้องไม่ทำให้ผ่าตัดช้า" },
+              { "id": "k2", "points": 2, "text": "LRINEC ต่ำไม่ตัดโรค วินิจฉัยจากคลินิก" },
+              { "id": "k3", "points": 3, "text": "Surgical debridement ด่วน" },
+              { "id": "k4", "points": 1, "text": "Resuscitation ไปพร้อมกัน" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ส่งผ่าตัดด่วนระหว่างนั้นเริ่มให้สารน้ำ",
+            "question": "ให้ empirical antibiotic อะไร และส่งอะไรตรวจหาเชื้อ",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Vancomycin (หรือ linezolid)" },
+              { "id": "k2", "points": 2, "text": "ร่วมกับ piperacillin-tazobactam (หรือ carbapenem)" },
+              { "id": "k3", "points": 1, "text": "พิจารณาเพิ่ม clindamycin" },
+              { "id": "k4", "points": 2, "text": "Hemoculture และส่งเนื้อเยื่อจากห้องผ่าตัด Gram stain/culture" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ผ่าตัดพบ fascia ตายเป็นบริเวณกว้าง Gram stain จากเนื้อเยื่อพบ gram-negative rod รูปโค้ง",
+            "question": "เชื้อใดน่าจะเป็นสาเหตุ ปรับยาอย่างไร และถ้าผลเป็น group A Streptococcus จะใช้ยาอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Vibrio vulnificus (ตับแข็ง + น้ำทะเล/หอยดิบ)" },
+              { "id": "k2", "points": 3, "text": "Doxycycline + 3rd-generation cephalosporin" },
+              { "id": "k3", "points": 2, "text": "ถ้าเป็น GAS: penicillin + clindamycin" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ยืนยัน Vibrio vulnificus ปรับเป็น doxycycline + ceftriaxone แล้ว หลังผ่าตัดครั้งแรก 24 ชั่วโมง BP ยังต้องใช้ยาพยุง",
+            "question": "วางแผนการดูแลแผลต่ออย่างไร และแนะนำการป้องกันในอนาคตอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เปิดดูแผลซ้ำ (re-look) ทุก 24–36 ชม. และ debride ซ้ำจนไม่มีเนื้อตาย" },
+              { "id": "k2", "points": 1, "text": "ดูแลใน ICU ต่อเนื่อง" },
+              { "id": "k3", "points": 2, "text": "หลีกเลี่ยงการสัมผัสน้ำทะเลเมื่อมีแผล" },
+              { "id": "k4", "points": 2, "text": "ไม่กินหอยดิบ/อาหารทะเลดิบ เพราะตับแข็ง" }
+            ]
+          }
+        ],
+        "explanation": "ปวดเกินผื่น + บวมแข็งเกินขอบแดง + ลามเป็นชั่วโมง = necrotizing fasciitis วินิจฉัยจากคลินิก ผ่าตัดทันที ไม่รอ CT หรือ LRINEC · ตับแข็ง + น้ำทะเล นึกถึง Vibrio ให้ doxycycline + 3rd-gen cephalosporin · เปิดดูแผลซ้ำทุก 24–36 ชม."
       }
     ]
   }

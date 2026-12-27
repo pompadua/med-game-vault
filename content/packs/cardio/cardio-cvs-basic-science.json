@@ -6,7 +6,7 @@
     "rotation": "preclinic",
     "tags": ["physiology", "hemodynamics", "ecg", "anatomy", "embryology", "valvular-heart-disease", "congenital-heart-disease", "nle"],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-10-15",
     "verifiedAt": "2026-11-02",
     "sources": [
@@ -2100,6 +2100,72 @@
         "answer": "B",
         "tell": "Fixed split S2 = ASD; its murmur comes from excess flow across the normal pulmonic valve, not from the hole itself.",
         "explanation": "ASD ทำให้ RV และ pulmonic valve ต้องรับเลือดมากขึ้น จึงเกิด systolic ejection murmur ที่ pulmonic area ส่วนรูรั่วเองมี gradient ต่ำจึงไม่ค่อยมีเสียง และ split S2 แบบ fixed เพราะ shunt ทำให้ RV volume ไม่แกว่งตามการหายใจ"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-arf-to-ms",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["valve-events", "upstream-overload"], "cards": ["acute-rheumatic-fever", "mitral-stenosis"] },
+        "title": "เด็กชาย 11 ปี ปวดข้อย้ายที่และเหนื่อย",
+        "sourceIds": ["sp-arf", "sp-ms", "sp-heart-sounds"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กชาย 11 ปี ไข้ ปวดเข่าแล้วย้ายไปข้อเท้า 1 สัปดาห์ เหนื่อยง่าย 3 สัปดาห์ก่อนเจ็บคอแล้วหายเองไม่ได้กินยา\nตรวจร่างกาย: holosystolic murmur ที่ apex ร้าวไปรักแร้",
+            "question": "วินิจฉัยอะไร murmur นี้มาจากลิ้นใด และทำไมจึงดังตลอด systole",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Acute rheumatic fever" },
+              { "id": "k2", "points": 2, "text": "Mitral regurgitation" },
+              { "id": "k3", "points": 3, "text": "ลิ้น mitral ควรปิดตอน systole เมื่อปิดไม่สนิทเลือดจึงรั่วจาก LV กลับ LA ตลอด systole" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "สงสัย acute rheumatic fever ที่มี carditis",
+            "question": "กลไกการเกิดโรคคืออะไร เป็นการติดเชื้อที่ลิ้นหรือไม่ และเกณฑ์วินิจฉัยครั้งแรกต้องมีอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Molecular mimicry: antibody ต่อ M protein ของ GAS ทำปฏิกิริยาข้ามกับ myosin และโปรตีนที่ลิ้น (type II hypersensitivity)" },
+              { "id": "k2", "points": 2, "text": "ไม่ใช่การติดเชื้อที่ลิ้น" },
+              { "id": "k3", "points": 3, "text": "Revised Jones: 2 major หรือ 1 major + 2 minor ร่วมกับหลักฐานติดเชื้อ GAS" },
+              { "id": "k4", "points": 1, "text": "รายนี้ major: carditis และ migratory polyarthritis" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "ASO titer สูง วินิจฉัย acute rheumatic fever",
+            "question": "ถ้าตัดชิ้นเนื้อหัวใจจะเห็นอะไร รักษาอย่างไร และทำไมต้องให้ยาต่อเนื่องหลังหาย",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Aschoff bodies" },
+              { "id": "k2", "points": 1, "text": "Anitschkow cells (caterpillar cells)" },
+              { "id": "k3", "points": 2, "text": "Penicillin กำจัด GAS + รักษาตามอาการ" },
+              { "id": "k4", "points": 3, "text": "Secondary prophylaxis กันเป็นซ้ำ ซึ่งนำไปสู่ chronic rheumatic heart disease" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ผู้ป่วยขาดนัดและไม่ได้ยาป้องกัน กลับมาอีกครั้งตอนอายุ 34 ปีด้วยเหนื่อยและนอนราบไม่ได้ ฟังได้เสียงหลัง S2 ตามด้วย mid-diastolic rumble ที่ apex",
+            "question": "ลิ้นเปลี่ยนไปอย่างไร เสียงหลัง S2 คืออะไร และความดันในห้องหัวใจใดสูงหรือปกติ",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Mitral stenosis จาก commissure เชื่อมกัน leaflet หนา" },
+              { "id": "k2", "points": 2, "text": "Opening snap" },
+              { "id": "k3", "points": 3, "text": "LA pressure สูง LA โต ส่วน LV diastolic pressure ปกติ" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "Echo ยืนยัน mitral stenosis ปีต่อมาอาการแย่ลง ระยะ A2–opening snap สั้นลง และชีพจรเริ่มไม่สม่ำเสมอ",
+            "question": "ระยะ A2–OS ที่สั้นลงบอกอะไร เพราะอะไร ทำไมหัวใจเต้นเร็วทำให้แย่ลง และเสี่ยงภาวะแทรกซ้อนอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ตีบรุนแรงขึ้น: LA pressure สูงขึ้น ลิ้นจึงเปิดเร็วขึ้น" },
+              { "id": "k2", "points": 2, "text": "HR เร็วตัดเวลา diastole เลือดผ่านลิ้นตีบไม่ทัน LA pressure ยิ่งสูง" },
+              { "id": "k3", "points": 2, "text": "AF + LA thrombus → systemic embolism (stroke)" },
+              { "id": "k4", "points": 1, "text": "Pulmonary edema, pulmonary hypertension" }
+            ]
+          }
+        ],
+        "explanation": "GAS pharyngitis → molecular mimicry → ระยะแรกเป็น MR หลายปีต่อมาเป็น MS · murmur อ่านจากว่าลิ้นควรเปิดหรือปิดตอนนั้น · ห้องต้นน้ำ (LA) รับภาระ · A2–OS ยิ่งสั้นยิ่งตีบมาก"
       }
     ]
   }

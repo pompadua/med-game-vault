@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["valvular-heart-disease", "hemodynamics", "pharmacology", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1131,6 +1131,73 @@
       { "id": "sr-ar-surg", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["ar-rule"] }, "prompt": "AR ไม่มีอาการ ผ่าตัดเมื่อ", "answer": "EF ≤ 55% หรือ LVESD > 50 mm", "sourceId": "acc-vhd-2020" },
       { "id": "sr-tavi", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["as-rule"], "errata": ["e-tavi-age"] }, "prompt": "ESC 2025: TAVI ใน tricuspid severe AS เมื่ออายุ", "answer": "≥ 70 ปี", "sourceId": "esc-vhd-2025" },
       { "id": "sr-ms-oac", "targetSeconds": 15, "difficulty": 3, "basedOn": { "rules": ["valve-anticoag"], "errata": ["e-ms-doac"] }, "prompt": "Rheumatic MS + AF ใช้ยาอะไร เพราะอะไร", "answer": "Warfarin INR 2–3 · rivaroxaban ด้อยกว่าใน INVICTUS", "sourceId": "invictus-2022" }
+    ],
+    "meq": [
+      {
+        "id": "meq-ms-af",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["ms-rule", "valve-anticoag"], "cards": ["ms"] },
+        "title": "หญิง 38 ปี เหนื่อยง่ายและใจสั่น",
+        "sourceIds": ["acc-vhd-2020", "invictus-2022"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "หญิง 38 ปี เหนื่อยง่ายขึ้นเรื่อย ๆ 6 เดือน ไอมีเลือดปน 2 ครั้ง วันนี้ใจสั่นและหอบมากขึ้น ตอนเด็กเคยมีไข้ร่วมกับปวดข้อย้ายที่\nตรวจร่างกาย: BP 110/70 mmHg ชีพจร 130 ครั้ง/นาที ไม่สม่ำเสมอ ปอดมี crepitation ที่ชายปอดสองข้าง",
+            "question": "นึกถึงโรคลิ้นหัวใจใดมากที่สุด เพราะอะไร และจะฟังหัวใจหาอะไร ตำแหน่งใด ท่าใด",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Rheumatic mitral stenosis — หญิงวัยทำงาน ประวัติเข้าได้กับ rheumatic fever หอบ ไอเป็นเลือด" },
+              { "id": "k2", "points": 1, "text": "Loud S1" },
+              { "id": "k3", "points": 1, "text": "Opening snap" },
+              { "id": "k4", "points": 2, "text": "Mid-diastolic rumble ที่ apex ให้นอนตะแคงซ้าย ใช้ bell" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "ฟังได้ loud S1, opening snap และ mid-diastolic rumble ที่ apex",
+            "question": "ส่งตรวจอะไร 2 อย่าง และคาดว่าจะพบอะไรในแต่ละอย่าง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "EKG: AF (ถ้ายังเป็น sinus จะเห็น P mitrale)" },
+              { "id": "k2", "points": 1, "text": "EKG: ลักษณะ RVH" },
+              { "id": "k3", "points": 2, "text": "Echocardiogram: วัด MVA และดู anatomy ของลิ้น" },
+              { "id": "k4", "points": 2, "text": "บอกเกณฑ์ severe MS: MVA ≤ 1.5 cm² (very severe ≤ 1.0 cm²)" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "EKG เป็น AF อัตรา 130 ครั้ง/นาที ร่วมกับ RVH · Echo: rheumatic MS, MVA 1.1 cm², LA โต, MR เล็กน้อย, EF 60%",
+            "question": "ความรุนแรงอยู่ระดับใด ทำไมผู้ป่วยหอบมากขึ้นวันนี้ และรักษาเบื้องต้นอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Severe MS (MVA ≤ 1.5 cm² แต่ยังไม่ถึง very severe)" },
+              { "id": "k2", "points": 2, "text": "หัวใจเต้นเร็วจาก AF ทำให้ diastole สั้น เลือดผ่านลิ้นที่ตีบไม่ทัน ความดัน LA สูง เกิด pulmonary edema" },
+              { "id": "k3", "points": 2, "text": "คุมอัตราการเต้นด้วย beta-blocker" },
+              { "id": "k4", "points": 2, "text": "ให้ diuretic ลด congestion" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ beta-blocker และ diuretic แล้วอาการดีขึ้น ชีพจร 80 ครั้ง/นาที ญาติถามว่าใช้ยาละลายลิ่มเลือดชนิดใหม่ที่ไม่ต้องเจาะเลือดได้หรือไม่",
+            "question": "เลือก anticoagulant ตัวใด เป้าหมายเท่าไร และตอบญาติอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Warfarin" },
+              { "id": "k2", "points": 2, "text": "เป้า INR 2–3" },
+              { "id": "k3", "points": 2, "text": "ห้ามใช้ DOAC ใน rheumatic MS + AF: INVICTUS พบ rivaroxaban มี death และ stroke มากกว่า VKA" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "เริ่ม warfarin ได้ INR ตามเป้าแล้ว ผู้ป่วยยังเหนื่อยเวลาเดินขึ้นบันได Wilkins score ต่ำ",
+            "question": "การรักษาที่ลิ้นที่เหมาะที่สุดคืออะไร ต้องตรวจอะไรก่อนทำ อะไรเป็นข้อห้าม และต้องให้อะไรป้องกันระยะยาว",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "PBMV เพราะ severe + มีอาการ + anatomy เหมาะ" },
+              { "id": "k2", "points": 2, "text": "ทำ TEE ก่อน หา LA thrombus และประเมิน MR" },
+              { "id": "k3", "points": 2, "text": "ไม่ทำ PBMV ถ้ามี LA thrombus หรือ MR ≥ moderate → ผ่าตัดแทน" },
+              { "id": "k4", "points": 2, "text": "Secondary prophylaxis ด้วย benzathine penicillin" }
+            ]
+          }
+        ],
+        "explanation": "หญิงวัยทำงาน + หอบ/ไอเป็นเลือด + AF = นึกถึง rheumatic MS · อาการทรุดเมื่อหัวใจเต้นเร็ว จึงคุม rate ก่อน · MS + AF ใช้ warfarin เท่านั้น · severe + อาการ + Wilkins ต่ำ → TEE → PBMV แล้วให้ benzathine penicillin ต่อ"
+      }
     ]
   }
 }

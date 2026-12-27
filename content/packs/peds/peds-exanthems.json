@@ -6,7 +6,7 @@
     "rotation": "peds",
     "tags": ["exanthem", "drug-eruption", "kawasaki-disease", "emergency", "classification", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-17",
     "verifiedAt": null,
     "sources": [
@@ -2627,6 +2627,74 @@
         "answer": "D",
         "tell": "Organism elsewhere, toxin in blood",
         "explanation": "SSSS: exfoliative toxin จาก S. aureus ที่ตา/จมูก/สะดือ → bulla เพาะไม่ขึ้น ต้องเพาะต้นตอ"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-kawasaki",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["sick-first", "fever-rash-timing", "one-line-clue"], "cards": ["kawasaki"] },
+        "title": "เด็กชาย 2 ปี ไข้สูง 6 วันและมีผื่น",
+        "sourceIds": ["aha-kd-2017"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กชาย 2 ปี ไข้สูง 6 วัน ได้ amoxicillin มา 3 วันไข้ไม่ลง มีผื่นแดงตามตัว ไม่ไอ ไม่มีน้ำมูก\nตรวจร่างกาย: BT 39.6 °C งอแงแต่ perfusion ดี ผื่น maculopapular ไม่มี petechiae ตาแดงสองข้างไม่มีขี้ตา",
+            "question": "สิ่งแรกที่ต้องตัดออกในเด็กไข้ + ผื่นคืออะไร วินิจฉัยแยกโรค 3 อย่าง และต้องตรวจร่างกายหาอะไรเพิ่ม",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Meningococcemia/sepsis: ดูว่าป่วยหนัก perfusion แย่ หรือมี petechiae/purpura หรือไม่" },
+              { "id": "k2", "points": 2, "text": "Kawasaki disease" },
+              { "id": "k3", "points": 1, "text": "Measles" },
+              { "id": "k4", "points": 1, "text": "Scarlet fever หรือ drug exanthem" },
+              { "id": "k5", "points": 3, "text": "ตรวจหา: strawberry tongue/ปากแดงแตก, มือเท้าบวมแดง, ต่อมน้ำเหลืองคอ, Koplik spot, BCG scar แดง" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "พบริมฝีปากแดงแตก strawberry tongue มือเท้าบวมแดง ต่อมน้ำเหลืองคอข้างซ้าย 2 cm BCG scar แดง ไม่มี Koplik spot",
+            "question": "วินิจฉัยอะไร ครบเกณฑ์หรือไม่ (ไล่ทีละข้อ) และแยกจาก scarlet fever กับ measles อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 4, "text": "Kawasaki disease ครบเกณฑ์: ไข้ ≥ 5 วัน + 5 ใน 5 ข้อ (ตา ปาก ผื่น มือเท้า ต่อมน้ำเหลือง ≥ 1.5 cm)" },
+              { "id": "k2", "points": 2, "text": "Scarlet: เจ็บคอ ผื่นสากคล้ายกระดาษทราย ไม่มีตาแดงและมือเท้าบวม" },
+              { "id": "k3", "points": 2, "text": "Measles: ไอ น้ำมูก ตาแดงมีขี้ตา Koplik" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "วินิจฉัย complete Kawasaki disease เครื่อง echo ว่างพรุ่งนี้",
+            "question": "ต้องรอ echo ก่อนรักษาหรือไม่ ให้ยาอะไร ขนาดเท่าไร และเพื่อป้องกันอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "ไม่ต้องรอ echo" },
+              { "id": "k2", "points": 3, "text": "IVIG 2 g/kg IV ครั้งเดียว ภายใน 10 วันแรกของไข้" },
+              { "id": "k3", "points": 2, "text": "Aspirin 80–100 mg/kg/day (หรือ moderate dose 30–50) แล้วลดเป็น 3–5 mg/kg/day เมื่อไข้ลง" },
+              { "id": "k4", "points": 3, "text": "ป้องกัน coronary artery aneurysm (ไม่รักษาเกิดราว 25%)" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "ให้ IVIG แล้ว echo ครั้งแรกปกติ แต่ 40 ชั่วโมงหลังหยด IVIG จบ ไข้กลับมา 39 °C",
+            "question": "เรียกภาวะนี้ว่าอะไร พบบ่อยเพียงใด และรักษาอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "IVIG-refractory Kawasaki disease" },
+              { "id": "k2", "points": 1, "text": "พบราว 10–20%" },
+              { "id": "k3", "points": 3, "text": "ให้ IVIG ซ้ำ หรือ steroid" },
+              { "id": "k4", "points": 1, "text": "ทำ echo ติดตามใกล้ชิด" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ได้ IVIG ครั้งที่ 2 ไข้ลง เตรียมกลับบ้านพร้อม low-dose aspirin เดือนหน้ามีนัดฉีดวัคซีน MMR",
+            "question": "นัด echo เมื่อใด กิน aspirin ถึงเมื่อใด และให้คำแนะนำเรื่องวัคซีนอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Echo ที่ 2 สัปดาห์ และ 6–8 สัปดาห์" },
+              { "id": "k2", "points": 2, "text": "Aspirin ต่อจนครบ 6–8 สัปดาห์ถ้า echo ปกติ" },
+              { "id": "k3", "points": 3, "text": "เลื่อน live vaccine (MMR, varicella) ราว 11 เดือนหลัง IVIG" },
+              { "id": "k4", "points": 2, "text": "ให้ influenza vaccine ระหว่างกิน aspirin เพื่อกัน Reye syndrome" }
+            ]
+          }
+        ],
+        "explanation": "ไข้ ≥ 5 วันไม่ตอบ antibiotic + CRASH ≥ 4 ข้อ = Kawasaki · IVIG 2 g/kg ภายใน 10 วัน ไม่ต้องรอ echo · ไข้กลับหลัง IVIG ให้ซ้ำหรือ steroid · เลื่อนวัคซีนเชื้อเป็น 11 เดือน"
       }
     ]
   }

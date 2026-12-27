@@ -6,7 +6,7 @@
     "rotation": "med",
     "tags": ["acid-base", "electrolytes", "physiology", "emergency", "nle"],
     "status": "draft",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-12-21",
     "verifiedAt": null,
     "sources": [
@@ -1346,6 +1346,72 @@
       { "id": "sr-delta", "targetSeconds": 20, "difficulty": 2, "basedOn": { "rules": ["delta-ratio"] }, "prompt": "Delta ratio < 1, 1–2, > 2 แปลว่าอะไร", "answer": "< 1 ร่วม normal AG MA · 1–2 pure · > 2 ร่วม metabolic alkalosis", "sourceId": "sp-ag-ma" },
       { "id": "sr-pf", "targetSeconds": 15, "difficulty": 2, "basedOn": { "rules": ["oxygenation-aa"] }, "prompt": "P/F ratio เท่าไรถือว่า gas exchange ผิดปกติ (เกณฑ์บน ARDS)", "answer": "≤ 300", "sourceId": "berlin-ards-2012" },
       { "id": "sr-shunt", "targetSeconds": 20, "difficulty": 3, "basedOn": { "rules": ["oxygenation-aa"], "errata": ["e-shunt-no-o2"] }, "prompt": "ให้ O₂ 100% แล้ว PaO₂ แทบไม่ขึ้น = กลไกอะไร", "answer": "Shunt (ARDS, consolidation, intracardiac shunt)", "sourceId": "sp-hypoxemia" }
+    ],
+    "meq": [
+      {
+        "id": "meq-methanol",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["abg-validity", "primary-direction", "compensation-formula", "anion-gap", "delta-ratio"], "cards": ["methanol"] },
+        "title": "ชาย 45 ปี ตามัวและซึมหลังดื่มเหล้าเถื่อน",
+        "sourceIds": ["sp-abg", "sp-ag-ma", "sp-acid-base"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "ชาย 45 ปี ปวดท้อง คลื่นไส้ หายใจเร็ว และตามัว 6 ชั่วโมง เพื่อนที่ดื่มเหล้าด้วยกันเมื่อวานป่วยพร้อมกัน 3 คน\nABG (room air): pH 7.08, PaCO₂ 17 mmHg, PaO₂ 118 mmHg, HCO₃ 6 mEq/L",
+            "question": "ABG นี้เชื่อถือได้หรือไม่ primary disorder คืออะไร และการชดเชยเหมาะสมหรือไม่ แสดงการคำนวณ",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "เชื่อถือได้: PaO₂ + PaCO₂ = 135 ไม่เกินราว 150" },
+              { "id": "k2", "points": 2, "text": "Primary metabolic acidosis (pH ต่ำ HCO₃ ต่ำ)" },
+              { "id": "k3", "points": 3, "text": "Winter: 1.5 × 6 + 8 = 17 (± 2) ตรงกับ PaCO₂ ที่วัดได้ ชดเชยเหมาะสม ไม่มี respiratory disorder ซ้อน" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "Na 140, K 4.8, Cl 100 mEq/L, albumin 4 g/dL",
+            "question": "คำนวณ anion gap และ delta ratio แล้วแปลผล พร้อมสาเหตุที่ต้องคิดถึง",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "AG = 140 − 100 − 6 = 34 (กว้าง)" },
+              { "id": "k2", "points": 2, "text": "Delta ratio = (34 − 12)/(24 − 6) อยู่ในช่วง 1–2 → high AG metabolic acidosis ล้วน" },
+              { "id": "k3", "points": 3, "text": "สาเหตุ: ketone, lactate, uremia, toxic alcohol, salicylate" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "Glucose 108 mg/dL, BUN 14 mg/dL, Cr 1.0 mg/dL, ketone ลบ, lactate สูงเล็กน้อย · osmolality ที่วัดได้ 350 mOsm/kg จากค่าคำนวณ 291",
+            "question": "การวินิจฉัยคืออะไร และข้อมูลใดแยกจาก DKA",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Methanol poisoning" },
+              { "id": "k2", "points": 2, "text": "Osmolar gap สูง (350 − 291)" },
+              { "id": "k3", "points": 2, "text": "ตามัว + ดื่มเหล้าเถื่อน + ป่วยพร้อมกันหลายคน" },
+              { "id": "k4", "points": 2, "text": "ไม่ใช่ DKA: glucose ไม่สูง ketone ลบ" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "คุณวินิจฉัยว่าเป็น methanol poisoning ห้องปฏิบัติการแจ้งว่าผลระดับ methanol จะออกพรุ่งนี้",
+            "question": "เริ่มรักษาเมื่อใด ด้วยอะไร และถ้าไม่รักษาจะเกิดอะไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "เริ่มทันทีเมื่อสงสัย ไม่รอ level" },
+              { "id": "k2", "points": 3, "text": "Fomepizole (หรือ ethanol)" },
+              { "id": "k3", "points": 3, "text": "Hemodialysis" },
+              { "id": "k4", "points": 1, "text": "ผลเสีย: ตาบอดถาวร เสียชีวิต" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "ให้ ethanol และทำ hemodialysis แล้ว อาการดีขึ้น วันต่อมาผู้ป่วยอาเจียนมากและต้องใส่สาย NG suction ABG ซ้ำ: pH 7.52, PaCO₂ 45 mmHg, HCO₃ 36 mEq/L",
+            "question": "แปลผล ABG ใหม่ ส่งตรวจอะไรแยกสาเหตุ คาดว่าจะพบอะไร และแก้อย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Metabolic alkalosis" },
+              { "id": "k2", "points": 2, "text": "ชดเชยเหมาะสม: 0.7 × 36 + 20 ± 5 ≈ 45" },
+              { "id": "k3", "points": 2, "text": "Urine Cl < 20 mEq/L = saline-responsive จากอาเจียน/NG suction" },
+              { "id": "k4", "points": 2, "text": "0.9% NaCl + KCl" }
+            ]
+          }
+        ],
+        "explanation": "แปล ABG ตามลำดับ: เชื่อถือได้ไหม → primary → ชดเชย → AG → delta · AG กว้าง + osmolar gap สูง + ตามัว = methanol · เริ่ม fomepizole/ethanol + hemodialysis ทันทีที่สงสัย ไม่รอ level"
+      }
     ]
   }
 }

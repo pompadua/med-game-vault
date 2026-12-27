@@ -13,7 +13,7 @@
       "nle"
     ],
     "status": "verified",
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "createdAt": "2026-11-02",
     "verifiedAt": "2026-11-02",
     "sources": [
@@ -6669,6 +6669,74 @@
           "axis-feedback"
         ],
         "why": "RAI ตั้งใจทำลายต่อม FT4 ต่ำ = ย้ายมาฝั่ง hypo แล้ว (primary · post-ablative) · TSH ยังต่ำเพราะถูกกดค้างหลายเดือน ไม่ใช่ central → เริ่ม LT4 และปรับตาม FT4"
+      }
+    ],
+    "meq": [
+      {
+        "id": "meq-graves-agranulocytosis",
+        "targetSeconds": 1800,
+        "difficulty": 2,
+        "basedOn": { "rules": ["axis-feedback", "uptake-production", "drug-ladder", "function-split"], "cards": ["graves", "atd-agranulocytosis"] },
+        "title": "เด็กหญิง 13 ปี น้ำหนักลดและผลการเรียนตก",
+        "sourceIds": ["eta-graves-2022"],
+        "parts": [
+          {
+            "id": "p1",
+            "scenario": "เด็กหญิง 13 ปี น้ำหนักลด 5 kg ใน 3 เดือนทั้งที่กินจุ ใจสั่น ขี้ร้อน ครูบอกว่าสมาธิสั้นลง\nตรวจร่างกาย: ชีพจร 124 ครั้ง/นาที มือสั่น คอโตทั่ว ๆ นุ่ม ผิวเรียบ มี bruit ตาโปนเล็กน้อย",
+            "question": "สงสัยโรคอะไร ส่งตรวจเลือดอะไร และคาดว่าผลจะเป็นอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "Graves disease" },
+              { "id": "k2", "points": 3, "text": "FT4 (และ FT3) สูง TSH ถูกกด" },
+              { "id": "k3", "points": 2, "text": "TRAb บวก" }
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "FT4 5.8 ng/dL, TSH < 0.01 mU/L, TRAb บวก",
+            "question": "อธิบายว่าทำไม TSH ต่ำ แยกจาก thyrotoxicosis แบบฮอร์โมนรั่วอย่างไร และทำไมการแยกนี้เปลี่ยนการรักษา",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "T4/T3 สูงกด TSH โดย TRAb กระตุ้นต่อมไม่ฟัง feedback" },
+              { "id": "k2", "points": 3, "text": "Uptake: Graves สูงทั่วต่อม · แบบรั่ว (thyroiditis/hashitoxicosis) ต่ำ" },
+              { "id": "k3", "points": 3, "text": "Antithyroid drug หยุดได้แค่การสร้าง จึงใช้ได้เฉพาะแบบสร้างเพิ่ม แบบรั่วใช้ β-blocker แล้วรอ" }
+            ]
+          },
+          {
+            "id": "p3",
+            "scenario": "วินิจฉัย Graves disease ไม่มีประวัติหอบหืด",
+            "question": "ต้องเจาะอะไรก่อนเริ่มยา ให้ยาอะไรขนาดเท่าไร นานเท่าไร และสอนครอบครัวเรื่องใด",
+            "keyPoints": [
+              { "id": "k1", "points": 2, "text": "Baseline WBC พร้อม neutrophil และ LFT" },
+              { "id": "k2", "points": 3, "text": "Methimazole 0.15–0.5 mg/kg/day" },
+              { "id": "k3", "points": 1, "text": "β-blocker ช่วงแรกจน euthyroid" },
+              { "id": "k4", "points": 2, "text": "อย่างน้อย 3 ปี" },
+              { "id": "k5", "points": 2, "text": "ไข้ เจ็บคอ ตัวเหลือง → หยุดยาแล้วมาตรวจทันที" },
+              { "id": "k6", "points": 1, "text": "ไม่ใช้ PTU ในเด็ก (hepatic failure)" }
+            ]
+          },
+          {
+            "id": "p4",
+            "scenario": "เริ่ม methimazole และ propranolol แล้วอาการดีขึ้น วันที่ 30 มีไข้ 39.2 °C เจ็บคอและแผลในปาก",
+            "question": "วินิจฉัยอะไร ทำอะไรทันที และตัวเลขใดกำหนดการตัดสินใจ",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ATD-induced agranulocytosis" },
+              { "id": "k2", "points": 3, "text": "หยุด methimazole ทันที + CBC" },
+              { "id": "k3", "points": 2, "text": "Neutrophil < 0.5 × 10⁹/L → หยุดถาวร" },
+              { "id": "k4", "points": 2, "text": "Neutrophil 0.5–1.5 × 10⁹/L → ติดตาม 1–2 ครั้ง/สัปดาห์" }
+            ]
+          },
+          {
+            "id": "p5",
+            "scenario": "Neutrophil 0.1 × 10⁹/L รักษาการติดเชื้อแล้วเม็ดเลือดขาวฟื้น แต่ FT4 กลับมาสูง แพทย์ประจำบ้านเสนอเปลี่ยนเป็น PTU",
+            "question": "เห็นด้วยหรือไม่ เสนอทางเลือกอะไร และอายุมีผลต่อการเลือกอย่างไร",
+            "keyPoints": [
+              { "id": "k1", "points": 3, "text": "ไม่เห็นด้วย: ห้ามสลับไป PTU" },
+              { "id": "k2", "points": 3, "text": "Definitive treatment: RAI หรือ total thyroidectomy" },
+              { "id": "k3", "points": 2, "text": "RAI: < 5 ปีห้าม · 5–10 ปี relative contraindication · > 10 ปีใช้ได้ (รายนี้ 13 ปีทำได้)" },
+              { "id": "k4", "points": 1, "text": "Goiter ใหญ่เลือกผ่าตัด" }
+            ]
+          }
+        ],
+        "explanation": "FT4 สูง + TSH ถูกกด + TRAb บวก = Graves · methimazole อย่างน้อย 3 ปี เจาะ neutrophil และ LFT ก่อนเริ่ม · ไข้ + เจ็บคอระหว่างกินยา = หยุดยาและ CBC ทันที · neutrophil < 0.5 ไป definitive ไม่สลับไป PTU"
       }
     ]
   }
