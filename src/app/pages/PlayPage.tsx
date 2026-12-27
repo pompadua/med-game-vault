@@ -14,7 +14,8 @@ import { PausedContext } from '../games/common';
 import { useItems, useReviewData } from '../hooks';
 import { clearPaused, getPaused, recordReview, savePaused } from '../repo';
 import { ItemView } from '../review/ItemView';
-import { FlipCard } from '../review/FlipCard';
+import { FlashCard } from '../review/FlashCard';
+import { contextOf } from '../review/RecallCard';
 import type { GradeResult } from '../review/MemoryCard';
 import { href } from '../router';
 
@@ -290,9 +291,9 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
         {resumed && <Badge tone="muted">เล่นต่อจากที่ค้างไว้</Badge>}
       </div>
       <div className={paused ? 'paused-hide' : undefined}>
-        {current.context && current.kind === 'memory' && <p className="muted small context">{current.context}</p>}
+        {current.kind === 'memory' && contextOf(current) && <p className="muted small context">{contextOf(current)}</p>}
         <PausedContext.Provider value={paused}>
-          {flash ? <FlipCard key={`${current.id}#${index}`} item={current} onGraded={onGraded} /> : <ItemView key={`${current.id}#${index}`} entry={entry} settings={data.settings} pack={source.packs.get(current.packId)} showIntervals={countsToFsrs} practice={!countsToFsrs} onGraded={onGraded} />}
+          {flash ? <FlashCard key={`${current.id}#${index}`} item={current} onGraded={onGraded} /> : <ItemView key={`${current.id}#${index}`} entry={entry} settings={data.settings} pack={source.packs.get(current.packId)} showIntervals={countsToFsrs} practice={!countsToFsrs} onGraded={onGraded} />}
         </PausedContext.Provider>
       </div>
       {paused && (

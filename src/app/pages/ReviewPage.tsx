@@ -9,6 +9,7 @@ import { PLAYABLE_TYPES } from '../playable';
 import { recordReview } from '../repo';
 import { ItemMenu } from '../review/ItemMenu';
 import { ItemView } from '../review/ItemView';
+import { contextOf } from '../review/RecallCard';
 import type { GradeResult } from '../review/MemoryCard';
 import { href } from '../router';
 
@@ -141,7 +142,7 @@ export function ReviewPage({ query }: { query: URLSearchParams }) {
         {updated && <Badge tone="warn">เนื้อหาอัปเดต</Badge>}
         {st?.leech && <Badge tone="warn">leech</Badge>}
       </div>
-      {current.item.context && current.item.context !== ITEM_TYPE_LABEL[current.item.type] && <p className="muted small context">{current.item.context}</p>}
+      {contextOf(current.item) && <p className="muted small context">{contextOf(current.item)}</p>}
       <ItemView key={current.item.id} entry={current} settings={data.settings} pack={itemsData?.packs.get(current.item.packId)} onGraded={onGraded} />
     </div>
   );

@@ -4,6 +4,7 @@ import { GRADE_LABEL, type ErrorType, type GradeValue, type ItemState } from '..
 import { formatInterval, makeScheduler, newStoredCard, previewDue } from '../../core/srs/scheduler';
 import type { ReviewSettings } from '../../core/srs/settings';
 import { ErrorSheet } from './ErrorSheet';
+import { RecallText, RevealButtons, useRecall } from './RecallCard';
 
 export interface GradeResult {
   grade: GradeValue;
@@ -14,7 +15,7 @@ export interface GradeResult {
 }
 
 /**
- * item ความจำ: ต้องนึกคำตอบก่อนกดเปิดเฉลย แล้วให้คะแนนตัวเอง Again/Hard/Good/Easy
+ * item ความจำ: ต้องนึกคำในช่องว่างก่อนกดเปิด แล้วให้คะแนนตัวเอง Again/Hard/Good/Easy
  * ปุ่มอยู่ล่างจอ ใช้นิ้วเดียวได้ และแสดง interval ถัดไปบนปุ่ม
  */
 export function MemoryCard({
@@ -30,12 +31,12 @@ export function MemoryCard({
   showIntervals?: boolean;
   onGraded: (r: GradeResult) => void;
 }) {
-  const [revealed, setRevealed] = useState(false);
+  const recall = useRecall(item);
+  const revealed = recall.done;
   const [pendingAgain, setPendingAgain] = useState<number>();
   const shownAt = useRef(performance.now());
 
   useEffect(() => {
-    setRevealed(false);
     setPendingAgain(undefined);
     shownAt.current = performance.now();
   }, [item.id]);
@@ -57,8 +58,9 @@ export function MemoryCard({
     const onKey = (e: KeyboardEvent) => {
       if (pendingAgain !== undefined || (e.target as HTMLElement)?.closest('textarea, input')) return;
       if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
+        if ((e.target as HTMLElement)?.closest('button, a')) return;
         e.preventDefault();
-        setRevealed(true);
+        recall.next();
       } else if (revealed && ['1', '2', '3', '4'].includes(e.key)) {
         grade(Number(e.key) as GradeValue);
       }
@@ -70,13 +72,7 @@ export function MemoryCard({
   return (
     <>
       <div className="flashcard">
-        <p className="front">{item.front}</p>
-        {revealed && (
-          <>
-            <hr />
-            <p className="back">{item.back}</p>
-          </>
-        )}
+        <RecallText state={recall} />
       </div>
 
       {pendingAgain !== undefined ? (
@@ -87,9 +83,7 @@ export function MemoryCard({
       ) : (
         <div className="answer-bar">
           {!revealed ? (
-            <button type="button" className="primary big" onClick={() => setRevealed(true)}>
-              เปิดเฉลย
-            </button>
+            <RevealButtons state={recall} />
           ) : (
             <div className="grade-buttons">
               {([1, 2, 3, 4] as GradeValue[]).map((g) => (

@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { ReviewItem } from '../../core/items/types';
 import type { GradeResult } from './MemoryCard';
+import { RecallText, RevealButtons, useRecall } from './RecallCard';
 
 /** ปัดเกินกี่ px ถึงนับว่าเลือก */
 const SWIPE = 90;
 
 /**
- * Flashcard: นึกคำตอบ → แตะพลิก → ปัดขวา/ซ้าย (หรือกดปุ่ม)
+ * Flashcard: อ่านประโยค นึกคำในช่องว่าง → แตะเปิดทีละช่อง → ปัดขวา/ซ้าย (หรือกดปุ่ม)
  * จำได้ = Good, จำไม่ได้ = Again + ชนิดผิด "ไม่รู้ข้อเท็จจริง" (ไม่ถามซ้ำทุกใบ ให้ไหลต่อเนื่อง)
  */
-export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: GradeResult) => void }) {
-  const [flipped, setFlipped] = useState(false);
+export function FlashCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: GradeResult) => void }) {
+  const recall = useRecall(item);
+  const { done } = recall;
   const [dx, setDx] = useState(0);
   const start = useRef<{ x: number; y: number } | undefined>(undefined);
   const shownAt = useRef(performance.now());
@@ -30,9 +32,9 @@ export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: G
         // ปุ่มที่โฟกัสอยู่จัดการเอง
         if ((e.target as HTMLElement)?.closest('button, a')) return;
         e.preventDefault();
-        setFlipped((f) => !f);
-      } else if (flipped && e.key === 'ArrowRight') answer(true);
-      else if (flipped && e.key === 'ArrowLeft') answer(false);
+        recall.next();
+      } else if (done && e.key === 'ArrowRight') answer(true);
+      else if (done && e.key === 'ArrowLeft') answer(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -42,7 +44,7 @@ export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: G
     start.current = { x: e.clientX, y: e.clientY };
   };
   const move = (e: PointerEvent) => {
-    if (!start.current || !flipped) return;
+    if (!start.current || !done) return;
     setDx(e.clientX - start.current.x);
   };
   const up = (e: PointerEvent) => {
@@ -51,15 +53,16 @@ export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: G
     setDx(0);
     if (!s) return;
     const x = e.clientX - s.x;
-    if (flipped && Math.abs(x) >= SWIPE) answer(x > 0);
-    else if (Math.abs(x) < 8 && Math.abs(e.clientY - s.y) < 8) setFlipped((f) => !f);
+    if (done && Math.abs(x) >= SWIPE) answer(x > 0);
+    // แตะช่องว่างโดยตรง = เปิดช่องนั้น (ปุ่มจัดการเอง), แตะที่อื่นบนการ์ด = ช่องถัดไป
+    else if (Math.abs(x) < 8 && Math.abs(e.clientY - s.y) < 8 && !(e.target as HTMLElement).closest('button')) recall.next();
   };
 
   const lean = Math.abs(dx) >= SWIPE ? (dx > 0 ? ' know' : ' forget') : '';
   return (
     <>
       <div
-        className={`flip${flipped ? ' flipped' : ''}${lean}`}
+        className={`flash${done ? ' opened' : ''}${lean}`}
         style={dx ? { transform: `translateX(${dx}px) rotate(${dx / 40}deg)` } : undefined}
         onPointerDown={down}
         onPointerMove={move}
@@ -69,19 +72,11 @@ export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: G
           setDx(0);
         }}
       >
-        <div className="flip-inner">
-          <div className="flip-face" aria-hidden={flipped}>
-            <p>{item.front}</p>
-            <span className="muted small">แตะเพื่อพลิก</span>
-          </div>
-          <div className="flip-face flip-back" aria-hidden={!flipped}>
-            <p>{item.back}</p>
-          </div>
-        </div>
+        <RecallText state={recall} />
       </div>
       <div className="answer-bar">
-        {flipped ? (
-          <div className="flip-buttons">
+        {done ? (
+          <div className="flash-buttons">
             <button type="button" className="grade g1" onClick={() => answer(false)}>
               <span className="grade-label">← จำไม่ได้</span>
             </button>
@@ -90,9 +85,7 @@ export function FlipCard({ item, onGraded }: { item: ReviewItem; onGraded: (r: G
             </button>
           </div>
         ) : (
-          <button type="button" className="primary big" onClick={() => setFlipped(true)}>
-            พลิกการ์ด
-          </button>
+          <RevealButtons state={recall} />
         )}
       </div>
     </>

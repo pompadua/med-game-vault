@@ -512,7 +512,7 @@ function GamesTab({ pack }: { pack: Pack }) {
             ▶ ข้อแกน {live.filter((i) => CORE.has(i.type)).length} ใบ
           </a>
         </div>
-        <p className="muted small">แตะพลิก แล้วปัดขวา = จำได้ ปัดซ้าย = จำไม่ได้ · ข้อแกน = กฎ, signature, counter, trap pair</p>
+        <p className="muted small">อ่านประโยค ถ้า → แล้ว นึกคำในช่องว่างก่อนแตะเปิด · ปัดขวา = จำได้ ปัดซ้าย = จำไม่ได้ · ข้อแกน = กฎ, ถ้าเจอ → คิดถึง, อาการ → โรค, โรค → รักษา</p>
         <div className="play-links">
           <a className="chip" href={flashHref({})}>
             ▶ ทุกใบ ({live.filter((i) => i.kind === 'memory').length})

@@ -1,3 +1,5 @@
+import type { Recall } from './recall';
+
 export const MEMORY_ITEM_TYPES = [
   'rule',
   'erratum',
@@ -33,16 +35,16 @@ export type ItemType = (typeof ITEM_TYPES)[number];
 export const LONG_ITEM_TYPES: readonly ItemType[] = ['deduction', 'campaign', 'meq'];
 
 export const ITEM_TYPE_LABEL: Record<ItemType, string> = {
-  rule: 'กฎหลัก',
+  rule: 'กฎ ถ้า → แล้ว',
   erratum: 'ข้อยกเว้น',
-  signature: 'Signature',
-  counter: 'Counter',
-  danger: 'Danger',
-  tell: 'Tell (X vs Y)',
+  signature: 'อาการ → โรค',
+  counter: 'โรค → รักษา',
+  danger: 'ข้อควรระวัง',
+  tell: 'แยกโรค',
   memorize: 'ค่าจำ',
-  exploit: 'ช่องโหว่',
+  exploit: 'ถ้าเจอ → คิดถึง',
   distractor: 'ตัวหลอก',
-  trapPair: 'Trap pair',
+  trapPair: 'คู่ที่สับสน',
   speedrun: 'Speedrun',
   engine: 'Engine',
   guessWho: 'Guess Who',
@@ -69,7 +71,8 @@ export interface ReviewItem {
   targetSeconds?: number;
   /** หัวข้อสั้น ๆ ของ item (เช่น ชื่อโรค) */
   context?: string;
-  /** สำหรับ item ความจำ */
+  /** สำหรับ item ความจำ: การ์ดที่แสดงจริง (front/back = ข้อความล้วนของใบเดียวกัน) */
+  recall?: Recall;
   front?: string;
   back?: string;
 }

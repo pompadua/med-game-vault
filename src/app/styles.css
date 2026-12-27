@@ -2429,64 +2429,91 @@ li.q-ok {
   }
 }
 
-/* ---------- flashcard ---------- */
-.flip {
-  perspective: 1400px;
+/* ---------- flashcard: ประโยค ถ้า → แล้ว + ช่องว่าง ---------- */
+.flash {
+  min-height: min(46vh, 380px);
+  display: grid;
+  align-content: center;
+  padding: 24px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
   touch-action: pan-y;
   user-select: none;
   cursor: pointer;
 }
-.flip-inner {
-  display: grid;
-  min-height: min(52vh, 420px);
-  transform-style: preserve-3d;
-  transition: transform 0.35s ease;
+.flash.opened {
+  cursor: grab;
 }
-.flip.flipped .flip-inner {
-  transform: rotateY(180deg);
-}
-.flip-face {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 18px;
-  padding: 28px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow-md);
-  font-size: 1.12rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.flip-face p {
-  margin: 0;
-}
-.flip-back {
-  transform: rotateY(180deg);
-  font-weight: 600;
-  background: var(--accent-soft);
-}
-.flip.know .flip-face {
+.flash.know {
   border-color: var(--ok);
   background: var(--ok-soft);
 }
-.flip.forget .flip-face {
+.flash.forget {
   border-color: var(--danger);
   background: var(--danger-soft);
 }
-.flip-buttons {
+.recall {
+  display: grid;
+  gap: 12px;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  white-space: normal;
+}
+.recall-line p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.recall-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.recall-blank {
+  min-width: 88px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: none;
+}
+.recall-answer {
+  color: var(--accent);
+  font-weight: 700;
+}
+.recall-note {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.flash-buttons,
+.reveal-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner {
-    transition: none;
-  }
+.reveal-buttons {
+  grid-template-columns: 1fr 2fr;
+}
+.reveal-all {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
 }
 .home > .stack {
   margin: 12px 0;

@@ -30,6 +30,7 @@ src/core/                  TypeScript ล้วน ใช้ร่วมกั�
   schema/migrate.ts        migration ของ pack (schemaVersion)
   validate.ts              cross-ref, id ซ้ำ, taxonomy, guessWho optimal, ห้ามลบ id (เทียบ git HEAD)
   items/extract.ts         pack → review items (deterministic, contentHash)
+  items/recall.ts          ข้อความใน pack → การ์ด "ถ้า → แล้ว" / เว้นคำตอบ (ไม่เกี่ยวกับ contentHash ปรับได้โดย progress ไม่หาย)
   games/                   guessWho (min depth), score (ตรวจคำตอบแต่ละโหมด), lookup
   srs/                     settings, day (04:00 Asia/Bangkok), scheduler (ts-fsrs 5.x), grading,
                            queue (R ต่ำก่อน + interleave + sibling + limits), backup (export/import merge),
@@ -39,7 +40,7 @@ src/core/                  TypeScript ล้วน ใช้ร่วมกั�
   search.ts, vaultIndex.ts, vaultFilter.ts
 src/app/                   Vite + React 19 PWA (hash router, Dexie/IndexedDB)
   db.ts (Dexie schema, เพิ่ม version ใหม่เมื่อเปลี่ยน — ห้ามแก้ version เก่า), repo.ts (อ่าน/เขียน DB)
-  pages/ (Home, Vault, Pack, Review, Play, Practice, Plan, Stats, Settings), games/ (UI 9 โหมด รวม MEQ), review/ (รวม FlipCard = flashcard)
+  pages/ (Home, Vault, Pack, Review, Play, Practice, Plan, Stats, Settings), games/ (UI 9 โหมด รวม MEQ), review/ (FlashCard = flashcard, RecallCard = ประโยค + ช่องว่าง ใช้ทั้ง flashcard และการทวนปกติ)
 scripts/                   validate, build-index, new-pack, vault-report, debrief-summary, deploy, clean
 tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุกโหมดสำหรับ test และหน้า DEV demo)
 .claude/skills/med-game-master/SKILL.md   วิธีการสร้าง pack (อ่านทุกครั้งก่อนแตะ content/packs)
@@ -61,6 +62,7 @@ tests/                     Vitest (+ fixtures/demo-all-modes.json = pack ทุ�
 - เกรด puzzle อัตโนมัติ: ผิด Again / hint·เกินเวลา·ตอบ >1 ครั้ง Hard / ภายในเวลา Good / ครั้งแรก ≤50% เวลา Easy · deduction และ guessWho มีกฎเฉพาะ (`src/core/srs/grading.ts`) · ข้อเลือกตอบได้สูงสุด 2 ครั้ง
 - MEQ: พิมพ์ตอบเอง ให้คะแนนตาม checklist · < 50% Again / < 70% Hard / < 85% Good / ≥ 85% Easy, เกิน 30 นาทีได้ไม่เกิน Hard, ทำแล้ววันนั้นไม่วนกลับ · ร่างคำตอบอยู่ใน localStorage `mgv-meq:<itemId>`
 - Flashcard (`#/play?flash=1`, `core=1` = ข้อแกน, `unseen=1` = ยังไม่เคยดู): จำได้ = Good, จำไม่ได้ = Again (errorType `fact`) แล้ววนท้ายกอง 1 ครั้ง
+- หน้าการ์ดความจำห้ามถามด้วยศัพท์เกม (signature move, counter, trap pair ฯลฯ) — ผู้ใช้ขอให้เป็นประโยค ถ้า → แล้ว หรือข้อความเว้นคำตอบ · ข้อแกน (`CORE_TYPES`) = rule, exploit, signature, counter
 - ติ๊กเรื่องในแผนอ่าน = เปิดทวน pack ของเรื่องนั้น (ตาราง `planTicks`, อยู่ในไฟล์สำรอง, ไม่ sync ข้ามเครื่อง)
 - ตอบผิด → บังคับเลือกชนิดความผิดพลาด (fact / rule / trap / clue)
 - review log append-only · export/import JSON ไฟล์เดียว (merge ตาม item ID, เลือกที่ทวนล่าสุดกว่า) · เตือนสำรองเมื่อเกิน 7 วัน

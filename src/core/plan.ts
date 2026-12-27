@@ -86,7 +86,7 @@ export function planView(plan: StudyPlan, done: ReadonlySet<string>, today: stri
 }
 
 /** "ข้อแกน": เก็บชุดนี้ให้ครบก่อนสอบ แล้วค่อยเก็บรายละเอียด (ทั้งคลังทวนไม่ทัน) */
-export const CORE_TYPES = ['rule', 'signature', 'counter', 'trapPair'] as const satisfies readonly ItemType[];
+export const CORE_TYPES = ['rule', 'exploit', 'signature', 'counter'] as const satisfies readonly ItemType[];
 
 /** ต้องเก็บข้อแกนใหม่วันละกี่ใบถึงจะครบก่อนวันสอบ — โควตาของวันคงที่ ไม่ลดระหว่างที่ทำ */
 export function corePace(i: { total: number; seen: number; newToday: number; daysLeft: number }): { left: number; perDay: number; todayLeft: number } {

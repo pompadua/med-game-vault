@@ -1,5 +1,6 @@
 import { contentHash } from '../hash';
 import { GAME_MODES, type Pack, type GameMode } from '../schema/pack';
+import { recallBack, recallCounter, recallDanger, recallDistractor, recallErratum, recallExploit, recallFact, recallFront, recallRule, recallSignature, recallVersus, type Recall } from './recall';
 import { LONG_ITEM_TYPES, MEMORY_ITEM_TYPES, type ItemType, type ReviewItem } from './types';
 
 const MEMORY = new Set<ItemType>(MEMORY_ITEM_TYPES);
@@ -73,82 +74,52 @@ export function extractItems(pack: Pack): ReviewItem[] {
     });
   };
 
+  /** item ความจำ: การ์ดแบบ ถ้า → แล้ว / เว้นคำตอบ (front/back เป็นข้อความล้วนของการ์ดเดียวกัน) */
+  const memory = (context: string, recall: Recall): Partial<ReviewItem> => ({ context, recall, front: recallFront(recall), back: recallBack(recall) });
+
   for (const r of pack.rulebook.coreRules) {
-    push('rule', r.id, `rule:${r.id}`, omitRetired(r), r.retired, {
-      context: 'กฎหลัก',
-      front: `ข้อเท็จจริงเหล่านี้มาจากกฎข้อไหน?\n${r.generates.map((g) => `• ${g}`).join('\n')}`,
-      back: r.rule,
-    });
+    push('rule', r.id, `rule:${r.id}`, omitRetired(r), r.retired, memory('กฎหลัก', recallRule(r.rule, r.generates)));
   }
 
   for (const e of pack.rulebook.errata) {
     const rule = ruleText.get(e.breaksRule) ?? e.breaksRule;
-    push('erratum', e.id, `rule:${e.breaksRule}`, { ...omitRetired(e), rule }, e.retired, {
-      context: 'ข้อยกเว้น',
-      front: `กฎ: “${rule}”\nข้อยกเว้น (errata) ที่ฝ่าฝืนกฎนี้คืออะไร?`,
-      back: e.text,
-    });
+    push('erratum', e.id, `rule:${e.breaksRule}`, { ...omitRetired(e), rule }, e.retired, memory('ข้อยกเว้น', recallErratum(e.text, rule)));
   }
 
   for (const c of pack.cards) {
     const sib = `card:${c.id}`;
     const base = { name: c.name, who: c.who };
-    push('signature', c.id, sib, { ...base, signature: c.signature }, c.retired, {
-      context: c.name,
-      front: `${c.name}: signature move (finding ที่จำเพาะที่สุด) คืออะไร?`,
-      back: `${c.signature}\n\nผู้ป่วยแบบฉบับ: ${c.who}`,
-    });
-    push('counter', c.id, sib, { ...base, counter: c.counter }, c.retired, {
-      context: c.name,
-      front: `${c.name}: counter (first-line management) คืออะไร?`,
-      back: c.counter,
-    });
-    push('danger', c.id, sib, { ...base, danger: c.danger }, c.retired, {
-      context: c.name,
-      front: `${c.name}: danger (ภาวะแทรกซ้อน/ทางแพ้ที่ต้องระวัง) คืออะไร?`,
-      back: c.danger,
-    });
+    push('signature', c.id, sib, { ...base, signature: c.signature }, c.retired, memory(c.name, recallSignature(c)));
+    push('counter', c.id, sib, { ...base, counter: c.counter }, c.retired, memory(c.name, recallCounter(c.name, c.counter)));
+    push('danger', c.id, sib, { ...base, danger: c.danger }, c.retired, memory(c.name, recallDanger(c.name, c.danger)));
     for (const t of c.tells) {
       const vsName = cardName.get(t.vs) ?? t.vs;
-      push('tell', `${c.id}${TELL_SEP}${t.vs}`, sib, { card: c.name, vs: vsName, feature: t.feature }, c.retired || t.retired, {
-        context: `${c.name} vs ${vsName}`,
-        front: `${c.name} vs ${vsName}: feature ไหนแยกสองโรคนี้ได้?`,
-        back: t.feature,
-      });
+      push(
+        'tell',
+        `${c.id}${TELL_SEP}${t.vs}`,
+        sib,
+        { card: c.name, vs: vsName, feature: t.feature },
+        c.retired || t.retired,
+        memory(`${c.name} vs ${vsName}`, recallVersus(c.name, vsName, t.feature)),
+      );
     }
     for (const m of c.memorize) {
-      push('memorize', m.id, sib, { card: c.name, ...omitRetired(m) }, c.retired || m.retired, {
-        context: `${c.name} · ค่าจำ`,
-        front: m.prompt,
-        back: m.fact,
-      });
+      push('memorize', m.id, sib, { card: c.name, ...omitRetired(m) }, c.retired || m.retired, memory(`${c.name} · ค่าจำ`, recallFact(m.prompt, m.fact)));
     }
   }
 
   for (const x of pack.exploits) {
-    push('exploit', x.id, `exploit:${x.id}`, omitRetired(x), x.retired, {
-      context: x.strength === 'rule' ? 'ช่องโหว่ (rule)' : 'ช่องโหว่ (heuristic)',
-      front: `ถ้าเห็น: ${x.ifSee}\n→ คิดถึงอะไร?`,
-      back: x.exception ? `${x.think}\n\nข้อยกเว้น: ${x.exception}` : x.think,
-    });
+    push('exploit', x.id, `exploit:${x.id}`, omitRetired(x), x.retired, memory(x.strength === 'rule' ? 'ถ้าเจอ → คิดถึง' : 'ถ้าเจอ → คิดถึง (โดยทั่วไป)', recallExploit(x)));
   }
 
   for (const d of pack.distractorPatterns) {
-    push('distractor', d.id, `distractor:${d.id}`, omitRetired(d), d.retired, {
-      context: 'ตัวหลอก',
-      front: `ตัวหลอกแบบนี้: ${d.pattern}\nฆ่าตัวเลือกนี้ยังไง?`,
-      back: d.kill,
-    });
+    push('distractor', d.id, `distractor:${d.id}`, omitRetired(d), d.retired, memory('ตัวหลอก', recallDistractor(d.pattern, d.kill)));
   }
 
   for (const p of pack.trapPairs) {
     const a = cardName.get(p.a) ?? p.a;
     const b = cardName.get(p.b) ?? p.b;
-    push('trapPair', p.id, `trap:${p.id}`, { a, b, decider: p.decider }, p.retired, {
-      context: `${a} vs ${b}`,
-      front: `Trap pair: ${a} vs ${b}\nตัวตัดสิน (decider) คืออะไร?`,
-      back: p.decider,
-    });
+    push('trapPair', p.id, `trap:${p.id}`, { a, b, decider: p.decider }, p.retired, memory(`${a} vs ${b}`, recallVersus(a, b, p.decider)));
   }
 
   for (const mode of GAME_MODES) {
