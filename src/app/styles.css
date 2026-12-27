@@ -2491,3 +2491,70 @@ li.q-ok {
 .home > .stack {
   margin: 12px 0;
 }
+
+/* ---------- MEQ ---------- */
+.meq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.meq-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  scroll-margin-top: 12px;
+}
+.meq-top h2 {
+  margin: 0;
+}
+.meq-total {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.meq-part {
+  scroll-margin-top: 12px;
+}
+.meq-part h3 {
+  margin: 0 0 6px;
+}
+.meq-part.current {
+  border-color: var(--accent);
+}
+.meq-scenario {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.meq-question {
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+.meq textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  resize: vertical;
+}
+.meq-answer {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.meq-answer p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+.meq-keys {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}

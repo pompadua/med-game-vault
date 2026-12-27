@@ -10,9 +10,9 @@ import type { GradeResult } from '../review/MemoryCard';
 export const PausedContext = createContext(false);
 
 /** นาฬิกาจับเวลา: หยุดเมื่อ stopped = true และไม่นับช่วงที่ pause */
-export function useStopwatch(stopped: boolean) {
+export function useStopwatch(stopped: boolean, initialMs = 0) {
   const paused = useContext(PausedContext);
-  const start = useRef(performance.now());
+  const start = useRef(performance.now() - initialMs);
   const pausedMs = useRef(0);
   const pausedAt = useRef<number | undefined>(undefined);
   const [stopAt, setStopAt] = useState<number>();

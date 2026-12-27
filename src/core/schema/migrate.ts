@@ -13,6 +13,8 @@ export const packMigrations: Record<number, (pack: Raw) => Raw> = {
   2: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 3 } }),
   // v4 เพิ่ม diagram (optional) ที่เกม และ rulebook.diagrams — เปลี่ยนแค่เลข version
   3: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 4 } }),
+  // v5 เพิ่ม games.meq (optional) — เปลี่ยนแค่เลข version
+  4: (p) => ({ ...p, meta: { ...(p.meta as Raw), schemaVersion: 5 } }),
 };
 
 export class MigrationError extends Error {}

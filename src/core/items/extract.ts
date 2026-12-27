@@ -27,6 +27,7 @@ export const GAME_ITEM_TYPE: Record<GameMode, ItemType> = {
   matchups: 'matchup',
   speedrun: 'speedrun',
   mcq: 'mcq',
+  meq: 'meq',
 };
 
 function omitRetired<T extends { retired?: boolean }>(el: T): Omit<T, 'retired'> {

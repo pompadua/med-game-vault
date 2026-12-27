@@ -20,6 +20,7 @@ export const PUZZLE_ITEM_TYPES = [
   'mcq',
   'deduction',
   'campaign',
+  'meq',
 ] as const;
 
 export const ITEM_TYPES = [...MEMORY_ITEM_TYPES, ...PUZZLE_ITEM_TYPES] as const;
@@ -29,7 +30,7 @@ export type PuzzleItemType = (typeof PUZZLE_ITEM_TYPES)[number];
 export type ItemType = (typeof ITEM_TYPES)[number];
 
 /** ใช้เวลานาน — จำกัดจำนวนต่อวันแยกต่างหาก */
-export const LONG_ITEM_TYPES: readonly ItemType[] = ['deduction', 'campaign'];
+export const LONG_ITEM_TYPES: readonly ItemType[] = ['deduction', 'campaign', 'meq'];
 
 export const ITEM_TYPE_LABEL: Record<ItemType, string> = {
   rule: 'กฎหลัก',
@@ -50,6 +51,7 @@ export const ITEM_TYPE_LABEL: Record<ItemType, string> = {
   mcq: 'MCQ',
   deduction: 'Deduction',
   campaign: 'Campaign',
+  meq: 'MEQ',
 };
 
 export interface ReviewItem {

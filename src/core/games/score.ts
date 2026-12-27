@@ -1,4 +1,4 @@
-import type { Campaign, Deduction, Engine, Matchups } from '../schema/pack';
+import type { Campaign, Deduction, Engine, Matchups, Meq } from '../schema/pack';
 import type { GwQuestion } from './guessWho';
 
 /** ตรรกะการตรวจคำตอบของแต่ละโหมด (pure — UI เรียกใช้ และมี test) */
@@ -54,6 +54,16 @@ export function evaluatePlayerTree(root: PlayerNode, candidates: string[], quest
   };
   const depth = depthOf(root, candidates);
   return { separatesAll, depth };
+}
+
+/** รวมคะแนนจาก checklist ที่ผู้เล่นติ๊กเอง — id เป็น `${partId}.${keyPointId}` */
+export function scoreMeq(game: Meq, ticked: ReadonlySet<string>) {
+  const parts = game.parts.map((p) => ({
+    id: p.id,
+    earned: p.keyPoints.reduce((s, k) => s + (ticked.has(`${p.id}.${k.id}`) ? k.points : 0), 0),
+    total: p.keyPoints.reduce((s, k) => s + k.points, 0),
+  }));
+  return { parts, earned: parts.reduce((s, p) => s + p.earned, 0), total: parts.reduce((s, p) => s + p.total, 0) };
 }
 
 /** เดินตามตัวเลือกใน campaign แล้วสรุปผล */

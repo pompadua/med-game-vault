@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { migratePack, MigrationError } from '../src/core/schema/migrate';
+import { CURRENT_PACK_SCHEMA_VERSION } from '../src/core/schema/pack';
 import { samplePack } from './helpers';
 
 describe('migratePack', () => {
@@ -23,7 +24,7 @@ describe('migratePack', () => {
   it('v1 → v4 ด้วย migration จริง: เปลี่ยนแค่ version ข้อมูลเดิมครบ', () => {
     const v1 = { ...samplePack(), meta: { ...samplePack().meta, schemaVersion: 1 } };
     const out = migratePack(v1) as any;
-    expect(out.meta.schemaVersion).toBe(4);
+    expect(out.meta.schemaVersion).toBe(CURRENT_PACK_SCHEMA_VERSION);
     expect(out.cards).toEqual(v1.cards);
     expect(out.rulebook).toEqual(v1.rulebook);
   });
@@ -36,7 +37,7 @@ describe('migratePack', () => {
       rulebook: { ...base.rulebook, track: [{ id: 'level-a', name: 'A', cardIds: [base.cards[0].id] }] },
     };
     const out = migratePack(v2) as any;
-    expect(out.meta.schemaVersion).toBe(4);
+    expect(out.meta.schemaVersion).toBe(CURRENT_PACK_SCHEMA_VERSION);
     expect(out.rulebook).toEqual(v2.rulebook);
   });
 
@@ -44,7 +45,7 @@ describe('migratePack', () => {
     const base = samplePack();
     const v3 = { ...base, meta: { ...base.meta, schemaVersion: 3 } };
     const out = migratePack(v3) as any;
-    expect(out.meta.schemaVersion).toBe(4);
+    expect(out.meta.schemaVersion).toBe(CURRENT_PACK_SCHEMA_VERSION);
     expect(out.rulebook).toEqual(v3.rulebook);
     expect(out.games).toEqual(v3.games);
   });

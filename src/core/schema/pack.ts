@@ -6,7 +6,7 @@ import { z } from 'zod';
  * ถ้าความหมายเปลี่ยนจริง ให้ตั้ง id ใหม่ แล้วติด `retired: true` ที่ของเก่า (ห้ามลบ)
  */
 
-export const CURRENT_PACK_SCHEMA_VERSION = 4 as const;
+export const CURRENT_PACK_SCHEMA_VERSION = 5 as const;
 
 export const Slug = z
   .string()
@@ -385,6 +385,28 @@ export const Mcq = z.object({
   explanation: Text,
 });
 
+export const MeqKeyPoint = z.object({ id: Slug, text: Text, points: z.number().int().min(1).max(10) });
+
+/**
+ * MEQ (v5): เปิดเคสทีละตอน พิมพ์ตอบเอง ย้อนแก้ไม่ได้
+ * scenario ของตอนถัดไปต้องเฉลยคำถามของตอนก่อนหน้าไปในตัว แบบข้อสอบจริง
+ */
+export const MeqPart = z.object({
+  id: Slug,
+  scenario: Text,
+  question: Text,
+  /** checklist ให้คะแนนตัวเองตอนจบ — ใช้เฉพาะข้อเท็จจริงที่มีใน pack */
+  keyPoints: z.array(MeqKeyPoint).min(1),
+});
+
+export const Meq = z.object({
+  ...gameBase,
+  title: Text,
+  sourceIds: z.array(Slug).min(1, 'MEQ ต้องมีแหล่งอ้างอิง'),
+  parts: z.array(MeqPart).min(3, 'MEQ ต้องมี 3–8 ตอน').max(8, 'MEQ ต้องมี 3–8 ตอน'),
+  explanation: Text,
+});
+
 export const Games = z
   .object({
     deduction: z.array(Deduction).optional(),
@@ -395,6 +417,7 @@ export const Games = z
     matchups: z.array(Matchups).optional(),
     speedrun: z.array(Speedrun).optional(),
     mcq: z.array(Mcq).optional(),
+    meq: z.array(Meq).optional(),
   })
   .strict();
 
@@ -407,6 +430,7 @@ export const GAME_MODES = [
   'matchups',
   'speedrun',
   'mcq',
+  'meq',
 ] as const;
 export type GameMode = (typeof GAME_MODES)[number];
 
@@ -445,6 +469,7 @@ export type Campaign = z.infer<typeof Campaign>;
 export type Matchups = z.infer<typeof Matchups>;
 export type Speedrun = z.infer<typeof Speedrun>;
 export type Mcq = z.infer<typeof Mcq>;
+export type Meq = z.infer<typeof Meq>;
 export type Games = z.infer<typeof Games>;
 export type Diagram = z.infer<typeof Diagram>;
 export type DiagramNode = z.infer<typeof DiagramNode>;

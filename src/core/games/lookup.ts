@@ -1,6 +1,6 @@
 import { MATCHUP_SEP } from '../items/extract';
 import type { ReviewItem } from '../items/types';
-import type { Campaign, Deduction, Engine, GuessWho, Legality, Matchups, Mcq, Pack, Speedrun } from '../schema/pack';
+import type { Campaign, Deduction, Engine, GuessWho, Legality, Matchups, Mcq, Meq, Pack, Speedrun } from '../schema/pack';
 
 export type GameRef =
   | { mode: 'deduction'; game: Deduction }
@@ -10,7 +10,8 @@ export type GameRef =
   | { mode: 'campaign'; game: Campaign }
   | { mode: 'matchups'; game: Matchups; row: Matchups['rows'][number] }
   | { mode: 'speedrun'; game: Speedrun }
-  | { mode: 'mcq'; game: Mcq };
+  | { mode: 'mcq'; game: Mcq }
+  | { mode: 'meq'; game: Meq };
 
 /** หา element ของเกมที่ review item ชี้อยู่ */
 export function findGame(pack: Pack, item: ReviewItem): GameRef | undefined {
@@ -44,6 +45,10 @@ export function findGame(pack: Pack, item: ReviewItem): GameRef | undefined {
     case 'mcq': {
       const game = byId(g.mcq, item.elementId);
       return game && { mode: 'mcq', game };
+    }
+    case 'meq': {
+      const game = byId(g.meq, item.elementId);
+      return game && { mode: 'meq', game };
     }
     case 'matchup': {
       const [gridId = '', rowId = ''] = item.elementId.split(MATCHUP_SEP);

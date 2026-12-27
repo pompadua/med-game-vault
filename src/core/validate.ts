@@ -14,6 +14,8 @@ export interface ValidationContext {
   expectedSubject?: string;
   /** เวอร์ชันก่อนหน้า (เช่น จาก git HEAD) เพื่อกันการลบ element id */
   previous?: unknown;
+  /** pack ในคลังต้องมี MEQ อย่างน้อย 1 เคส (fixture ของ test ไม่บังคับ) */
+  requireMeq?: boolean;
 }
 
 export interface ValidationResult {
@@ -51,6 +53,11 @@ export function collectElementIds(pack: Pack): Set<string> {
   for (const c of pack.cards) ids.add(`card ${c.id}`);
   for (const s of pack.meta.sources) ids.add(`source ${s.id}`);
   return ids;
+}
+
+/** ตัวเลขทั้งหมดในข้อความ (ตัด comma หลักพัน) */
+function numbersIn(text: string): Set<string> {
+  return new Set(text.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/g) ?? []);
 }
 
 const NUMBER_WITH_UNIT = /\d\s*(%|mg|mcg|g\b|mmol|meq|pg\/ml|ng\/ml|mmhg|mm hg|ml|l\/|ms|bpm|kg|iu|units?)/i;
@@ -223,7 +230,9 @@ export function validatePack(raw: unknown, ctx: ValidationContext): ValidationRe
   }
 
   // ---------- games ----------
-  const usedModes = GAME_MODES.filter((m) => (pack.games[m]?.length ?? 0) > 0);
+  if (ctx.requireMeq && !pack.games.meq?.some((g) => !g.retired)) errors.push('games.meq: ทุก pack ต้องมีเคส MEQ อย่างน้อย 1 เคส');
+  // MEQ มีทุก pack อยู่แล้ว ไม่นับในจำนวนโหมดที่เลือก
+  const usedModes = GAME_MODES.filter((m) => m !== 'meq' && (pack.games[m]?.length ?? 0) > 0);
   if (usedModes.length < 2 || usedModes.length > 4) {
     warnings.push(`ใช้ ${usedModes.length} โหมดเกม (${usedModes.join(', ') || '-'}) — แนะนำ 2–4 โหมด`);
   }
@@ -251,7 +260,7 @@ export function validatePack(raw: unknown, ctx: ValidationContext): ValidationRe
       }
     }
   }
-  validateGames(pack, { errors, needRule, needSource });
+  validateGames(pack, { errors, warnings, needRule, needSource });
 
   // ---------- ห้ามลบ id ----------
   if (ctx.previous !== undefined) {
@@ -276,11 +285,12 @@ export function validatePack(raw: unknown, ctx: ValidationContext): ValidationRe
 
 interface GameCheckCtx {
   errors: string[];
+  warnings: string[];
   needRule: (where: string, id: string) => void;
   needSource: (where: string, id: string | undefined) => void;
 }
 
-function validateGames(pack: Pack, { errors, needRule, needSource }: GameCheckCtx): void {
+function validateGames(pack: Pack, { errors, warnings, needRule, needSource }: GameCheckCtx): void {
   const g = pack.games;
   const at = (mode: GameMode, id: string) => `games.${mode}.${id}`;
 
@@ -373,6 +383,25 @@ function validateGames(pack: Pack, { errors, needRule, needSource }: GameCheckCt
   }
 
   for (const s of g.speedrun ?? []) needSource(at('speedrun', s.id), s.sourceId);
+
+  if (g.meq?.length) {
+    const { meq: _m, ...otherGames } = g;
+    const known = numbersIn(JSON.stringify({ ...pack, meta: null, games: otherGames }));
+    for (const m of g.meq) {
+      const w = at('meq', m.id);
+      m.sourceIds.forEach((s) => needSource(`${w}.sourceIds`, s));
+      if (new Set(m.parts.map((p) => p.id)).size !== m.parts.length) errors.push(`${w}: part id ซ้ำ`);
+      for (const p of m.parts) {
+        if (new Set(p.keyPoints.map((k) => k.id)).size !== p.keyPoints.length) errors.push(`${w}.parts.${p.id}: keyPoint id ซ้ำ`);
+        for (const k of p.keyPoints) {
+          // ตัวเลขที่มาจากโจทย์ (เช่น lab ของเคสนี้) ใช้ในเฉลยได้
+          const given = numbersIn(m.parts.map((x) => x.scenario).join(' '));
+          const unknown = [...numbersIn(k.text)].filter((n) => !known.has(n) && !given.has(n));
+          if (unknown.length) warnings.push(`${w}.parts.${p.id}.${k.id}: ตัวเลข ${unknown.join(', ')} ไม่มีในส่วนอื่นของ pack — เพิ่มเป็น memorize พร้อม sourceId ก่อน`);
+        }
+      }
+    }
+  }
 
   for (const q of g.mcq ?? []) {
     const w = at('mcq', q.id);

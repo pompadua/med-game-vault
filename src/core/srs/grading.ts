@@ -53,6 +53,20 @@ export function gradeDeduction(a: DeductionAttempt): GradeValue {
   return 3;
 }
 
+export interface MeqAttempt {
+  earned: number;
+  total: number;
+  elapsedSeconds: number;
+  targetSeconds: number;
+}
+
+/** < 50% → Again / < 70% → Hard / < 85% → Good / ≥ 85% → Easy · เกินเวลาได้ไม่เกิน Hard */
+export function gradeMeq(a: MeqAttempt): GradeValue {
+  const pct = a.total > 0 ? a.earned / a.total : 0;
+  const base: GradeValue = pct < 0.5 ? 1 : pct < 0.7 ? 2 : pct < 0.85 ? 3 : 4;
+  return a.elapsedSeconds > a.targetSeconds && base > 2 ? 2 : base;
+}
+
 export interface GuessWhoAttempt {
   /** tree แยกโรคได้ครบทุกตัวหรือไม่ */
   separatesAll: boolean;

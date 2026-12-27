@@ -32,6 +32,7 @@ export const MODE_LABEL: Record<GameMode, string> = {
   matchups: 'Matchups (ยา × ภาวะ)',
   speedrun: 'Speedrun',
   mcq: 'MCQ (NLE style)',
+  meq: 'MEQ (เปิดเคสทีละตอน เขียนตอบเอง)',
 };
 
 export function PackPage({ packId, tab }: { packId: string; tab?: string }) {
@@ -521,7 +522,7 @@ function GamesTab({ pack }: { pack: Pack }) {
           </a>
         </div>
       </section>
-      {modes.map((m) => (
+      {[...modes].sort((a, b) => Number(b === 'meq') - Number(a === 'meq')).map((m) => (
         <section key={m} className="panel">
           <div className="mode-head">
             <h2>{MODE_LABEL[m]}</h2>
@@ -539,7 +540,7 @@ function GamesTab({ pack }: { pack: Pack }) {
                     {'○'.repeat(3 - g.difficulty)}
                   </span>{' '}
                   <span className="clamp">{gamePreview(m, g as unknown as Record<string, unknown>)}</span>
-                  <span className="muted small"> · {g.targetSeconds} วิ</span>
+                  <span className="muted small"> · {g.targetSeconds >= 120 ? `${Math.round(g.targetSeconds / 60)} นาที` : `${g.targetSeconds} วิ`}</span>
                   <div className="play-links">
                     {itemsFor(m, g.id).map((it) => (
                       <a key={it.id} className="chip" href={href('/play', { item: it.id, fsrs: '1' })}>

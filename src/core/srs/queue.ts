@@ -25,6 +25,7 @@ const NEW_TYPE_ORDER: ItemType[] = [
   'mcq',
   'deduction',
   'campaign',
+  'meq',
 ];
 
 export interface QueueEntry {
@@ -110,6 +111,8 @@ export function buildQueue(input: QueueInput): QueueResult {
   }
 
   const newDoneToday = new Set(scheduledToday.filter((l) => l.stateBefore === 0).map((l) => l.itemId)).size;
+  // MEQ ใช้ครึ่งชั่วโมง — ทำแล้ววันนี้ไม่วนกลับมาอีกแม้ learning step จะครบกำหนด
+  const meqDoneToday = new Set(scheduledToday.filter((l) => l.type === 'meq').map((l) => l.itemId));
   const longDoneToday = new Set(scheduledToday.filter((l) => itemById.get(l.itemId)?.long).map((l) => l.itemId)).size;
   let newLeft = Math.max(0, s.newPerDay - newDoneToday);
   let longLeft = Math.max(0, s.longPerDay - longDoneToday);
@@ -121,6 +124,7 @@ export function buildQueue(input: QueueInput): QueueResult {
   for (const item of items) {
     if (item.retired || !enabledPacks.has(item.packId)) continue;
     if (input.allowedTypes && !input.allowedTypes.has(item.type)) continue;
+    if (meqDoneToday.has(item.id)) continue;
     const st = states.get(item.id);
     if (st?.suspended) continue;
     if (st?.buriedUntil && new Date(st.buriedUntil) > now) continue;

@@ -78,6 +78,7 @@ export function PracticePage() {
                 <option value="puzzle">เกม/ปริศนา</option>
                 <option value="speedrun,memorize">Speedrun + ค่าจำ</option>
                 <option value="mcq">MCQ</option>
+                <option value="meq">MEQ</option>
               </select>
             </label>
             <label className="field">

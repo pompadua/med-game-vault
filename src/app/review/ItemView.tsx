@@ -5,6 +5,7 @@ import type { ReviewSettings } from '../../core/srs/settings';
 import { LegalityGame, McqGame, SpeedrunGame } from '../games/ChoiceGames';
 import type { PlayContext } from '../games/common';
 import { EngineGame, MatchupGame } from '../games/GridGames';
+import { MeqGame } from '../games/MeqGame';
 import { CampaignGame, DeductionGame, GuessWhoGame } from '../games/TreeGames';
 import { MemoryCard, type GradeResult } from './MemoryCard';
 
@@ -49,6 +50,8 @@ export function ItemView({
       return <GuessWhoGame game={ref.game} ctx={ctx} />;
     case 'deduction':
       return <DeductionGame game={ref.game} ctx={ctx} />;
+    case 'meq':
+      return <MeqGame key={entry.item.id} game={ref.game} itemId={entry.item.id} ctx={ctx} />;
     case 'campaign':
       return <CampaignGame game={ref.game} ctx={ctx} />;
   }
