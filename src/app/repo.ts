@@ -128,14 +128,15 @@ export async function flagContent(item: ReviewItem, note: string, now = new Date
 }
 
 export async function loadVaultData(database: VaultDB = defaultDb): Promise<VaultData> {
-  const [settings, packPrefs, itemStates, reviewLogs, contentFlags] = await Promise.all([
+  const [settings, packPrefs, itemStates, reviewLogs, contentFlags, planTicks] = await Promise.all([
     getSettings(database),
     database.packPrefs.toArray(),
     database.itemStates.toArray(),
     database.reviewLogs.toArray(),
     database.contentFlags.toArray(),
+    database.planTicks.toArray(),
   ]);
-  return { settings, packPrefs, itemStates, reviewLogs, contentFlags };
+  return { settings, packPrefs, itemStates, reviewLogs, contentFlags, planTicks };
 }
 
 export async function exportAll(now = new Date(), database: VaultDB = defaultDb): Promise<ExportFile> {
@@ -149,11 +150,12 @@ export async function importMerge(raw: unknown, database: VaultDB = defaultDb): 
   const incoming = parseExport(raw);
   const current = await loadVaultData(database);
   const { data, summary } = mergeVault(current, incoming);
-  await database.transaction('rw', [database.packPrefs, database.itemStates, database.reviewLogs, database.contentFlags, database.kv], async () => {
+  await database.transaction('rw', [database.packPrefs, database.itemStates, database.reviewLogs, database.contentFlags, database.planTicks, database.kv], async () => {
     await database.itemStates.bulkPut(data.itemStates);
     await database.reviewLogs.bulkPut(data.reviewLogs);
     await database.contentFlags.bulkPut(data.contentFlags);
     await database.packPrefs.bulkPut(data.packPrefs);
+    await database.planTicks.bulkPut(data.planTicks);
     await database.kv.put({ key: 'settings', value: data.settings });
   });
   return summary;
@@ -161,6 +163,21 @@ export async function importMerge(raw: unknown, database: VaultDB = defaultDb): 
 
 export async function resolveFlags(ids: string[], database: VaultDB = defaultDb): Promise<void> {
   await database.contentFlags.where('id').anyOf(ids).modify({ resolved: true });
+}
+
+/**
+ * ติ๊ก/เอาติ๊กออกว่าอ่านเรื่องนี้แล้ว — ติ๊ก = เปิดทวน pack ที่ผูกไว้ให้ด้วย
+ * เอาติ๊กออกไม่ปิดทวน (อาจเปิดไว้เองหรือเรื่องอื่นใช้ pack เดียวกัน)
+ */
+export async function setPlanDone(entryId: string, done: boolean, packIds: string[], now = new Date(), database: VaultDB = defaultDb): Promise<void> {
+  const updatedAt = now.toISOString();
+  await database.transaction('rw', database.planTicks, database.packPrefs, async () => {
+    await database.planTicks.put({ entryId, done, updatedAt });
+    if (!done) return;
+    for (const packId of packIds) {
+      if (!(await database.packPrefs.get(packId))?.enabled) await database.packPrefs.put({ packId, enabled: true, updatedAt });
+    }
+  });
 }
 
 // ---------- ชุดเล่นที่ค้างไว้ (pause) ----------

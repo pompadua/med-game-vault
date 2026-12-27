@@ -2270,3 +2270,224 @@ li.q-ok {
 .enabled-today.none {
   color: var(--muted);
 }
+
+/* ---------- แผนอ่านสอบ ---------- */
+.exam-panel {
+  display: grid;
+  gap: 14px;
+}
+.exam-panel p {
+  margin: 0;
+}
+.exam-days {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.exam-days .num {
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.exam-next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.exam-next li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+.plan-progress {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+}
+.plan-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.plan-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--accent);
+}
+/* ขีด = ตำแหน่งที่ควรถึงตามแผน */
+.plan-bar > i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--text);
+}
+.danger-text {
+  color: var(--danger);
+}
+.plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.plan-head h2,
+.core-panel h2 {
+  margin: 0;
+}
+.plan-list {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+}
+.plan-row {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--border);
+}
+.plan-list > .plan-row:first-child {
+  border-top: none;
+}
+.plan-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.plan-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.plan-title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.plan-row.done .plan-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.plan-side,
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding-left: 36px;
+}
+.plan-side:empty {
+  display: none;
+}
+.plan-link {
+  font-size: 0.88rem;
+  color: var(--accent);
+  padding: 4px 0;
+}
+.plan-more {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+.plan-more summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+.plan-day.today {
+  border-color: var(--accent);
+}
+.plan-day h2 {
+  margin: 0;
+}
+.plan-day.exam {
+  background: var(--accent-soft);
+}
+.core-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.core-panel p {
+  margin: 2px 0 0;
+}
+@media (min-width: 600px) {
+  .exam-panel {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* ---------- flashcard ---------- */
+.flip {
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+.flip-inner {
+  display: grid;
+  min-height: min(52vh, 420px);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+.flip.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 28px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flip-face p {
+  margin: 0;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  font-weight: 600;
+  background: var(--accent-soft);
+}
+.flip.know .flip-face {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.flip.forget .flip-face {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.flip-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+.home > .stack {
+  margin: 12px 0;
+}

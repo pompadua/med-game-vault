@@ -6,6 +6,7 @@ import {
   type ContentFlag,
   type ItemState,
   type PackPrefRecord,
+  type PlanTick,
   type ReviewLogEntry,
 } from './model';
 import { resolveSettings, type ReviewSettings } from './settings';
@@ -16,6 +17,7 @@ export interface VaultData {
   itemStates: ItemState[];
   reviewLogs: ReviewLogEntry[];
   contentFlags: ContentFlag[];
+  planTicks: PlanTick[];
 }
 
 export function makeExport(data: VaultData, now: Date): ExportFile {
@@ -29,6 +31,7 @@ export function makeExport(data: VaultData, now: Date): ExportFile {
     itemStates: [...data.itemStates].sort(byId),
     reviewLogs: [...data.reviewLogs].sort(byId),
     contentFlags: [...data.contentFlags].sort(byId),
+    planTicks: [...data.planTicks].sort((a, b) => (a.entryId < b.entryId ? -1 : 1)),
   };
 }
 
@@ -120,6 +123,12 @@ export function mergeVault(current: VaultData, incoming: ExportFile): { data: Va
     if (!cur || p.updatedAt > cur.updatedAt) prefs.set(p.packId, p);
   }
 
+  const ticks = new Map(current.planTicks.map((t) => [t.entryId, t]));
+  for (const t of incoming.planTicks) {
+    const cur = ticks.get(t.entryId);
+    if (!cur || t.updatedAt > cur.updatedAt) ticks.set(t.entryId, t);
+  }
+
   const settings = incoming.settings.updatedAt > current.settings.updatedAt ? incoming.settings : current.settings;
 
   return {
@@ -129,6 +138,7 @@ export function mergeVault(current: VaultData, incoming: ExportFile): { data: Va
       itemStates: [...states.values()],
       reviewLogs: [...logs.values()],
       contentFlags: [...flags.values()],
+      planTicks: [...ticks.values()],
     },
     summary,
   };

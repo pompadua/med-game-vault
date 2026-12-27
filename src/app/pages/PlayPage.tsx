@@ -3,6 +3,7 @@ import { extractItems } from '../../core/items/extract';
 import { ITEM_TYPE_LABEL, ITEM_TYPES, MEMORY_ITEM_TYPES, PUZZLE_ITEM_TYPES, type ItemType, type ReviewItem } from '../../core/items/types';
 import { migratePack } from '../../core/schema/migrate';
 import { Pack } from '../../core/schema/pack';
+import { CORE_TYPES } from '../../core/plan';
 import { GRADE_LABEL, type GradeValue } from '../../core/srs/model';
 import { resumeItems, sessionKey, type PausedSession } from '../../core/srs/paused';
 import { pickPracticeItems } from '../../core/srs/practice';
@@ -13,6 +14,7 @@ import { PausedContext } from '../games/common';
 import { useItems, useReviewData } from '../hooks';
 import { clearPaused, getPaused, recordReview, savePaused } from '../repo';
 import { ItemView } from '../review/ItemView';
+import { FlipCard } from '../review/FlipCard';
 import type { GradeResult } from '../review/MemoryCard';
 import { href } from '../router';
 
@@ -45,7 +47,8 @@ export function sessionLabel(query: URLSearchParams): string {
   const packs = query.get('packs')?.split(',') ?? [];
   const where = packs.length === 1 ? (findEntry(packs[0]!)?.title ?? packs[0]!) : packs.length > 1 ? `${packs.length} pack` : query.get('rotation') || query.get('tag') || 'ทุก pack';
   const t = query.get('types');
-  const what = !t || t === 'all' ? 'ทุกชนิด' : t === 'puzzle' ? 'ทุกเกม' : t === 'memory' ? 'การ์ดความจำ' : t.split(',').map((x) => ITEM_TYPE_LABEL[x as ItemType] ?? x).join(' + ');
+  const flash = query.get('flash') === '1' && (query.get('core') === '1' ? 'Flashcard ข้อแกน' : 'Flashcard');
+  const what = flash ? flash : !t || t === 'all' ? 'ทุกชนิด' : t === 'puzzle' ? 'ทุกเกม' : t === 'memory' ? 'การ์ดความจำ' : t.split(',').map((x) => ITEM_TYPE_LABEL[x as ItemType] ?? x).join(' + ');
   return `${query.get('mode') === 'boss' ? '👑 Boss · ' : ''}${where} · ${what}`;
 }
 
@@ -66,7 +69,10 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
   const tag = query.get('tag');
   const rotation = query.get('rotation');
   const weak = query.get('weak') === '1';
-  const types = parseTypes(query.get('types'));
+  const flash = query.get('flash') === '1';
+  const core = query.get('core') === '1';
+  const unseen = query.get('unseen') === '1';
+  const types = useMemo(() => (core ? new Set<ItemType>(CORE_TYPES) : flash ? new Set<ItemType>(MEMORY_ITEM_TYPES) : parseTypes(query.get('types'))), [core, flash, query]);
   const wantResume = query.get('resume') === '1';
   const key = sessionKey(query);
   // เก็บชุดค้างไว้ได้เมื่อเป็นชุดหลายข้อจริง (ไม่ใช่ข้อเดียว/โหมด demo)
@@ -82,7 +88,7 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
   }, [packParam, tag, rotation, single]);
 
   const fromPack = single?.split(':')[0] ?? (packParam && !packParam.includes(',') && countsToFsrs ? packParam : undefined);
-  const backHref = fromPack ? href(`/pack/${fromPack}`, { tab: 'games' }) : href('/practice');
+  const backHref = query.get('from') === 'home' ? href('/') : fromPack ? href(`/pack/${fromPack}`, { tab: 'games' }) : href('/practice');
 
   const data = useReviewData();
   const vaultItems = useItems(demo ? [] : packIds);
@@ -136,6 +142,7 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
             packIds: new Set(packIds),
             types,
             weakBelow: weak ? data.settings.weakThreshold : undefined,
+            unseenOnly: unseen,
             count: n,
             seed: seed.current,
           }),
@@ -145,7 +152,7 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
     return () => {
       alive = false;
     };
-  }, [session, source, data, single, demo, types, packIds, weak, n, wantResume, canPause, key]);
+  }, [session, source, data, single, demo, types, packIds, weak, unseen, n, wantResume, canPause, key]);
 
   const timeLimit = mode === 'boss' && session ? (minutes > 0 ? minutes * 60 : session.reduce((s, i) => s + (i.targetSeconds ?? 20), 0)) : undefined;
   useEffect(() => {
@@ -158,11 +165,11 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
   const timeUp = timeLimit !== undefined && elapsed >= timeLimit;
   const finished = !!session && (timeUp || index >= session.length);
 
-  const snapshot = (nextIndex: number, nextResults: { item: ReviewItem; grade: GradeValue }[]): PausedSession => ({
+  const snapshot = (nextIndex: number, nextResults: { item: ReviewItem; grade: GradeValue }[], nextSession: ReviewItem[]): PausedSession => ({
     key,
     query: replayQuery(query),
     label: sessionLabel(query),
-    itemIds: session!.map((i) => i.id),
+    itemIds: nextSession.map((i) => i.id),
     index: nextIndex,
     results: nextResults.map((r) => ({ itemId: r.item.id, grade: r.grade })),
     elapsedMs: Math.round(elapsedMs()),
@@ -188,7 +195,7 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
     setPaused(false);
   };
   const saveAndExit = async () => {
-    if (canPause && results.length > 0 && index < session.length) await savePaused(snapshot(index, results));
+    if (canPause && results.length > 0 && index < session.length) await savePaused(snapshot(index, results, session));
     window.location.hash = backHref;
   };
   const discardAndExit = async () => {
@@ -212,22 +219,28 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
       });
     }
     const nextResults = [...results, { item: current, grade: r.grade }];
+    // flashcard ที่จำไม่ได้: วนกลับท้ายกองหนึ่งครั้ง
+    const again = flash && r.grade === 1 && !results.some((x) => x.item.id === current.id);
+    const nextSession = again ? [...session, current] : session;
     // บันทึกจุดที่เล่นถึงทุกข้อ: ปิดแอป/แท็บกลางคันก็กลับมาเล่นต่อได้
-    if (canPause && index + 1 < session.length) await savePaused(snapshot(index + 1, nextResults));
+    if (canPause && index + 1 < nextSession.length) await savePaused(snapshot(index + 1, nextResults, nextSession));
+    if (again) setSession(nextSession);
     setResults(nextResults);
     setIndex((i) => i + 1);
   };
 
   if (!current) {
-    const counts = ([1, 2, 3, 4] as GradeValue[]).map((g) => [g, results.filter((r) => r.grade === g).length] as const);
-    const correct = results.filter((r) => r.grade > 1).length;
+    // การ์ดที่วนซ้ำนับครั้งสุดท้ายครั้งเดียว
+    const last = [...new Map(results.map((r) => [r.item.id, r.grade])).values()];
+    const counts = ([1, 2, 3, 4] as GradeValue[]).map((g) => [g, last.filter((x) => x === g).length] as const);
+    const correct = last.filter((x) => x > 1).length;
     return (
       <div className="page done">
         <h1>{mode === 'boss' ? 'จบ Boss round' : 'จบชุดนี้'}</h1>
         {session.length === 0 && <p className="hint">ไม่มี item ที่ตรงเงื่อนไข</p>}
         {timeUp && <p className="hint">หมดเวลา</p>}
         <p className="hero-number">
-          {correct}/{results.length}
+          {correct}/{last.length}
         </p>
         <p className="muted">
           {counts.map(([g, c]) => `${GRADE_LABEL[g]} ${c}`).join(' · ')} · {Math.round(elapsed / 60)} นาที
@@ -237,11 +250,13 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
         </p>
         <div className="button-row center">
           <a className="button-link" href={backHref}>
-            {fromPack ? 'กลับไปหน้า pack' : 'ฝึกชุดใหม่'}
+            {query.get('from') === 'home' ? 'กลับไปแผนวันนี้' : fromPack ? 'กลับไปหน้า pack' : 'ฝึกชุดใหม่'}
           </a>
-          <a className="button-link" href={href('/')}>
-            หน้าหลัก
-          </a>
+          {backHref !== href('/') && (
+            <a className="button-link" href={href('/')}>
+              หน้าหลัก
+            </a>
+          )}
         </div>
       </div>
     );
@@ -277,7 +292,7 @@ export function PlayPage({ query }: { query: URLSearchParams }) {
       <div className={paused ? 'paused-hide' : undefined}>
         {current.context && current.kind === 'memory' && <p className="muted small context">{current.context}</p>}
         <PausedContext.Provider value={paused}>
-          <ItemView key={`${current.id}#${index}`} entry={entry} settings={data.settings} pack={source.packs.get(current.packId)} showIntervals={countsToFsrs} practice={!countsToFsrs} onGraded={onGraded} />
+          {flash ? <FlipCard key={`${current.id}#${index}`} item={current} onGraded={onGraded} /> : <ItemView key={`${current.id}#${index}`} entry={entry} settings={data.settings} pack={source.packs.get(current.packId)} showIntervals={countsToFsrs} practice={!countsToFsrs} onGraded={onGraded} />}
         </PausedContext.Provider>
       </div>
       {paused && (

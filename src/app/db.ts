@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { ContentFlag, ItemState, PackPrefRecord, ReviewLogEntry } from '../core/srs/model';
+import type { ContentFlag, ItemState, PackPrefRecord, PlanTick, ReviewLogEntry } from '../core/srs/model';
 
 /** สวิตช์ "เปิดทวน / พักไว้" ราย pack — pack ใหม่ต้องกดเปิดเองเท่านั้น */
 export type PackPref = PackPrefRecord;
@@ -18,6 +18,7 @@ export class VaultDB extends Dexie {
   itemStates!: EntityTable<ItemState, 'id'>;
   reviewLogs!: EntityTable<ReviewLogEntry, 'id'>;
   contentFlags!: EntityTable<ContentFlag, 'id'>;
+  planTicks!: EntityTable<PlanTick, 'entryId'>;
   kv!: EntityTable<KV, 'key'>;
 
   constructor(name = 'med-game-vault') {
@@ -31,6 +32,9 @@ export class VaultDB extends Dexie {
       reviewLogs: 'id, itemId, packId, reviewedAt',
       contentFlags: 'id, itemId, packId, createdAt',
       kv: 'key',
+    });
+    this.version(3).stores({
+      planTicks: 'entryId',
     });
   }
 }

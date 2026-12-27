@@ -91,8 +91,8 @@ describe('export / import', () => {
     const newer = { id: 'x', card: { last_review: '2026-10-12T03:00:00.000Z' }, updatedAt: '2026-10-12' } as never;
     const older = { id: 'x', card: { last_review: '2026-10-11T03:00:00.000Z' }, updatedAt: '2026-10-11' } as never;
     const { data } = mergeVault(
-      { ...(base as object), packPrefs: [], itemStates: [newer], reviewLogs: [], contentFlags: [] } as never,
-      { settings: { updatedAt: '2026-01-01' }, packPrefs: [], itemStates: [older], reviewLogs: [], contentFlags: [] } as never,
+      { ...(base as object), packPrefs: [], itemStates: [newer], reviewLogs: [], contentFlags: [], planTicks: [] } as never,
+      { settings: { updatedAt: '2026-01-01' }, packPrefs: [], itemStates: [older], reviewLogs: [], contentFlags: [], planTicks: [] } as never,
     );
     expect(data.itemStates[0]).toBe(newer);
   });
@@ -112,6 +112,7 @@ describe('export / import', () => {
       itemStates: [],
       reviewLogs: [],
       contentFlags: [],
+      planTicks: [],
     };
     const migrations = { 0: (f: Record<string, unknown>) => ({ ...f, schemaVersion: 1, packPrefs: f.prefs }) };
     const parsed = parseExport(v0, migrations);

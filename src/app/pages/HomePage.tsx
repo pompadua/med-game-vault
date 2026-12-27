@@ -4,6 +4,7 @@ import { averageSecondsByType, buildQueue } from '../../core/srs/queue';
 import { makeScheduler } from '../../core/srs/scheduler';
 import { EnabledPacks } from '../components/EnabledPacks';
 import { ResumeCards } from '../components/ResumeCards';
+import { StudyToday } from '../components/StudyToday';
 import { vaultIndex } from '../data/vault';
 import { useEnabledPackIds, useItems, useReviewData } from '../hooks';
 import { PLAYABLE_TYPES } from '../playable';
@@ -83,8 +84,10 @@ export function HomePage() {
 
       <ResumeCards />
 
+      <StudyToday data={data} enabled={enabled} />
+
       <section className="hero panel">
-        <p className="muted small">วันนี้</p>
+        <p className="muted small">ทวนตามตาราง (FSRS)</p>
         <p className="hero-number">{total ?? '…'}</p>
         <p className="muted">
           item พร้อมทวน

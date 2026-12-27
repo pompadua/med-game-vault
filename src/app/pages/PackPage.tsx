@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { extractItems, GAME_ITEM_TYPE } from '../../core/items/extract';
 import { ITEM_TYPE_LABEL, type ItemType } from '../../core/items/types';
 import { GAME_MODES, type Card, type GameMode, type Pack } from '../../core/schema/pack';
+import { CORE_TYPES } from '../../core/plan';
 import { computeProgress } from '../../core/srs/progress';
 import { DiagramView } from '../components/Diagram';
 import { isPackSession, ResumeCards } from '../components/ResumeCards';
@@ -485,11 +486,15 @@ function gamePreview(mode: GameMode, g: Record<string, unknown>): string {
   }
 }
 
+const CORE = new Set<ItemType>(CORE_TYPES);
+
 function GamesTab({ pack }: { pack: Pack }) {
   const modes = GAME_MODES.filter((m) => (pack.games[m]?.length ?? 0) > 0);
   const items = extractItems(pack);
   // เล่นจากหน้า pack = นับเข้า FSRS เสมอ (fsrs=1)
   const playHref = (types: string) => href('/play', { mode: 'practice', packs: pack.meta.id, types, n: '200', fsrs: '1' });
+  const flashHref = (q: Record<string, string>) => href('/play', { mode: 'practice', packs: pack.meta.id, flash: '1', n: '200', fsrs: '1', ...q });
+  const live = items.filter((i) => !i.retired);
   const itemsFor = (m: GameMode, id: string) =>
     items.filter((i) => !i.retired && (m === 'matchups' ? i.type === 'matchup' && i.elementId.startsWith(`${id}.`) : i.elementId === id && i.kind === 'puzzle'));
   return (
@@ -499,6 +504,23 @@ function GamesTab({ pack }: { pack: Pack }) {
       <a className="button-link primary" href={playHref('puzzle')}>
         ▶ เล่นทุกเกมของ pack นี้
       </a>
+      <section className="panel">
+        <div className="mode-head">
+          <h2>Flashcard</h2>
+          <a className="button-link" href={flashHref({ core: '1' })}>
+            ▶ ข้อแกน {live.filter((i) => CORE.has(i.type)).length} ใบ
+          </a>
+        </div>
+        <p className="muted small">แตะพลิก แล้วปัดขวา = จำได้ ปัดซ้าย = จำไม่ได้ · ข้อแกน = กฎ, signature, counter, trap pair</p>
+        <div className="play-links">
+          <a className="chip" href={flashHref({})}>
+            ▶ ทุกใบ ({live.filter((i) => i.kind === 'memory').length})
+          </a>
+          <a className="chip" href={flashHref({ unseen: '1' })}>
+            ▶ เฉพาะที่ยังไม่เคยดู
+          </a>
+        </div>
+      </section>
       {modes.map((m) => (
         <section key={m} className="panel">
           <div className="mode-head">

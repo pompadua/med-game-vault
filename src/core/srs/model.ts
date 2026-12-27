@@ -94,6 +94,14 @@ export const PackPrefRecord = z.object({
 });
 export type PackPrefRecord = z.infer<typeof PackPrefRecord>;
 
+/** ติ๊ก "อ่านแล้ว" ของแผนอ่านสอบ — entryId คือ id ใน content/study-plan.json */
+export const PlanTick = z.object({
+  entryId: z.string(),
+  done: z.boolean(),
+  updatedAt: z.string(),
+});
+export type PlanTick = z.infer<typeof PlanTick>;
+
 export const EXPORT_SCHEMA_VERSION = 1 as const;
 
 export const ExportFile = z.object({
@@ -105,5 +113,7 @@ export const ExportFile = z.object({
   itemStates: z.array(ItemState),
   reviewLogs: z.array(ReviewLogEntry),
   contentFlags: z.array(ContentFlag),
+  /** ไฟล์สำรองรุ่นก่อนไม่มีฟิลด์นี้ */
+  planTicks: z.array(PlanTick).default([]),
 });
 export type ExportFile = z.infer<typeof ExportFile>;

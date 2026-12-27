@@ -74,6 +74,7 @@ export function PracticePage() {
               <select value={types} onChange={(e) => setTypes(e.target.value)}>
                 <option value="all">ทั้งหมด</option>
                 <option value="memory">การ์ดความจำ</option>
+                <option value="flash">Flashcard</option>
                 <option value="puzzle">เกม/ปริศนา</option>
                 <option value="speedrun,memorize">Speedrun + ค่าจำ</option>
                 <option value="mcq">MCQ</option>
@@ -96,7 +97,8 @@ export function PracticePage() {
                 mode: 'practice',
                 packs: packs.size ? [...packs].join(',') : undefined,
                 tag: tag || undefined,
-                types,
+                types: types === 'flash' ? undefined : types,
+                flash: types === 'flash' ? '1' : undefined,
                 weak: weak ? '1' : undefined,
                 n: String(n),
               })

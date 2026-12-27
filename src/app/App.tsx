@@ -1,5 +1,6 @@
 import { HomePage } from './pages/HomePage';
 import { PackPage } from './pages/PackPage';
+import { PlanPage } from './pages/PlanPage';
 import { PlayPage } from './pages/PlayPage';
 import { PracticePage } from './pages/PracticePage';
 import { ReviewPage } from './pages/ReviewPage';
@@ -32,12 +33,13 @@ export function App() {
   else if (section === 'pack' && param) page = <PackPage packId={param} tab={route.query.get('tab') ?? undefined} />;
   else if (section === 'review') page = <ReviewPage query={route.query} />;
   else if (section === 'play') page = <PlayPage key={route.query.toString()} query={route.query} />;
+  else if (section === 'plan') page = <PlanPage />;
   else if (section === 'practice') page = <PracticePage />;
   else if (section === 'stats') page = <StatsPage />;
   else if (section === 'settings') page = <SettingsPage />;
   else page = <HomePage />;
 
-  const active = section === 'pack' ? 'vault' : section;
+  const active = section === 'pack' ? 'vault' : section === 'plan' ? '' : section;
   // หน้าทวน/เล่นเกมซ่อนแถบเมนู ให้พื้นที่ล่างจอเป็นของปุ่มตอบ
   const focusMode = section === 'review' || section === 'play';
 

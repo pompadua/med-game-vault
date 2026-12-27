@@ -71,6 +71,11 @@ export function useReviewData(): ReviewData | undefined {
   }, []);
 }
 
+/** id ของเรื่องในแผนอ่านที่ติ๊กแล้ว (undefined = กำลังโหลด) */
+export function usePlanDone(): Set<string> | undefined {
+  return useLiveQuery(async () => new Set((await db.planTicks.toArray()).filter((t) => t.done).map((t) => t.entryId)), []);
+}
+
 /** items ของ pack ตามรายการ (หรือทุก pack ถ้าไม่ระบุ) */
 export function useItems(packIds?: string[]): { items: ReviewItem[]; packs: Map<string, Pack> } | undefined {
   const key = packIds ? [...packIds].sort().join('|') : '*';

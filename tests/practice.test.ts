@@ -57,3 +57,14 @@ describe('ฝึกนอกตาราง / boss', () => {
     expect(out.map((i) => i.id)).toEqual([a!.id, b!.id]);
   });
 });
+
+describe('flashcard: เฉพาะที่ยังไม่เคยดู', () => {
+  it('ตัด item ที่ทวนแล้วออก แต่ state New ยังนับว่าไม่เคยดู', () => {
+    const [a, b] = hf;
+    const st = (id: string, state: number) => [id, { id, card: { state } }] as [string, never];
+    const out = pickPracticeItems(hf, new Map([st(a!.id, 2), st(b!.id, 0)]), [], { unseenOnly: true, count: 500, seed: 1 });
+    expect(out.some((i) => i.id === a!.id)).toBe(false);
+    expect(out.some((i) => i.id === b!.id)).toBe(true);
+    expect(out).toHaveLength(hf.filter((i) => !i.retired).length - 1);
+  });
+});

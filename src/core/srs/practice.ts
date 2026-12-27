@@ -39,6 +39,8 @@ export interface PracticeOptions {
   types?: Set<ItemType>;
   /** เฉพาะจุดอ่อน: ความแม่น < weakBelow หรือ leech */
   weakBelow?: number;
+  /** เฉพาะ item ที่ยังไม่เคยทวน */
+  unseenOnly?: boolean;
   count: number;
   seed: number;
 }
@@ -50,6 +52,7 @@ export interface PracticeOptions {
  */
 export function pickPracticeItems(items: ReviewItem[], states: Map<string, ItemState>, logs: ReviewLogEntry[], o: PracticeOptions): ReviewItem[] {
   let pool = items.filter((i) => !i.retired && (!o.packIds || o.packIds.has(i.packId)) && (!o.types || o.types.has(i.type)));
+  if (o.unseenOnly) pool = pool.filter((i) => (states.get(i.id)?.card.state ?? 0) === 0);
   const rand = seededRandom(o.seed);
   if (o.weakBelow !== undefined) {
     const acc = itemAccuracy(logs);
