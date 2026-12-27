@@ -11,6 +11,7 @@ const KIND_LABEL = { read: '', review: 'ทวน', practice: 'ซ้อม' } a
 export function PlanRow({ entry: e, done, date }: { entry: PlanEntry; done: boolean; date?: string }) {
   const cover = coverage(e);
   const packs = entryPackIds(e);
+  const mcq = packs.reduce((n, id) => n + (findEntry(id)?.countsByType.mcq ?? 0), 0);
   const play = (q: Record<string, string>) => href('/play', { mode: 'practice', packs: packs.join(','), fsrs: '1', from: 'home', ...q });
   return (
     <li className={done ? 'plan-row done' : 'plan-row'}>
@@ -35,14 +36,14 @@ export function PlanRow({ entry: e, done, date }: { entry: PlanEntry; done: bool
       {cover !== 'none' && (
         <div className="plan-actions">
           <a className={done ? 'chip active' : 'chip'} href={play({ flash: '1', core: '1', n: e.allPacks ? '30' : '200' })}>
-            Flashcard ข้อแกน
+            Flashcard
           </a>
           <a className="chip" href={play({ types: 'meq', n: e.allPacks ? '4' : '1' })}>
             {e.allPacks ? 'MEQ 4 เคส' : 'MEQ'}
           </a>
-          {e.allPacks && (
-            <a className="chip" href={play({ types: 'mcq', n: '100' })}>
-              MCQ
+          {mcq > 0 && (
+            <a className="chip" href={play({ types: 'mcq', n: e.allPacks ? '100' : String(mcq) })}>
+              MCQ {e.allPacks ? Math.min(100, mcq) : mcq} ข้อ
             </a>
           )}
         </div>
